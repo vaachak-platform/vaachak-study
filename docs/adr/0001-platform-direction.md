@@ -1,0 +1,5 @@
+# ADR 0001 — Platform direction
+
+Status: proposed baseline for owner acceptance through S00 PR. Choose independent Android app/repository; application ID `org.vaachak.reader.study`, debug suffix `.debug`; Kotlin/Compose/Room/Hilt, Android 11+ proposed, JDK 21. Preserve local-first security, adaptive E Ink-first UI, separate release key, existing five CI gates and local signing. Reuse proven interfaces and audited implementations where compatible, not a wholesale fork. No shared-user-ID or cross-app data access by default.
+
+Alternatives: fork Leisure (fast but unnecessary coupling), separate device apps (duplicate features), immediate multi-platform implementation (excessive scope). Chosen direction enables co-installation and independent release/upgrade paths. PDF library remains undecided pending evaluation; MIT proposed, explicit license approval pending. No mandatory cloud account or AI; Tutor framework independent of provider. Add ADRs for PDF, storage encryption, scoring/scheduling, AI and sync as needed.
