@@ -1,0 +1,11 @@
+# Security policy (design baseline)
+
+This is a planned security contract, not certification of an implemented application. Follow the [Vaachak Mobile security policy](https://github.com/vaachak-platform/vaachak-mobile/blob/main/SECURITY.md) where applicable; review new academic data risks independently.
+
+Local-first, least privilege and profile isolation. Use app-private storage, explicit backup/deletion policy, Keystore-backed authenticated encryption for credentials, per-provider separation, no plaintext fallback or secrets in logs. Local private storage alone is not encryption at rest. Decide document/database/index encryption through the threat model and document residual risks. Never imply forensic erasure.
+
+TLS validation remains enabled. Credentials must not cross origins through redirects. Offline mode gates network operations including metadata, sync and AI. Preview/authorize external context; send only necessary source passages. Provider policies apply after transmission. Untrusted PDFs/EPUBs/imports and model output cannot run commands or access secrets; enforce bounded sizes, resource usage and safe paths. Validate schemas and references before accepting AI drafts.
+
+Production signing is local with a separate Study key; never upload private signing material to CI. Verify exact signed APK, certificate, identity, checksum, release version and physical device evidence. Keep debug identity separate.
+
+Report vulnerabilities privately through [GitHub security advisories](https://github.com/vaachak-platform/vaachak-study/security/advisories) if enabled; otherwise contact a verified maintainer privately. Never publish sensitive payloads or credentials. No response-time SLA promised. See [threat model](docs/security/THREAT_MODEL.md).
