@@ -1,0 +1,225 @@
+package org.vaachak.reader.study
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import androidx.core.view.WindowCompat
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.util.UUID
+
+@RunWith(AndroidJUnit4::class)
+class StudyAppTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+
+    @Test fun profileGoalThemeAndNavigation() {
+        StudyAppExercise(rule).run()
+    }
+}
+
+private typealias StudyRule = androidx.compose.ui.test.junit4.AndroidComposeTestRule<
+    androidx.test.ext.junit.rules.ActivityScenarioRule<MainActivity>, MainActivity>
+
+private class StudyAppExercise(private val rule: StudyRule) {
+    private val destinations = listOf("today", "library", "notes", "tutor", "practice")
+    private val layout = LayoutChecks(rule, destinations)
+    private val categories = listOf("general", "appearance", "library", "reading", "learning", "ai", "sync", "privacy")
+
+    private fun awaitText(text: String, substring: Boolean = false) {
+        rule.waitUntil(10_000) {
+            rule.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun nav(label: String) {
+        val node = rule.onNodeWithTag("nav-$label")
+        node.assertIsDisplayed().performClick()
+        if (label in destinations) node.assertIsSelected()
+        rule.onNodeWithTag("screen-${if (label == "profile") "settings" else label}").assertIsDisplayed()
+    }
+
+    private fun click(text: String) {
+        rule.onNodeWithText(text).performScrollTo().assertIsDisplayed().performClick()
+    }
+
+    private fun category(label: String) {
+        nav("settings")
+        rule.onNodeWithTag("settings-$label").performScrollTo().assertIsDisplayed().performClick()
+        rule.onNodeWithTag("settings-detail").assertIsDisplayed()
+    }
+
+    private fun hideKeyboard() {
+        rule.runOnIdle {
+            val activity = rule.activity
+            val manager = activity.getSystemService(android.view.inputmethod.InputMethodManager::class.java)
+            manager.hideSoftInputFromWindow(activity.window.decorView.windowToken, 0)
+        }
+        rule.waitForIdle()
+    }
+
+    private fun capture(name: String, light: Boolean) {
+        rule.runOnIdle {
+            val window = rule.activity.window
+            val controller = WindowCompat.getInsetsController(window, window.decorView)
+            check(controller.isAppearanceLightStatusBars == light)
+            check(controller.isAppearanceLightNavigationBars == light)
+        }
+        rule.waitForIdle()
+        QaFrames.capture(name, light)
+    }
+
+    private fun checkSettings() {
+        nav("settings")
+        if (layout.wide()) rule.onNodeWithTag("settings-two-pane").assertIsDisplayed()
+        else rule.onNodeWithTag("settings-two-pane").assertDoesNotExist()
+        categories.forEach { label ->
+            rule.onNodeWithTag("settings-$label").performScrollTo()
+            layout.fullyVisible("settings-$label", touchTarget = true)
+        }
+        listOf("library", "reading", "learning", "ai", "sync").forEach { label ->
+            category(label)
+            awaitText("controls are not available in the S01 foundation build.", substring = true)
+        }
+        category("privacy")
+        awaitText("Vaachak Study 0.1.0 — engineering foundation")
+        if (!layout.wide()) {
+            rule.onNodeWithTag("settings-back").assertIsDisplayed().performClick()
+            rule.onNodeWithTag("settings-categories").assertIsDisplayed()
+        }
+        category("appearance")
+        awaitText("System (selected)")
+        if (!layout.wide()) {
+            rule.runOnIdle { rule.activity.onBackPressedDispatcher.onBackPressed() }
+            rule.onNodeWithTag("settings-categories").assertIsDisplayed()
+        }
+        rule.runOnIdle { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.onNodeWithTag("screen-today").assertIsDisplayed()
+        nav("profile")
+        awaitText("Local profiles")
+    }
+
+    private fun newProfile(): String {
+        nav("profile")
+        val localRun = InstrumentationRegistry.getArguments().getString("vaachakQaRunId") != null
+        val name = when {
+            !localRun -> "QA-${UUID.randomUUID().toString().take(8)}"
+            layout.wide() -> "QA-9e291e2a"
+            else -> "QA-9d72fe2a"
+        }
+        rule.onNodeWithTag("profile-name").performScrollTo().performTextReplacement(name)
+        hideKeyboard()
+        click("Create profile")
+        awaitText("Active profile: $name", substring = true)
+        return name
+    }
+
+    private fun chooseTheme(label: String) {
+        category("appearance")
+        click(label)
+        awaitText("$label (selected)")
+        nav("today")
+    }
+
+    private fun captureTheme(theme: String) {
+        nav("today")
+        layout.checkNavigation()
+        destinations.forEach { label ->
+            nav(label)
+            layout.fullyVisible("title-$label")
+            if (label == "today") layout.fullyVisible("today-empty-session")
+            else {
+                layout.fullyVisible("empty-$label")
+                rule.onNodeWithText("Not available in the S01 foundation build.").assertIsDisplayed()
+            }
+            capture("$label-$theme", theme != "dark")
+        }
+        nav("settings")
+        rule.onNodeWithTag("settings-categories").assertIsDisplayed()
+        capture("settings-$theme", theme != "dark")
+    }
+
+    fun run() {
+        QaFrames.recordIdentity()
+        awaitText("Save goal")
+        layout.checkNavigation()
+        checkSettings()
+        val name = newProfile()
+        chooseTheme("Light")
+        captureTheme("light")
+        chooseTheme("Dark")
+        captureTheme("dark")
+        chooseTheme("E Ink")
+        rule.onNodeWithTag("goal").performScrollTo().performTextReplacement("Review chapter one")
+        hideKeyboard()
+        click("Save goal")
+        awaitText("Saved goal: Review chapter one")
+        if (layout.wide()) {
+            // The approved wide E Ink frame shows a saved, unfocused editor.
+            // Navigate away to dispose the focused field rather than only hiding the IME.
+            nav("library")
+            nav("today")
+            awaitText("Saved goal: Review chapter one")
+            rule.onNodeWithTag("goal").assertIsNotFocused()
+        }
+        captureTheme("eink")
+        nav("profile")
+        click("Switch to Default")
+        awaitText("Active profile: Default", substring = true)
+        nav("today")
+        awaitText("Saved goal: None")
+        nav("profile")
+        click("Switch to $name")
+        awaitText("Active profile: $name", substring = true)
+        nav("today")
+        awaitText("Saved goal: Review chapter one")
+        rule.activityRule.scenario.recreate()
+        awaitText("Saved goal: Review chapter one")
+        category("appearance")
+        awaitText("E Ink (selected)")
+        QaFrames.recordDesignChecks()
+    }
+}
+
+private class LayoutChecks(private val rule: StudyRule, private val destinations: List<String>) {
+    fun wide(): Boolean {
+        val configuration = rule.activity.resources.configuration
+        return StudyLayout.wide(configuration.screenWidthDp.toFloat(), configuration.fontScale)
+    }
+
+    fun fullyVisible(tag: String, touchTarget: Boolean = false) {
+        val interaction = rule.onNodeWithTag(tag).assertIsDisplayed()
+        val node = interaction.fetchSemanticsNode()
+        val bounds = node.boundsInRoot
+        check(bounds.width >= node.size.width - 2 && bounds.height >= node.size.height - 2) { "Clipped: $tag" }
+        if (touchTarget) {
+            val minimum = StudyLayout.MIN_TARGET_DP * rule.activity.resources.displayMetrics.density
+            check(bounds.width >= minimum - 2 && bounds.height >= minimum - 2) { "Small touch target: $tag" }
+        }
+    }
+
+    fun checkNavigation() {
+        val expected = if (wide()) "nav-rail" else "nav-bottom"
+        rule.onNodeWithTag(expected).assertIsDisplayed()
+        rule.onNodeWithTag(if (wide()) "nav-bottom" else "nav-rail").assertDoesNotExist()
+        destinations.forEach { fullyVisible("nav-$it", touchTarget = true) }
+        fullyVisible("nav-settings", touchTarget = true)
+        fullyVisible("nav-profile", touchTarget = true)
+        val navBounds = rule.onNodeWithTag(expected).fetchSemanticsNode().boundsInRoot
+        val settingsBounds = rule.onNodeWithTag("nav-settings").fetchSemanticsNode().boundsInRoot
+        check(settingsBounds.bottom <= navBounds.top + 2) { "Settings must remain in header" }
+        val content = rule.onNodeWithTag("screen-today").fetchSemanticsNode().boundsInRoot
+        if (wide()) check(navBounds.right <= content.left + 2) { "Rail overlaps content" }
+        else check(navBounds.top >= content.bottom - 2) { "Bottom navigation overlaps content" }
+    }
+
+}

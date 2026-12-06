@@ -19,3 +19,7 @@ Deliver independently useful vertical slices in substantial PRs. Version labels 
 The PDF choice is an engineering risk within S02. If evaluation exposes a hard blocker, explicitly re-scope rather than ship unsupported capabilities. Cross-device sync is independent of AI and may be advanced if needed. Release versions may be adjusted without relaxing acceptance.
 
 See [deliverable contracts](docs/product/DELIVERABLES.md) for exit evidence and dependencies.
+
+## Approved UI/UX
+
+All S01–S10 UI work follows [approved design V1](docs/design/README.md) and its [screen traceability matrix](docs/design/SCREEN_MATRIX.md). Reference applicable design IDs and fresh native QA evidence in each delivery; approved design is not implementation acceptance.

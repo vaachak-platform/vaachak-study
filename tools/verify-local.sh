@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+python3 tools/qa/design_contract.py
+python3 tools/qa/test_contract.py
+python3 tools/qa/native_goldens.py verify
+python3 tools/qa/test_native_goldens.py
+python3 tools/qa/test_qualification.py
+./gradlew detekt :core:lintDebug :study:lintDebug :core:jacocoDebugUnitTestReport :study:jacocoDebugUnitTestReport :study:assembleDebug --no-daemon --no-configuration-cache --stacktrace --console=plain

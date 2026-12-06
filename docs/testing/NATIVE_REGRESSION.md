@@ -1,0 +1,47 @@
+# Native V1 regression — S01-R8
+
+Owner approved the actual R7.2 phone and E Ink visual appearance on 2026-12-05. All 36 PNGs in `docs/design/native-v1/` are the original uploaded screenshots, not browser mockups. The manifest records each original run and archive, source and APK SHA-256. The original V1 prototype and its contract remain immutable. No auto-update or tolerance relaxation is permitted. Git review plus explicit owner approval are required for any new native version. Do not commit personal screenshots, signing material or raw device logs.
+
+## Local use on Mac only
+
+Use Python 3.10–3.14 with Pillow 12.3.0 in an isolated environment outside the checkout (Python 3.15 may work if a matching wheel exists). No production library is added. Run the following in the repository:
+
+```sh
+python3 -m venv "$HOME/.vaachak/qa-visual-v1"
+source "$HOME/.vaachak/qa-visual-v1/bin/activate"
+python -m pip install --only-binary=:all: -r tools/qa/requirements-visual.txt
+python tools/qa/native_goldens.py verify
+python tools/qa/test_native_goldens.py
+bash tools/verify-local.sh
+python tools/qa/run-local.py --profile eink --serial emulator-5554 --allow-other-devices --reset-debug-data
+```
+
+If no matching wheel exists, use an installed Python 3.14 to create a fresh venv at a new path; do not change the system Python or source-build a wheel as a workaround. Run the phone profile only for major UI changes affecting it, per the R9 owner policy. Explicit serial selection and physical-device guard remain unchanged. No remote testing or signing.
+
+## Comparison policy
+
+Exact RGB match outside fixed status/navigation system-bar rows: phone top 74, bottom 63; E Ink top 42, bottom 42. These rows correspond to the original portrait emulator captures. No app-content masks, no resizing, no blur, no tolerance. Native instrumentation checks system bar appearance separately. This is a strict initial policy, not a repeatability measurement. If new captures fail, inspect actual PNGs and red-pixel difference maps; do not regenerate approved references. Font scale 1.0, portrait, same Android emulator profile and system image are prerequisites. The synthetic QA profile name is now fixed separately for each profile to exactly match the approved screenshots; the original per-theme study-goal sequence is retained. CI without the local run ID retains random synthetic names. No production code changes.
+
+The runner verifies the baseline before device operations, checks actual test APK identity and original design IDs, then performs pixel comparison before setting PASS. `visual-comparison.json` and any `visual-diffs/*.png` are included in the hashed evidence receipt. Comparison errors/missing images fail closed. A standalone `python tools/qa/native_goldens.py compare --profile phone --evidence PATH` can compare a **fresh copy** of a prior evidence directory; it does not qualify a new APK or mutate a receipt. CI lint runs baseline integrity and Python comparator tests; real pixel comparison remains owner-side on the dedicated Mac AVDs. Same-geometry differences between GPU/system-image versions can legitimately require investigation and requalification, never automatic approval.
+
+## Diagnostic performance measurement (not a release benchmark)
+
+After a passing R8 QA run, on the same AVD and checkout, use its exact receipt path:
+
+```sh
+python tools/qa/measure-local.py --profile phone --serial emulator-5554 --allow-other-devices --reset-debug-data --receipt "$HOME/Downloads/vaachak-study-qa/<run>-phone/receipt.json"
+```
+
+This explicitly reinstalls the exact passing **debug** APK, clears only its data on the dedicated emulator, then records five force-stopped starts and five HOME/resume starts with Android `am start -W`. The unmeasured initial launch initializes first-run state. It records Android launch state when available, PSS from meminfo and aggregate frame/jank counters from gfxinfo. Cold means process force-stopped, not cold disk cache. Resume is not claimed to be a warm launch. Gfxinfo covers the final process's activity, not every sample or a controlled scrolling benchmark. Raw package-specific diagnostic output and JSON remain in Downloads. No thresholds established; MEASURED is not PASS for release performance. Timing, jank, PSS are affected by emulator and concurrent host workloads. No CPU qualification, thermal/battery, physical e-paper refresh, or signed release benchmark is claimed. These remain separate acceptance tasks.
+
+## Accessibility scope
+
+R8 repeats the existing native geometry, touch target and selected navigation assertions under all three themes; this does not establish TalkBack/keyboard support, full contrast certification, large fonts or rotation. Larger-font/rotation native runs, physical-device acceptance, performance thresholds, release verification and official SonarCloud quality gate remain outstanding. Existing accessibility and security quality requirements are not waived.
+
+## R8.1 — wide E Ink goal focus fixture
+
+Run `20261205-194245-eink` matched 17 of 18 approved application images exactly. The remaining Today E Ink frame differed by 2,272 pixels (0.0905% of compared pixels); its saved goal editor was focused, whereas the approved wide E Ink image was unfocused. The APK hash matched R7.2. R8.1 changes instrumentation only: after saving the goal in the wide layout, navigate to Library and back, verify the persisted goal and assert the editor is not focused before the E Ink capture sequence. Destination content is keyed by destination, so navigating away disposes the editor. The phone fixture is intentionally unchanged because its original approved Today E Ink frame contains a focused editor and visible caret. Phone exact repeatability remains unqualified; if the caret or focus fails comparison, preserve the evidence and request owner approval of a deterministic unfocused phone reference, rather than masking application pixels or automatically replacing any reference. No comparator, approved manifest, PNG, production code or tolerance change. The original failed receipt remains evidence of the focus discrepancy. Fresh native execution is required to verify the correction.
+
+## R9 policy
+
+See [qualification policy](QUALIFICATION_POLICY.md) for E Ink-first routine testing and the separate extended diagnostic. R8.1 achieved 18 exact E Ink comparisons; preserve every approved phone and E Ink golden. No pixel tolerance changes.

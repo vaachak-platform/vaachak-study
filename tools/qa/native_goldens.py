@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Owner-approved Android reference integrity and strict pixel regression comparison."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+from design_contract import APPROVED_V1_SHA256, SCREENS
+
+ROOT = Path(__file__).resolve().parents[2]
+APPROVED_SHA256 = 'b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb29361083387'
+PROFILES = {'phone': ((1080, 2400), 420, (74, 63)), 'eink': ((1404, 1872), 280, (42, 42))}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify(root=ROOT):
+    root = Path(root).resolve(strict=True)
+    folder = root / 'docs/design/native-v1'
+    manifest = folder / 'manifest.json'
+    if manifest.resolve() != manifest or not manifest.is_file() or digest(manifest) != APPROVED_SHA256:
+        raise ValueError('Native baseline manifest fingerprint mismatch; owner review required')
+    data = json.loads(manifest.read_text())
+    if data['design_sha256'] != APPROVED_V1_SHA256 or data['approval'] != 'OWNER_APPROVED':
+        raise ValueError('Native baseline approval mismatch')
+    expected = {'manifest.json'}
+    for profile, (size, density, bars) in PROFILES.items():
+        item = data['profiles'][profile]
+        if (tuple(item['size']), item['density'], tuple(item['system_bars'])) != (size, density, bars):
+            raise ValueError('Native baseline geometry mismatch')
+        if set(item['images']) != {name + '.png' for name in SCREENS}:
+            raise ValueError('Native baseline image inventory mismatch')
+        for name, fingerprint in item['images'].items():
+            path = folder / profile / name
+            expected.add(f'{profile}/{name}')
+            if path.resolve() != path or not path.is_file() or digest(path) != fingerprint:
+                raise ValueError(f'Native baseline image changed: {profile}/{name}')
+    entries = list(folder.rglob('*'))
+    if any(path.is_symlink() for path in entries) or {
+        path.relative_to(folder).as_posix() for path in entries if path.is_file()
+    } != expected:
+        raise ValueError('Native baseline inventory mismatch')
+    return data
+
+
+def require_pillow():
+    try:
+        from PIL import Image, ImageChops, __version__
+    except ImportError as exc:
+        raise ValueError('Install tools/qa/requirements-visual.txt in the QA virtual environment') from exc
+    if __version__ != "12.3.0":
+        raise ValueError("Use the pinned Pillow version 12.3.0 for visual QA")
+    return Image, ImageChops
+
+
+def read_rgb(path, size):
+    Image, _ = require_pillow()
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f'Missing or unsafe image: {path.name}')
+    with Image.open(path) as im:
+        if im.format != 'PNG' or im.size != size or getattr(im, 'n_frames', 1) != 1:
+            raise ValueError(f'Unexpected PNG geometry or format: {path.name}')
+        im.load()
+        if 'A' in im.getbands() and im.getchannel('A').getextrema() != (255, 255):
+            raise ValueError(f'Nonopaque screenshot: {path.name}')
+        return im.convert('RGB')
+
+
+def compare_image(reference, candidate, size, bars, diff_path):
+    Image, ImageChops = require_pillow()
+    width, height = size
+    top, bottom = bars
+    box = (0, top, width, height - bottom)
+    with read_rgb(reference, size) as before, read_rgb(candidate, size) as after:
+        with before.crop(box) as a, after.crop(box) as b, ImageChops.difference(a, b) as diff:
+            red, green, blue = diff.split()
+            with ImageChops.lighter(red, green) as rg, ImageChops.lighter(rg, blue) as max_delta:
+                histogram = max_delta.histogram()
+                changed = sum(histogram[1:])
+                if changed:
+                    # Red highlights, black unchanged; full geometry and no source modification.
+                    with max_delta.point(lambda value: 255 if value else 0) as mask:
+                        with Image.new('RGB', size, 'black') as diagnostic:
+                            diagnostic.paste((255, 0, 0), box, mask)
+                            diagnostic.save(diff_path)
+                return {'changed_pixels': changed, 'compared_pixels': width * (height - top - bottom),
+                        'max_channel_delta': max_delta.getextrema()[1], 'status': 'FAIL' if changed else 'PASS'}
+
+
+def compare(root, evidence, profile, baseline=None):
+    if profile not in PROFILES:
+        raise ValueError('Unknown native profile')
+    # Re-verify instead of trusting a caller's mutable object or previously checked filesystem.
+    data = verify(root)
+    if baseline is not None and data != baseline:
+        raise ValueError('Native baseline changed during QA')
+    root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
+    size, _, bars = PROFILES[profile]
+    report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': APPROVED_SHA256,
+              'ignored_system_bar_rows': list(bars), 'screens': {}}
+    diff_dir = evidence / 'visual-diffs'
+    report_path = evidence / 'visual-comparison.json'
+    if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():
+        raise ValueError('Use a fresh evidence directory; refusing to overwrite visual evidence')
+    diff_dir.mkdir()
+    try:
+        for screen in SCREENS:
+            name = screen + '.png'
+            report['screens'][screen] = compare_image(root / 'docs/design/native-v1' / profile / name,
+                                                        evidence / name, size, bars, diff_dir / name)
+        if all(item['status'] == 'PASS' for item in report['screens'].values()):
+            report['status'] = 'PASS'
+    except (OSError, ValueError) as exc:
+        report['error'] = str(exc)
+        raise
+    finally:
+        report_path.write_text(json.dumps(report, indent=2) + '\n')
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command', choices=['verify', 'compare'])
+    parser.add_argument('--profile', choices=PROFILES)
+    parser.add_argument('--evidence', type=Path)
+    args = parser.parse_args()
+    if args.command == 'verify':
+        verify()
+        print(f'PASS: 36 approved native images; manifest SHA-256 {APPROVED_SHA256}')
+    else:
+        if not args.profile or not args.evidence:
+            parser.error('compare requires --profile and --evidence')
+        result = compare(ROOT, args.evidence, args.profile)
+        print(f"{result['status']}: {args.evidence / 'visual-comparison.json'}")
+        if result['status'] != 'PASS':
+            sys.exit(1)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        sys.exit(f'STOP: {exc}')

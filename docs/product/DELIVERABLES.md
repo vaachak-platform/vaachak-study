@@ -15,3 +15,7 @@ Replace earlier S00–S42 micro-deliverable numbering with S00–S10. Every impl
 | S08 | S07 or stable schemas | Protocol review, encryption/conflicts/replay, offline reconciliation, export/restore and integrations. |
 | S09 | S07/S08 as applicable | Academic corpus, OCR/citation validation, advanced PDF/research/manual workflows and specialized Tutor acceptance. |
 | S10 | S09 | Hardware/model/license feasibility and bounded security; separately qualify actual supported features. |
+
+## UI/UX exit evidence
+
+Use the [approved design baseline](../design/README.md) and [screen matrix](../design/SCREEN_MATRIX.md). Each UI delivery cites applicable UX IDs, exact candidate phone/E Ink QA evidence, and any non-observed or deferred behavior. Owner approves material design changes and native golden baselines; do not substitute browser mockups for native pixel goldens.

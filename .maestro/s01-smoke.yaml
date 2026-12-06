@@ -1,0 +1,11 @@
+appId: org.vaachak.reader.study.debug
+---
+- launchApp
+- assertVisible: "Vaachak Study"
+- assertVisible: "Save goal"
+- tapOn: "Tutor"
+- assertVisible: "Not available in the S01 foundation build."
+- tapOn: "Settings"
+- assertVisible: "General"
+- tapOn: "Switch profile"
+- assertVisible: "Local profiles"

@@ -1,0 +1,14 @@
+.gradle/
+**/build/
+.idea/
+*.iml
+local.properties
+*.jks
+*.p12
+*.keystore
+*.apk
+*.aab
+*.sarif
+**/adi-registration.properties
+registration-assets/
+.DS_Store

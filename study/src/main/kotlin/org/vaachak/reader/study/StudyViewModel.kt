@@ -1,0 +1,61 @@
+package org.vaachak.reader.study
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import org.vaachak.study.core.DisplayMode
+import org.vaachak.study.core.Profile
+import org.vaachak.study.core.ProfileRepository
+import org.vaachak.study.core.StudyPreferences
+import javax.inject.Inject
+
+@HiltViewModel
+class StudyViewModel @Inject constructor(
+    private val repository: ProfileRepository,
+    private val preferences: StudyPreferences,
+) : ViewModel() {
+    private val mutableError = MutableStateFlow(false)
+    val error = mutableError.asStateFlow()
+    private val mutableBusy = MutableStateFlow(false)
+    val busy = mutableBusy.asStateFlow()
+
+    val profiles: StateFlow<List<Profile>> = repository.profiles
+        .catch { mutableError.value = true }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val display = preferences.display
+        .catch { mutableError.value = true }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, DisplayMode.SYSTEM)
+
+    init { perform { repository.initialize() } }
+
+    fun createProfile(name: String) = perform { repository.create(name) }
+    fun selectProfile(id: String) = perform { repository.activate(id) }
+    fun saveGoal(id: String, goal: String) = perform { repository.saveGoal(id, goal) }
+    fun setDisplay(mode: DisplayMode) = perform { preferences.setDisplay(mode) }
+    fun clearError() { mutableError.value = false }
+
+    private fun perform(block: suspend () -> Unit) {
+        if (mutableBusy.value) return
+        mutableBusy.value = true
+        viewModelScope.launch {
+            try {
+                block()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // Never expose database paths, input content or secret values in diagnostics.
+                mutableError.value = true
+            } finally {
+                mutableBusy.value = false
+            }
+        }
+    }
+}
