@@ -409,7 +409,7 @@ def main():
                 d.goal(GOAL)
             d.capture_theme(theme.lower().replace(' ','') if theme != 'E Ink' else 'eink')
             passed('screens_'+theme)
-        report = goldens.compare(qa.ROOT,out,'eink',baseline)
+        report = goldens.compare(qa.ROOT,out,'eink',baseline,include_library=False)
         result['native_golden_comparison'] = report['status']
         result['checks']['18_exact_native_screens'] = report['status']
         print('18_exact_native_screens: '+report['status'], flush=True)

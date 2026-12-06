@@ -1,0 +1,61 @@
+{
+  "version": "S02.2-R3-native",
+  "approval": "OWNER_APPROVED",
+  "approval_date": "2026-12-06",
+  "historical_manifest_sha256": "b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb29361083387",
+  "design_sha256": "02075f1d0db4426f0641fd5d11bf3a769785aae3c3488e8fff6e05c798be6aed",
+  "source_sha256": "871f947c916d0ba961302a907c048e9a3647b8db0f37fff35f4cf68c38adef1c",
+  "apk_sha256": "68b0deee85cf1e35465aec8e01c06c3f02ccfe8168a6d743b83ad40e602b6d2a",
+  "profiles": {
+    "phone": {
+      "size": [
+        1080,
+        2400
+      ],
+      "density": 420,
+      "system_bars": [
+        74,
+        63
+      ],
+      "archive_sha256": "d5fed110d0a2c3d305e2322403f3eccabf24f5f02cb7734351be5945d57fb4d9",
+      "receipt_sha256": "7cccd83b909512c25e02def8a66925cfcb9cbf7755b4d4acc4dc0528f7372994",
+      "images": {
+        "today-light.png": "1a5a548618ad751e0d2d73801ab561e60aec2b94d3194af4d6f0f394b2b6d635",
+        "today-dark.png": "8a11cf654ca874407a683f67a3b087ee2ce8fae80e99e3d86c82647357633062",
+        "today-eink.png": "e8b5cd786ccabea57afe9331cf6dc5bca77063569a9f0664656c666805a12b7b",
+        "library-light.png": "aba84c871b4e97b489552685b9aad8c4dfdb28cfee2fbf741c96dd1959930c91",
+        "library-dark.png": "f02155ca01dc2a3b48ac6b6a50705129db252e2873a9dd484d6e16bdcb625a76",
+        "library-eink.png": "0f920c5cae3ef5cf266c5690928aad94c7e8075a4791f753324b80bc763e7f44",
+        "library-populated-light.png": "243485a148aa1d7055310fc2eee7d71154eb283211fa07d1e9872792f309a23e",
+        "library-populated-dark.png": "b0e7284d4d898eb0c81272ad20418a63e0f0d51b22f4dd5d90fdcaa143e1b4e7",
+        "library-populated-eink.png": "2238f2c55d0b75f4c51ef443d3192983eded8de3eb460522254caafcbb7c56b1",
+        "library-details-eink.png": "021bd1d4733c69896863ec9cddcd3d67d99fbd45c17bad1b0d19451ee21d80d4"
+      }
+    },
+    "eink": {
+      "size": [
+        1404,
+        1872
+      ],
+      "density": 280,
+      "system_bars": [
+        42,
+        42
+      ],
+      "archive_sha256": "fd9e09f81bbcf857a5f11a4fb0034032bbfbadbcd8e1f96712da36b881a27b1d",
+      "receipt_sha256": "7586a68335756c889dca27cb1d9d6edcf4c0e79d2868faab9d72b7dd838f4506",
+      "images": {
+        "today-light.png": "f65168b73db3f721adba5d5e464f701182bba0dd7145d978da6209bf3c6c232e",
+        "today-dark.png": "0a7a0e6492f227662fe0d6cee926070ec541721056b9beb88bd01b91ee0109e1",
+        "today-eink.png": "cc3b871cd70efada59d44890723891ee968a3386c73ca9c36dcf8238fbc2b63e",
+        "library-light.png": "70db793d3084e5862850294573a683603a038323449927abd694721096859c08",
+        "library-dark.png": "f89002807c9ff20d35f4b9605f0deed5c8bf79ffa4a25723bc86e2cee5ee6ac1",
+        "library-eink.png": "4e3972abb13bf88811202323db55857fdb043d9875c9de2202a89c96e757ed6b",
+        "library-populated-light.png": "d0f5f44fcac7483a45be754b92b69738888efd24b3c864206fc115b7dc68abe7",
+        "library-populated-dark.png": "f851b1f7987481e64abee36cb2e364088ffa5fa28bda98e512b08b021d5c2d9c",
+        "library-populated-eink.png": "47e84cc85cf3dda4b44c9e2e4bb561ebd3a80326940fc1781710109fd3bd5439",
+        "library-details-eink.png": "81dc3b8bbdccaed46ed142fa7b77ed1ef0bbe7d6b9466e4cb07b5cd50c2a9313"
+      }
+    }
+  }
+}

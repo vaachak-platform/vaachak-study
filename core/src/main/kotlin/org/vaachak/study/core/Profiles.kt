@@ -10,6 +10,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID
 
@@ -59,14 +61,29 @@ abstract class ProfileDao {
     }
 }
 
-@Database(entities = [Profile::class], version = 1, exportSchema = true)
+@Database(entities = [Profile::class, LibraryDocument::class], version = 2, exportSchema = true)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun profiles(): ProfileDao
+    abstract fun library(): LibraryDao
 
     companion object {
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS `documents` (
+                    `id` TEXT NOT NULL, `profileId` TEXT NOT NULL, `sha256` TEXT NOT NULL,
+                    `format` TEXT NOT NULL, `filename` TEXT NOT NULL, `title` TEXT NOT NULL,
+                    `author` TEXT, `sizeBytes` INTEGER NOT NULL, `addedAt` INTEGER NOT NULL,
+                    `pendingRemoval` INTEGER NOT NULL, `readingPosition` TEXT,
+                    PRIMARY KEY(`id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`)
+                    ON UPDATE NO ACTION ON DELETE RESTRICT)""".trimIndent())
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_documents_profileId_sha256` " +
+                    "ON `documents` (`profileId`, `sha256`)")
+            }
+        }
+
         fun open(context: Context): StudyDatabase = Room.databaseBuilder(
             context.applicationContext, StudyDatabase::class.java, "study.db"
-        ).build()
+        ).addMigrations(MIGRATION_1_2).build()
     }
 }
 

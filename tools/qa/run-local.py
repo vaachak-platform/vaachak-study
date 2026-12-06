@@ -16,8 +16,10 @@ import time
 from xml.etree import ElementTree as ET
 
 sys.dont_write_bytecode = True
-from design_contract import SCREENS, verify as verify_design, verify_report
+from design_contract import verify as verify_design, verify_report
 import native_goldens
+
+SCREENS = native_goldens.ALL_SCREENS
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = 'org.vaachak.reader.study.debug'
@@ -193,7 +195,7 @@ def main():
                'instrumentation_targeting': 'ANDROID_SERIAL',
                'instrumentation_serial': args.serial,
                'design_version': 'V1', 'design_contract_sha256': design_hash,
-               'native_golden_comparison': 'NOT_RUN', 'design_scope': 'S01 portrait baseline font',
+               'native_golden_comparison': 'NOT_RUN', 'design_scope': 'S02.2 portrait baseline font',
                'native_baseline_sha256': native_goldens.APPROVED_SHA256,
                'physical_size': PROFILES[args.profile][1], 'physical_density': int(PROFILES[args.profile][2])}
     started = time.time()
@@ -228,7 +230,7 @@ def main():
         target(args.serial, args.profile, args.allow_other_devices)
         if source_id() != receipt['source_sha256'] or digest(apk) != receipt['apk_sha256']:
             raise ValueError('Source or APK changed during QA')
-        reports = output(['python3', 'tools/ci/coverage-paths.py']).split(',')
+        reports = output(['python3', 'tools/ci/coverage-paths.py', '--local-paths']).split(',')
         for item in reports:
             file = Path(item)
             # Require fresh instrumented coverage; JVM can be reused by Gradle for identical inputs.

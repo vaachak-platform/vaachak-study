@@ -6,4 +6,6 @@ python3 tools/qa/test_contract.py
 python3 tools/qa/native_goldens.py verify
 python3 tools/qa/test_native_goldens.py
 python3 tools/qa/test_qualification.py
+python3 tools/qa/test_library_candidate.py
+python3 tools/ci/test_sonar_quality.py
 ./gradlew detekt :core:lintDebug :study:lintDebug :core:jacocoDebugUnitTestReport :study:jacocoDebugUnitTestReport :study:assembleDebug --no-daemon --no-configuration-cache --stacktrace --console=plain

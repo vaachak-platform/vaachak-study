@@ -41,6 +41,7 @@ internal fun StudyContent(
         key(destination) {
             if (active == null) Text("Preparing local profile…", Modifier.padding(16.dp))
             else if (destination == Destination.SETTINGS) SettingsScreen(wide, category, model, onCategory)
+            else if (destination == Destination.LIBRARY) key(active.id) { LibraryScreen(active, wide, model.library) }
             else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 ScreenTitle(destination)
@@ -85,8 +86,8 @@ private fun SessionCard() {
     OutlinedCard(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("today-empty-session")) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Start your study library", style = MaterialTheme.typography.titleMedium)
-            Text("Import PDF or EPUB documents when the academic library is available.")
-            Text("Document import is planned for S02.", style = MaterialTheme.typography.bodySmall)
+            Text("Import PDF or EPUB documents in Library.")
+            Text("Your documents remain on this device.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -104,7 +105,6 @@ private fun GoalCard(active: Profile, busy: Boolean, onSave: (String, String) ->
 @Composable
 private fun PlannedContent(destination: Destination) {
     val (title, explanation) = when (destination) {
-        Destination.LIBRARY -> "No documents yet" to "PDF, EPUB and workspaces are planned for S02."
         Destination.NOTES -> "No notes yet" to "Source-linked notes and annotations are planned for S03."
         Destination.TUTOR -> "No lessons yet" to "Offline curriculum and guided lessons are planned for S05."
         Destination.PRACTICE -> "No reviews yet" to "Flashcards and tests are planned for S04."

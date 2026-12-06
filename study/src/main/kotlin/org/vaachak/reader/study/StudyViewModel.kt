@@ -21,7 +21,9 @@ import javax.inject.Inject
 class StudyViewModel @Inject constructor(
     private val repository: ProfileRepository,
     private val preferences: StudyPreferences,
+    libraryRepository: org.vaachak.study.core.LibraryRepository,
 ) : ViewModel() {
+    internal val library = LibraryActions(libraryRepository, viewModelScope)
     private val mutableError = MutableStateFlow(false)
     val error = mutableError.asStateFlow()
     private val mutableBusy = MutableStateFlow(false)
