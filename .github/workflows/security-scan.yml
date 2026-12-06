@@ -50,7 +50,7 @@ jobs:
       - name: Verify and map SARIF paths without changing findings
         if: always()
         run: python3 tools/ci/mobsf_input.py report "$RUNNER_TEMP/vaachak-mobsf-input" mobsfscan-raw.sarif mobsfscan-results.sarif
-      - uses: github/codeql-action/upload-sarif@0d579ffd059c29b07949a3cce3983f0780820c98
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
         if: always()
         with:
           sarif_file: mobsfscan-results.sarif
