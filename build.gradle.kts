@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.room) apply false
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
-    id("org.sonarqube") version "7.2.3.7755"
+    id("org.sonarqube") version "7.6.0.18749"
 }
 version = libs.versions.appVersion.get()
 detekt {
