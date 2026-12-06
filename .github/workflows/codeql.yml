@@ -45,4 +45,4 @@ jobs:
           languages: java-kotlin
           build-mode: manual
       - run: ./gradlew :study:assembleDebug --no-daemon --no-configuration-cache --console=plain --stacktrace --no-build-cache --rerun-tasks
-      - uses: github/codeql-action/analyze@0d579ffd059c29b07949a3cce3983f0780820c98
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
