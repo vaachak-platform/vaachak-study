@@ -1,0 +1,71 @@
+{
+  "scope": "debug emulator observation only",
+  "run": "20261205-200049-perf-eink",
+  "archive_sha256": "1d110e632720ab56af14da65e48e69ec858a77cf6ea5e0950858ab4541f92d4c",
+  "qa_run": "20261205-195609-eink",
+  "qa_archive_sha256": "7da225cbf0200addc228fe7ff0a6cb1c311bee6d6a5b03d8e2039063cfcabfa8",
+  "apk_sha256": "e18d1ea39f99c823c319c805aa97c141939df14627b9f9acba987609c370c77d",
+  "source_sha256": "f264d2a7839c1edb46ec2e5a8088c8b22cc5f2e012d1661260b3be2b85892609",
+  "cold": [
+    {
+      "total_ms": 1203,
+      "launch_state": "COLD",
+      "wait_ms": 1204
+    },
+    {
+      "total_ms": 1358,
+      "launch_state": "COLD",
+      "wait_ms": 1359
+    },
+    {
+      "total_ms": 1146,
+      "launch_state": "COLD",
+      "wait_ms": 1147
+    },
+    {
+      "total_ms": 1190,
+      "launch_state": "COLD",
+      "wait_ms": 1191
+    },
+    {
+      "total_ms": 1237,
+      "launch_state": "COLD",
+      "wait_ms": 1250
+    }
+  ],
+  "hot": [
+    {
+      "total_ms": 157,
+      "launch_state": "HOT",
+      "wait_ms": 159
+    },
+    {
+      "total_ms": 130,
+      "launch_state": "HOT",
+      "wait_ms": 132
+    },
+    {
+      "total_ms": 127,
+      "launch_state": "HOT",
+      "wait_ms": 130
+    },
+    {
+      "total_ms": 355,
+      "launch_state": "HOT",
+      "wait_ms": 359
+    },
+    {
+      "total_ms": 123,
+      "launch_state": "HOT",
+      "wait_ms": 125
+    }
+  ],
+  "pss_kib": 80055,
+  "frames": {
+    "frames": 9,
+    "janky_frames": 8
+  },
+  "frame_p50_ms": 97,
+  "frame_p90_ms": 850,
+  "rendering_status": "INSUFFICIENT_SAMPLE_REVIEW_REQUIRED"
+}

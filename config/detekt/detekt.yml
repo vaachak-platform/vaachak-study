@@ -1,0 +1,7 @@
+# Compose UI functions use PascalCase. Keep ordinary Kotlin naming checks unchanged.
+# https://detekt.dev/docs/1.23.8/introduction/compose/
+naming:
+  FunctionNaming:
+    active: true
+    functionPattern: '[a-z][a-zA-Z0-9]*'
+    ignoreAnnotated: ['Composable']

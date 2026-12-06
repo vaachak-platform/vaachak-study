@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "design_sha256": "02075f1d0db4426f0641fd5d11bf3a769785aae3c3488e8fff6e05c798be6aed",
+  "approval": "OWNER_APPROVED",
+  "approval_date": "2026-12-05",
+  "scope": "S01 R7.2 native portrait font scale 1.0",
+  "comparison": "exact RGB outside system bars; no resizing or automatic updates",
+  "profiles": {
+    "phone": {
+      "run": "20261205-191711-phone",
+      "run_id": "27c6bb6a736d426fbf44dc5649e50169",
+      "archive_sha256": "25b64c5025afd4b23b3cccb6a934d8432887f93362116149ebbaa10da8580b44",
+      "source_sha256": "21b295b9dcbef3339ed7c0a266411e92f8e3f937f8026bb5b765943ba2e2476f",
+      "apk_sha256": "e18d1ea39f99c823c319c805aa97c141939df14627b9f9acba987609c370c77d",
+      "size": [
+        1080,
+        2400
+      ],
+      "density": 420,
+      "system_bars": [
+        74,
+        63
+      ],
+      "fixture_name": "QA-9d72fe2a",
+      "images": {
+        "today-light.png": "5df6fb0432f23247ca1dbebc81c8f7cb4d4d266ffc450da9dd70c96193372a0c",
+        "library-light.png": "ae64943369f0302cf6875a02b2b4d62f79b43fadfc1b762c3e461f44d30738ce",
+        "notes-light.png": "c4e15ac8f433fa8828544b2384e377158fd84271121d319ba39ee92b6a735749",
+        "tutor-light.png": "9c3d13a14b61469c2b3b6125a32ea8f5adae88487e98f87c93cb3e16f3205c7a",
+        "practice-light.png": "74cde2f807b265cecda1c85fae38e66cb397d140bc248060bd59912d0afe4b5e",
+        "settings-light.png": "ab06ff947b253bb6ef84cabb9753eba6cbbe59e822d115966f489e7f07d823ff",
+        "today-dark.png": "a74d4f58082248b0bdb412bbd62082786299f59a24c6268ba864463148a97fc2",
+        "library-dark.png": "25df176a30db58378fba7e79792376766b332dd19f5871707207965d1d16d53a",
+        "notes-dark.png": "57e97bf5509553de8ca6d396711078d96e76d41f00ff1a41ce48ad7927410241",
+        "tutor-dark.png": "1f935a6bed930a27d2f5a8f9ed864f2917c6f382b88a263bc0bbfc9792625e18",
+        "practice-dark.png": "11431bfd6f2cef8d746a632af2827106ab4e79d212935c21640e2238b70a716e",
+        "settings-dark.png": "6e54ab36b176ebc58d213032de2dfc3da22c3392ef6db40581d3ca0a999ff6ad",
+        "today-eink.png": "3fce141366e40a8dc082883500bdd9eb2b99ada8d546466b4c49e9a5f6e47c7b",
+        "library-eink.png": "f0b94bf9d68c790d6744d497288e4865d060b7e2406978cfaddf72971d34587e",
+        "notes-eink.png": "0836bf4aba6cfe5db4508208881340089784eda7d680b3f5123b5e818e88abc9",
+        "tutor-eink.png": "ce443cba8f6ac119b207cd36f69ccc6cf6d69b9050fa39b60180527988a2c68a",
+        "practice-eink.png": "f8c9bc37702ba3282412c734b5f116ffd81caab1c1a615607de96d1116916a29",
+        "settings-eink.png": "f21615bd9b310768c150cc892427404ca14ef7fe36d7a263010bdca7c6957770"
+      }
+    },
+    "eink": {
+      "run": "20261205-192822-eink",
+      "run_id": "5599aa90f69e4b45852bce4097533660",
+      "archive_sha256": "c36b584ddd019f0c72f335cf58451f94b12a62be1c342877eff1786f640ba481",
+      "source_sha256": "21b295b9dcbef3339ed7c0a266411e92f8e3f937f8026bb5b765943ba2e2476f",
+      "apk_sha256": "e18d1ea39f99c823c319c805aa97c141939df14627b9f9acba987609c370c77d",
+      "size": [
+        1404,
+        1872
+      ],
+      "density": 280,
+      "system_bars": [
+        42,
+        42
+      ],
+      "fixture_name": "QA-9e291e2a",
+      "images": {
+        "today-light.png": "b01b25ad7f0f83bdeebdbb896c3faaeebb6482e7fb6f0c04b36c92bfe8e40cfa",
+        "library-light.png": "e5d8063e2f747b7bd48fb55bb519474496df1e45110c1c2e731ae7ad2954674f",
+        "notes-light.png": "9283189bb66b721506bba8291c1cdf47e2254a06113334711f9cc8e4f7e9da0f",
+        "tutor-light.png": "70aeedec0d2b05655fb2f82b1c649e3458c5258147a0c2a3317f9535f6f23d81",
+        "practice-light.png": "be2cc69c72db1bbf5b366f07983a771a7ac82445db2d2f7021b5a6038494df6d",
+        "settings-light.png": "4446d12957edbfdeb1d4e5ce66b57fee4f8dceab45ca21840c8b90c6d566c48a",
+        "today-dark.png": "05435cd273e53d6cafe7eb4af02b5b32d3afee3b6c24b02758a526addfb28114",
+        "library-dark.png": "366ee7a1e148a78bbaf45445da9a5743d508b186b1eee4598a52dd160f4e2db5",
+        "notes-dark.png": "57393271586acaf4fdbf98d65470151ed6ed7d63c461623a71e340c6cbaebc73",
+        "tutor-dark.png": "b5dfa13bd2d203ec2567e44a775497fff152fdaf15955dd201c9c885cec85599",
+        "practice-dark.png": "45bba3add71e8b5995d2c6946a0a98a4acb83898f5c4beb8815ea874d6047c7c",
+        "settings-dark.png": "bec9aaad9ca9679bee8f23fe48f9031d05ed1fb56086d433a7171fb2a50fcccd",
+        "today-eink.png": "e8091afe9b148b4bc97ad650423899c040b035640521e96619ee32ae56c56fa5",
+        "library-eink.png": "5398d1c717f8a6c7e4687de344f53fd872f881ef98ea8c0452b44c8d2cf2a55a",
+        "notes-eink.png": "80569e4898497537cf8a3702e757f9f4a520d54411301d37e38bcd51db36af5a",
+        "tutor-eink.png": "01f581cad21f6fed34b34ba2819434d1118fb67d1740e944daf5ca5c4bda3265",
+        "practice-eink.png": "009bfd81e516bf6c9d0f76995e3bc30882071f4ab2f96d6d7fa6f0d83a19e82f",
+        "settings-eink.png": "175c48870df76491cc46867b46548660a378bb5a3ae0aad4abd37890f1914c6f"
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "version": "V1",
+  "approval": {
+    "status": "OWNER_APPROVED",
+    "date": "2026-12-05"
+  },
+  "assets": {
+    "v1/DESIGN_CONTRACT.md": "1dd2fb411bbe7fbfd4fc104e517ac1c1294bed57a682e44e74c852d65e55460e",
+    "v1/README.md": "03a206cb07edafa8c823f6bb247ff8b1a05cac7c240b3dcd4958b2aede38fdd3",
+    "v1/eink-reader.png": "6cbd6c095eff0288f68dc27a5e6952359621298cb43ff94a7472b5ef5309c800",
+    "v1/eink-settings.png": "9d2c4ff4e04ff5bfa65454431f08ceb8fe03124435a6c75952dfa0a097e2ab1e",
+    "v1/eink-today.png": "23c7fd02731cb7f6afb7769d0783ca9e54ddcdf7a0e15442b50ae23e40a81f43",
+    "v1/eink-tutor.png": "0eb716a43d87b7d11197465a19fc7aa3c0e47417f443e13a94624a659edebd85",
+    "v1/index.html": "4301cdd0023e6dcd2a297e80f0046c28eafc36a4cfcfd8537f22253381d9337d",
+    "v1/phone-exam.png": "cb894fd25925aaf06f56ed835809db79bdc1d7b3c6fed08a0ca41eefeec5c3ea",
+    "v1/phone-library.png": "88fc6361005a7b5f459d83054903e6084a23c023e808fe2605ae0335ec486948",
+    "v1/phone-notes-dark.png": "25cb9cede6a244d4d8de55eb58426520573c130fe6adf81d177b331b96be4279",
+    "v1/phone-practice.png": "1441237f023eb51a215755c61b255136a248849652be57a4a4eda6d5a83c51c3",
+    "v1/phone-settings.png": "285f1a8d7dff0837e5fed3c52b094e5e02d0d9063f9dc25d5d9dfb6dae3deae1",
+    "v1/phone-today.png": "9bea853458afb44ae5ec4d4d1d5b990007dbbb94a519adcf40699e998446f843",
+    "v1/phone-tutor.png": "5397422ffcf70f705700a5d08b2719fa6eeaa15e11cdb171b2dfd6762a567d8e",
+    "v1/test-prototype.py": "a9348615beb8586f551db8d0bcd5e12a64ba5939bc3de5865e962d274954d1d5"
+  },
+  "requirement_ids": [
+    "UX-S01-NAV",
+    "UX-S01-TODAY",
+    "UX-S01-SETTINGS",
+    "UX-S01-STATES",
+    "UX-S01-THEME",
+    "UX-S02-LIBRARY",
+    "UX-S02-WORKSPACE",
+    "UX-S02-DETAIL",
+    "UX-S02-READER",
+    "UX-S03-SELECTION",
+    "UX-S03-NOTES",
+    "UX-S04-PRACTICE",
+    "UX-S04-CARDS",
+    "UX-S04-EXAM",
+    "UX-S04-REVIEW",
+    "UX-S05-TUTOR",
+    "UX-S05-PLAN",
+    "UX-S06-ACCESS",
+    "UX-S07-AI",
+    "UX-S08-SYNC",
+    "UX-S09-ADVANCED",
+    "UX-S10-MULTIMODAL"
+  ],
+  "s01": {
+    "native_checks": [
+      "UX-S01-NAV",
+      "UX-S01-TODAY",
+      "UX-S01-SETTINGS",
+      "UX-S01-STATES",
+      "UX-S01-THEME"
+    ],
+    "screenshots": [
+      "today-light",
+      "library-light",
+      "notes-light",
+      "tutor-light",
+      "practice-light",
+      "settings-light",
+      "today-dark",
+      "library-dark",
+      "notes-dark",
+      "tutor-dark",
+      "practice-dark",
+      "settings-dark",
+      "today-eink",
+      "library-eink",
+      "notes-eink",
+      "tutor-eink",
+      "practice-eink",
+      "settings-eink"
+    ],
+    "nav": [
+      "today",
+      "library",
+      "notes",
+      "tutor",
+      "practice"
+    ],
+    "settings": [
+      "general",
+      "appearance",
+      "library",
+      "reading",
+      "learning",
+      "ai",
+      "sync",
+      "privacy"
+    ],
+    "wide_dp": 720,
+    "wide_large_font_dp": 920,
+    "large_font_scale": 1.3,
+    "min_target_dp": 48,
+    "profiles": [
+      "phone",
+      "eink"
+    ]
+  }
+}

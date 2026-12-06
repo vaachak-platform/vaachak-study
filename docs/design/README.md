@@ -1,0 +1,18 @@
+# Approved Vaachak Study UI/UX
+
+**Baseline: V1 — approved by the owner on December 5, 2026.** This approval supersedes the proposal/review status inside the preserved original [design contract](v1/DESIGN_CONTRACT.md). The original review artifact is retained without alteration. Approval covers the proposed navigation, themes, screen structure, responsive behavior and study workflows; it does not certify implemented software or every future interaction detail.
+
+- [Interactive prototype](v1/index.html) — download/open locally in a browser; GitHub may display HTML as source rather than execute it.
+- [Original design contract](v1/DESIGN_CONTRACT.md) and [prototype instructions](v1/README.md).
+- [Screen-to-deliverable acceptance matrix](SCREEN_MATRIX.md) and [machine-readable contract](contract-v1.json).
+- [Local QA procedure](../testing/LOCAL_EMULATOR_QA.md).
+
+The preserved V1 assets are pinned by SHA-256 in the machine-readable contract. Future intentional deviations need an owner-approved new version or explicitly recorded clarification, with associated matrix and tests updated. Do not silently overwrite V1, auto-approve a new golden, or mark deferred features as passing. The app must be tested on actual Android; browser PNGs are references, not Android goldens.
+
+## S01 approved implementation slice
+
+Five icon-and-label primary destinations, pinned header/profile/settings actions, adaptive rail at 720dp (920dp for font scale >=1.3), monochrome Light/Dark/E Ink/System, real local profile and study-goal operations, eight settings categories with narrow drill-down and wide detail pane. Future features use honest unavailable/empty states, not the prototype's synthetic progress. Native QA asserts navigation, layout, visible controls, real data isolation/persistence and theme frame checks, and exports exact candidate identity and design-check evidence. Review native captures before establishing pixel goldens. Larger font, rotation, full screen-specific viewport tests and physical hardware checks are not established by baseline portrait QA alone.
+
+## Native V1 approval — December 5, 2026
+
+The owner approved the R7.2 phone and E Ink visual appearance after review of both 18-frame galleries. The [native manifest](native-v1/manifest.json) pins the 36 original PNGs, source/APK identities and archive hashes. These are regression references for S01 only; do not auto-update. See [native regression procedure](../testing/NATIVE_REGRESSION.md).
