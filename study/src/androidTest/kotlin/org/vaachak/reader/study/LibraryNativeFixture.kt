@@ -1,6 +1,7 @@
 package org.vaachak.reader.study
 
 import androidx.test.platform.app.InstrumentationRegistry
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.vaachak.study.core.ImportResult
@@ -12,7 +13,7 @@ import org.vaachak.study.core.StudyDatabase
 internal class LibraryNativeFixture : AutoCloseable {
     private val registry = InstrumentationRegistry.getInstrumentation()
     private val db = StudyDatabase.open(registry.targetContext)
-    private val repository = LibraryRepository(db, registry.targetContext)
+    private val repository = LibraryRepository(db, registry.targetContext, Dispatchers.IO)
     private val profile = runBlocking { db.profiles().observe().first().single { it.active } }
     private val entries = mutableListOf<LibraryDocument>()
 

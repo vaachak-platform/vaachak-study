@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
@@ -53,7 +54,7 @@ class LibraryDatabaseTest {
         val a = UUID.randomUUID().toString()
         val b = UUID.randomUUID().toString()
         val root = File(context.noBackupFilesDir, "study-documents-v1")
-        val repository = LibraryRepository(db, context)
+        val repository = LibraryRepository(db, context, Dispatchers.IO)
         val source = asset("text.pdf")
         try {
             db.profiles().insert(Profile(a, "A", true))
@@ -90,7 +91,7 @@ class LibraryDatabaseTest {
         val db = Room.inMemoryDatabaseBuilder(context, StudyDatabase::class.java).build()
         val id = UUID.randomUUID().toString()
         val directory = File(context.noBackupFilesDir, "study-documents-v1/$id")
-        val repository = LibraryRepository(db, context)
+        val repository = LibraryRepository(db, context, Dispatchers.IO)
         try {
             db.profiles().insert(Profile(id, "Validation", true))
             val invalid = listOf(

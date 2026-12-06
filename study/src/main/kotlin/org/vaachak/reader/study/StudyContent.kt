@@ -39,14 +39,16 @@ internal fun StudyContent(
             TextButton(onClick = model::clearError) { Text("Dismiss") }
         }
         key(destination) {
-            if (active == null) Text("Preparing local profile…", Modifier.padding(16.dp))
-            else if (destination == Destination.SETTINGS) SettingsScreen(wide, category, model, onCategory)
-            else if (destination == Destination.LIBRARY) key(active.id) { LibraryScreen(active, wide, model.library) }
-            else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                ScreenTitle(destination)
-                if (destination == Destination.TODAY) TodayContent(active, busy, wide, model::saveGoal)
-                else PlannedContent(destination)
+            when {
+                active == null -> Text("Preparing local profile…", Modifier.padding(16.dp))
+                destination == Destination.SETTINGS -> SettingsScreen(wide, category, model, onCategory)
+                destination == Destination.LIBRARY -> key(active.id) { LibraryScreen(active, wide, model.library) }
+                else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ScreenTitle(destination)
+                    if (destination == Destination.TODAY) TodayContent(active, busy, wide, model::saveGoal)
+                    else PlannedContent(destination)
+                }
             }
         }
     }

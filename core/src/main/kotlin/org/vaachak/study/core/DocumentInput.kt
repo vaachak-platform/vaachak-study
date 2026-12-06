@@ -12,6 +12,10 @@ internal object DocumentInput {
     private const val BUFFER_SIZE = 64 * 1024
     private const val UNSIGNED_BYTE_MASK = 0xFF
 
+    fun cleanupStage(stage: File, onDeferred: () -> Unit) {
+        if (stage.exists() && !stage.delete()) onDeferred()
+    }
+
     suspend fun copy(source: InputStream, destination: File, limit: Long = LibraryRules.MAX_BYTES): CopiedDocument {
         val digest = MessageDigest.getInstance("SHA-256")
         var size = 0L

@@ -3,11 +3,12 @@ package org.vaachak.study.core
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
+import android.util.Log
 import androidx.room.withTransaction
 import java.io.File
 import java.io.InputStream
 import java.util.UUID
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -20,7 +21,11 @@ sealed interface ImportResult {
     data class Duplicate(val document: LibraryDocument) : ImportResult
 }
 
-class LibraryRepository(private val db: StudyDatabase, context: Context) {
+class LibraryRepository(
+    private val db: StudyDatabase,
+    context: Context,
+    private val ioDispatcher: CoroutineDispatcher,
+) {
     private val app = context.applicationContext
     private val dao = db.library()
     private val mutex = Mutex()
@@ -28,7 +33,7 @@ class LibraryRepository(private val db: StudyDatabase, context: Context) {
 
     fun observe(profile: String) = dao.observe(ProfileRules.id(profile))
 
-    suspend fun importUri(profile: String, uri: Uri): ImportResult = withContext(Dispatchers.IO) {
+    suspend fun importUri(profile: String, uri: Uri): ImportResult = withContext(ioDispatcher) {
         if (uri.scheme != "content") throw ImportFailure("Choose a document using the system file picker.")
         val resolver = app.contentResolver
         val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
@@ -40,7 +45,7 @@ class LibraryRepository(private val db: StudyDatabase, context: Context) {
     }
 
     suspend fun importStream(profile: String, name: String?, open: () -> InputStream): ImportResult =
-        withContext(Dispatchers.IO) {
+        withContext(ioDispatcher) {
             mutex.withLock {
                 requireActive(profile)
                 val directory = directory(profile)
@@ -66,7 +71,9 @@ class LibraryRepository(private val db: StudyDatabase, context: Context) {
                     }
                 } finally {
                     // A failed stage cleanup is retried by recover, never exposed as a library entry.
-                    if (stage.exists()) stage.delete()
+                    DocumentInput.cleanupStage(stage) {
+                        Log.w("StudyLibrary", "Staging cleanup deferred until the next import.")
+                    }
                 }
             }
         }
@@ -82,7 +89,7 @@ class LibraryRepository(private val db: StudyDatabase, context: Context) {
         }
     }
 
-    suspend fun remove(profile: String, id: String) = withContext(Dispatchers.IO) {
+    suspend fun remove(profile: String, id: String) = withContext(ioDispatcher) {
         mutex.withLock {
             ProfileRules.id(id)
             val directory = directory(profile)
@@ -123,8 +130,8 @@ class LibraryRepository(private val db: StudyDatabase, context: Context) {
             val id = file.name.substringBeforeLast('.')
             val managed = runCatching { ProfileRules.id(id) }.isSuccess
             val abandoned = file.name.endsWith(".part") || (file.name.endsWith(".document") && id !in known)
-            if (managed && abandoned) {
-                if (!file.delete()) throw ImportFailure("Local library cleanup failed. Retry import.")
+            if (managed && abandoned && !file.delete()) {
+                throw ImportFailure("Local library cleanup failed. Retry import.")
             }
         }
     }

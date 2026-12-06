@@ -6,6 +6,8 @@ import java.io.InputStream
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertThrows
 import org.junit.Rule
 import org.junit.Test
@@ -36,5 +38,24 @@ class DocumentInputTest {
             override fun read(b: ByteArray, off: Int, len: Int): Int = 0
         }
         assertThrows(ImportFailure::class.java) { runBlocking { DocumentInput.copy(broken, file) } }
+    }
+
+    @Test fun cleanupStageDeletesFileAndIgnoresAbsentPath() {
+        val stage = temp.newFile()
+        var deferred = 0
+        DocumentInput.cleanupStage(stage) { deferred++ }
+        assertFalse(stage.exists())
+        DocumentInput.cleanupStage(stage) { deferred++ }
+        assertEquals(0, deferred)
+    }
+
+    @Test fun cleanupStageReportsFailureWithoutDiscardingRecoverableData() {
+        val stage = temp.newFolder()
+        val child = File(stage, "retained").apply { writeText("data") }
+        var deferred = 0
+        DocumentInput.cleanupStage(stage) { deferred++ }
+        assertEquals(1, deferred)
+        assertTrue(child.exists())
+        assertEquals("data", child.readText())
     }
 }
