@@ -44,7 +44,7 @@ jobs:
       - name: Prepare isolated source scan input
         run: python3 tools/ci/mobsf_input.py prepare "$RUNNER_TEMP/vaachak-mobsf-input"
       - name: Run MobSFScan
-        uses: MobSF/mobsfscan@ec2927a8cfab6626a67f26b223be3aba52a34b70
+        uses: MobSF/mobsfscan@27ff864318c5e3bf122295ad2553b441a948a3e3
         with:
           args: '${{ runner.temp }}/vaachak-mobsf-input --sarif --output mobsfscan-raw.sarif --type android'
       - name: Verify and map SARIF paths without changing findings
