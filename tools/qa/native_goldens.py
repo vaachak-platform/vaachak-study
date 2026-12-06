@@ -10,7 +10,11 @@ sys.dont_write_bytecode = True
 from design_contract import APPROVED_V1_SHA256, SCREENS
 
 ROOT = Path(__file__).resolve().parents[2]
-APPROVED_SHA256 = 'b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb29361083387'
+HISTORICAL_SHA256 = 'b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb29361083387'
+APPROVED_SHA256 = 'e309e326b3131f9f9284563f21a43716cfef0cb30050f46bb47783368830fabb'
+EXTRA = ('library-populated-light', 'library-populated-dark', 'library-populated-eink', 'library-details-eink')
+CHANGED = {f'{screen}-{theme}' for screen in ('today', 'library') for theme in ('light', 'dark', 'eink')}
+ALL_SCREENS = (*SCREENS, *EXTRA)
 PROFILES = {'phone': ((1080, 2400), 420, (74, 63)), 'eink': ((1404, 1872), 280, (42, 42))}
 
 
@@ -18,11 +22,11 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify(root=ROOT):
+def verify_historical(root=ROOT):
     root = Path(root).resolve(strict=True)
     folder = root / 'docs/design/native-v1'
     manifest = folder / 'manifest.json'
-    if manifest.resolve() != manifest or not manifest.is_file() or digest(manifest) != APPROVED_SHA256:
+    if manifest.resolve() != manifest or not manifest.is_file() or digest(manifest) != HISTORICAL_SHA256:
         raise ValueError('Native baseline manifest fingerprint mismatch; owner review required')
     data = json.loads(manifest.read_text())
     if data['design_sha256'] != APPROVED_V1_SHA256 or data['approval'] != 'OWNER_APPROVED':
@@ -45,6 +49,42 @@ def verify(root=ROOT):
     } != expected:
         raise ValueError('Native baseline inventory mismatch')
     return data
+
+
+def verify(root=ROOT):
+    historical = verify_historical(root)
+    root = Path(root).resolve(strict=True)
+    folder = root / 'docs/design/native-s02-library'
+    manifest = folder / 'manifest.json'
+    if manifest.resolve() != manifest or not manifest.is_file() or digest(manifest) != APPROVED_SHA256:
+        raise ValueError('Active native baseline manifest fingerprint mismatch')
+    active = json.loads(manifest.read_text())
+    if (active['historical_manifest_sha256'] != HISTORICAL_SHA256 or
+            active['approval'] != 'OWNER_APPROVED' or active['design_sha256'] != APPROVED_V1_SHA256):
+        raise ValueError('Active native approval mismatch')
+    expected = {'manifest.json'}
+    for profile, (size, density, bars) in PROFILES.items():
+        item = active['profiles'][profile]
+        if (tuple(item['size']), item['density'], tuple(item['system_bars'])) != (size, density, bars):
+            raise ValueError('Active native baseline geometry mismatch')
+        if set(item['images']) != {name + '.png' for name in CHANGED.union(EXTRA)}:
+            raise ValueError('Active native baseline image inventory mismatch')
+        for name, fingerprint in item['images'].items():
+            path = folder / profile / name
+            expected.add(f'{profile}/{name}')
+            if path.resolve() != path or not path.is_file() or digest(path) != fingerprint:
+                raise ValueError(f'Active native baseline image changed: {profile}/{name}')
+    entries = list(folder.rglob('*'))
+    if any(path.is_symlink() for path in entries) or {
+        path.relative_to(folder).as_posix() for path in entries if path.is_file()
+    } != expected:
+        raise ValueError('Active native baseline inventory mismatch')
+    return {'historical': historical, 'active': active}
+
+
+def reference_path(root, profile, screen):
+    folder = 'native-s02-library' if screen in CHANGED or screen in EXTRA else 'native-v1'
+    return Path(root) / 'docs/design' / folder / profile / (screen + '.png')
 
 
 def require_pillow():
@@ -91,7 +131,7 @@ def compare_image(reference, candidate, size, bars, diff_path):
                         'max_channel_delta': max_delta.getextrema()[1], 'status': 'FAIL' if changed else 'PASS'}
 
 
-def compare(root, evidence, profile, baseline=None):
+def compare(root, evidence, profile, baseline=None, *, include_library=True):
     if profile not in PROFILES:
         raise ValueError('Unknown native profile')
     # Re-verify instead of trusting a caller's mutable object or previously checked filesystem.
@@ -101,16 +141,17 @@ def compare(root, evidence, profile, baseline=None):
     root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
     size, _, bars = PROFILES[profile]
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': APPROVED_SHA256,
-              'ignored_system_bar_rows': list(bars), 'screens': {}}
+              'ignored_system_bar_rows': list(bars),
+              'scope': 'S02 library and shell' if include_library else 'shell only', 'screens': {}}
     diff_dir = evidence / 'visual-diffs'
     report_path = evidence / 'visual-comparison.json'
     if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():
         raise ValueError('Use a fresh evidence directory; refusing to overwrite visual evidence')
     diff_dir.mkdir()
     try:
-        for screen in SCREENS:
+        for screen in (ALL_SCREENS if include_library else SCREENS):
             name = screen + '.png'
-            report['screens'][screen] = compare_image(root / 'docs/design/native-v1' / profile / name,
+            report['screens'][screen] = compare_image(reference_path(root, profile, screen),
                                                         evidence / name, size, bars, diff_dir / name)
         if all(item['status'] == 'PASS' for item in report['screens'].values()):
             report['status'] = 'PASS'
@@ -130,7 +171,7 @@ def main():
     args = parser.parse_args()
     if args.command == 'verify':
         verify()
-        print(f'PASS: 36 approved native images; manifest SHA-256 {APPROVED_SHA256}')
+        print(f'PASS: 44 active native views; 36 historical images preserved; manifest SHA-256 {APPROVED_SHA256}')
     else:
         if not args.profile or not args.evidence:
             parser.error('compare requires --profile and --evidence')

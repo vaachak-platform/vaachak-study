@@ -6,6 +6,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.Dispatchers
+import org.vaachak.study.core.LibraryRepository
 import org.vaachak.study.core.ProfileRepository
 import org.vaachak.study.core.StudyDatabase
 import org.vaachak.study.core.StudyPreferences
@@ -21,6 +23,11 @@ object StudyModule {
     @Provides
     @Singleton
     fun profiles(database: StudyDatabase): ProfileRepository = ProfileRepository(database.profiles())
+
+    @Provides
+    @Singleton
+    fun library(database: StudyDatabase, @ApplicationContext context: Context): LibraryRepository =
+        LibraryRepository(database, context, Dispatchers.IO)
 
     @Provides
     @Singleton
