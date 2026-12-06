@@ -52,7 +52,7 @@ jobs:
           "$RUNNER_TEMP/vaachak-visual/bin/python" tools/qa/test_library_candidate.py
       - run: python3 tools/ci/test_mobsf_input.py
       - run: ./gradlew detekt :core:lintDebug :study:lintDebug --no-daemon --no-configuration-cache --console=plain --stacktrace
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: lint-reports
