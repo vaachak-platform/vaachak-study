@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Regression tests for effective manifest and lossless SARIF mapping."""
+import copy
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+import mobsf_input as m
+
+CATALOG = '[versions]\nminSdk = "30"\ntargetSdk = "36"\n'
+XML = b'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.vaachak.reader.study"><uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36"/><application/></manifest>'
+
+
+class Tests(unittest.TestCase):
+    def test_sdk(self):
+        self.assertEqual(m.validate_manifest(XML, CATALOG), (30, 36))
+        for raw in (XML.replace(b'"36"', b'"26"'), XML.replace(b'"30"', b'"28"'), XML.replace(b'org.vaachak.reader.study', b'other'), XML.replace(b'android:targetSdkVersion="36"', b'')):
+            with self.assertRaises(ValueError):
+                m.validate_manifest(raw, CATALOG)
+
+    def test_no_downgrade_even_if_catalog_agrees(self):
+        with self.assertRaises(ValueError):
+            m.validate_manifest(XML.replace(b'"30"', b'"28"'), CATALOG.replace('"30"', '"28"'))
+
+    def test_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve() / 'repo'; root.mkdir()
+            source = root / m.MANIFEST; source.parent.mkdir(parents=True); source.write_text('<manifest/>')
+            catalog = root / 'gradle/libs.versions.toml'; catalog.parent.mkdir(); catalog.write_text(CATALOG)
+            def git(*args):
+                subprocess.run(['git','-C',str(root),*args],check=True,stdout=subprocess.DEVNULL)
+            git('init','-q'); git('add','.'); git('-c','user.name=QA','-c','user.email=qa@example.invalid','commit','-qm','fixture')
+            merged = root / 'study/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml'
+            merged.parent.mkdir(parents=True); merged.write_bytes(XML)
+            dest = root.parent / 'scan'; m.prepare(root,dest)
+            self.assertEqual((dest/m.MANIFEST).read_bytes(),XML)
+            self.assertEqual(source.read_text(),'<manifest/>')
+            self.assertFalse((dest/'study/build').exists())
+            self.assertFalse((dest/'.git').exists())
+            with self.assertRaises(ValueError): m.prepare(root,dest)
+            source.write_text('changed')
+            with self.assertRaises(subprocess.CalledProcessError): m.prepare(root,root.parent/'other')
+
+    def test_remap_preserves_errors_and_notes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            scan=Path(tmp).resolve(); f=scan/m.MANIFEST; f.parent.mkdir(parents=True); f.touch()
+            data={'version':'2.1.0','runs':[{'results':[{'ruleId':'android_task_hijacking2','level':'error','locations':[{'physicalLocation':{'artifactLocation':{'uri':f.as_uri()}}}]},{'ruleId':'note','level':'note','locations':[{'physicalLocation':{'artifactLocation':{'uri':'.'}}}]}]}]}
+            result=m.remap(copy.deepcopy(data),scan)
+            data['runs'][0]['results'][0]['locations'][0]['physicalLocation']['artifactLocation']['uri']=m.MANIFEST.as_posix()
+            self.assertEqual(result,data)
+            with self.assertRaises(ValueError): m.map_uri('/etc/passwd',scan)
+            with self.assertRaises(ValueError): m.remap({'version':'2.1.0','runs':[{}]},scan)
+
+if __name__ == '__main__': unittest.main()
