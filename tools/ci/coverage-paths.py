@@ -1,16 +1,12 @@
-from pathlib import Path
-from xml.etree import ElementTree as ET
+#!/usr/bin/env python3
+"""Validate the four exact JaCoCo reports before the module-scoped scan."""
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from sonar_quality import ROOT, prepare
 
-paths = []
-for module in ('core', 'study'):
-    base = Path(module).resolve() / 'build/reports'
-    unit = base / 'jacoco/jacocoDebugUnitTestReport/jacocoDebugUnitTestReport.xml'
-    device = sorted((base / 'coverage/androidTest/debug/connected').rglob('*.xml'))
-    if not device:
-        raise SystemExit(f'Missing {module} instrumented XML')
-    for report in [unit, *device]:
-        root = ET.parse(report).getroot()
-        if root.tag != 'report' or not root.findall('.//sourcefile'):
-            raise SystemExit(f'Invalid coverage report: {report}')
-        paths.append(str(report))
-print(','.join(paths))
+if __name__ == '__main__':
+    try:
+        prepare(ROOT)
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError, subprocess.CalledProcessError) as exc:
+        sys.exit(f'STOP: {exc}')

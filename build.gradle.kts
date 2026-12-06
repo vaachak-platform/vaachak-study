@@ -23,6 +23,39 @@ sonar {
         property("sonar.organization", "vaachak-platform")
         property("sonar.host.url", "https://sonarcloud.io")
         property("sonar.projectVersion", version.toString())
-        property("sonar.exclusions", "**/build/**")
+        // Preserve analysis of build and CI infrastructure, but never tests.
+        property("sonar.sources", files(".github", "build.gradle.kts", "settings.gradle.kts",
+            "core/build.gradle.kts", "study/build.gradle.kts"))
+        property("sonar.gradle.scanAll", "false")
+    }
+}
+
+// Sonar analysis is separate from test execution: Detekt and Gradle test tasks
+// above are unchanged. Set scope on every module, not just the root project.
+allprojects {
+    extensions.configure<org.sonarqube.gradle.SonarExtension>("sonar") {
+        properties {
+            property("sonar.tests", "")
+            property("sonar.test.exclusions", "**/*")
+            property("sonar.exclusions", "**/build/**,**/src/test*/**,**/src/androidTest*/**")
+            property("sonar.junit.reportPaths", "")
+            property("sonar.junit.reportsPath", "")
+            property("sonar.surefire.reportsPath", "")
+        }
+    }
+}
+subprojects {
+    val mainSources = file("src/main")
+    val coverageReports = listOf(
+        file("build/reports/jacoco/jacocoDebugUnitTestReport/jacocoDebugUnitTestReport.xml"),
+        file("build/reports/coverage/androidTest/debug/connected/report.xml")
+    )
+    extensions.configure<org.sonarqube.gradle.SonarExtension>("sonar") {
+        androidVariant = "debug"
+        properties {
+            property("sonar.sources", mainSources.absolutePath)
+            // Only this module's reports: do not set a global -D report list.
+            property("sonar.coverage.jacoco.xmlReportPaths", coverageReports)
+        }
     }
 }

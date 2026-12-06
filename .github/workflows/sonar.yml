@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9
         with:
@@ -58,15 +59,23 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: bash tools/ci/run-instrumented-coverage.sh
-      - name: Verify and import JVM and device reports
+      - name: Test Sonar coverage and scope guards
+        run: python3 tools/ci/test_sonar_quality.py
+      - name: Validate coverage and run Sonar analysis
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           test -n "$SONAR_TOKEN"
-          reports="$(python3 tools/ci/coverage-paths.py)"
-          ./gradlew sonar -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300 -Dsonar.coverage.jacoco.xmlReportPaths="$reports" --no-daemon --no-configuration-cache --console=plain --stacktrace
+          python3 tools/ci/coverage-paths.py
+          ./gradlew sonar -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300 \
+            -Dsonar.scanner.metadataFilePath="$GITHUB_WORKSPACE/build/reports/sonar/report-task.txt" \
+            --no-daemon --no-configuration-cache --console=plain --stacktrace
+      - name: Verify official Sonar metrics and production file inventory
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: python3 tools/ci/sonar_quality.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
