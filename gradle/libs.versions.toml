@@ -2,7 +2,7 @@
 agp = "8.13.2"
 kotlin = "2.3.10"
 ksp = "2.3.6"
-hilt = "2.57.2"
+hilt = "2.61"
 room = "2.8.4"
 datastore = "1.2.0"
 composeBom = "2026.02.01"
