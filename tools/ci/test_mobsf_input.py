@@ -51,4 +51,22 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError): m.map_uri('/etc/passwd',scan)
             with self.assertRaises(ValueError): m.remap({'version':'2.1.0','runs':[{}]},scan)
 
+    def test_absolute_project_root_notes(self):
+        with tempfile.TemporaryDirectory(prefix='scan input ') as tmp:
+            scan = Path(tmp).resolve()
+            rules = ('android_ssl_pinning', 'android_prevent_screenshot', 'android_tapjacking',
+                     'android_safetynet', 'android_root_detection', 'android_certificate_transparency')
+            for uri in (str(scan), scan.as_uri(), str(scan) + '/', '.'):
+                data = {'version': '2.1.0', 'runs': [{'results': [
+                    {'ruleId': rule, 'level': 'note', 'locations': [{'physicalLocation': {
+                        'artifactLocation': {'uri': uri}, 'region': {'startLine': 1}}}]}
+                    for rule in rules]}]}
+                expected = copy.deepcopy(data)
+                for result in expected['runs'][0]['results']:
+                    result['locations'][0]['physicalLocation']['artifactLocation']['uri'] = '.'
+                self.assertEqual(m.remap(data, scan), expected)
+            (scan / 'nested').mkdir()
+            for uri in ('nested', str(scan.parent), str(scan) + '-other', 'file://remote/path'):
+                with self.assertRaises(ValueError): m.map_uri(uri, scan)
+
 if __name__ == '__main__': unittest.main()

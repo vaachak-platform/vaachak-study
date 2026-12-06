@@ -69,6 +69,9 @@ def map_uri(uri, scan):
     if not path.is_absolute():
         path = scan / path
     path = path.resolve()
+    # Absolute scan input is emitted for project-wide MobSF advisory notes.
+    if path == scan:
+        return "."
     if not path.is_relative_to(scan) or not path.is_file():
         raise ValueError(f"SARIF path outside scanned source inventory: {uri}")
     return path.relative_to(scan).as_posix()
