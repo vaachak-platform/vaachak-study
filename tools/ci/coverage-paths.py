@@ -1,12 +1,28 @@
 #!/usr/bin/env python3
 """Validate the four exact JaCoCo reports before the module-scoped scan."""
+import argparse
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
-from sonar_quality import ROOT, prepare
+from sonar_quality import ROOT, prepare, MODULES, UNIT, DEVICE
 
 if __name__ == '__main__':
     try:
-        prepare(ROOT)
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('--local-paths', action='store_true',
+                            help='Validate XML and emit only absolute paths for owner-side QA')
+        args = parser.parse_args()
+        if args.local_paths:
+            paths = []
+            for module in MODULES:
+                for relative in (UNIT, DEVICE):
+                    report = ROOT / module / relative
+                    tree = ET.parse(report).getroot()
+                    if tree.tag != 'report' or not tree.findall('.//sourcefile'):
+                        raise ValueError(f'Invalid coverage XML: {report}')
+                    paths.append(str(report))
+            print(','.join(paths))
+        else:
+            prepare(ROOT)
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError, subprocess.CalledProcessError) as exc:
         sys.exit(f'STOP: {exc}')

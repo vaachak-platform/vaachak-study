@@ -138,8 +138,10 @@ private class StudyAppExercise(private val rule: StudyRule) {
             layout.fullyVisible("title-$label")
             if (label == "today") layout.fullyVisible("today-empty-session")
             else {
+                if (label == "library") awaitText("No documents yet")
                 layout.fullyVisible("empty-$label")
-                rule.onNodeWithText("Not available in the S01 foundation build.").assertIsDisplayed()
+                if (label == "library") rule.onNodeWithText("No documents yet").assertIsDisplayed()
+                else rule.onNodeWithText("Not available in the S01 foundation build.").assertIsDisplayed()
             }
             capture("$label-$theme", theme != "dark")
         }
@@ -187,6 +189,32 @@ private class StudyAppExercise(private val rule: StudyRule) {
         category("appearance")
         awaitText("E Ink (selected)")
         QaFrames.recordDesignChecks()
+        captureLibraryCandidate()
+    }
+
+    private fun captureLibraryCandidate() {
+        LibraryNativeFixture().use { fixture ->
+            val documents = fixture.seed()
+            val local = InstrumentationRegistry.getArguments().getString("vaachakQaRunId") != null
+            listOf("Light" to "light", "Dark" to "dark", "E Ink" to "eink").forEach { (label, theme) ->
+                chooseTheme(label)
+                nav("library")
+                awaitText("3 documents")
+                if (local) capture("library-populated-$theme", theme != "dark")
+            }
+            val first = documents.last()
+            rule.onNodeWithTag("document-${first.id}").assertIsDisplayed().performClick()
+            awaitText("Document details")
+            if (local) capture("library-details-eink", true)
+            rule.onNodeWithTag("library-remove").performScrollTo().performClick()
+            awaitText("Remove document?")
+            rule.onNodeWithText("Cancel").performClick()
+            awaitText("Document details")
+            rule.onNodeWithTag("library-remove").performScrollTo().performClick()
+            rule.onNodeWithText("Remove", substring = false).performClick()
+            awaitText("2 documents")
+            nav("today")
+        }
     }
 }
 

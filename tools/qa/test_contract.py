@@ -61,8 +61,17 @@ class EvidenceTest(unittest.TestCase):
             self.make(screen + '.png', image)
         with patch.object(qa, 'run', side_effect=AssertionError('No ADB required after cleanup')):
             self.collect()
-        self.assertEqual(len(list(self.evidence.glob('*.png'))), 18)
+        self.assertEqual(len(list(self.evidence.glob('*.png'))), 22)
         self.assertEqual((self.evidence / 'apk-sha256.txt').read_text().strip(), HASH)
+
+    def test_missing_populated_library_frame(self):
+        self.identity()
+        image = png(1080, 2400)
+        for screen in qa.SCREENS:
+            if screen != 'library-populated-light':
+                self.make(screen + '.png', image)
+        with self.assertRaisesRegex(ValueError, 'Missing native screenshot evidence: library-populated-light'):
+            self.collect()
 
     def test_missing_identity(self):
         with self.assertRaisesRegex(ValueError, 'Missing in-test'):

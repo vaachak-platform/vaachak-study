@@ -15,7 +15,22 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class BaselineTests(unittest.TestCase):
     def test_approved_inventory(self):
-        self.assertEqual(sum(len(x['images']) for x in golden.verify(ROOT)['profiles'].values()), 36)
+        self.assertEqual(sum(len(x['images']) for x in golden.verify_historical(ROOT)['profiles'].values()), 36)
+
+    def test_active_inventory(self):
+        data = golden.verify(ROOT)
+        self.assertEqual(len(golden.ALL_SCREENS), 22)
+        self.assertEqual(sum(len(x['images']) for x in data['active']['profiles'].values()), 20)
+
+    def test_active_tampering(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for folder in ('native-v1', 'native-s02-library'):
+                shutil.copytree(ROOT / 'docs/design' / folder, root / 'docs/design' / folder)
+            file = root / 'docs/design/native-s02-library/phone/library-populated-light.png'
+            file.write_bytes(file.read_bytes() + b'changed')
+            with self.assertRaisesRegex(ValueError, 'Active native baseline image changed'):
+                golden.verify(root)
 
     def test_tampering(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -26,11 +41,11 @@ class BaselineTests(unittest.TestCase):
             raw = file.read_bytes()
             file.write_bytes(raw + b'changed')
             with self.assertRaisesRegex(ValueError, 'image changed'):
-                golden.verify(root)
+                golden.verify_historical(root)
             file.write_bytes(raw)
             (dest / 'manifest.json').write_text('{}')
             with self.assertRaisesRegex(ValueError, 'manifest fingerprint'):
-                golden.verify(root)
+                golden.verify_historical(root)
 
     def test_missing_or_redirected_reference(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -40,10 +55,10 @@ class BaselineTests(unittest.TestCase):
             file = dest / 'phone/today-light.png'
             file.unlink()
             with self.assertRaises(ValueError):
-                golden.verify(root)
+                golden.verify_historical(root)
             file.symlink_to(ROOT / 'docs/design/native-v1/phone/today-light.png')
             with self.assertRaises(ValueError):
-                golden.verify(root)
+                golden.verify_historical(root)
 
 
 class PixelTests(unittest.TestCase):
@@ -98,12 +113,39 @@ class PixelTests(unittest.TestCase):
     def test_all_real_references(self):
         for profile in golden.PROFILES:
             evidence = self.root / profile
-            shutil.copytree(ROOT / 'docs/design/native-v1' / profile, evidence)
+            evidence.mkdir()
+            for screen in golden.ALL_SCREENS:
+                shutil.copy2(golden.reference_path(ROOT, profile, screen), evidence / (screen + '.png'))
             result = golden.compare(ROOT, evidence, profile)
             self.assertEqual(result['status'], 'PASS')
-            self.assertEqual(len(result['screens']), 18)
+            self.assertEqual(len(result['screens']), 22)
             with self.assertRaisesRegex(ValueError, 'fresh evidence'):
                 golden.compare(ROOT, evidence, profile)
+
+    def test_populated_regression_blocks_pass(self):
+        evidence = self.root / 'populated'
+        evidence.mkdir()
+        for screen in golden.ALL_SCREENS:
+            shutil.copy2(golden.reference_path(ROOT, 'eink', screen), evidence / (screen + '.png'))
+        path = evidence / 'library-populated-light.png'
+        with self.Image.open(path) as image:
+            image = image.convert('RGB')
+            pixel = image.getpixel((100, 100))
+            image.putpixel((100, 100), tuple(255 - value for value in pixel))
+            image.save(path)
+        result = golden.compare(ROOT, evidence, 'eink')
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertEqual(result['screens']['library-populated-light']['changed_pixels'], 1)
+
+    def test_shell_only_scope(self):
+        evidence = self.root / 'shell'
+        evidence.mkdir()
+        for screen in golden.SCREENS:
+            shutil.copy2(golden.reference_path(ROOT, 'eink', screen), evidence / (screen + '.png'))
+        result = golden.compare(ROOT, evidence, 'eink', include_library=False)
+        self.assertEqual(result['status'], 'PASS')
+        self.assertEqual(result['scope'], 'shell only')
+        self.assertEqual(len(result['screens']), 18)
 
     def test_missing_screen_report(self):
         evidence = self.root / 'missing'
