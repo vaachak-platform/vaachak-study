@@ -12,3 +12,6 @@ local.properties
 **/adi-registration.properties
 registration-assets/
 .DS_Store
+
+# Generated Python import caches are not checkout source.
+__pycache__/

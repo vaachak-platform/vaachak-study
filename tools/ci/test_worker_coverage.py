@@ -214,6 +214,40 @@ class AggregationTests(unittest.TestCase):
         (self.root/'source.kt').write_text('different source')
         with self.assertRaisesRegex(ValueError,'current checkout'): w.verify(self.root)
 
+    def test_sonar_entrypoints_preserve_worker_proof(self):
+        # No bytecode ignore in this fixture: the entrypoints must prevent writes themselves.
+        (self.root / '.gitignore').write_text('core/build/\nstudy/build/\n')
+        scripts = Path(__file__).resolve().parent
+        names = ('test_sonar_quality.py', 'sonar_quality.py', 'coverage-paths.py',
+                 'worker_coverage.py', 'worker_snapshot.py')
+        for name in names:
+            self.put(Path('tools/ci') / name, (scripts / name).read_bytes())
+        unit = Path('build/reports/jacoco/jacocoDebugUnitTestReport/jacocoDebugUnitTestReport.xml')
+        self.put(Path('core') / unit, xml(True))
+        self.put(Path('study') / unit, xml(True))
+        self.put(Path('study') / w.REPORT.relative_to('core'), xml(True))
+        proof = self.aggregate()
+        env = dict(os.environ)
+        for key in ('PYTHONDONTWRITEBYTECODE', 'PYTHONPYCACHEPREFIX', 'PYTHONPATH'):
+            env.pop(key, None)
+        for args in (['test_sonar_quality.py'], ['coverage-paths.py', '--local-paths']):
+            result = subprocess.run([sys.executable, str(self.root / 'tools/ci' / args[0]), *args[1:]],
+                                    cwd=self.root, env=env, capture_output=True, text=True, timeout=60)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertFalse(list(self.root.rglob('__pycache__')))
+            self.assertEqual(w.verify(self.root), proof)
+
+    def test_generated_cache_ignored_but_tracked_change_rejected(self):
+        # Use the actual repository ignore policy, not an invented fixture rule.
+        (self.root / '.gitignore').write_bytes((w.ROOT / '.gitignore').read_bytes())
+        proof = self.aggregate()
+        path = Path('tools/ci/__pycache__/sonar_quality.cpython-test.pyc')
+        self.put(path, b'synthetic generated cache')
+        self.assertEqual(w.verify(self.root), proof)
+        subprocess.run(['git', 'add', '-f', str(path)], cwd=self.root, check=True)
+        with self.assertRaisesRegex(ValueError, 'current checkout'):
+            w.verify(self.root)
+
     def test_raw_data_change_after_merge(self):
         self.aggregate()
         self.main.write_bytes(b'different raw data')

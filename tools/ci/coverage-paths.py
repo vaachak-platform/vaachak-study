@@ -4,6 +4,8 @@ import argparse
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+# Keep coverage-proof source identity stable across standalone CI processes.
+sys.dont_write_bytecode = True
 from sonar_quality import ROOT, prepare, MODULES, UNIT, DEVICE
 from worker_coverage import verify as verify_worker_coverage
 
