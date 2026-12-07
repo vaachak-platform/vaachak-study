@@ -1,5 +1,7 @@
 package org.vaachak.reader.study
 
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
@@ -192,6 +194,81 @@ private class StudyAppExercise(private val rule: StudyRule) {
         captureLibraryCandidate()
     }
 
+    private fun exercisePdf(id: String) {
+        rule.onNodeWithTag("filter-pdf").performClick()
+        rule.onNodeWithTag("library-sort").performClick()
+        rule.onNodeWithTag("document-$id").assertIsDisplayed().performClick()
+        awaitText("Document details")
+        PdfReaderEvidence.capture("reader-details")
+        rule.onNodeWithTag("pdf-open").performScrollTo().performClick()
+        awaitText("Page 1 of 12")
+        awaitRaster()
+        awaitText("Saved page 1")
+        PdfReaderEvidence.capture("reader-eink")
+        exerciseReaderTools()
+        rule.onNodeWithTag("pdf-prev").assertIsNotEnabled()
+        rule.onNodeWithTag("pdf-next").performScrollTo().performClick()
+        awaitText("Page 2 of 12")
+        awaitRaster()
+        awaitText("Saved page 2")
+        rule.onNodeWithTag("pdf-jump").performScrollTo().performClick()
+        rule.onNodeWithTag("pdf-jump-input").performTextReplacement("13")
+        rule.onNodeWithTag("pdf-jump-confirm").assertIsNotEnabled()
+        PdfReaderEvidence.capture("reader-jump")
+        rule.onNodeWithTag("pdf-jump-input").performTextReplacement("12")
+        rule.onNodeWithTag("pdf-jump-confirm").performClick()
+        awaitText("Page 12 of 12")
+        awaitRaster()
+        awaitText("Saved page 12")
+        rule.onNodeWithTag("pdf-next").assertIsNotEnabled()
+        rule.onNodeWithTag("pdf-back").performClick()
+        awaitText("Resume")
+        rule.onNodeWithTag("pdf-open").performScrollTo().performClick()
+        awaitText("Page 12 of 12")
+        awaitRaster()
+        rule.onNodeWithTag("pdf-back").performClick()
+        rule.onNodeWithText("‹ Library").performClick()
+        awaitText("2 documents")
+        rule.onNodeWithTag("filter-pdf").assertIsSelected()
+        awaitText("Title A–Z")
+        captureReaderThemes(id)
+    }
+
+    private fun exerciseReaderTools() {
+        rule.onNodeWithTag("pdf-fit-width").performScrollTo().performClick()
+        rule.onNodeWithTag("pdf-zoom-in").performScrollTo().performClick()
+        awaitRaster()
+        PdfReaderEvidence.capture("reader-zoom")
+        rule.onNodeWithTag("pdf-focus").assertIsDisplayed().performClick()
+        rule.onNodeWithTag("pdf-tools").assertIsDisplayed()
+        PdfReaderEvidence.capture("reader-focus")
+        rule.onNodeWithTag("pdf-tools").performClick()
+        rule.onNodeWithTag("pdf-zoom-out").performScrollTo().performClick()
+        awaitRaster()
+        rule.onNodeWithTag("pdf-fit-page").performScrollTo().performClick()
+    }
+
+    private fun captureReaderThemes(id: String) {
+        listOf("Light" to "light", "Dark" to "dark").forEach { (label, theme) ->
+            chooseTheme(label)
+            nav("library")
+            awaitText("2 documents")
+            rule.onNodeWithTag("document-$id").assertIsDisplayed().performClick()
+            rule.onNodeWithTag("pdf-open").performScrollTo().performClick()
+            awaitText("Page 12 of 12")
+            awaitRaster()
+            PdfReaderEvidence.capture("reader-$theme")
+            rule.onNodeWithTag("pdf-back").performClick()
+            rule.onNodeWithText("‹ Library").performClick()
+        }
+        chooseTheme("E Ink")
+    }
+
+    private fun awaitRaster() {
+        rule.waitUntil(15_000) { rule.onAllNodesWithTag("pdf-raster").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+    }
+
     private fun captureLibraryCandidate() {
         LibraryNativeFixture().use { fixture ->
             val documents = fixture.seed()
@@ -213,6 +290,7 @@ private class StudyAppExercise(private val rule: StudyRule) {
             rule.onNodeWithTag("library-remove").performScrollTo().performClick()
             rule.onNodeWithText("Remove", substring = false).performClick()
             awaitText("2 documents")
+            exercisePdf(documents.first().id)
             nav("today")
         }
     }

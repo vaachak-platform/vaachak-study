@@ -185,6 +185,9 @@ def main():
         receipt.get('design_contract_sha256'), receipt.get('native_baseline_sha256')) != (
             'PASS', 'eink', 'PASS', design, qa.native_goldens.APPROVED_SHA256):
         raise ValueError('Fresh passing E Ink golden receipt required')
+    if (receipt.get('reader_baseline_sha256'), receipt.get('reader_golden_comparison')) != (
+            qa.native_goldens.READER_SHA256, 'PASS'):
+        raise ValueError('Fresh passing E Ink reader golden receipt required')
     apk = qa.ROOT / 'study/build/outputs/apk/debug/study-debug.apk'
     fingerprint = qa.digest(apk)
     source = qa.source_id()

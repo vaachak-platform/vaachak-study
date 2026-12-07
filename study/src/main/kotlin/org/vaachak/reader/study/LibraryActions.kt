@@ -3,6 +3,7 @@ package org.vaachak.reader.study
 import android.net.Uri
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,6 +24,10 @@ internal class LibraryActions(private val repository: LibraryRepository, private
     private var job: Job? = null
 
     fun documents(profile: String) = repository.observe(profile)
+
+    fun reader(document: org.vaachak.study.core.LibraryDocument) = PdfReaderController(scope, Dispatchers.IO) {
+        repository.openPdf(document.profileId, document.id)
+    }
 
     fun importDocument(profile: String, uri: Uri) = perform(profile) {
         when (val result = repository.importUri(profile, uri)) {

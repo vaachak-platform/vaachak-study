@@ -16,3 +16,7 @@ Five icon-and-label primary destinations, pinned header/profile/settings actions
 ## Native V1 approval — December 5, 2026
 
 The owner approved the R7.2 phone and E Ink visual appearance after review of both 18-frame galleries. The [native manifest](native-v1/manifest.json) pins the 36 original PNGs, source/APK identities and archive hashes. These are regression references for S01 only; do not auto-update. See [native regression procedure](../testing/NATIVE_REGRESSION.md).
+
+## Native S02.3 reader approval — December 6, 2026
+
+See [owner decision](S02_PDF_APPROVAL.md) and [reader manifest](native-s02-reader/manifest.json). R3 adds seven strict reader comparisons per profile to the existing 22; live repeatability remains pending. The S01 and S02.2 references and manifests are unchanged.

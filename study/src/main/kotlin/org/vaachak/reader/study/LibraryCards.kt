@@ -93,9 +93,16 @@ internal fun LibraryEmpty(empty: Boolean, busy: Boolean, onImport: () -> Unit, c
     }
 }
 
+internal data class LibraryDetailActions(
+    val onBack: () -> Unit,
+    val open: (() -> Unit)?,
+    val remove: () -> Unit,
+)
+
 @Composable
 internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: Boolean,
-                            onBack: () -> Unit, remove: () -> Unit) {
+                            actions: LibraryDetailActions) {
+    val (onBack, open, remove) = actions
     var confirm by rememberSaveable(document.id) { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -105,8 +112,16 @@ internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: B
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Cover(document, Modifier.fillMaxWidth())
                 CardText(document)
-                OutlinedButton(onClick = {}, enabled = false) { Text("Open reader · Later") }
-                Text("Reading will be enabled when the ${document.format} reader is integrated.")
+                if (document.format == "PDF") {
+                    Button(onClick = { open?.invoke() }, enabled = open != null && !busy && !document.pendingRemoval,
+                        modifier = Modifier.testTag("pdf-open")) {
+                        Text(if (document.readingPosition == null) "Open reader" else "Resume")
+                    }
+                    Text("Page-by-page reading · Original PDF unchanged")
+                } else {
+                    OutlinedButton(onClick = {}, enabled = false) { Text("Open reader · Later") }
+                    Text("Reading will be enabled when the ${document.format} reader is integrated.")
+                }
             }
         }
         Text("File information", style = MaterialTheme.typography.titleMedium)

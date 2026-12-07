@@ -4,7 +4,10 @@ import argparse
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+# Keep coverage-proof source identity stable across standalone CI processes.
+sys.dont_write_bytecode = True
 from sonar_quality import ROOT, prepare, MODULES, UNIT, DEVICE
+from worker_coverage import verify as verify_worker_coverage
 
 if __name__ == '__main__':
     try:
@@ -12,6 +15,7 @@ if __name__ == '__main__':
         parser.add_argument('--local-paths', action='store_true',
                             help='Validate XML and emit only absolute paths for owner-side QA')
         args = parser.parse_args()
+        verify_worker_coverage(ROOT)
         if args.local_paths:
             paths = []
             for module in MODULES:

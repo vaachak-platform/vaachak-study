@@ -1,0 +1,11 @@
+# S02.3-C-R3 native reader qualification
+
+Apply only to the exact locally qualified C-R2 source. No Kotlin, Gradle, coverage, workflow or production dependency changes. The approved original V1 and S02.2 baselines remain byte-identical. The new manifest pins both original R2 receipts and 14 reader PNGs. Owner visual approval on December 6, 2026 is distinct from repeatability.
+
+Run the existing `tools/qa/run-local.py` on the dedicated E Ink profile first. It now requires 22 legacy frames and seven reader frames (29 per profile), including original PDF pixels. Existing `visual-comparison.json` remains the 22-frame report. `reader-visual-comparison.json` contains seven strict comparisons and `reader-visual-diffs/` contains mismatch diagnostics. Both must pass before the receipt may PASS; `reader_baseline_sha256`, `reader_golden_comparison`, `library_golden_comparison` and aggregate `native_golden_comparison` record the scope. The signed release harness still compares 18 shell views only.
+
+Run Phone after E Ink passes because this is the first strict qualification of the new phone reader references. No source changes between runs. Each run must use explicit serial, approved geometry/font scale and `--allow-other-devices --reset-debug-data`. Do not restart shared ADB or touch physical devices. Upload the exact run directories as ZIPs, even on failure.
+
+The page-jump images contain transient input caret pixels (and phone IME pixels). R3 deliberately tests repeatability of the exact approved captures without editing fixtures or introducing tolerances. If any comparison fails, stop; review both reports and diff images. Do not rerun until a lucky match, mask pixels, regenerate references or treat the old technical PASS as strict R3 PASS. A subsequent deterministic capture-only change may require fresh owner-approved references.
+
+Expected 12 Core and 2 Study tests on each profile, original worker coverage evidence, no missing/failed/skipped reports, common source and APK identity. Actual official SonarCloud new-code coverage, CI, large-font/landscape reader qualification, API 30, physical e-paper performance, sustained workloads, EPUB reader, search, TOC and bookmarks remain outside this revision.

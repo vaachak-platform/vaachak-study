@@ -51,6 +51,7 @@ internal data class LibraryCallbacks(
     val remove: (String) -> Unit,
     val cancel: () -> Unit,
     val dismiss: () -> Unit,
+    val reader: ((LibraryDocument) -> PdfReaderController)? = null,
 )
 
 @Composable
@@ -69,7 +70,8 @@ internal fun LibraryScreen(profile: Profile, wide: Boolean, actions: LibraryActi
     val callbacks = LibraryCallbacks(pick = {
         pendingProfile = profile.id
         picker.launch(arrayOf("application/pdf", "application/epub+zip"))
-    }, remove = { actions.remove(profile.id, it) }, cancel = actions::cancel, dismiss = actions::dismiss)
+    }, remove = { actions.remove(profile.id, it) }, cancel = actions::cancel, dismiss = actions::dismiss,
+        reader = actions::reader)
     when (val loaded = records) {
         is LibraryLoad.Ready -> LibraryPanel(
             LibraryPanelData(profile, loaded.documents.filter { it.profileId == profile.id }, wide, operation),
@@ -116,6 +118,7 @@ internal fun LibraryPanel(
     var grid by rememberSaveable { mutableStateOf(true) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var importing by rememberSaveable { mutableStateOf(false) }
+    var reading by remember { mutableStateOf(false) }
     val selection = LibrarySelection(filter, query, sort, grid)
     val visible = remember(documents, selection) { LibraryRules.visible(documents, filter, query, sort) }
     val detail = documents.firstOrNull { it.id == selected }
@@ -128,15 +131,26 @@ internal fun LibraryPanel(
     LaunchedEffect(selection) { scroll.scrollToItem(0) }
     BackHandler(detail != null) { selected = null }
     if (detail != null) {
-        LibraryDetails(profile, detail, operation.busy, onBack = { selected = null }) {
-            callbacks.remove(detail.id)
-            selected = null
-        }
+        LibraryDetails(profile, detail, operation.busy, LibraryDetailActions(
+            onBack = { selected = null },
+            open = callbacks.reader?.let { { reading = true } },
+            remove = {
+                callbacks.remove(detail.id)
+                selected = null
+            },
+        ))
     } else {
         LibraryBrowser(
             LibraryBrowserData(documents.isEmpty(), visible, selection, operation, profile.id, wide),
             scroll, LibraryBrowserActions(choose, { importing = true }, { selected = it }), callbacks,
         )
+    }
+    val readerDocument = detail?.takeUnless { it.pendingRemoval }
+    if (reading && readerDocument != null && callbacks.reader != null) {
+        PdfReaderDialog(readerDocument, callbacks.reader) { reading = false }
+    }
+    LaunchedEffect(detail?.id, detail?.pendingRemoval) {
+        if (detail == null || detail.pendingRemoval) reading = false
     }
     if (importing) {
         AlertDialog(onDismissRequest = { importing = false }, title = { Text("Import document") },

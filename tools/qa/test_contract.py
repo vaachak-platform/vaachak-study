@@ -139,7 +139,10 @@ class TargetingTest(unittest.TestCase):
                 self.assertNotIn('--serial', args[0])
                 self.assertEqual(kwargs['env']['ANDROID_SERIAL'], 'emulator-5554')
                 self.assertEqual(os.environ['ANDROID_SERIAL'], 'TITAN2')
-                self.assertEqual('-Pandroid.enableAdditionalTestOutput=true' in args[0], module == 'study')
+                self.assertIn('-Pandroid.enableAdditionalTestOutput=true', args[0])
+                self.assertEqual(
+                    '-Pandroid.testInstrumentationRunnerArguments.vaachakPdfCoverageCapture=true' in args[0],
+                    module == 'core')
                 if module == 'study':
                     self.assertIn(f'-Pandroid.testInstrumentationRunnerArguments.vaachakQaRunId={RUN}', args[0])
                     self.assertIn(f'-Pandroid.testInstrumentationRunnerArguments.vaachakQaApkSha256={HASH}', args[0])

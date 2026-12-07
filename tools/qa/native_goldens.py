@@ -12,6 +12,8 @@ from design_contract import APPROVED_V1_SHA256, SCREENS
 ROOT = Path(__file__).resolve().parents[2]
 HISTORICAL_SHA256 = 'b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb29361083387'
 APPROVED_SHA256 = 'e309e326b3131f9f9284563f21a43716cfef0cb30050f46bb47783368830fabb'
+READER_SHA256 = '048cbd7c33cea375f37fce45aceecc6918ef1e804b5caf5a93504460f1d5567a'
+READER_SCREENS = ('details', 'eink', 'zoom', 'focus', 'jump', 'light', 'dark')
 EXTRA = ('library-populated-light', 'library-populated-dark', 'library-populated-eink', 'library-details-eink')
 CHANGED = {f'{screen}-{theme}' for screen in ('today', 'library') for theme in ('light', 'dark', 'eink')}
 ALL_SCREENS = (*SCREENS, *EXTRA)
@@ -79,7 +81,43 @@ def verify(root=ROOT):
         path.relative_to(folder).as_posix() for path in entries if path.is_file()
     } != expected:
         raise ValueError('Active native baseline inventory mismatch')
-    return {'historical': historical, 'active': active}
+    return {'historical': historical, 'active': active, 'reader': verify_reader(root)}
+
+
+def verify_reader(root=ROOT):
+    root = Path(root).resolve(strict=True)
+    folder = root / 'docs/design/native-s02-reader'
+    manifest = folder / 'manifest.json'
+    if manifest.resolve() != manifest or not manifest.is_file() or digest(manifest) != READER_SHA256:
+        raise ValueError('Reader baseline manifest fingerprint mismatch')
+    data = json.loads(manifest.read_text())
+    if (data['approval'], data['library_manifest_sha256'], data['design_sha256']) != (
+            'OWNER_APPROVED', APPROVED_SHA256, APPROVED_V1_SHA256):
+        raise ValueError('Reader baseline approval mismatch')
+    expected = {'manifest.json'}
+    if set(data['profiles']) != set(PROFILES):
+        raise ValueError('Reader baseline profile inventory mismatch')
+    for profile, (size, density, bars) in PROFILES.items():
+        item = data['profiles'][profile]
+        if (tuple(item['size']), item['density'], tuple(item['system_bars'])) != (size, density, bars):
+            raise ValueError('Reader baseline geometry mismatch')
+        if set(item['images']) != {f'reader-{name}.png' for name in READER_SCREENS}:
+            raise ValueError('Reader baseline image inventory mismatch')
+        for name, fingerprint in item['images'].items():
+            path = folder / profile / name
+            expected.add(f'{profile}/{name}')
+            if path.resolve() != path or not path.is_file() or digest(path) != fingerprint:
+                raise ValueError(f'Reader baseline image changed: {profile}/{name}')
+    entries = list(folder.rglob('*'))
+    if any(path.is_symlink() for path in entries) or {
+        path.relative_to(folder).as_posix() for path in entries if path.is_file()
+    } != expected:
+        raise ValueError('Reader baseline inventory mismatch')
+    return data
+
+
+def reader_reference_path(root, profile, screen):
+    return Path(root) / 'docs/design/native-s02-reader' / profile / f'reader-{screen}.png'
 
 
 def reference_path(root, profile, screen):
@@ -163,6 +201,44 @@ def compare(root, evidence, profile, baseline=None, *, include_library=True):
     return report
 
 
+def compare_reader(root, evidence, profile, baseline=None):
+    """Exact comparison of the seven owner-approved reader frames; no candidate bypass."""
+    if profile not in PROFILES:
+        raise ValueError('Unknown native profile')
+    data = verify(root)
+    if baseline is not None and data != baseline:
+        raise ValueError('Native baseline changed during QA')
+    root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
+    size, _, bars = PROFILES[profile]
+    report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': READER_SHA256,
+              'library_baseline_sha256': APPROVED_SHA256, 'ignored_system_bar_rows': list(bars),
+              'scope': 'S02.3 reader', 'screens': {}}
+    diff_dir = evidence / 'reader-visual-diffs'
+    report_path = evidence / 'reader-visual-comparison.json'
+    if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():
+        raise ValueError('Use a fresh evidence directory; refusing to overwrite reader visual evidence')
+    diff_dir.mkdir()
+    try:
+        candidate = evidence / 'reader-candidate'
+        if candidate.is_symlink() or not candidate.is_dir():
+            raise ValueError('Missing or unsafe reader evidence directory')
+        expected = {f'reader-{name}.png' for name in READER_SCREENS}
+        if {p.name for p in candidate.iterdir()} != expected:
+            raise ValueError('Reader evidence image inventory mismatch')
+        for screen in READER_SCREENS:
+            name = f'reader-{screen}.png'
+            report['screens'][screen] = compare_image(reader_reference_path(root, profile, screen),
+                                                        candidate / name, size, bars, diff_dir / name)
+        if all(item['status'] == 'PASS' for item in report['screens'].values()):
+            report['status'] = 'PASS'
+    except (OSError, ValueError) as exc:
+        report['error'] = str(exc)
+        raise
+    finally:
+        report_path.write_text(json.dumps(report, indent=2) + '\n')
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['verify', 'compare'])
@@ -171,13 +247,16 @@ def main():
     args = parser.parse_args()
     if args.command == 'verify':
         verify()
-        print(f'PASS: 44 active native views; 36 historical images preserved; manifest SHA-256 {APPROVED_SHA256}')
+        print(f'PASS: 58 pinned native views; 36 historical images preserved; library SHA-256 {APPROVED_SHA256}')
+        print(f'PASS: reader manifest SHA-256 {READER_SHA256}; live repeatability is separate')
     else:
         if not args.profile or not args.evidence:
             parser.error('compare requires --profile and --evidence')
         result = compare(ROOT, args.evidence, args.profile)
         print(f"{result['status']}: {args.evidence / 'visual-comparison.json'}")
-        if result['status'] != 'PASS':
+        reader = compare_reader(ROOT, args.evidence, args.profile)
+        print(f"{reader['status']}: {args.evidence / 'reader-visual-comparison.json'}")
+        if result['status'] != 'PASS' or reader['status'] != 'PASS':
             sys.exit(1)
 
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 [[ "${GITHUB_ACTIONS:-}" == true ]]
+python3 tools/ci/test_worker_coverage.py
 # Only the single disposable CI emulator may be targeted.
 mapfile -t devices < <(adb devices | awk '$2 == "device" { print $1 }')
 [[ ${#devices[@]} -eq 1 && "${devices[0]}" =~ ^emulator-[0-9]+$ ]]
@@ -49,5 +50,10 @@ adb shell input text "$pin"
 adb shell input keyevent KEYCODE_ENTER
 sleep 2
 adb shell locksettings verify --old "$pin" >/dev/null
-./gradlew :core:createDebugAndroidTestCoverageReport --no-daemon --no-configuration-cache --stacktrace
+since=$(python3 -c 'import time; print(time.time() - 1)')
+./gradlew :core:createDebugAndroidTestCoverageReport \
+  -Pandroid.enableAdditionalTestOutput=true \
+  -Pandroid.testInstrumentationRunnerArguments.vaachakPdfCoverageCapture=true \
+  --no-daemon --no-configuration-cache --stacktrace
+python3 tools/ci/worker_coverage.py aggregate --since "$since"
 ./gradlew :study:createDebugAndroidTestCoverageReport --no-daemon --no-configuration-cache --stacktrace

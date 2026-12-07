@@ -33,3 +33,7 @@ Status is **planned** unless fresh candidate evidence is reviewed. Owner design 
 - For each candidate: design version and fingerprint, actual APK SHA-256, source identity, profile and geometry, exact executed assertions, screenshots, test results, coverage; keep synthetic evidence outside the repository.
 - Capture actual rendered frames after semantic assertions. Browser references guide owner review; native goldens are established per qualified renderer/profile/theme/font only after owner acceptance. Never auto-update goldens to make tests pass. A missing native golden is not a passed visual comparison.
 - E Ink AVD checks layout and monochrome, not physical panel refresh/ghosting/stylus/battery. Actual hardware acceptance remains separate.
+
+## S02.3-C reader scope
+
+Owner approved the R2 native PDF reader on both profiles (see [approval](S02_PDF_APPROVAL.md)). Evidence covers the PDF portion of UX-S02-DETAIL and UX-S02-READER: entry/resume/return, raster display, fit/zoom, focus, theme, page navigation and invalid jump handling. R3 requires fresh exact comparisons for all seven reader views per profile. EPUB, search, TOC, bookmarks, full accessibility and compatibility are not certified by this approval.

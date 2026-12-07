@@ -30,6 +30,7 @@ class LibraryRepository(
     private val dao = db.library()
     private val mutex = Mutex()
     private val root = File(app.noBackupFilesDir, "study-documents-v1")
+    private val pdfAccess = PdfLibraryAccess(db, app, ioDispatcher, mutex, root)
 
     fun observe(profile: String) = dao.observe(ProfileRules.id(profile))
 
@@ -60,7 +61,7 @@ class LibraryRepository(
                         ensureImport(!existing.pendingRemoval, "Complete the pending removal before importing again.")
                         ImportResult.Duplicate(existing)
                     } else {
-                        val meta = DocumentValidation.inspect(stage)
+                        val meta = DocumentValidation.inspect(stage) { PdfProbeClient.inspect(app, it) }
                         val filename = LibraryRules.filename(name)
                         val document = LibraryDocument(id, profile, copied.sha256, meta.format, filename,
                             meta.title ?: LibraryRules.title(filename), meta.author, copied.size,
@@ -77,6 +78,8 @@ class LibraryRepository(
                 }
             }
         }
+
+    suspend fun openPdf(profile: String, id: String): PdfReaderSession = pdfAccess.open(profile, id)
 
     private suspend fun publish(document: LibraryDocument, stage: File, directory: File) {
         db.withTransaction {

@@ -1,0 +1,58 @@
+{
+  "version": "S02.3-C-R2-native",
+  "approval": "OWNER_APPROVED",
+  "approval_date": "2026-12-06",
+  "qualification": "LIVE_REPEATABILITY_REQUIRED",
+  "library_manifest_sha256": "e309e326b3131f9f9284563f21a43716cfef0cb30050f46bb47783368830fabb",
+  "design_sha256": "02075f1d0db4426f0641fd5d11bf3a769785aae3c3488e8fff6e05c798be6aed",
+  "source_sha256": "92f6c36f58176fb2c2110120222814bcdd446acf218449033a60e6529451445b",
+  "apk_sha256": "7abd6a34503c10bf7e6239f38100837fc34febaae54eee54d1cbd53d6f3fdd4a",
+  "profiles": {
+    "phone": {
+      "size": [
+        1080,
+        2400
+      ],
+      "density": 420,
+      "system_bars": [
+        74,
+        63
+      ],
+      "run": "20261206-182455-phone",
+      "archive_sha256": "e9fb2d0ea3bd14a17c9aaf8d17ba01d7f5ec607046ddfc9983d291cb2c94c85d",
+      "receipt_sha256": "53b96dfadbdcb46761de44f209cbcad7570a6f586936f1e9ad5703338ce271c2",
+      "images": {
+        "reader-details.png": "075dc98aa271239cfbe958fa40a027af8d761bba5c97492c54421b27a04915f4",
+        "reader-eink.png": "db56d75ed87f337470f5d28ba1bddf18a2ddb96fd4471d54f52d10a1a38e3168",
+        "reader-zoom.png": "a7dd28cbaea83122a0c624910e508c26d1b4c4bd7e03ab77d673788998426922",
+        "reader-focus.png": "b68652f93c0eef784c909e5ec743ce683a8f73a76687c294bb91030efbdeadf8",
+        "reader-jump.png": "3e172c69ec62a17342ba2f710d1c568b60bdf8b0f8ff151de19f6f02620bef47",
+        "reader-light.png": "fc6740660bbe08b0a0c441b5b1b4b9825014fd93285aa44b928ddb1f36338347",
+        "reader-dark.png": "653398f333711697e26b6257fd640319474061f195dad5131799b7b6d7ce09a5"
+      }
+    },
+    "eink": {
+      "size": [
+        1404,
+        1872
+      ],
+      "density": 280,
+      "system_bars": [
+        42,
+        42
+      ],
+      "run": "20261206-181050-eink",
+      "archive_sha256": "9794cd078baacd6a80afcaac481a7cd939cd822e6984a1f18529e37095749159",
+      "receipt_sha256": "88e9076002a90034d6a92f08c567894e84119d2c3d1b8503420c28e0d5e15daf",
+      "images": {
+        "reader-details.png": "0c2ebaf2376c657b0978cfb5cf8451b0f4415943077f0fb9408d55efbb6b8d8f",
+        "reader-eink.png": "40f227957b5a4c4df65ca1b8f69c01f8a6595eb3d8473f522ee1ccc946910ec4",
+        "reader-zoom.png": "05b1a22dcabbb07976b30fcb2b7caec31820b31b79e6bbcbcd7662519a57d7b0",
+        "reader-focus.png": "a8e9bea248f9020c6e7517e8f8eb785932a328d03c5f65e4cc510ed61a70773a",
+        "reader-jump.png": "978eb5d04c1e7ff3794f56a67e5fa95ad755476be300dedefce3bec40765bb26",
+        "reader-light.png": "b9d0b7cd4cb41ee7f2f9bf5248c1453832e28fa7d38e7034bdf85f3c7b8c0451",
+        "reader-dark.png": "2b395d41421d5b9315ee2ad7da28c3a3e9853d048465d40c9a4573e7c8c8c42b"
+      }
+    }
+  }
+}
