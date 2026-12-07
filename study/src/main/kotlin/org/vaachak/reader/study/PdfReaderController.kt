@@ -2,8 +2,8 @@ package org.vaachak.reader.study
 
 import android.graphics.Bitmap
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -27,6 +27,7 @@ private data class ReaderRequest(val page: Int, val edge: Int, val generation: L
 /** Main-thread controller. Closing invalidates publication without cancelling an active native exchange. */
 internal class PdfReaderController(
     private val scope: CoroutineScope,
+    private val renderDispatcher: CoroutineDispatcher,
     private val open: suspend () -> PdfReaderSession,
 ) {
     private val mutable = MutableStateFlow(ReaderState())
@@ -96,7 +97,7 @@ internal class PdfReaderController(
 
     private suspend fun render(opened: PdfReaderSession, request: ReaderRequest) {
         try {
-            val bitmap = withContext(Dispatchers.IO) {
+            val bitmap = withContext(renderDispatcher) {
                 opened.render(request.page, request.edge, request.edge).toBitmap()
             }
             if (!closed && generation == request.generation) {

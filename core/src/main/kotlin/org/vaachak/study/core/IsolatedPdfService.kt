@@ -66,7 +66,7 @@ class IsolatedPdfService : Service() {
     }
 }
 
-internal interface PdfCoverageObserver {
+internal fun interface PdfCoverageObserver {
     fun attach(request: Message, reply: Message, authorized: Boolean)
 }
 

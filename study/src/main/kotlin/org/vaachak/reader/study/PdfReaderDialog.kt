@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -56,7 +57,7 @@ private const val PAGE_JUMP_MAX_INPUT_LENGTH = 10
 @Composable
 internal fun PdfReaderDialog(document: LibraryDocument, create: (LibraryDocument) -> PdfReaderController,
                              dismiss: () -> Unit) {
-    var attempt by remember(document.id) { mutableStateOf(0) }
+    var attempt by remember(document.id) { mutableIntStateOf(0) }
     val controller = remember(document.id, attempt) { create(document) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(controller, lifecycle) {
