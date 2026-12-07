@@ -20,6 +20,7 @@ from design_contract import verify as verify_design, verify_report
 import native_goldens
 
 SCREENS = native_goldens.ALL_SCREENS
+READER_SCREENS = native_goldens.READER_SCREENS
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = 'org.vaachak.reader.study.debug'
@@ -152,11 +153,34 @@ def collect(evidence, run_id, expected_hash, profile, require_complete=False, de
             (evidence / name).write_bytes(raw)
 
 
+def collect_reader(evidence, run_id, profile):
+    """Collect fresh reader captures; the separate strict comparator never modifies references."""
+    directory = ROOT / 'study/build/outputs/connected_android_test_additional_output'
+    expected_size = tuple(map(int, PROFILES[profile][1].split('x')))
+    dest = evidence / 'reader-candidate'
+    dest.mkdir(exist_ok=True)
+    for screen in READER_SCREENS:
+        name = f'reader-{screen}.png'
+        matches = list(directory.rglob(f'{run_id}-{name}'))
+        if len(matches) != 1 or matches[0].is_symlink() or not matches[0].is_file():
+            raise ValueError(f'Missing or ambiguous reader candidate: {name}')
+        raw = matches[0].read_bytes()
+        if (len(raw) < 33 or raw[:8] != b'\x89PNG\r\n\x1a\n' or raw[12:16] != b'IHDR'
+                or struct.unpack('>II', raw[16:24]) != expected_size):
+            raise ValueError(f'Invalid reader candidate geometry: {name}')
+        from PIL import Image
+        with Image.open(matches[0]) as image:
+            image.verify()
+        (dest / name).write_bytes(raw)
+    return len(READER_SCREENS)
+
+
 def run_instrumentation(module, serial, run_id=None, expected_hash=None, design_hash=None):
     # ANDROID_SERIAL is the proven AGP 8.13.2 targeting path; no --serial or fallback.
     if module not in ('core', 'study') or not re.fullmatch(r'emulator-[0-9]+', serial):
         raise ValueError('Invalid instrumentation target')
-    extra = []
+    extra = ['-Pandroid.enableAdditionalTestOutput=true',
+             '-Pandroid.testInstrumentationRunnerArguments.vaachakPdfCoverageCapture=true'] if module == 'core' else []
     if module == 'study':
         if not re.fullmatch(r'[0-9a-f]{32}', run_id or '') or not re.fullmatch(r'[0-9a-f]{64}', expected_hash or ''):
             raise ValueError('Missing QA run identity or candidate SHA-256')
@@ -195,7 +219,9 @@ def main():
                'instrumentation_targeting': 'ANDROID_SERIAL',
                'instrumentation_serial': args.serial,
                'design_version': 'V1', 'design_contract_sha256': design_hash,
-               'native_golden_comparison': 'NOT_RUN', 'design_scope': 'S02.2 portrait baseline font',
+               'native_golden_comparison': 'NOT_RUN', 'design_scope': 'S02.3 portrait baseline font',
+               'library_golden_comparison': 'NOT_RUN', 'reader_golden_comparison': 'NOT_RUN',
+               'reader_baseline_sha256': native_goldens.READER_SHA256,
                'native_baseline_sha256': native_goldens.APPROVED_SHA256,
                'physical_size': PROFILES[args.profile][1], 'physical_density': int(PROFILES[args.profile][2])}
     started = time.time()
@@ -222,6 +248,12 @@ def main():
             run_instrumentation(module, args.serial, run_id, receipt['apk_sha256'], design_hash)
             files, count = report_files(module, since)
             receipt[module + '_tests'] = count
+            if module == 'core':
+                run(['python3', 'tools/ci/worker_coverage.py', 'aggregate', '--since', str(since)],
+                    timeout=1500, env=dict(os.environ, ANDROID_SERIAL=args.serial))
+                proof_dir = ROOT / 'core/build/reports/isolated-pdf-coverage'
+                shutil.copytree(proof_dir, evidence / proof_dir.relative_to(ROOT))
+                receipt['isolated_worker_coverage'] = json.loads((proof_dir / 'proof.json').read_text())['comparison']
             for file in files:
                 relative = file.relative_to(ROOT)
                 destination = evidence / relative
@@ -241,12 +273,19 @@ def main():
             shutil.copy2(file, dest)
         target(args.serial, args.profile, args.allow_other_devices)
         collect(evidence, run_id, receipt['apk_sha256'], args.profile, require_complete=True, design_hash=design_hash)
+        receipt['reader_candidate_frames'] = collect_reader(evidence, run_id, args.profile)
+        receipt['reader_candidate_status'] = 'OWNER_APPROVED_REPEATABILITY_REQUIRED'
         receipt['design_checks'] = verify_report(evidence / 'design-checks.json', design_hash)['checks']
         receipt['tested_apk_sha256'] = receipt['apk_sha256']
         visual = native_goldens.compare(ROOT, evidence, args.profile, baseline)
-        receipt['native_golden_comparison'] = visual['status']
-        if visual['status'] != 'PASS':
-            raise ValueError('Native visual regression; review visual-comparison.json and diff images')
+        receipt['library_golden_comparison'] = visual['status']
+        receipt['native_golden_comparison'] = 'FAIL'
+        reader_visual = native_goldens.compare_reader(ROOT, evidence, args.profile, baseline)
+        receipt['reader_golden_comparison'] = reader_visual['status']
+        if visual['status'] != 'PASS' or reader_visual['status'] != 'PASS':
+            raise ValueError('Native visual regression; review both comparison reports and diff images')
+        receipt['reader_candidate_status'] = 'OWNER_APPROVED_EXACT_MATCH'
+        receipt['native_golden_comparison'] = 'PASS'
         receipt['status'] = 'PASS'
     except Exception as exc:
         receipt['error'] = str(exc)

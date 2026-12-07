@@ -1,0 +1,23 @@
+{
+  "status": "PROPOSED_OWNER_REVIEW",
+  "baseline": "e3509d1ad4f4191c6e11f50cb2452de32992fbc8",
+  "files": {
+    "REVIEW.md": "3d339a0c0ab12e3b807c6b9dc1993d22475a873e6942772937cb5290a87ac52d",
+    "VALIDATION.md": "e5f903ce4affc483192d5835ffc2f2ec9232581dd3d08a7bc3d1e1cd1552d50a",
+    "index.html": "0ae65f064882f562f326a82e667b1b2c02fcdfd43f0837ca3e64d4f138df184d",
+    "previews/compact-light-large.png": "b93bebe8b2e98d56a58562e33c60c56d976ceb92486f6929d7790bc2ba8d89ad",
+    "previews/eink-eink-large.png": "04f795dc34f91c503528957834f01bc61be2d4a63630e3a7074280253445c679",
+    "previews/eink-eink-normal.png": "ca20a108a851588a10c9a58ed87dd38b5179ab2ea2e09ecda037b062fc2bc017",
+    "previews/landscape-eink-normal.png": "6ef6119b5e411c9c69f57f5e6b9265d138faff55b0d12d62f23ab4be89cc08fd",
+    "previews/phone-dark-normal.png": "d38ef653fe4dbc013d817f4eb8da376cce202fb0736055a007f74b6ef26228f1",
+    "previews/phone-details.png": "a4eb21eaadae87ae9bc8ffa17aec7b0dba3fc987d8c8e881a9bfb82d22b3f850",
+    "previews/phone-error.png": "b3f4327ab9bb0b7b0e64638c03f852f82a4328a565a01a895d7b3305a7a7db6a",
+    "previews/phone-focus.png": "ba176106861d44b67a32e0f81e3fc09c7d6b2488c386b30c57a13cbc26c62f51",
+    "previews/phone-jump.png": "4895cc2f5a17e6ef20b12b7975cecc1a5b2c4413bf1f315946ff7ebac99a1345",
+    "previews/phone-light-normal.png": "825eafefdcb8f54612319b01dded76d8c5f6b9ec0daafdb88349f1f992f508a1",
+    "previews/phone-loading.png": "837fe0a15a3faafc1bc438730072a94b95d5dd07b14d4f74b14eb17cac83c752",
+    "previews/phone-missing.png": "0097b3e8299136d69c79d2d0b5e9c821122d6c66c0a7cf4bcae1ec977b8bed7b",
+    "review-sheet.png": "66a047bf24c9f9754af9c1f58f35e049c466bfb6d29e7bf84fb163c7c8a3363c",
+    "test-prototype.py": "7409dd863dac017665682eb12ac1b8ba9bde70854fe8a766580fd45821d56176"
+  }
+}

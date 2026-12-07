@@ -45,3 +45,7 @@ Run `20261205-194245-eink` matched 17 of 18 approved application images exactly.
 ## R9 policy
 
 See [qualification policy](QUALIFICATION_POLICY.md) for E Ink-first routine testing and the separate extended diagnostic. R8.1 achieved 18 exact E Ink comparisons; preserve every approved phone and E Ink golden. No pixel tolerance changes.
+
+## S02.3-C-R3 reader overlay
+
+The normal debug runner now requires 22 legacy and seven reader frames, with separate exact comparison reports. The [reader QA procedure](S02_PDF_READER_QA.md) supersedes earlier debug frame counts. Existing shell-only release scope is unchanged; it does not qualify the reader. The original R2 captures are owner-approved; live repeatability is pending. No new masks or pixel tolerance.

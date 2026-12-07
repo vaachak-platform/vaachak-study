@@ -5,6 +5,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from sonar_quality import ROOT, prepare, MODULES, UNIT, DEVICE
+from worker_coverage import verify as verify_worker_coverage
 
 if __name__ == '__main__':
     try:
@@ -12,6 +13,7 @@ if __name__ == '__main__':
         parser.add_argument('--local-paths', action='store_true',
                             help='Validate XML and emit only absolute paths for owner-side QA')
         args = parser.parse_args()
+        verify_worker_coverage(ROOT)
         if args.local_paths:
             paths = []
             for module in MODULES:

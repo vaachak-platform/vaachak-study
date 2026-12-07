@@ -1,7 +1,5 @@
 package org.vaachak.study.core
 
-import android.graphics.pdf.PdfRenderer
-import android.os.ParcelFileDescriptor
 import android.util.Xml
 import java.io.File
 import java.io.IOException
@@ -20,8 +18,8 @@ internal object DocumentValidation {
     private const val MAX_HEADER = 1024
     private const val EPUB_MIME = "application/epub+zip"
 
-    fun inspect(file: File): DocumentMetadata = try {
-        inspectFormat(file)
+    suspend fun inspect(file: File, probe: suspend (File) -> Unit): DocumentMetadata = try {
+        inspectFormat(file, probe)
     } catch (failure: ImportFailure) {
         throw failure
     } catch (_: IOException) {
@@ -30,31 +28,15 @@ internal object DocumentValidation {
         throw ImportFailure("The EPUB metadata is invalid.")
     }
 
-    private fun inspectFormat(file: File): DocumentMetadata {
+    private suspend fun inspectFormat(file: File, probe: suspend (File) -> Unit): DocumentMetadata {
         val header = file.inputStream().use { readBounded(it, MAX_HEADER) }
         return when {
-            header.decodeToString().startsWith("%PDF-") -> pdf(file)
+            header.decodeToString().startsWith("%PDF-") -> {
+                probe(file)
+                DocumentMetadata("PDF", null, null)
+            }
             isZip(header) -> epub(file)
             else -> throw ImportFailure("Choose a valid PDF or EPUB file.")
-        }
-    }
-
-    private fun pdf(file: File): DocumentMetadata {
-        val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
-        val renderer = openRenderer(descriptor)
-        renderer.use { ensureImport(it.pageCount > 0, "The PDF has no pages.") }
-        return DocumentMetadata("PDF", null, null)
-    }
-
-    private fun openRenderer(descriptor: ParcelFileDescriptor): PdfRenderer {
-        var transferred = false
-        try {
-            return PdfRenderer(descriptor).also { transferred = true }
-        } catch (_: SecurityException) {
-            throw ImportFailure("Password-protected PDF import is not available yet.")
-        } finally {
-            // PdfRenderer owns the descriptor only after successful construction.
-            if (!transferred) descriptor.close()
         }
     }
 

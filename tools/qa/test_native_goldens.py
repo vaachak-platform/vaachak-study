@@ -155,6 +155,70 @@ class PixelTests(unittest.TestCase):
         self.assertEqual(json.loads((evidence / 'visual-comparison.json').read_text())['status'], 'FAIL')
 
 
+class ReaderBaselineTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+
+    def evidence(self, profile):
+        evidence = self.root / profile
+        folder = evidence / 'reader-candidate'
+        folder.mkdir(parents=True)
+        for screen in golden.READER_SCREENS:
+            shutil.copy2(golden.reader_reference_path(ROOT, profile, screen), folder / f'reader-{screen}.png')
+        return evidence
+
+    def test_reader_inventory_and_exact_reference_replay(self):
+        data = golden.verify(ROOT)
+        self.assertEqual(sum(len(p['images']) for p in data['reader']['profiles'].values()), 14)
+        for profile in golden.PROFILES:
+            evidence = self.evidence(profile)
+            result = golden.compare_reader(ROOT, evidence, profile, data)
+            self.assertEqual(result['status'], 'PASS')
+            self.assertEqual(len(result['screens']), 7)
+            with self.assertRaisesRegex(ValueError, 'fresh evidence'):
+                golden.compare_reader(ROOT, evidence, profile)
+
+    def test_one_reader_pixel_fails(self):
+        evidence = self.evidence('phone')
+        path = evidence / 'reader-candidate/reader-jump.png'
+        Image, _ = golden.require_pillow()
+        with Image.open(path) as source:
+            image = source.convert('RGB')
+        pixel = image.getpixel((100, 100))
+        image.putpixel((100, 100), tuple(255 - v for v in pixel))
+        image.save(path)
+        image.close()
+        result = golden.compare_reader(ROOT, evidence, 'phone')
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertEqual(result['screens']['jump']['changed_pixels'], 1)
+        self.assertTrue((evidence / 'reader-visual-diffs/reader-jump.png').is_file())
+
+    def test_missing_or_extra_reader_evidence_fails(self):
+        evidence = self.evidence('eink')
+        path = evidence / 'reader-candidate/reader-jump.png'
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, 'inventory mismatch'):
+            golden.compare_reader(ROOT, evidence, 'eink')
+        self.assertEqual(json.loads((evidence / 'reader-visual-comparison.json').read_text())['status'], 'FAIL')
+
+    def test_reader_reference_tamper_fails(self):
+        folder = self.root / 'docs/design/native-s02-reader'
+        shutil.copytree(ROOT / 'docs/design/native-s02-reader', folder)
+        file = folder / 'phone/reader-jump.png'
+        file.write_bytes(file.read_bytes() + b'changed')
+        with self.assertRaisesRegex(ValueError, 'Reader baseline image changed'):
+            golden.verify_reader(self.root)
+
+    def test_reader_manifest_tamper_fails(self):
+        folder = self.root / 'docs/design/native-s02-reader'
+        shutil.copytree(ROOT / 'docs/design/native-s02-reader', folder)
+        (folder / 'manifest.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'manifest fingerprint'):
+            golden.verify_reader(self.root)
+
+
 class MeasurementTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

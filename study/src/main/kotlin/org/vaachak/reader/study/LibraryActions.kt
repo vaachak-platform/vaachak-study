@@ -24,6 +24,10 @@ internal class LibraryActions(private val repository: LibraryRepository, private
 
     fun documents(profile: String) = repository.observe(profile)
 
+    fun reader(document: org.vaachak.study.core.LibraryDocument) = PdfReaderController(scope) {
+        repository.openPdf(document.profileId, document.id)
+    }
+
     fun importDocument(profile: String, uri: Uri) = perform(profile) {
         when (val result = repository.importUri(profile, uri)) {
             is ImportResult.Added -> "Document imported: ${result.document.title}"
