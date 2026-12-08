@@ -10,6 +10,7 @@ import java.util.Base64
 internal object EpubBoundary {
     const val POLICY = "strict-epub-v1"
     const val ADMISSION_REVISION = "strict-epub-compat-v4"
+    private const val PREPARED_CLEANUP_FAILED = "Prepared publication cleanup failed"
     private const val MAX_LOCATOR_RECORD = 12_000
     private const val LOCATOR_FIELDS = 8
     private const val LOCATOR_IDENTITY_FIELDS = 6
@@ -18,7 +19,7 @@ internal object EpubBoundary {
     data class Scope(val profile: String, val document: String, val sha256: String)
     data class Grant(val activeProfile: String, val scope: Scope)
     class Prepared internal constructor(val file: File, val scope: Scope, val spine: List<String>) : AutoCloseable {
-        override fun close() { check(!file.exists() || file.delete()) { "Prepared publication cleanup failed" } }
+        override fun close() { check(!file.exists() || file.delete()) { PREPARED_CLEANUP_FAILED } }
     }
     fun sha(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") {
         "%02x".format(it.toInt() and UNSIGNED_BYTE_MASK) }
@@ -48,13 +49,18 @@ internal object EpubBoundary {
             Prepared(output, requested, spine)
         }
         outcome.exceptionOrNull()?.let { failure ->
-            if (result != null && result?.delete() != true) {
-                failure.addSuppressed(IllegalStateException("Prepared publication cleanup failed"))
+            if (result?.delete() == false) {
+                failure.addSuppressed(IllegalStateException(PREPARED_CLEANUP_FAILED))
             }
         }
         if (!snapshot.delete()) {
-            result?.delete()
-            error("Snapshot cleanup failed")
+            val failure = IllegalStateException("Snapshot cleanup failed")
+            result?.let { prepared ->
+                if (prepared.exists() && !prepared.delete()) {
+                    failure.addSuppressed(IllegalStateException(PREPARED_CLEANUP_FAILED))
+                }
+            }
+            throw failure
         }
         return outcome.getOrThrow()
     }

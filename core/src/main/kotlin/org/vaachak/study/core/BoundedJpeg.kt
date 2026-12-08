@@ -107,8 +107,19 @@ internal object BoundedJpeg {
 
     private fun readJfif(input: Cursor) {
         for (expected in jfifSignature) requireJpeg(input.byte() == expected, "jfif")
-        requireJpeg(input.byte() == 1 && input.byte() <= 2 && input.byte() <= 2, "jfif")
-        requireJpeg(input.word() > 0 && input.word() > 0 && input.byte() == 0 && input.byte() == 0, "jfif")
+        requireJpeg(input.byte() == 1, "jfif")
+        val minorVersion = input.byte()
+        requireJpeg(minorVersion <= 2, "jfif")
+        val densityUnits = input.byte()
+        requireJpeg(densityUnits <= 2, "jfif")
+        val xDensity = input.word()
+        requireJpeg(xDensity > 0, "jfif")
+        val yDensity = input.word()
+        requireJpeg(yDensity > 0, "jfif")
+        val thumbnailWidth = input.byte()
+        requireJpeg(thumbnailWidth == 0, "jfif")
+        val thumbnailHeight = input.byte()
+        requireJpeg(thumbnailHeight == 0, "jfif")
     }
 
     private fun readQuantization(input: Cursor, end: Int, quant: MutableSet<Int>) {
