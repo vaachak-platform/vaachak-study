@@ -4,6 +4,14 @@ internal object PdfProbeProtocol {
     const val PROBE = 1
     const val RESULT = 2
     const val RENDER = 3
+    const val TEXT = 4
+    const val TEXT_FIRST = "textFirst"
+    const val TEXT_LIMIT = "textLimit"
+    const val TEXT_QUERY = "textQuery"
+    const val TEXT_SCANNED = "textScanned"
+    const val TEXT_MATCHES = "textMatches"
+    const val TEXT_VALUE = "textValue"
+    const val TEXT_TRUNCATED = "textTruncated"
     const val PAGE = "page"
     const val WIDTH = "width"
     const val HEIGHT = "height"
@@ -32,6 +40,7 @@ internal data class PdfProbeReply(
     val privateReadable: Boolean,
     val internetGranted: Boolean,
     val raster: PdfRasterInfo? = null,
+    val text: PdfTextReply? = null,
 ) {
     fun requireIsolation(hostUid: Int, hostPid: Int) {
         ensureImport(workerUid > 0 && workerUid != hostUid && workerPid > 0 && workerPid != hostPid,
@@ -41,7 +50,9 @@ internal data class PdfProbeReply(
             "PDF service returned an invalid response.")
         ensureImport(if (status == PdfProbeProtocol.OK) pages > 0 else pages == 0,
             "PDF service returned an invalid page count.")
-        ensureImport(status == PdfProbeProtocol.OK || raster == null, "Unexpected PDF raster response.")
+        ensureImport(status == PdfProbeProtocol.OK || (raster == null && text == null),
+            "Unexpected PDF content response.")
+        ensureImport(raster == null || text == null, "Unexpected mixed PDF response.")
     }
 
     fun requireValidPdf() {

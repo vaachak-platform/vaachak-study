@@ -198,6 +198,28 @@ class ReaderBaselineTests(unittest.TestCase):
             shutil.copy2(golden.reader_reference_path(ROOT, profile, screen), folder / f'reader-{screen}.png')
         return evidence
 
+    def test_integrated_reader_overlay_routing(self):
+        data = golden.verify(ROOT)
+        self.assertEqual(set(data['integrated_reader']['profiles']), {'eink'})
+        for profile in golden.PROFILES:
+            for screen in golden.READER_SCREENS:
+                folder = 'native-s025-reader' if (profile, screen) == ('eink', 'jump') else 'native-s02-reader'
+                self.assertEqual(golden.reader_reference_path(ROOT, profile, screen),
+                                 ROOT / 'docs/design' / folder / profile / f'reader-{screen}.png')
+
+    def test_integrated_reader_overlay_tamper_fails(self):
+        folder = self.root / 'docs/design/native-s025-reader'
+        shutil.copytree(ROOT / 'docs/design/native-s025-reader', folder)
+        image = folder / 'eink/reader-jump.png'
+        original = image.read_bytes()
+        image.write_bytes(original + b'changed')
+        with self.assertRaisesRegex(ValueError, 'Integrated reader overlay image changed'):
+            golden.verify_integrated_reader(self.root)
+        image.write_bytes(original)
+        (folder / 'manifest.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'Integrated reader overlay manifest fingerprint'):
+            golden.verify_integrated_reader(self.root)
+
     def test_reader_inventory_and_exact_reference_replay(self):
         data = golden.verify(ROOT)
         self.assertEqual(sum(len(p['images']) for p in data['reader']['profiles'].values()), 14)

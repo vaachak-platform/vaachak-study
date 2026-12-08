@@ -211,6 +211,7 @@ private class StudyAppExercise(private val rule: StudyRule) {
         awaitText("Page 2 of 12")
         awaitRaster()
         awaitText("Saved page 2")
+        exercisePdfStudyTools()
         rule.onNodeWithTag("pdf-jump").performScrollTo().performClick()
         rule.onNodeWithTag("pdf-jump-input").performTextReplacement("13")
         rule.onNodeWithTag("pdf-jump-confirm").assertIsNotEnabled()
@@ -232,6 +233,24 @@ private class StudyAppExercise(private val rule: StudyRule) {
         rule.onNodeWithTag("filter-pdf").assertIsSelected()
         awaitText("Title A–Z")
         captureReaderThemes(id)
+    }
+
+    private fun exercisePdfStudyTools() {
+        rule.onNodeWithTag("pdf-jump").performScrollTo().performClick()
+        rule.onNodeWithTag("pdf-study-tools").performClick()
+        awaitText("No saved bookmarks")
+        rule.onNodeWithTag("pdf-bookmark-toggle").performScrollTo().performClick()
+        awaitText("Remove current bookmark")
+        rule.onNodeWithTag("pdf-tool-page-1").assertIsDisplayed()
+        rule.onNodeWithTag("pdf-bookmark-toggle").performScrollTo().performClick()
+        awaitText("No saved bookmarks")
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            rule.onNodeWithTag("pdf-tool-text").performScrollTo().performClick()
+            rule.onNodeWithTag("pdf-text-load").performScrollTo().performClick()
+            rule.waitUntil(15_000) { rule.onAllNodesWithTag("pdf-extracted-text").fetchSemanticsNodes().isNotEmpty() }
+        }
+        rule.onNodeWithText("Close").performClick()
+        awaitRaster()
     }
 
     private fun exerciseReaderTools() {

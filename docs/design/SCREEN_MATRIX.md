@@ -41,3 +41,7 @@ Owner approved the R2 native PDF reader on both profiles (see [approval](S02_PDF
 ## S02.4 EPUB scope
 
 [Acceptance evidence](../testing/S02_EPUB_ACCEPTANCE.md) covers the EPUB portions of UX-S02-LIBRARY, UX-S02-DETAIL and UX-S02-READER: admitted synthetic/public corpus, chapter navigation, contents/search/bookmarks, display and focus, resume and containment/recovery. Approved phone and E Ink references are pinned separately. This does not certify every V1 requirement, full accessibility, all EPUB publications or physical hardware.
+
+## S02.5 integrated reader scope
+
+[Acceptance](../testing/S02_INTEGRATED_READER_QA.md) extends UX-S02-READER with PDF bookmarks, API 35+ bounded text search/extraction and PDF/EPUB edition anchors. E Ink-only approval covers the changed page-jump frame, not every Tools panel, phone, full selection/annotation, or UX-S02-WORKSPACE.

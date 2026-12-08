@@ -84,6 +84,15 @@ internal class HybridReadingAccess(
     val httpAttempts: AtomicInteger,
 ) {
     suspend fun authorize() { check(store.authorize(identity.profile, identity.document) == identity) }
+    fun anchor(location: EpubLocation): ReaderSourceAnchor.Epub {
+        EpubLocatorJson.validate(location)
+        return ReaderSourceAnchor.Epub(ReaderEdition(identity.profile, identity.document, identity.sha256),
+            EpubLocatorCodec.encode(identity, spine, location))
+    }
+    fun location(anchor: ReaderSourceAnchor.Epub): EpubLocation {
+        require(anchor.edition == ReaderEdition(identity.profile, identity.document, identity.sha256))
+        return EpubLocatorCodec.decode(identity, spine, anchor.locator).also(EpubLocatorJson::validate)
+    }
     suspend fun load() = store.load(identity, spine)
     suspend fun save(location: EpubLocation) = store.save(identity, spine, location)
     suspend fun bookmark(location: EpubLocation) = store.addBookmark(identity, spine, location)

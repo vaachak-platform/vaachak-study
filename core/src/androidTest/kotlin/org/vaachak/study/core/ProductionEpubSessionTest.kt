@@ -51,6 +51,7 @@ class ProductionEpubSessionTest {
             val second = repo.openEpub(doc)
             try {
                 check(second.state().target == restored)
+                val anchor = verifySourceAnchor(second, restored, doc.sha256, other)
                 check(second.state().bookmarks.single().target == restored)
                 check(second.appearance() == display)
                 check(second.search("vaachakneedle").any { it.target.chapter == 1 })
@@ -61,6 +62,7 @@ class ProductionEpubSessionTest {
                 }
                 check(!second.authorized.first())
                 check(page.resource("GET", page.url, true) == null)
+                check(runCatching { second.source.resolve(anchor) }.isFailure)
                 check(runCatching { second.save(target) }.isFailure)
                 check(runCatching { second.display(HybridAppearance()) }.isFailure)
             } finally { second.close() }
@@ -76,6 +78,16 @@ class ProductionEpubSessionTest {
             context.getSharedPreferences("study-epub-display-v1", Context.MODE_PRIVATE).edit().remove(profile).commit()
         }
         Unit
+    }
+
+    private suspend fun verifySourceAnchor(
+        session: EpubSession, target: EpubTarget, sha256: String, other: String,
+    ): ReaderSourceAnchor.Epub {
+        val anchor = session.source.anchor(target)
+        check(anchor.edition.sha256 == sha256 && session.source.resolve(anchor) == target)
+        check(runCatching { session.source.resolve(anchor.copy(edition = anchor.edition.copy(profileId = other))) }
+            .isFailure)
+        return anchor
     }
 
     private suspend fun exerciseFirstSession(

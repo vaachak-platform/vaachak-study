@@ -66,6 +66,8 @@ internal class PdfReaderController(
         }
     }
 
+    fun toolsSession(): PdfReaderSession? = session?.takeUnless { closed || mutable.value.frame == null }
+
     fun close() {
         closed = true
         generation++

@@ -35,7 +35,8 @@ CAPTURE_FLAGS = ('-Pandroid.enableAdditionalTestOutput=true',
 GRADLE_FLAGS = ('--no-daemon', '--no-configuration-cache', '--no-build-cache', '--console=plain', '--stacktrace')
 REQUIRED_TESTS = {'nonExportedIsolatedManifest', 'actualWorkerUidAndReadOnlyDescriptor',
                   'isolatedRasterAndPageRejection', 'authorizedSessionRenderResumeAndRemoval',
-                  'rejectsNonPdfMissingAndPendingCopies'}
+                  'rejectsNonPdfMissingAndPendingCopies',
+                  'studyToolsKeepBookmarksAndTextBoundToPrivateEdition'}
 METRICS = ('pdf-worker-render-metrics.json', 'pdf-reader-render-metrics.json')
 APP_PREFIX = b'org/vaachak/study/core/'
 

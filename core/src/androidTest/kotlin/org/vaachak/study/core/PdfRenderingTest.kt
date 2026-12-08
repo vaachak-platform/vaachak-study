@@ -75,6 +75,49 @@ class PdfRenderingTest {
         Unit
     }
 
+    @Test fun studyToolsKeepBookmarksAndTextBoundToPrivateEdition() = runBlocking {
+        ReaderFixture(context).use { fixture ->
+            val document = fixture.importDocument("text.pdf", asset("text.pdf"))
+            val anchor = fixture.repository.openPdf(fixture.a, document.id).use { session ->
+                assertTrue(session.bookmarks().isEmpty())
+                session.setBookmark(2, true)
+                session.setBookmark(2, true)
+                assertEquals(listOf(2), session.bookmarks())
+                rejectsArgument { session.setBookmark(12, true) }
+                if (session.textAvailable) {
+                    val page = session.pageText(0)
+                    assertEquals(0, page.page)
+                    assertTrue(page.text.isNotBlank())
+                    val term = page.text.trim().split(Regex("\\s+")).first().take(30)
+                    assertTrue(0 in session.search(term).matchingPages)
+                    outputDirectory()?.let { captureTextCoverage(fixture.file(document), term, it) }
+                } else rejectsImport { session.pageText(0) }
+                session.anchor(2)
+            }
+            fixture.repository.openPdf(fixture.a, document.id).use { session ->
+                assertEquals(2, session.resolve(anchor))
+                val file = fixture.file(document)
+                val original = file.readBytes()
+                try {
+                    val changed = original.copyOf().apply { this[lastIndex] = (this[lastIndex].toInt() xor 1).toByte() }
+                    file.writeBytes(changed)
+                    rejectsImport { session.resolve(anchor) }
+                } finally { file.writeBytes(original) }
+                assertEquals(listOf(2), session.bookmarks())
+                session.setBookmark(2, false)
+                assertTrue(session.bookmarks().isEmpty())
+                session.setBookmark(3, true)
+                fixture.db.profiles().activate(fixture.b)
+                rejectsImport { session.bookmarks() }
+                rejectsImport { session.resolve(anchor) }
+                fixture.db.profiles().activate(fixture.a)
+                fixture.repository.remove(fixture.a, document.id)
+                assertTrue(fixture.db.pdfBookmarks().pages(fixture.a, document.id, document.sha256).isEmpty())
+                rejectsImport { session.setBookmark(1, true) }
+            }
+        }
+    }
+
     @Test fun rejectsNonPdfMissingAndPendingCopies() = runBlocking {
         ReaderFixture(context).use { fixture ->
             val epub = fixture.importDocument("book.epub", asset("book.epub"))
@@ -87,6 +130,24 @@ class PdfRenderingTest {
             val second = fixture.importDocument("text.pdf", asset("text.pdf"))
             check(fixture.file(second).delete())
             rejectsImport { fixture.repository.openPdf(fixture.a, second.id) }
+        }
+    }
+
+    private suspend fun captureTextCoverage(file: File, term: String, output: File) {
+        val requests = listOf("worker-text.ec" to PdfTextRequest(0, 1, null),
+            "worker-search.ec" to PdfTextRequest(0, PDF_SEARCH_BATCH, term))
+        for ((name, request) in requests) {
+            val coverage = CompletableDeferred<ByteArray>()
+            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
+                withTimeout(PdfProbeProtocol.TIMEOUT_MS) {
+                    val reply = PdfProbeSession(context, coverage).exchange(descriptor, text = request)
+                    reply.requireIsolation(Process.myUid(), Process.myPid())
+                    assertEquals(PdfProbeProtocol.OK, reply.status)
+                    assertNull(reply.raster)
+                    checkNotNull(reply.text).requireMatches(request, 12)
+                    writeNew(output.resolve(name), coverage.await())
+                }
+            }
         }
     }
 

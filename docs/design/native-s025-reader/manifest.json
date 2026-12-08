@@ -1,0 +1,38 @@
+{
+  "version": "S02.5-R1-eink-native",
+  "approval": "OWNER_APPROVED",
+  "approval_date": "2026-12-08",
+  "qualification": "ARCHIVED_EINK_REPLAY_ONLY",
+  "design_sha256": "02075f1d0db4426f0641fd5d11bf3a769785aae3c3488e8fff6e05c798be6aed",
+  "reader_manifest_sha256": "048cbd7c33cea375f37fce45aceecc6918ef1e804b5caf5a93504460f1d5567a",
+  "epub_manifest_sha256": "8bcdd262c244e99cc9bc9473b7913c80f74385f6b62db43f6256791a640df84e",
+  "source_sha256": "287620a581b1c793c5c59fc921f3b6a345fa5c80f325644e38d9f19266be296e",
+  "apk_sha256": "993e051da04f63398c4d817b1cf4e6a722b51061cca2303229167887a055443e",
+  "run": "20261208-143730-eink",
+  "archive_sha256": "e50c0ce2fc541e31af0f0a5b0320769a54884af497253b833afa33ca37270e0a",
+  "receipt_sha256": "6026a3cd0ebb87a2f7d82fbab0652a5373a926947c8d8dafca3651aa6d45b0cb",
+  "original_receipt_status": "FAIL",
+  "phone": "S02.5_NOT_QUALIFIED_HISTORICAL_REFERENCE_RETAINED",
+  "profiles": {
+    "eink": {
+      "size": [
+        1404,
+        1872
+      ],
+      "density": 280,
+      "system_bars": [
+        42,
+        42
+      ],
+      "images": {
+        "reader-jump.png": "012afc678649459d3254b704d3cd887af30cfea311f0d5d7e1d3b173c524eb08"
+      }
+    }
+  },
+  "visual_delta": {
+    "changed_pixels": 1649,
+    "compared_pixels": 2510352,
+    "max_channel_delta": 255
+  },
+  "historical_eink_jump_sha256": "978eb5d04c1e7ff3794f56a67e5fa95ad755476be300dedefce3bec40765bb26"
+}
