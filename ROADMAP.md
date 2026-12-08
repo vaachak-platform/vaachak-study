@@ -27,3 +27,7 @@ All S01–S10 UI work follows [approved design V1](docs/design/README.md) and it
 ## S02.4 — production EPUB reader
 
 Engineering and owner visual qualification completed on phone and E Ink API 35 for the same R4.1 candidate. Final PR/CI closes S02.4; no claim of signed release or completion of the entire S02 milestone. See [acceptance and deferred scope](docs/testing/S02_EPUB_ACCEPTANCE.md). Next: return to the remaining integrated roadmap scope after merge.
+
+## S02.5 — integrated reader tools
+
+PDF bookmarks, API 35+ isolated text search/extraction and edition-bound PDF/EPUB page/locator anchors passed E Ink native functional acceptance; owner approved the changed page-jump frame. See [acceptance](docs/testing/S02_INTEGRATED_READER_QA.md). Final CI/merge pending. S02 is not fully certified: embedded PDF outlines, exact selection anchors, workspaces, relink and other outstanding requirements remain to be reconciled before S03.

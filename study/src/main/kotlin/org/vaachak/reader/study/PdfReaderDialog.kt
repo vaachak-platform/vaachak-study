@@ -85,6 +85,7 @@ private fun ReaderBody(title: String, controller: PdfReaderController, dismiss: 
     val state by controller.state.collectAsStateWithLifecycle()
     var view by remember { mutableStateOf(ReaderView()) }
     var jump by remember { mutableStateOf(false) }
+    var tools by remember { mutableStateOf(false) }
     val update: (ReaderView) -> Unit = { next ->
         if (readerEdge(next.zoom) != readerEdge(view.zoom) && state.count > 0) {
             controller.request(state.target, readerEdge(next.zoom))
@@ -100,9 +101,19 @@ private fun ReaderBody(title: String, controller: PdfReaderController, dismiss: 
         ReaderCanvas(state, view, controller, Modifier.weight(1f).fillMaxWidth(), retryOpen)
         if (!view.focus) ReaderPageControls(state, controller) { jump = true }
     }
-    if (jump) PageJump(state.count, { jump = false }) { page ->
+    if (jump) PageJump(state.count, { jump = false }, {
+        jump = false
+        tools = true
+    }, controller.toolsSession() != null) { page ->
         jump = false
         controller.request(page)
+    }
+    if (tools) {
+        val session = controller.toolsSession()
+        if (session != null) PdfReaderTools(session, state.target, { tools = false }) { page ->
+            tools = false
+            controller.request(page)
+        }
     }
 }
 
@@ -218,7 +229,7 @@ private fun ReaderButton(label: String, tag: String, enabled: Boolean = true,
 }
 
 @Composable
-private fun PageJump(count: Int, dismiss: () -> Unit, select: (Int) -> Unit) {
+private fun PageJump(count: Int, dismiss: () -> Unit, tools: () -> Unit, toolsEnabled: Boolean, select: (Int) -> Unit) {
     var text by remember { mutableStateOf("") }
     val page = jumpIndex(text, count)
     AlertDialog(onDismissRequest = dismiss, title = { Text("Jump to page") }, text = {
@@ -231,5 +242,10 @@ private fun PageJump(count: Int, dismiss: () -> Unit, select: (Int) -> Unit) {
     }, confirmButton = {
         Button(onClick = { page?.let(select) }, enabled = page != null,
             modifier = Modifier.testTag("pdf-jump-confirm")) { Text("Go") }
-    }, dismissButton = { ReaderButton("Cancel", "pdf-jump-cancel", action = dismiss) })
+    }, dismissButton = {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            ReaderButton("Tools", "pdf-study-tools", toolsEnabled, action = tools)
+            ReaderButton("Cancel", "pdf-jump-cancel", action = dismiss)
+        }
+    })
 }

@@ -8,11 +8,12 @@ import struct
 import sys
 
 NAMES = ('worker-valid.ec', 'worker-writable.ec', 'worker-malformed.ec', 'worker-locked.ec',
-         'worker-render.ec', 'worker-page-rejected.ec')
+         'worker-render.ec', 'worker-page-rejected.ec', 'worker-text.ec', 'worker-search.ec')
 PREFIX = b'org/vaachak/study/core/IsolatedPdfService'
 PROBE_REQUIRED = (PREFIX, PREFIX + b'Kt')
 RENDER_CLASS = b'org/vaachak/study/core/PdfPageWorker'
-REQUIRED = PROBE_REQUIRED + (RENDER_CLASS,)
+TEXT_CLASS = b'org/vaachak/study/core/PdfTextWorker'
+REQUIRED = PROBE_REQUIRED + (RENDER_CLASS, TEXT_CLASS)
 LIMIT = 256 * 1024
 HEADER = bytes.fromhex('01 c0 c0 10 07')
 
@@ -90,6 +91,9 @@ def verify(root):
         if name in ('worker-render.ec', 'worker-page-rejected.ec') and (
                 RENDER_CLASS not in hits or not hits[RENDER_CLASS][2]):
             raise ValueError(f'No executed renderer probes in {name}')
+        if name in ('worker-text.ec', 'worker-search.ec') and (
+                TEXT_CLASS not in hits or not hits[TEXT_CLASS][2]):
+            raise ValueError(f'No executed PDF text probes in {name}')
         report[name] = {'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'classes': {}}
         for cls, (identity, count, bits) in hits.items():
             prev_id, prev_count, prev_bits = union.get(cls, (identity, count, 0))
@@ -107,6 +111,6 @@ if __name__ == '__main__':
         if len(sys.argv) != 2:
             raise ValueError('Usage: inspect-worker.py <core additional-output directory>')
         print(json.dumps(verify(Path(sys.argv[1])), indent=2))
-        print('PASS: Six snapshots contain actual worker probe records with consistent class identities', file=sys.stderr)
+        print('PASS: Eight snapshots contain actual worker probe records with consistent class identities', file=sys.stderr)
     except (OSError, ValueError, struct.error) as exc:
         sys.exit(f'STOP: {exc}')

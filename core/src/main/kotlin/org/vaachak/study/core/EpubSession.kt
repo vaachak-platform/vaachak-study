@@ -25,6 +25,18 @@ class EpubSession internal constructor(
     val chapters = book.chapters.map { it.label }
     val contents = book.contents.map { EpubContents(it.label, EpubTarget(it.chapter, it.fragment), it.depth) }
     val title = book.title
+    val source = SourceAccess()
+
+    inner class SourceAccess internal constructor() {
+        suspend fun anchor(target: EpubTarget): ReaderSourceAnchor.Epub = access {
+            require(target.chapter in chapters.indices)
+            book.reading.anchor(book.positions.nearest(target))
+        }
+        suspend fun resolve(anchor: ReaderSourceAnchor.Epub): EpubTarget = access {
+            book.positions.target(EpubResume.Saved(book.reading.location(anchor)))
+                ?: throw IllegalArgumentException("EPUB source position is unavailable.")
+        }
+    }
 
     suspend fun state(): EpubSessionState = access {
         val state = book.reading.load()

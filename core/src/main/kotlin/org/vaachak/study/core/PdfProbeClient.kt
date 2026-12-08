@@ -25,7 +25,7 @@ internal object PdfProbeClient {
             val reply = gate.execute {
                 PdfProbeSession(context.applicationContext).exchange(descriptor).also {
                     it.requireIsolation(Process.myUid(), Process.myPid())
-                    ensureImport(it.raster == null, "Unexpected PDF raster response.")
+                    ensureImport(it.raster == null && it.text == null, "Unexpected PDF content response.")
                 }
             }
             // An ordinary malformed or locked file does not quarantine a healthy transport.
@@ -42,6 +42,22 @@ internal object PdfProbeClient {
         return result.page ?: throw ImportFailure("PDF page could not be rendered.")
     }
 
+    suspend fun text(context: Context, file: File, request: PdfTextRequest, count: Int): PdfTextReply {
+        val reply = gate.execute {
+            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
+                PdfProbeSession(context.applicationContext).exchange(descriptor, text = request).also {
+                    it.requireIsolation(Process.myUid(), Process.myPid())
+                    if (it.status == PdfProbeProtocol.OK) {
+                        ensureImport(it.pages == count && it.raster == null, "Invalid PDF text response.")
+                        requireNotNull(it.text).requireMatches(request, count)
+                    }
+                }
+            }
+        }
+        reply.requireValidPdf()
+        return checkNotNull(reply.text)
+    }
+
     private suspend fun renderExchange(context: Context, file: File, spec: PdfRasterSpec, count: Int): PdfPageRaster? =
         SharedMemory.create("study-pdf-raster", spec.bytes).use { memory ->
             ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
@@ -56,6 +72,7 @@ internal object PdfProbeClient {
         reply.requireIsolation(Process.myUid(), Process.myPid())
         if (reply.status != PdfProbeProtocol.OK) return null
         ensureImport(reply.pages == count, "PDF page count changed.")
+        ensureImport(reply.text == null, "Unexpected PDF text response.")
         val info = reply.raster ?: throw ImportFailure("Missing PDF raster response.")
         info.requireMatches(request.spec, count)
         return PdfPageRaster(count, info, readRaster(request.memory, info.bytes))
@@ -75,7 +92,9 @@ internal class PdfProbeSession(
         true
     })
 
-    suspend fun exchange(descriptor: ParcelFileDescriptor, raster: PdfRenderRequest? = null): PdfProbeReply {
+    suspend fun exchange(descriptor: ParcelFileDescriptor, raster: PdfRenderRequest? = null,
+                         text: PdfTextRequest? = null): PdfProbeReply {
+        require(raster == null || text == null)
         val intent = Intent(context, IsolatedPdfService::class.java)
         var bound = false
         var unbindFailed = false
@@ -83,12 +102,17 @@ internal class PdfProbeSession(
             bound = context.bindService(intent, Context.BIND_AUTO_CREATE, context.mainExecutor, this)
             ensureImport(bound, "PDF service could not start.")
             val service = connected.await()
-            val operation = if (raster == null) PdfProbeProtocol.PROBE else PdfProbeProtocol.RENDER
+            val operation = when {
+                text != null -> PdfProbeProtocol.TEXT
+                raster != null -> PdfProbeProtocol.RENDER
+                else -> PdfProbeProtocol.PROBE
+            }
             val request = Message.obtain(null, operation).apply {
                 obj = descriptor
                 replyTo = receiver
                 if (coverage != null) data.putBoolean(PdfProbeProtocol.COVERAGE_REQUEST, true)
                 raster?.let { data.putRenderRequest(it) }
+                text?.let { data.putTextRequest(it) }
             }
             service.send(request)
             result.await()
@@ -133,7 +157,7 @@ internal class PdfProbeSession(
         result.complete(PdfProbeReply(message.arg1, message.arg2, message.sendingUid,
             data.getInt(PdfProbeProtocol.PID, -1), data.getBoolean(PdfProbeProtocol.PRIVATE_READ, true),
             data.getBoolean(PdfProbeProtocol.INTERNET, true),
-            if (data.containsKey(PdfProbeProtocol.PAGE)) data.rasterInfo() else null))
+            if (data.containsKey(PdfProbeProtocol.PAGE)) data.rasterInfo() else null, data.textReply()))
     }
 }
 

@@ -53,3 +53,7 @@ The normal debug runner now requires 22 legacy and seven reader frames, with sep
 ## S02.4 EPUB overlay — December 8, 2026
 
 The [overlay manifest](../design/native-s024-epub/manifest.json) pins 30 approved frames. Only `library-details-eink` resolves through the overlay on both profiles. The original S01, library and PDF manifests and images remain immutable; 22 shell/library and seven PDF exact comparisons per profile are still required by the debug runner. The overlay hash is also recorded. The other 14 EPUB frames per profile are owner-approved references; repeatability of new EPUB pixel comparisons is not yet established. Optional offline comparison: `python tools/qa/native_goldens.py compare-epub --profile eink --evidence PATH` with a fresh directory containing `epub-candidate/`. Existing tolerances and system-bar exclusions are unchanged. Replay of the already captured evidence is not a new live run.
+
+## S02.5 E Ink reader overlay — 2026-12-08
+
+[One approved native override](../design/native-s025-reader/manifest.json) changes only E Ink `reader-jump.png`. The historical PDF manifest and all prior baselines remain immutable. All seven PDF frames per profile remain strict; the phone still compares against its historical reference and is not S02.5-qualified. The original E Ink receipt is FAIL for the approved pixel difference. Archived replay on a fresh copy is not a fresh instrumented PASS or release receipt. Future live runs and release qualification require the current overlay identity. See [S02.5 acceptance](S02_INTEGRATED_READER_QA.md).

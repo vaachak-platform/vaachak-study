@@ -49,7 +49,7 @@ class ParserTests(unittest.TestCase):
         self.classes = {n.decode(): f'{i+1:016x}' for i,n in enumerate(snapshot.REQUIRED)}
 
     def test_valid(self):
-        self.assertEqual(len(snapshot.inspect(sample(self.classes))), 3)
+        self.assertEqual(len(snapshot.inspect(sample(self.classes))), len(snapshot.REQUIRED))
 
     def test_bad_header(self):
         with self.assertRaises(ValueError): snapshot.inspect(b'wrong')
@@ -71,8 +71,8 @@ class ParserTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for i, name in enumerate(snapshot.NAMES):
-                (root / name).write_bytes(sample(self.classes, 1 << i))
-            self.assertEqual(snapshot.verify(root)['union'][snapshot.REQUIRED[0].decode()]['hit_probes'], 6)
+                (root / name).write_bytes(sample(self.classes, 1 << (i % 7)))
+            self.assertEqual(snapshot.verify(root)['union'][snapshot.REQUIRED[0].decode()]['hit_probes'], 7)
             changed = dict(self.classes)
             changed[next(iter(changed))] = '0000000000000009'
             (root / snapshot.NAMES[0]).write_bytes(sample(changed))
@@ -137,7 +137,7 @@ class AggregationTests(unittest.TestCase):
 
     def test_aggregation_and_verification(self):
         result = self.aggregate()
-        self.assertEqual(result['comparison']['newly_covered_source_lines'], 3)
+        self.assertEqual(result['comparison']['newly_covered_source_lines'], len(snapshot.REQUIRED))
         self.assertEqual(w.verify(self.root), result)
         self.assertEqual(list(self.main.parent.iterdir()), [self.main])
         self.assertEqual(self.main.read_bytes(),self.raw)
@@ -162,6 +162,11 @@ class AggregationTests(unittest.TestCase):
         (self.root/w.EXTRA/'emulator'/'worker-render.ec').write_bytes(sample({k: v for k,v in self.classes.items()
             if k != snapshot.RENDER_CLASS.decode()}))
         with self.assertRaisesRegex(ValueError,'No executed renderer probes'): self.aggregate()
+
+    def test_missing_text_snapshot(self):
+        (self.root/w.EXTRA/'emulator'/'worker-text.ec').write_bytes(sample({k: v for k,v in self.classes.items()
+            if k != snapshot.TEXT_CLASS.decode()}))
+        with self.assertRaisesRegex(ValueError, 'No executed PDF text probes'): self.aggregate()
 
     def test_missing_measurements(self):
         (self.root/w.EXTRA/'emulator'/w.METRICS[0]).unlink()

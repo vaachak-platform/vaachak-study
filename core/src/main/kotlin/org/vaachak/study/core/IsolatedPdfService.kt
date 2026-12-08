@@ -5,6 +5,7 @@ import android.app.Service
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.pdf.PdfRenderer
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
@@ -55,6 +56,7 @@ class IsolatedPdfService : Service() {
                 putBoolean(PdfProbeProtocol.PRIVATE_READ, privateReadable)
                 putBoolean(PdfProbeProtocol.INTERNET, internetGranted)
                 result.raster?.let { putRasterInfo(it) }
+                result.text?.let { putTextReply(it) }
             }
         }
         PdfWorkerCoverage.attach(message, reply, authorized)
@@ -70,7 +72,8 @@ internal fun interface PdfCoverageObserver {
     fun attach(request: Message, reply: Message, authorized: Boolean)
 }
 
-private data class ProbeOutcome(val status: Int, val pages: Int = 0, val raster: PdfRasterInfo? = null)
+private data class ProbeOutcome(val status: Int, val pages: Int = 0, val raster: PdfRasterInfo? = null,
+                                val text: PdfTextReply? = null)
 
 private fun processRequest(message: Message, descriptor: ParcelFileDescriptor?, authorized: Boolean): ProbeOutcome {
     // Decode and close the transferred shared-memory handle even for a rejected request.
@@ -87,16 +90,18 @@ private fun dispatchDescriptor(
     val request = if (message.what == PdfProbeProtocol.RENDER && memory != null) {
         decodeRenderRequest(message.data, memory)
     } else null
+    val text = if (message.what == PdfProbeProtocol.TEXT && memory == null) message.data.textRequest() else null
     val allowed = authorized && when (message.what) {
         PdfProbeProtocol.PROBE -> memory == null
         PdfProbeProtocol.RENDER -> request != null && request.memory.size == request.spec.bytes
+        PdfProbeProtocol.TEXT -> text != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
         else -> false
     }
-    return inspectDescriptor(descriptor, allowed, request)
+    return inspectDescriptor(descriptor, allowed, request, text)
 }
 
 private fun inspectDescriptor(
-    descriptor: ParcelFileDescriptor, allowed: Boolean, request: PdfRenderRequest?,
+    descriptor: ParcelFileDescriptor, allowed: Boolean, request: PdfRenderRequest?, text: PdfTextRequest?,
 ): ProbeOutcome {
     var transferred = false
     return try {
@@ -104,7 +109,7 @@ private fun inspectDescriptor(
             ProbeOutcome(PdfProbeProtocol.UNSAFE)
         } else {
             val renderer = PdfRenderer(descriptor).also { transferred = true }
-            renderer.use { rendererOutcome(it, request) }
+            renderer.use { rendererOutcome(it, request, text) }
         }
     } catch (_: SecurityException) {
         ProbeOutcome(PdfProbeProtocol.LOCKED)
@@ -120,14 +125,22 @@ private fun inspectDescriptor(
     }
 }
 
-private fun rendererOutcome(renderer: PdfRenderer, request: PdfRenderRequest?): ProbeOutcome {
+private fun rendererOutcome(renderer: PdfRenderer, request: PdfRenderRequest?, text: PdfTextRequest?): ProbeOutcome {
     val count = renderer.pageCount
     return when {
         count <= 0 -> ProbeOutcome(PdfProbeProtocol.INVALID)
+        text != null -> textOutcome(renderer, text)
         request == null -> ProbeOutcome(PdfProbeProtocol.OK, count)
         else -> PdfPageWorker.render(renderer, request)?.let { ProbeOutcome(PdfProbeProtocol.OK, count, it) }
             ?: ProbeOutcome(PdfProbeProtocol.INVALID)
     }
+}
+
+private fun textOutcome(renderer: PdfRenderer, request: PdfTextRequest): ProbeOutcome {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM || request.first !in 0 until renderer.pageCount) {
+        return ProbeOutcome(PdfProbeProtocol.INVALID)
+    }
+    return ProbeOutcome(PdfProbeProtocol.OK, renderer.pageCount, text = PdfTextWorker.read(renderer, request))
 }
 
 private fun readOnlyRegularFile(descriptor: ParcelFileDescriptor): Boolean {

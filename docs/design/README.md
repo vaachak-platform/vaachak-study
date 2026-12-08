@@ -24,3 +24,7 @@ See [owner decision](S02_PDF_APPROVAL.md) and [reader manifest](native-s02-reade
 ## Native S02.4 EPUB approval — December 8, 2026
 
 Owner approved the exact R4.1 phone and E Ink captures. See [acceptance](../testing/S02_EPUB_ACCEPTANCE.md) and [overlay manifest](native-s024-epub/manifest.json). The overlay supersedes only the active document-details reference on each profile and records 28 new EPUB frames. All prior reference files and the V1 contract are retained unchanged.
+
+## Native S02.5 E Ink approval — 2026-12-08
+
+The owner approved the Tools button in the exact native R1 E Ink page-jump capture. [Overlay manifest](native-s025-reader/manifest.json) pins one frame without replacing historical references. Phone S02.5 is unobserved and retains its historical reference; no additional emulator run was authorized for this delivery. See [acceptance](../testing/S02_INTEGRATED_READER_QA.md).

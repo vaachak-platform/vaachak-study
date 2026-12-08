@@ -6,7 +6,7 @@ import android.os.Message
 /** Debug-only QA export. Never writes app files from the isolated UID. */
 internal object PdfWorkerCoverage : PdfCoverageObserver {
     override fun attach(request: Message, reply: Message, authorized: Boolean) {
-        if (!authorized || request.what !in listOf(PdfProbeProtocol.PROBE, PdfProbeProtocol.RENDER) ||
+        if (!authorized || request.what !in listOf(PdfProbeProtocol.PROBE, PdfProbeProtocol.RENDER, PdfProbeProtocol.TEXT) ||
             request.peekData()?.getBoolean(PdfProbeProtocol.COVERAGE_REQUEST) != true) return
         val bytes = snapshot()
         if (bytes != null && bytes.size in 1..PdfProbeProtocol.MAX_COVERAGE_BYTES) {

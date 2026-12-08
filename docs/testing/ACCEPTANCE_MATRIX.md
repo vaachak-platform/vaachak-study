@@ -18,3 +18,7 @@ All cases start **Not run**. This is a plan, not test evidence. Record exact com
 ## S02.4 partial evidence for A03
 
 See [S02.4 EPUB acceptance](S02_EPUB_ACCEPTANCE.md). The exact candidate passed the executed phone/E Ink tests and owner visual review. A03 is not fully certified: API 30, physical hardware, broader document coverage and untested features are not claimed. Owner deferred the additional API 30 and manual accessibility runs for this private-use milestone.
+
+## S02.5 partial evidence for A03
+
+[Integrated reader evidence](S02_INTEGRATED_READER_QA.md): 22 Core and 6 Study tests passed on E Ink API 35, including Room v4 migration and PDF study tools. One intended visual change approved. Phone S02.5, full source selection, embedded PDF outlines, relink, broader corpus, API 30 and physical acceptance are not certified. A03 is not fully closed.
