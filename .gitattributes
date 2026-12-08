@@ -5,3 +5,7 @@
 /core/src/androidTest/assets/s02/*.epub binary
 /study/src/androidTest/assets/s02/*.pdf binary
 /study/src/androidTest/assets/s02/*.epub binary
+
+# Preserve byte-exact S02.4 attribution evidence.
+/study/src/main/assets/third-party-s024/release-license-ledger.tsv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/study/src/main/assets/third-party-s024/notices/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0 -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab

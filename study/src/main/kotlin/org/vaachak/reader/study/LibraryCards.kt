@@ -118,6 +118,12 @@ internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: B
                         Text(if (document.readingPosition == null) "Open reader" else "Resume")
                     }
                     Text("Page-by-page reading · Original PDF unchanged")
+                } else if (document.format == "EPUB" && open != null) {
+                    Button(onClick = open, enabled = !busy && !document.pendingRemoval,
+                        modifier = Modifier.testTag("epub-open")) {
+                        Text(if (document.readingPosition == null) "Open EPUB" else "Resume EPUB")
+                    }
+                    Text("Reflowable reading · Original EPUB unchanged")
                 } else {
                     OutlinedButton(onClick = {}, enabled = false) { Text("Open reader · Later") }
                     Text("Reading will be enabled when the ${document.format} reader is integrated.")
@@ -143,8 +149,8 @@ private fun DocumentFacts(profile: Profile, document: LibraryDocument) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("Original filename" to document.filename, "Format" to document.format,
-                "Size" to documentSize(document.sizeBytes),
-                "Added" to DateFormat.getDateInstance().format(Date(document.addedAt)),
+                "Size" to documentSize(document.sizeBytes), "Added" to DateFormat.getDateInstance()
+                    .format(Date(document.addedAt)),
                 "Profile" to profile.name, "Storage" to "App-private copy").forEach { (label, value) ->
                 Text(label, style = MaterialTheme.typography.labelLarge)
                 Text(value, style = MaterialTheme.typography.bodyMedium)

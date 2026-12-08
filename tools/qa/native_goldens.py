@@ -14,6 +14,8 @@ HISTORICAL_SHA256 = 'b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb293610
 APPROVED_SHA256 = 'e309e326b3131f9f9284563f21a43716cfef0cb30050f46bb47783368830fabb'
 READER_SHA256 = '048cbd7c33cea375f37fce45aceecc6918ef1e804b5caf5a93504460f1d5567a'
 READER_SCREENS = ('details', 'eink', 'zoom', 'focus', 'jump', 'light', 'dark')
+EPUB_SHA256 = '8bcdd262c244e99cc9bc9473b7913c80f74385f6b62db43f6256791a640df84e'
+EPUB_SCREENS = ('epub-corpus-candle', 'epub-corpus-candle-second', 'epub-corpus-science', 'epub-corpus-science-second', 'epub-corpus-geometry', 'epub-corpus-geometry-second', 'epub-reader', 'epub-contents', 'epub-bookmarks', 'epub-search', 'epub-display', 'epub-focus', 'epub-resume', 'epub-containment')
 EXTRA = ('library-populated-light', 'library-populated-dark', 'library-populated-eink', 'library-details-eink')
 CHANGED = {f'{screen}-{theme}' for screen in ('today', 'library') for theme in ('light', 'dark', 'eink')}
 ALL_SCREENS = (*SCREENS, *EXTRA)
@@ -81,7 +83,8 @@ def verify(root=ROOT):
         path.relative_to(folder).as_posix() for path in entries if path.is_file()
     } != expected:
         raise ValueError('Active native baseline inventory mismatch')
-    return {'historical': historical, 'active': active, 'reader': verify_reader(root)}
+    return {'historical': historical, 'active': active, 'reader': verify_reader(root),
+            'epub': verify_epub(root)}
 
 
 def verify_reader(root=ROOT):
@@ -116,11 +119,50 @@ def verify_reader(root=ROOT):
     return data
 
 
+def verify_epub(root=ROOT):
+    """Preserve the S01/S02.2/PDF chain; pin the separately approved S02.4 overlay."""
+    root = Path(root).resolve(strict=True)
+    folder = root / 'docs/design/native-s024-epub'
+    manifest = folder / 'manifest.json'
+    if manifest.resolve() != manifest or not manifest.is_file() or digest(manifest) != EPUB_SHA256:
+        raise ValueError('EPUB overlay manifest fingerprint mismatch')
+    data = json.loads(manifest.read_text())
+    if (data['approval'], data['library_manifest_sha256'], data['reader_manifest_sha256'], data['design_sha256']) != (
+            'OWNER_APPROVED', APPROVED_SHA256, READER_SHA256, APPROVED_V1_SHA256):
+        raise ValueError('EPUB overlay approval mismatch')
+    if set(data['profiles']) != set(PROFILES):
+        raise ValueError('EPUB overlay profile inventory mismatch')
+    expected = {'manifest.json'}
+    for profile, (size, density, bars) in PROFILES.items():
+        item = data['profiles'][profile]
+        if (tuple(item['size']), item['density'], tuple(item['system_bars'])) != (size, density, bars):
+            raise ValueError('EPUB overlay geometry mismatch')
+        if set(item['images']) != {name + '.png' for name in (*EPUB_SCREENS, 'library-details-eink')}:
+            raise ValueError('EPUB overlay image inventory mismatch')
+        for name, fingerprint in item['images'].items():
+            path = folder / profile / name
+            expected.add(f'{profile}/{name}')
+            if path.resolve() != path or not path.is_file() or digest(path) != fingerprint:
+                raise ValueError(f'EPUB overlay image changed: {profile}/{name}')
+    entries = list(folder.rglob('*'))
+    if any(path.is_symlink() for path in entries) or {
+        path.relative_to(folder).as_posix() for path in entries if path.is_file()
+    } != expected:
+        raise ValueError('EPUB overlay inventory mismatch')
+    return data
+
+
+def epub_reference_path(root, profile, screen):
+    return Path(root) / 'docs/design/native-s024-epub' / profile / (screen + '.png')
+
+
 def reader_reference_path(root, profile, screen):
     return Path(root) / 'docs/design/native-s02-reader' / profile / f'reader-{screen}.png'
 
 
 def reference_path(root, profile, screen):
+    if screen == 'library-details-eink':
+        return epub_reference_path(root, profile, screen)
     folder = 'native-s02-library' if screen in CHANGED or screen in EXTRA else 'native-v1'
     return Path(root) / 'docs/design' / folder / profile / (screen + '.png')
 
@@ -180,7 +222,8 @@ def compare(root, evidence, profile, baseline=None, *, include_library=True):
     size, _, bars = PROFILES[profile]
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': APPROVED_SHA256,
               'ignored_system_bar_rows': list(bars),
-              'scope': 'S02 library and shell' if include_library else 'shell only', 'screens': {}}
+              'scope': 'S02 library and shell' if include_library else 'shell only',
+              'epub_overlay_sha256': EPUB_SHA256, 'screens': {}}
     diff_dir = evidence / 'visual-diffs'
     report_path = evidence / 'visual-comparison.json'
     if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():
@@ -239,9 +282,43 @@ def compare_reader(root, evidence, profile, baseline=None):
     return report
 
 
+def compare_epub(root, evidence, profile):
+    """Optional exact reference comparison; not a new mandatory live WebView gate."""
+    if profile not in PROFILES:
+        raise ValueError('Unknown native profile')
+    verify(root)
+    root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
+    size, _, bars = PROFILES[profile]
+    report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': EPUB_SHA256,
+              'ignored_system_bar_rows': list(bars), 'scope': 'S02.4 EPUB references', 'screens': {}}
+    diff_dir = evidence / 'epub-visual-diffs'
+    report_path = evidence / 'epub-visual-comparison.json'
+    if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():
+        raise ValueError('Use a fresh evidence directory; refusing to overwrite EPUB visual evidence')
+    diff_dir.mkdir()
+    try:
+        candidate = evidence / 'epub-candidate'
+        if candidate.is_symlink() or not candidate.is_dir():
+            raise ValueError('Missing or unsafe EPUB evidence directory')
+        if {p.name for p in candidate.iterdir()} != {name + '.png' for name in EPUB_SCREENS}:
+            raise ValueError('EPUB evidence image inventory mismatch')
+        for screen in EPUB_SCREENS:
+            name = screen + '.png'
+            report['screens'][screen] = compare_image(epub_reference_path(root, profile, screen),
+                                                        candidate / name, size, bars, diff_dir / name)
+        if all(item['status'] == 'PASS' for item in report['screens'].values()):
+            report['status'] = 'PASS'
+    except (OSError, ValueError) as exc:
+        report['error'] = str(exc)
+        raise
+    finally:
+        report_path.write_text(json.dumps(report, indent=2) + '\n')
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['verify', 'compare'])
+    parser.add_argument('command', choices=['verify', 'compare', 'compare-epub'])
     parser.add_argument('--profile', choices=PROFILES)
     parser.add_argument('--evidence', type=Path)
     args = parser.parse_args()
@@ -249,9 +326,16 @@ def main():
         verify()
         print(f'PASS: 58 pinned native views; 36 historical images preserved; library SHA-256 {APPROVED_SHA256}')
         print(f'PASS: reader manifest SHA-256 {READER_SHA256}; live repeatability is separate')
+        print(f'PASS: 30 pinned S02.4 overlay images (2 active detail overrides, 28 EPUB references); SHA-256 {EPUB_SHA256}')
     else:
         if not args.profile or not args.evidence:
             parser.error('compare requires --profile and --evidence')
+        if args.command == 'compare-epub':
+            result = compare_epub(ROOT, args.evidence, args.profile)
+            print(f"{result['status']}: {args.evidence / 'epub-visual-comparison.json'}")
+            if result['status'] != 'PASS':
+                sys.exit(1)
+            return
         result = compare(ROOT, args.evidence, args.profile)
         print(f"{result['status']}: {args.evidence / 'visual-comparison.json'}")
         reader = compare_reader(ROOT, args.evidence, args.profile)

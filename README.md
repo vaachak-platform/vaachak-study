@@ -2,7 +2,7 @@
 
 Offline-first academic reading, research and personalized learning for Android phones, tablets and E Ink readers. Part of the Vaachak platform alongside [Leisure Vaachak](https://github.com/vaachak-platform/vaachak-mobile).
 
-**Status:** S01 engineering foundation candidate; native UI and release qualification are pending. Academic functionality below is planned, not a release claim.
+**Status:** S02.4 PDF/EPUB reading candidate; phone and E Ink API 35 debug qualification and owner visual acceptance are complete. Final CI/merge pending at the acceptance checkpoint. See [S02.4 acceptance](docs/testing/S02_EPUB_ACCEPTANCE.md) for exact scope and deferred work. This is not a signed release claim; later academic features remain planned.
 
 Read PDF and EPUB textbooks, papers and technical manuals; organize source-linked notes; learn with structured lessons and optional AI Tutor; practice with question banks and spaced repetition; track evidence of understanding. Core workflows must not require cloud accounts or AI subscriptions.
 

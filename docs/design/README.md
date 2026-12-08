@@ -20,3 +20,7 @@ The owner approved the R7.2 phone and E Ink visual appearance after review of bo
 ## Native S02.3 reader approval — December 6, 2026
 
 See [owner decision](S02_PDF_APPROVAL.md) and [reader manifest](native-s02-reader/manifest.json). R3 adds seven strict reader comparisons per profile to the existing 22; live repeatability remains pending. The S01 and S02.2 references and manifests are unchanged.
+
+## Native S02.4 EPUB approval — December 8, 2026
+
+Owner approved the exact R4.1 phone and E Ink captures. See [acceptance](../testing/S02_EPUB_ACCEPTANCE.md) and [overlay manifest](native-s024-epub/manifest.json). The overlay supersedes only the active document-details reference on each profile and records 28 new EPUB frames. All prior reference files and the V1 contract are retained unchanged.

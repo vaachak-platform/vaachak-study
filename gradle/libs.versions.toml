@@ -15,7 +15,14 @@ targetSdk = "36"
 minSdk = "30"
 appVersion = "0.1.0"
 appCode = "1"
+readium = "3.1.2"
+jsoup = "1.24.1"
+desugar = "2.1.5"
 [libraries]
+readium-shared = { module = "org.readium.kotlin-toolkit:readium-shared", version.ref = "readium" }
+readium-streamer = { module = "org.readium.kotlin-toolkit:readium-streamer", version.ref = "readium" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+desugar = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar" }
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
 lifecycle-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
 lifecycle-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }

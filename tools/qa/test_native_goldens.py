@@ -22,6 +22,35 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual(len(golden.ALL_SCREENS), 22)
         self.assertEqual(sum(len(x['images']) for x in data['active']['profiles'].values()), 20)
 
+    def test_epub_overlay_inventory_and_routing(self):
+        data = golden.verify(ROOT)
+        self.assertEqual(sum(len(p['images']) for p in data['epub']['profiles'].values()), 30)
+        self.assertEqual(len(golden.EPUB_SCREENS), 14)
+        for profile in golden.PROFILES:
+            self.assertEqual(golden.reference_path(ROOT, profile, 'library-details-eink'),
+                             golden.epub_reference_path(ROOT, profile, 'library-details-eink'))
+            self.assertEqual(golden.reference_path(ROOT, profile, 'library-populated-light'),
+                             ROOT / 'docs/design/native-s02-library' / profile / 'library-populated-light.png')
+
+    def test_epub_overlay_tamper_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / 'docs/design/native-s024-epub'
+            shutil.copytree(ROOT / 'docs/design/native-s024-epub', folder)
+            path = folder / 'phone/epub-reader.png'
+            path.write_bytes(path.read_bytes() + b'changed')
+            with self.assertRaisesRegex(ValueError, 'EPUB overlay image changed'):
+                golden.verify_epub(root)
+
+    def test_epub_overlay_manifest_tamper_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / 'docs/design/native-s024-epub'
+            shutil.copytree(ROOT / 'docs/design/native-s024-epub', folder)
+            (folder / 'manifest.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'EPUB overlay manifest fingerprint'):
+                golden.verify_epub(root)
+
     def test_active_tampering(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

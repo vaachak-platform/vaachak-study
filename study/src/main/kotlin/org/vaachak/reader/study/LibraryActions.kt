@@ -29,6 +29,8 @@ internal class LibraryActions(private val repository: LibraryRepository, private
         repository.openPdf(document.profileId, document.id)
     }
 
+    suspend fun epub(document: org.vaachak.study.core.LibraryDocument) = repository.openEpub(document)
+
     fun importDocument(profile: String, uri: Uri) = perform(profile) {
         when (val result = repository.importUri(profile, uri)) {
             is ImportResult.Added -> "Document imported: ${result.document.title}"
