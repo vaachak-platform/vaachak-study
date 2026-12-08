@@ -34,6 +34,7 @@ android {
         }
     }
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -62,6 +63,7 @@ configurations.configureEach {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar)
     implementation(project(":core"))
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)

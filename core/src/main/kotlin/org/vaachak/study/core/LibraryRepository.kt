@@ -31,6 +31,11 @@ class LibraryRepository(
     private val mutex = Mutex()
     private val root = File(app.noBackupFilesDir, "study-documents-v1")
     private val pdfAccess = PdfLibraryAccess(db, app, ioDispatcher, mutex, root)
+    internal val epubReading = EpubReadingStore(db, ioDispatcher, mutex, root)
+
+    private val epubAccess = EpubLibraryAccess(app, db, epubReading, root)
+
+    suspend fun openEpub(document: LibraryDocument): EpubSession = epubAccess.open(document)
 
     fun observe(profile: String) = dao.observe(ProfileRules.id(profile))
 
@@ -50,7 +55,7 @@ class LibraryRepository(
             mutex.withLock {
                 requireActive(profile)
                 val directory = directory(profile)
-                recover(directory, profile)
+                recoverLibrary(dao, directory, profile)
                 val id = UUID.randomUUID().toString()
                 val stage = File(directory, "$id.part")
                 try {
@@ -112,7 +117,10 @@ class LibraryRepository(
         require(position.isNotBlank() && position.length <= LibraryRules.MAX_POSITION)
         db.withTransaction {
             requireActive(profile)
-            check(dao.updatePosition(profile, ProfileRules.id(id), position) == 1)
+            val document = dao.find(profile, ProfileRules.id(id)) ?: throw ImportFailure("Document not found.")
+            ensureImport(document.format != "EPUB" && !position.startsWith("epub:"),
+                "EPUB positions require the edition-bound reading store.")
+            check(dao.updatePosition(profile, id, position) == 1)
         }
     }
 
@@ -126,16 +134,4 @@ class LibraryRepository(
         return path
     }
 
-    private suspend fun recover(directory: File, profile: String) {
-        val known = dao.ids(profile).toSet()
-        val files = directory.listFiles() ?: throw ImportFailure("Local library storage is unavailable.")
-        files.forEach { file ->
-            val id = file.name.substringBeforeLast('.')
-            val managed = runCatching { ProfileRules.id(id) }.isSuccess
-            val abandoned = file.name.endsWith(".part") || (file.name.endsWith(".document") && id !in known)
-            if (managed && abandoned && !file.delete()) {
-                throw ImportFailure("Local library cleanup failed. Retry import.")
-            }
-        }
-    }
 }

@@ -223,6 +223,7 @@ def main():
                'library_golden_comparison': 'NOT_RUN', 'reader_golden_comparison': 'NOT_RUN',
                'reader_baseline_sha256': native_goldens.READER_SHA256,
                'native_baseline_sha256': native_goldens.APPROVED_SHA256,
+               'epub_overlay_sha256': native_goldens.EPUB_SHA256,
                'physical_size': PROFILES[args.profile][1], 'physical_density': int(PROFILES[args.profile][2])}
     started = time.time()
     run_id = uuid.uuid4().hex

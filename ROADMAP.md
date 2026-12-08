@@ -23,3 +23,7 @@ See [deliverable contracts](docs/product/DELIVERABLES.md) for exit evidence and 
 ## Approved UI/UX
 
 All S01–S10 UI work follows [approved design V1](docs/design/README.md) and its [screen traceability matrix](docs/design/SCREEN_MATRIX.md). Reference applicable design IDs and fresh native QA evidence in each delivery; approved design is not implementation acceptance.
+
+## S02.4 — production EPUB reader
+
+Engineering and owner visual qualification completed on phone and E Ink API 35 for the same R4.1 candidate. Final PR/CI closes S02.4; no claim of signed release or completion of the entire S02 milestone. See [acceptance and deferred scope](docs/testing/S02_EPUB_ACCEPTANCE.md). Next: return to the remaining integrated roadmap scope after merge.

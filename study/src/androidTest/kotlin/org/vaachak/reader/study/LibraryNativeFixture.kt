@@ -8,6 +8,9 @@ import org.vaachak.study.core.ImportResult
 import org.vaachak.study.core.LibraryDocument
 import org.vaachak.study.core.LibraryRepository
 import org.vaachak.study.core.StudyDatabase
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
 
 /** Synthetic, temporary records in the dedicated debug app for full-shell visual qualification. */
 internal class LibraryNativeFixture : AutoCloseable {
@@ -24,7 +27,30 @@ internal class LibraryNativeFixture : AutoCloseable {
             } as ImportResult.Added
             entries.add(imported.document)
         }
+        freezeFixtureDates()
+        entries.forEach { document ->
+            check(db.library().find(profile.id, document.id) == document) { "Fixture date was not persisted" }
+        }
         entries.toList()
+    }
+
+    // Preserve the approved date without changing the real import path, system clock or production UI.
+    private fun freezeFixtureDates() {
+        val noon = LocalDate.parse("2026-12-06").atTime(LocalTime.NOON)
+            .atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        db.runInTransaction(Runnable {
+            val sql = "UPDATE documents SET addedAt = ? WHERE profileId = ? AND id = ?"
+            db.openHelper.writableDatabase.compileStatement(sql).use { statement ->
+                entries.forEachIndexed { index, document ->
+                    val addedAt = noon + index.toLong()
+                    statement.bindLong(1, addedAt)
+                    statement.bindString(2, profile.id)
+                    statement.bindString(3, document.id)
+                    check(statement.executeUpdateDelete() == 1) { "Expected one synthetic fixture record" }
+                    entries[index] = document.copy(addedAt = addedAt)
+                }
+            }
+        })
     }
 
     override fun close() {

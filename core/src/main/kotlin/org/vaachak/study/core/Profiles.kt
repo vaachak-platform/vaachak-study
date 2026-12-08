@@ -61,10 +61,17 @@ abstract class ProfileDao {
     }
 }
 
-@Database(entities = [Profile::class, LibraryDocument::class], version = 2, exportSchema = true)
+private const val BOOKMARK_SCHEMA_VERSION = 3
+
+@Database(
+    entities = [Profile::class, LibraryDocument::class, EpubBookmark::class],
+    version = BOOKMARK_SCHEMA_VERSION,
+    exportSchema = true,
+)
 abstract class StudyDatabase : RoomDatabase() {
     abstract fun profiles(): ProfileDao
     abstract fun library(): LibraryDao
+    abstract fun epubBookmarks(): EpubBookmarkDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -81,9 +88,21 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, BOOKMARK_SCHEMA_VERSION) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS `epub_bookmarks` (
+                    `id` TEXT NOT NULL, `documentId` TEXT NOT NULL, `profileId` TEXT NOT NULL,
+                    `sourceSha256` TEXT NOT NULL, `locator` TEXT NOT NULL, `addedAt` INTEGER NOT NULL,
+                    PRIMARY KEY(`id`), FOREIGN KEY(`documentId`) REFERENCES `documents`(`id`)
+                    ON UPDATE NO ACTION ON DELETE CASCADE)""".trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_epub_bookmarks_documentId_profileId_sourceSha256` " +
+                    "ON `epub_bookmarks` (`documentId`, `profileId`, `sourceSha256`)")
+            }
+        }
+
         fun open(context: Context): StudyDatabase = Room.databaseBuilder(
             context.applicationContext, StudyDatabase::class.java, "study.db"
-        ).addMigrations(MIGRATION_1_2).build()
+        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build()
     }
 }
 

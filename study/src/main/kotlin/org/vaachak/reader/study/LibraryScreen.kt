@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import org.vaachak.study.core.DocumentFilter
 import org.vaachak.study.core.DocumentSort
+import org.vaachak.study.core.EpubSession
 import org.vaachak.study.core.LibraryDocument
 import org.vaachak.study.core.LibraryRules
 import org.vaachak.study.core.Profile
@@ -52,6 +53,7 @@ internal data class LibraryCallbacks(
     val cancel: () -> Unit,
     val dismiss: () -> Unit,
     val reader: ((LibraryDocument) -> PdfReaderController)? = null,
+    val epub: (suspend (LibraryDocument) -> EpubSession)? = null,
 )
 
 @Composable
@@ -71,7 +73,7 @@ internal fun LibraryScreen(profile: Profile, wide: Boolean, actions: LibraryActi
         pendingProfile = profile.id
         picker.launch(arrayOf("application/pdf", "application/epub+zip"))
     }, remove = { actions.remove(profile.id, it) }, cancel = actions::cancel, dismiss = actions::dismiss,
-        reader = actions::reader)
+        reader = actions::reader, epub = actions::epub)
     when (val loaded = records) {
         is LibraryLoad.Ready -> LibraryPanel(
             LibraryPanelData(profile, loaded.documents.filter { it.profileId == profile.id }, wide, operation),
@@ -129,11 +131,12 @@ internal fun LibraryPanel(
         grid = next.grid
     }
     LaunchedEffect(selection) { scroll.scrollToItem(0) }
-    BackHandler(detail != null) { selected = null }
+    BackHandler(detail != null && !reading) { selected = null }
     if (detail != null) {
+        val available = readerAvailable(detail, callbacks)
         LibraryDetails(profile, detail, operation.busy, LibraryDetailActions(
             onBack = { selected = null },
-            open = callbacks.reader?.let { { reading = true } },
+            open = if (available) ({ reading = true }) else null,
             remove = {
                 callbacks.remove(detail.id)
                 selected = null
@@ -146,20 +149,38 @@ internal fun LibraryPanel(
         )
     }
     val readerDocument = detail?.takeUnless { it.pendingRemoval }
-    if (reading && readerDocument != null && callbacks.reader != null) {
-        PdfReaderDialog(readerDocument, callbacks.reader) { reading = false }
+    if (reading && readerDocument != null) {
+        LibraryReader(readerDocument, callbacks) { reading = false }
     }
     LaunchedEffect(detail?.id, detail?.pendingRemoval) {
         if (detail == null || detail.pendingRemoval) reading = false
     }
-    if (importing) {
-        AlertDialog(onDismissRequest = { importing = false }, title = { Text("Import document") },
-            text = {
-                Text("Choose a PDF or EPUB. Study makes a private local copy and keeps your original file unchanged.")
-            },
-            confirmButton = { Button(onClick = { importing = false; callbacks.pick() }) { Text("Choose file") } },
-            dismissButton = { TextButton(onClick = { importing = false }) { Text("Cancel") } })
+    if (importing) ImportDocumentDialog({ importing = false }) {
+        importing = false
+        callbacks.pick()
     }
+}
+
+private fun readerAvailable(document: LibraryDocument, callbacks: LibraryCallbacks): Boolean = when (document.format) {
+    "PDF" -> callbacks.reader != null
+    "EPUB" -> callbacks.epub != null
+    else -> false
+}
+
+@Composable
+private fun LibraryReader(document: LibraryDocument, callbacks: LibraryCallbacks, dismiss: () -> Unit) {
+    when (document.format) {
+        "PDF" -> callbacks.reader?.let { PdfReaderDialog(document, it, dismiss) }
+        "EPUB" -> callbacks.epub?.let { EpubReaderDialog(document, it, dismiss) }
+    }
+}
+
+@Composable
+private fun ImportDocumentDialog(dismiss: () -> Unit, pick: () -> Unit) {
+    AlertDialog(onDismissRequest = dismiss, title = { Text("Import document") }, text = {
+        Text("Choose a PDF or EPUB. Study makes a private local copy and keeps your original file unchanged.")
+    }, confirmButton = { Button(onClick = pick) { Text("Choose file") } },
+        dismissButton = { TextButton(onClick = dismiss) { Text("Cancel") } })
 }
 
 private data class LibraryBrowserData(

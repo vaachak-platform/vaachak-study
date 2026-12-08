@@ -14,3 +14,7 @@ All cases start **Not run**. This is a plan, not test evidence. Record exact com
 | A08 | S07 | Grounded answer references verified; unsupported source labeled; consent, injection, credential, offline/lock/profile cancellation, draft review. | Not run |
 | A09 | S08 | Two devices offline edit/review; sync replay/idempotency/conflicts, authenticated encryption, export and restore. | Not run |
 | A10 | S09/S10 | OCR/advanced research/Tutor/stylus/voice scenarios individually qualified; document unsupported features. | Not run |
+
+## S02.4 partial evidence for A03
+
+See [S02.4 EPUB acceptance](S02_EPUB_ACCEPTANCE.md). The exact candidate passed the executed phone/E Ink tests and owner visual review. A03 is not fully certified: API 30, physical hardware, broader document coverage and untested features are not claimed. Owner deferred the additional API 30 and manual accessibility runs for this private-use milestone.

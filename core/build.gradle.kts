@@ -22,9 +22,9 @@ android {
             enableAndroidTestCoverage = true
 
         }
-
     }
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -32,6 +32,11 @@ android {
 }
 room { schemaDirectory("$projectDir/schemas") }
 dependencies {
+    coreLibraryDesugaring(libs.desugar)
+    implementation(libs.readium.shared)
+    implementation(libs.readium.streamer)
+    implementation(libs.jsoup)
+    constraints { implementation(libs.jsoup) { version { strictly(libs.versions.jsoup.get()) } } }
     api(libs.coroutines)
     api(libs.room.runtime)
     implementation(libs.room.ktx)

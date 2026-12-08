@@ -49,3 +49,7 @@ See [qualification policy](QUALIFICATION_POLICY.md) for E Ink-first routine test
 ## S02.3-C-R3 reader overlay
 
 The normal debug runner now requires 22 legacy and seven reader frames, with separate exact comparison reports. The [reader QA procedure](S02_PDF_READER_QA.md) supersedes earlier debug frame counts. Existing shell-only release scope is unchanged; it does not qualify the reader. The original R2 captures are owner-approved; live repeatability is pending. No new masks or pixel tolerance.
+
+## S02.4 EPUB overlay — December 8, 2026
+
+The [overlay manifest](../design/native-s024-epub/manifest.json) pins 30 approved frames. Only `library-details-eink` resolves through the overlay on both profiles. The original S01, library and PDF manifests and images remain immutable; 22 shell/library and seven PDF exact comparisons per profile are still required by the debug runner. The overlay hash is also recorded. The other 14 EPUB frames per profile are owner-approved references; repeatability of new EPUB pixel comparisons is not yet established. Optional offline comparison: `python tools/qa/native_goldens.py compare-epub --profile eink --evidence PATH` with a fresh directory containing `epub-candidate/`. Existing tolerances and system-bar exclusions are unchanged. Replay of the already captured evidence is not a new live run.

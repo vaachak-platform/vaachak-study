@@ -1,0 +1,77 @@
+{
+  "version": "S02.4-C2-F-R7-native",
+  "approval": "OWNER_APPROVED",
+  "approval_date": "2026-12-08",
+  "qualification": "OWNER_APPROVED_REFERENCES; NEW_EPUB_PIXEL_REPEATABILITY_NOT_MEASURED",
+  "library_manifest_sha256": "e309e326b3131f9f9284563f21a43716cfef0cb30050f46bb47783368830fabb",
+  "reader_manifest_sha256": "048cbd7c33cea375f37fce45aceecc6918ef1e804b5caf5a93504460f1d5567a",
+  "design_sha256": "02075f1d0db4426f0641fd5d11bf3a769785aae3c3488e8fff6e05c798be6aed",
+  "source_sha256": "0d4c375d52df10cc3e8aff4e608d3a1bb06fb18dcd132d4c57567e99f31729df",
+  "apk_sha256": "804a908afc1c53dbff5968d95a579c8b66792ed09832a8d4690b88ffbbd2465d",
+  "profiles": {
+    "phone": {
+      "size": [
+        1080,
+        2400
+      ],
+      "density": 420,
+      "system_bars": [
+        74,
+        63
+      ],
+      "run": "20261208-111618-phone",
+      "archive_sha256": "1963c3ae9eddc5eb301ffb7c499053c2625f6e99e329214b46caf767c1eec0eb",
+      "receipt_sha256": "fcda64ab396b25ebcbca3c97dd07278e9fdc1ccf99d7071c4fad7fec3b620abd",
+      "native_receipt_sha256": "66b720d894f5631282bc6b2b5bd9deb514d9ef402bca6a4e0f38f0391a4625f6",
+      "images": {
+        "library-details-eink.png": "4bde310d0138dab54eec31995507b086ce9b94bb42d44a84fb556b1050d6d81c",
+        "epub-corpus-candle.png": "78680da0dc4930c023d67c2fd2abbe8f05bbc2e47b2a8c144c5ea9ee3685b0de",
+        "epub-corpus-candle-second.png": "bdd7581d7dfa42717b79b91fc40e1803f99f97052768e149dcfca00c72618a86",
+        "epub-corpus-science.png": "9948992aa52bd945878074e13bac6d07add984f0f063ef2f64909083b15f9092",
+        "epub-corpus-science-second.png": "2fb9a2c6733eecf7ec17d0a7070404e4cdf297413a1e9667fc4ebab5e97e6570",
+        "epub-corpus-geometry.png": "57411b22899331913d41a12cd3b4a4743542dcdceab7e2256c0e622d1b66ff64",
+        "epub-corpus-geometry-second.png": "9aeba710d95b73ab596d9ed13ff6e6b2224eec334c45eef9367671d056699806",
+        "epub-reader.png": "78c67818c517fae5412417d4051b39e0e311ff6fb90fe6ff44c441404516b202",
+        "epub-contents.png": "9da8c0b6233cc1efbfe224445f4e0ae801b15996bd7c4dd4b6c71bff235d2d9d",
+        "epub-bookmarks.png": "1af8fbd1f3b52bf52801b7575c2072d6e97cdf2298fa051cc4013b039f1e9f42",
+        "epub-search.png": "ef5dee9c9e1dc872b52fef8eea3c863c348bdede059844fbb9e0b90dab6f750b",
+        "epub-display.png": "19cbd2f725ae70869d0e80e491784a05c39cd555994f6ca6ffdc8aebeda774a8",
+        "epub-focus.png": "adf8dae85fe1f03551a1a1e74d83e02caafff67d2c1910418214412c3ea5fb1a",
+        "epub-resume.png": "1970944311f3718601fe21ed274f183b7f59f5e367df6f8f5998991d233cc059",
+        "epub-containment.png": "7a0f4ac334560af1abdc9ff27ffcd163f54fbb3d1277c3384a6e1892dcfa517c"
+      }
+    },
+    "eink": {
+      "size": [
+        1404,
+        1872
+      ],
+      "density": 280,
+      "system_bars": [
+        42,
+        42
+      ],
+      "run": "20261208-113718-eink",
+      "archive_sha256": "ab44b4eb3120d566a000efa9c628f6b35ed73144553d035c8fc1d3f4c0379a15",
+      "receipt_sha256": "43f65825d9d9e785e3b2bc661610735bbccbf763f24820da516ba40a7971c890",
+      "native_receipt_sha256": "95c9250567831abe18574b1136be0d643a9393d2f035e68534f86716773de9a8",
+      "images": {
+        "library-details-eink.png": "c2e279dedab9e9e02b3c9dbb0164865e39fbdb1deba57564a3d37380a64f5838",
+        "epub-corpus-candle.png": "72d35b4ada01b3eeff1eb2b8bbea2263d0142af6844e04decec16d52fb4bb78d",
+        "epub-corpus-candle-second.png": "1ee7aca506bdb634b538a72fc8da93331e586f76569c4dce556587ff4aad37ae",
+        "epub-corpus-science.png": "f028f7d55f4879e8188b10122062f71ffbfe13979aa82bc4e92f33a713212e4e",
+        "epub-corpus-science-second.png": "b05a26da2e9bf1583ea79c66606f9b3f6c0eb9f461118ca12756fc65872afe17",
+        "epub-corpus-geometry.png": "73cb85f0c96052c3a318c85e5ac7d34a5e83731c1cf916822f57a72992eceae5",
+        "epub-corpus-geometry-second.png": "45927c926681a6221f38698fe820808158486196ee188e160ff2b888ad312d71",
+        "epub-reader.png": "bfdf48c885f35297972d6a47dd6e24fc485a5f42134b37f6eda8cfb2223fd16f",
+        "epub-contents.png": "ff895b3568bfc4f0f52b7cc027f40043dabfb81a4099c155895118ada70fe6c9",
+        "epub-bookmarks.png": "2f898cd708317fd0b98059486ff91fdead68e6ddd3a7694080833de265c563a9",
+        "epub-search.png": "4e238e3666d582b16e4c7e70075ca48c7f5b3b8f58963b86204e9e4276134652",
+        "epub-display.png": "4e7d30c94c87c4c911451a1acdc8fe72c658528433933003a0629d61ee8be93d",
+        "epub-focus.png": "4213a8f2a4dd168925a3e95f807294adedd97d4f4be849d0a0be09b6e0b37f28",
+        "epub-resume.png": "1f94c26f2083abaa6c4061b52aa429892efb6a1b88a5eb23e0a3ac96af734c51",
+        "epub-containment.png": "ec77a605c560464113359e40b001c24ed96f0aa201d8112aa008326916975839"
+      }
+    }
+  }
+}
