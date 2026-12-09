@@ -82,6 +82,12 @@ class ScopeTests(unittest.TestCase):
         self.assertFalse(q.docs_only(self.entries()))
         self.assertEqual(q.nonproduction_changes(self.root, self.base), ['.github/workflows/sonar.yml'])
 
+    def test_worker_coverage_fixture_requires_full(self):
+        path = 'tools/ci/test_worker_coverage.py'
+        self.write(path, '# Synthetic test fixture\n')
+        self.assertFalse(q.docs_only(self.entries()))
+        self.assertEqual(q.nonproduction_changes(self.root, self.base), [path])
+
     def test_empty_requires_full(self):
         self.assertFalse(q.docs_only([]))
         with self.assertRaisesRegex(ValueError, 'No explicit'):

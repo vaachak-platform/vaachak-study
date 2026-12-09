@@ -18,6 +18,7 @@ CI_FILES = frozenset({
     '.github/workflows/security-scan.yml', '.github/workflows/documentation.yml',
     'tools/ci/ci_scope.py', 'tools/ci/test_ci_scope.py',
     'tools/ci/sonar_quality.py', 'tools/ci/test_sonar_quality.py',
+    'tools/ci/test_worker_coverage.py',
 })
 MODES = {'A': (':000000', '100644'), 'M': (':100644', '100644'),
          'D': (':100644', '000000')}
