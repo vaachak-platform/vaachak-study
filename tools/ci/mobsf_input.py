@@ -12,6 +12,8 @@ import tomllib
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
+import manifest_security
+
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = Path("study/src/main/AndroidManifest.xml")
 ANDROID = "{http://schemas.android.com/apk/res/android}"
@@ -43,6 +45,7 @@ def prepare(root, dest):
         raise ValueError(f"Expected one merged release manifest; found {len(merged)}")
     raw = merged[0].read_bytes()
     minimum, target = validate_manifest(raw, (root / "gradle/libs.versions.toml").read_text())
+    manifest_security.verify_variant(root, "release", raw)
     subprocess.run(["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"], check=True)
     files = subprocess.check_output(["git", "-C", str(root), "ls-files", "-z"]).decode().split("\0")
     if str(MANIFEST) not in files:

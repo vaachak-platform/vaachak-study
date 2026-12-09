@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 import mobsf_input as m
+from test_manifest_security import fixture, rules_fixture
 
 CATALOG = '[versions]\nminSdk = "30"\ntargetSdk = "36"\n'
 XML = b'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.vaachak.reader.study"><uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36"/><application/></manifest>'
@@ -27,13 +28,16 @@ class Tests(unittest.TestCase):
             root = Path(tmp).resolve() / 'repo'; root.mkdir()
             source = root / m.MANIFEST; source.parent.mkdir(parents=True); source.write_text('<manifest/>')
             catalog = root / 'gradle/libs.versions.toml'; catalog.parent.mkdir(); catalog.write_text(CATALOG)
+            rules = root / 'study/src/main/res/xml/data_extraction_rules.xml'
+            rules.parent.mkdir(parents=True); rules.write_bytes(rules_fixture())
+            secured = fixture()
             def git(*args):
                 subprocess.run(['git','-C',str(root),*args],check=True,stdout=subprocess.DEVNULL)
             git('init','-q'); git('add','.'); git('-c','user.name=QA','-c','user.email=qa@example.invalid','commit','-qm','fixture')
             merged = root / 'study/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml'
-            merged.parent.mkdir(parents=True); merged.write_bytes(XML)
+            merged.parent.mkdir(parents=True); merged.write_bytes(secured)
             dest = root.parent / 'scan'; m.prepare(root,dest)
-            self.assertEqual((dest/m.MANIFEST).read_bytes(),XML)
+            self.assertEqual((dest/m.MANIFEST).read_bytes(),secured)
             self.assertEqual(source.read_text(),'<manifest/>')
             self.assertFalse((dest/'study/build').exists())
             self.assertFalse((dest/'.git').exists())

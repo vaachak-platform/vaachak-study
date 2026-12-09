@@ -16,3 +16,7 @@ Design-stage review. Assets: unpublished research, manuals, notes, indexed excer
 | Misleading assessment | Deterministic scoring when possible, labeled AI feedback, reviewable drafts, evidence-based mastery, no unsupported pass claims |
 
 Residual risks: compromised OS/process may access unlocked plaintext; provider sees authorized request and may retain it; private storage not inherently encrypted; deletion not forensic; device-specific security varies. S01 must make encryption/lock/backup decisions; S02 parser evaluation must add specific risks; S07/S08 require AI/sync threat reviews before enablement. Owner acceptance required for documented residual material risks.
+
+## S02.SEC — Updated decisions
+
+See [S02 security hardening](S02_SECURITY_HARDENING.md) for owner decisions, obscured-touch protection, remaining physical overlay evidence, and the pre-S03 encryption-at-rest design gate. Current Room/document data is not independently encrypted by Vaachak. Do not claim implementation of future controls.

@@ -30,6 +30,7 @@ internal class LibraryManagementExercise(private val rule: androidx.compose.ui.t
         removeWorkspace()
         await("2 documents")
         await("Revised academic title")
+        removeDocument(document)
     }
 
     private fun createWorkspace() {
@@ -82,6 +83,19 @@ internal class LibraryManagementExercise(private val rule: androidx.compose.ui.t
         rule.onNodeWithText("Close").performClick()
         rule.onNodeWithTag("library-notice").assertIsDisplayed()
         rule.onNodeWithText("Dismiss message").performClick()
+    }
+
+    private fun removeDocument(document: String) {
+        rule.onNodeWithTag("document-$document").assertIsDisplayed().performClick()
+        click("library-remove")
+        await("Remove document?")
+        rule.onNodeWithText("Cancel").performClick()
+        rule.onNodeWithTag("library-remove").assertIsDisplayed()
+        click("library-remove")
+        await("Remove document?")
+        rule.onNodeWithText("Remove", substring = false).performClick()
+        await("1 documents")
+        rule.onNodeWithTag("document-$document").assertDoesNotExist()
     }
 
     private fun enter(tag: String, text: String) {
