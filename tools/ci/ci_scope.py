@@ -19,6 +19,8 @@ CI_FILES = frozenset({
     'tools/ci/ci_scope.py', 'tools/ci/test_ci_scope.py',
     'tools/ci/sonar_quality.py', 'tools/ci/test_sonar_quality.py',
     'tools/ci/test_worker_coverage.py',
+    # Exact host visual QA paths; still require FULL qualification.
+    'tools/qa/requirements-visual.txt', 'tools/qa/native_goldens.py',
 })
 MODES = {'A': (':000000', '100644'), 'M': (':100644', '100644'),
          'D': (':100644', '000000')}

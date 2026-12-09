@@ -4,11 +4,11 @@ Owner approved the actual R7.2 phone and E Ink visual appearance on 2026-12-05. 
 
 ## Local use on Mac only
 
-Use Python 3.10–3.14 with Pillow 12.3.0 in an isolated environment outside the checkout (Python 3.15 may work if a matching wheel exists). No production library is added. Run the following in the repository:
+Use Python 3.11–3.15 with the pinned Pillow 13.0.0 in a fresh isolated environment outside the checkout. SEC.DEP.1 updates the visual QA dependency for reported security advisories; do not use the vulnerable historical environment for new QA. Historical receipts retain their original tool and source identities. No production library is added. Run the following in the repository:
 
 ```sh
-python3 -m venv "$HOME/.vaachak/qa-visual-v1"
-source "$HOME/.vaachak/qa-visual-v1/bin/activate"
+python3 -m venv "$HOME/.vaachak/qa-visual-v2"
+source "$HOME/.vaachak/qa-visual-v2/bin/activate"
 python -m pip install --only-binary=:all: -r tools/qa/requirements-visual.txt
 python tools/qa/native_goldens.py verify
 python tools/qa/test_native_goldens.py
@@ -65,3 +65,7 @@ The runner also collects `s026-workspace.png` and `s026-metadata.png` from the s
 ## S02.6 owner-approved E Ink overlay
 
 [Overlay manifest](../design/native-s026-library/manifest.json) pins eight strict overrides and two supplemental frames. Phone routing, all prior reference bytes and system-bar exclusions remain unchanged. Archived replay is not a new device PASS; future live qualification requires the current overlay identity.
+
+## SEC.DEP.1 visual dependency qualification
+
+The requirements pin and comparator version gate move together. Use binary wheels only. Validate the existing comparator and host QA tests, replay the accepted S02.SEC E Ink archive (22 shell/library plus seven reader comparisons) and the final R3 supplemental differences with the patched dependency. The known differences must still be detected. Preserve approved reference bytes, masks, tolerances and all original receipts. This is offline comparator compatibility evidence, not a fresh native or release qualification. All CI workflows remain required for dependency/tool changes. Verify the actual Dependabot inventory after merge; do not dismiss findings to simulate remediation.

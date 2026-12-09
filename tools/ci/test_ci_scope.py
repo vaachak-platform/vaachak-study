@@ -88,6 +88,15 @@ class ScopeTests(unittest.TestCase):
         self.assertFalse(q.docs_only(self.entries()))
         self.assertEqual(q.nonproduction_changes(self.root, self.base), [path])
 
+    def test_visual_dependency_maintenance_requires_full(self):
+        paths = ['tools/qa/requirements-visual.txt', 'tools/qa/native_goldens.py']
+        for path in paths:
+            self.write(path, '# Synthetic visual QA fixture\n')
+        self.assertFalse(q.docs_only(self.entries()))
+        self.assertEqual(q.nonproduction_changes(self.root, self.base), sorted(paths))
+        self.assertFalse(q.allowed_nonproduction_path('tools/qa/unreviewed.py'))
+        self.assertFalse(q.allowed_nonproduction_path('core/build.gradle.kts'))
+
     def test_empty_requires_full(self):
         self.assertFalse(q.docs_only([]))
         with self.assertRaisesRegex(ValueError, 'No explicit'):

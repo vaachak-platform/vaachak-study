@@ -253,8 +253,8 @@ def require_pillow():
         from PIL import Image, ImageChops, __version__
     except ImportError as exc:
         raise ValueError('Install tools/qa/requirements-visual.txt in the QA virtual environment') from exc
-    if __version__ != "12.3.0":
-        raise ValueError("Use the pinned Pillow version 12.3.0 for visual QA")
+    if __version__ != "13.0.0":
+        raise ValueError("Use the pinned Pillow version 13.0.0 for visual QA")
     return Image, ImageChops
 
 
