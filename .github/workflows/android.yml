@@ -19,17 +19,27 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Classify CI scope
+        id: scope
+        run: python3 tools/ci/ci_scope.py
+      - name: Explain documentation-only qualification
+        if: steps.scope.outputs.full == 'false'
+        run: echo 'Documentation-only scope verified; expensive checks not applicable.'
       - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9
+        if: steps.scope.outputs.full == 'true'
         with:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        if: steps.scope.outputs.full == 'true'
       - name: Provision Android SDK (API 36)
+        if: steps.scope.outputs.full == 'true'
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4, Node 24
         with:
           cmdline-tools-version: '15859902'
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - name: Verify Android SDK
+        if: steps.scope.outputs.full == 'true'
         run: |
           set -euo pipefail
           command -v sdkmanager
@@ -37,8 +47,9 @@ jobs:
           test -s "$ANDROID_HOME/platforms/android-36/android.jar"
           test -x "$ANDROID_HOME/build-tools/36.0.0/aapt"
       - run: ./gradlew :core:testDebugUnitTest :study:testDebugUnitTest :study:assembleDebug --no-daemon --no-configuration-cache --console=plain --stacktrace
+        if: steps.scope.outputs.full == 'true'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && steps.scope.outputs.full == 'true'
         with:
           name: android-reports
           path: '**/build/reports/tests/**'
