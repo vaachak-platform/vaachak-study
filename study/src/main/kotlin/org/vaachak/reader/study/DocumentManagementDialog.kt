@@ -16,6 +16,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
@@ -28,6 +30,7 @@ internal fun DocumentManagementDialog(document: LibraryDocument, operation: Libr
                                       actions: LibraryActions, picker: LibraryPicker, dismiss: () -> Unit) {
     var title by remember(document.id, document.title) { mutableStateOf(document.title) }
     var author by remember(document.id, document.author) { mutableStateOf(document.author.orEmpty()) }
+    val closeFocus = remember { FocusRequester() }
     AlertDialog(onDismissRequest = dismiss, title = { Text("Manage document") }, text = {
         val focus = LocalFocusManager.current
         val keyboard = LocalSoftwareKeyboardController.current
@@ -39,8 +42,10 @@ internal fun DocumentManagementDialog(document: LibraryDocument, operation: Libr
             OutlinedTextField(author, { author = it.take(LibraryRules.MAX_NAME) }, singleLine = true,
                 label = { Text("Author (optional)") }, modifier = Modifier.fillMaxWidth().testTag("metadata-author"))
             TextButton(enabled = title.isNotBlank() && !operation.busy, onClick = {
-                keyboard?.hide()
                 focus.clearFocus(force = true)
+                // Keep keyboard-mode focus on a control that stays enabled during the save.
+                closeFocus.requestFocus()
+                keyboard?.hide()
                 actions.management.edit(document.profileId, document.id, title, author)
             }, modifier = Modifier.testTag("metadata-save")) { Text("Save metadata") }
             Text("Metadata changes affect only this library entry, not the original document.")
@@ -48,7 +53,9 @@ internal fun DocumentManagementDialog(document: LibraryDocument, operation: Libr
             TextButton(enabled = !operation.busy, onClick = { picker.restore(document.id) },
                 modifier = Modifier.testTag("document-relink")) { Text("Relink missing copy") }
         }
-    }, confirmButton = { TextButton(onClick = dismiss) { Text("Close") } })
+    }, confirmButton = {
+        TextButton(onClick = dismiss, modifier = Modifier.focusRequester(closeFocus)) { Text("Close") }
+    })
 }
 
 @Composable

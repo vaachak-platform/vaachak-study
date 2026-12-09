@@ -56,3 +56,29 @@ No historical baseline was modified or promoted.
 
 Per the owner-approved impact-based testing policy, proceed to
 hosted CI before running full local regression.
+
+
+## R6 hosted CI stabilization — 2026-12-08 (US Eastern)
+
+The first PR candidate `26ae4abcfedf81ea28904d9c13b04b42f8bf3126`
+passed Android CI, CodeQL and MobSF. Lint job 147947431437 failed
+because the supplemental screenshot contract requires Pillow before the
+visual virtual environment was provisioned. Run the contract in that
+existing pinned environment; retain all contract tests and Lint gates.
+
+Sonar job 147947431207 stopped before quality analysis. The downloaded
+`sonar-reports` artifact 16235598720 (SHA-256
+`aedeb49f5098a2cc6e0ac3504d593233a0b5026bcae18b83cbd4f669611e23b3`)
+contains Core 26/26 and Study 6/7 results. The failure was the
+`metadata-title` Focused=false assertion in LibraryManagementExercise:64,
+not the previously observed author-field assertion. The R6 metadata
+save action explicitly requests focus on the always-enabled Close
+button after clearing editor focus, before dispatching the write. This
+addresses possible keyboard-mode focus reassignment without disabling
+editing or weakening assertions. The precise focus reassignment
+mechanism has not been reproduced independently.
+
+R6 targeted execution and hosted checks are pending; the full native
+regression remains deferred until required CI is green. No quality
+thresholds, security boundaries, approved references or test inventory
+are changed.
