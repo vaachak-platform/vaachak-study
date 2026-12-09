@@ -43,3 +43,7 @@ Run existing static/QA tooling checks and replay previously captured images duri
 ## R8 commit hygiene
 
 Removed one redundant EOF newline from EpubRenderPage.kt. No executable Kotlin statements changed. Added two path-specific Git attributes to preserve the exact CRLF ledger and recovered notice bytes. Historical baselines, dependencies, production assets and security controls remain unchanged. Existing qualification evidence is retained with its original candidate fingerprints. No additional emulator run was performed.
+
+## Merged disposition — 2026-12-08
+
+PR #21 merged at `cba5e106ef1cebd544174f2bd30e4ba98da06c66`; all five required workflows passed. The accepted R4.1 debug scope and deferred obligations above remain unchanged. No new native or release qualification was inferred from the merge.

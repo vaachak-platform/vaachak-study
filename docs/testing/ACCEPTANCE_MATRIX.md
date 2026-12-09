@@ -6,7 +6,7 @@ All cases start **Not run**. This is a plan, not test evidence. Record exact com
 |---|---|---|---|
 | A01 | S01 | Clean checkout builds; five required workflows pass; debug install coexists with Leisure; local signing verifies correct identity; no secrets in CI. | Not run |
 | A02 | S01 | Profile switch/lock and offline mode prevent unauthorized access; no sensitive diagnostics; database migration and lifecycle tests. | Not run |
-| A03 | S02 | Valid PDF/EPUB imports and resumes; search/selection/navigation; bounded malformed imports; API 30, large and scanned docs with documented limitations. | Not run |
+| A03 | S02 | Valid PDF/EPUB imports and resumes; search/selection/navigation; bounded malformed imports; API 30, large and scanned docs with documented limitations. | Partial — S02.4/5 evidence; S02.6 pending |
 | A04 | S03 | Note/highlight/card source link resolves; edition changes flagged; export readable; isolated search and deletion. | Not run |
 | A05 | S04 | Review scheduler handles clock/date boundaries; exams recover after restart; scores correct, negative marking explicit, self-review labeled. | Not run |
 | A06 | S05 | Create curriculum, reject invalid prerequisite cycle, diagnostic, complete/resume offline lesson, plan revision from evidence. | Not run |
@@ -22,3 +22,7 @@ See [S02.4 EPUB acceptance](S02_EPUB_ACCEPTANCE.md). The exact candidate passed 
 ## S02.5 partial evidence for A03
 
 [Integrated reader evidence](S02_INTEGRATED_READER_QA.md): 22 Core and 6 Study tests passed on E Ink API 35, including Room v4 migration and PDF study tools. One intended visual change approved. Phone S02.5, full source selection, embedded PDF outlines, relink, broader corpus, API 30 and physical acceptance are not certified. A03 is not fully closed.
+
+## S02.6 candidate for A03 / foundation for A04
+
+[Closure candidate](S02_LIBRARY_CLOSURE_QA.md) adds workspace isolation/CRUD, local metadata, exact-byte missing-copy recovery, additive Room v5 and extracted PDF text-range API. Required evidence: actual generated schema, local gates, 26 Core/7 Study instrumentation tests (expected), approved visual changes, official CI. No new PASS recorded yet. S02.5 PR #22 merged with 7/7 checks; its historical evidence remains valid only for executed scope. A04 annotations/persistence/export remain planned, and A03 remains partial until unsupported requirements are resolved or explicitly re-scoped.

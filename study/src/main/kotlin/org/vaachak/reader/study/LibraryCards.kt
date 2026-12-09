@@ -79,12 +79,14 @@ private fun CardText(document: LibraryDocument) {
 }
 
 @Composable
-internal fun LibraryEmpty(empty: Boolean, busy: Boolean, onImport: () -> Unit, clear: () -> Unit) {
+internal fun LibraryEmpty(empty: Boolean, busy: Boolean, onImport: () -> Unit,
+                          workspace: Boolean = false, clear: () -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth().testTag("empty-library")) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(if (empty) "No documents yet" else "No matching documents",
                 style = MaterialTheme.typography.titleMedium)
             Text(if (empty) "Import PDF or EPUB documents to build your local study library."
+                else if (workspace) "Try another search or format, or edit workspace membership."
                 else "Try another search or format.")
             Button(onClick = if (empty) onImport else clear, enabled = !empty || !busy) {
                 Text(if (empty) "Import document" else "Clear filters")
@@ -97,6 +99,7 @@ internal data class LibraryDetailActions(
     val onBack: () -> Unit,
     val open: (() -> Unit)?,
     val remove: () -> Unit,
+    val manage: (() -> Unit)? = null,
 )
 
 @Composable
@@ -133,6 +136,10 @@ internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: B
         Text("File information", style = MaterialTheme.typography.titleMedium)
         DocumentFacts(profile, document)
         Text("Manage document", style = MaterialTheme.typography.titleMedium)
+        actions.manage?.let { manage ->
+            OutlinedButton(onClick = manage, enabled = !busy && !document.pendingRemoval,
+                modifier = Modifier.testTag("library-manage")) { Text("Edit metadata or relink") }
+        }
         Text("Removing this entry deletes its private library copy, not the original file.")
         OutlinedButton(onClick = { confirm = true }, enabled = !busy, modifier = Modifier.testTag("library-remove")) {
             Text(if (document.pendingRemoval) "Retry removal" else "Remove from library")

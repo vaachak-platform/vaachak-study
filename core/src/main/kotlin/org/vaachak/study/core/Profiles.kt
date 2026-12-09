@@ -63,10 +63,12 @@ abstract class ProfileDao {
 
 private const val BOOKMARK_SCHEMA_VERSION = 3
 private const val PDF_BOOKMARK_SCHEMA_VERSION = 4
+private const val WORKSPACE_SCHEMA_VERSION = 5
 
 @Database(
-    entities = [Profile::class, LibraryDocument::class, EpubBookmark::class, PdfBookmark::class],
-    version = PDF_BOOKMARK_SCHEMA_VERSION,
+    entities = [Profile::class, LibraryDocument::class, EpubBookmark::class, PdfBookmark::class,
+        Workspace::class, WorkspaceMember::class],
+    version = WORKSPACE_SCHEMA_VERSION,
     exportSchema = true,
 )
 abstract class StudyDatabase : RoomDatabase() {
@@ -74,6 +76,7 @@ abstract class StudyDatabase : RoomDatabase() {
     abstract fun library(): LibraryDao
     abstract fun epubBookmarks(): EpubBookmarkDao
     abstract fun pdfBookmarks(): PdfBookmarkDao
+    abstract fun workspaces(): WorkspaceDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -114,9 +117,27 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_4_5 = object : Migration(PDF_BOOKMARK_SCHEMA_VERSION, WORKSPACE_SCHEMA_VERSION) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS `workspaces` (
+                    `id` TEXT NOT NULL, `profileId` TEXT NOT NULL, `name` TEXT NOT NULL,
+                    PRIMARY KEY(`id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`)
+                    ON UPDATE NO ACTION ON DELETE RESTRICT)""".trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_workspaces_profileId` ON `workspaces` (`profileId`)")
+                db.execSQL("""CREATE TABLE IF NOT EXISTS `workspace_members` (
+                    `workspaceId` TEXT NOT NULL, `documentId` TEXT NOT NULL,
+                    PRIMARY KEY(`workspaceId`, `documentId`),
+                    FOREIGN KEY(`workspaceId`) REFERENCES `workspaces`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE,
+                    FOREIGN KEY(`documentId`) REFERENCES `documents`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)
+                    """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_workspace_members_documentId` " +
+                    "ON `workspace_members` (`documentId`)")
+            }
+        }
+
         fun open(context: Context): StudyDatabase = Room.databaseBuilder(
             context.applicationContext, StudyDatabase::class.java, "study.db"
-        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build()
+        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build()
     }
 }
 

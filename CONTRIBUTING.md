@@ -7,3 +7,5 @@ PR body: scope and non-goals; architecture/security implications; tests and exac
 Every implementation includes business-rule unit tests, integration/instrumentation tests where appropriate, and UI/accessibility coverage for affected flows. Redacted test evidence, no copyrighted/private corpus. Explicit error states, bounded I/O, cancellation, stable wire schemas, profile isolation and no destructive migrations. Documentation accompanies features.
 
 Run the five required workflows and local verification appropriate to the change; CI cannot replace physical-device or release APK acceptance. See [quality gates](docs/testing/QUALITY_GATES.md). Do not merge a failed or missing required gate. Document and approve nonblocking residual findings rather than suppressing them.
+
+During remediation, use impact-based local native testing. Run all required CI checks before full local regression. See the [qualification policy](docs/testing/QUALIFICATION_POLICY.md); merge only after required regression and review.

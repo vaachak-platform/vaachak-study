@@ -11,6 +11,7 @@ class PdfReaderSession internal constructor(
 ) : AutoCloseable {
     private val closed = AtomicBoolean(false)
     val initialPage: Int = restoredPdfPage(document.readingPosition, pageCount)
+    val textRanges = PdfTextRanges(this)
 
     suspend fun render(pageIndex: Int, maxWidth: Int, maxHeight: Int): PdfPageRaster {
         requireOpen()

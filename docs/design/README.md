@@ -28,3 +28,7 @@ Owner approved the exact R4.1 phone and E Ink captures. See [acceptance](../test
 ## Native S02.5 E Ink approval — 2026-12-08
 
 The owner approved the Tools button in the exact native R1 E Ink page-jump capture. [Overlay manifest](native-s025-reader/manifest.json) pins one frame without replacing historical references. Phone S02.5 is unobserved and retains its historical reference; no additional emulator run was authorized for this delivery. See [acceptance](../testing/S02_INTEGRATED_READER_QA.md).
+
+## S02.6 proposed native qualification
+
+The merged S02.5 reference chain is preserved (101 pinned PNGs). The S02.6 candidate activates Workspaces and adds document-management controls. Two supplemental modal captures are required for owner review, in addition to the existing 29 exact comparisons. No new reference is approved in this change. See [candidate acceptance](../testing/S02_LIBRARY_CLOSURE_QA.md).

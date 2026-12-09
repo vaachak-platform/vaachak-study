@@ -27,6 +27,10 @@ class StudyAppTest {
     @Test fun profileGoalThemeAndNavigation() {
         StudyAppExercise(rule).run()
     }
+
+    @Test fun libraryManagementAndMetadata() {
+        StudyAppExercise(rule).runLibraryManagement()
+    }
 }
 
 private typealias StudyRule = androidx.compose.ui.test.junit4.AndroidComposeTestRule<
@@ -37,11 +41,7 @@ private class StudyAppExercise(private val rule: StudyRule) {
     private val layout = LayoutChecks(rule, destinations)
     private val categories = listOf("general", "appearance", "library", "reading", "learning", "ai", "sync", "privacy")
 
-    private fun awaitText(text: String, substring: Boolean = false) {
-        rule.waitUntil(10_000) {
-            rule.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
-        }
-    }
+    private fun awaitText(text: String, substring: Boolean = false) = awaitStudyText(rule, text, substring)
 
     private fun nav(label: String) {
         val node = rule.onNodeWithTag("nav-$label")
@@ -192,6 +192,26 @@ private class StudyAppExercise(private val rule: StudyRule) {
         awaitText("E Ink (selected)")
         QaFrames.recordDesignChecks()
         captureLibraryCandidate()
+    }
+
+    fun runLibraryManagement() {
+        QaFrames.recordIdentity()
+        awaitText("Save goal")
+        category("appearance")
+        val previous = listOf("System", "Light", "Dark", "E Ink").single { label ->
+            rule.onAllNodesWithText("$label (selected)").fetchSemanticsNodes().isNotEmpty()
+        }
+        if (previous != "E Ink") chooseTheme("E Ink")
+        nav("library")
+        awaitText("No documents yet")
+        nav("today")
+        LibraryNativeFixture().use { fixture ->
+            val documents = fixture.seed(listOf("text.pdf", "paper.pdf"))
+            LibraryManagementExercise(rule).run(documents.first().id)
+            nav("today")
+        }
+        // Restore the prior theme on success so the shell regression remains independent of test order.
+        if (previous != "E Ink") chooseTheme(previous)
     }
 
     private fun exercisePdf(id: String) {

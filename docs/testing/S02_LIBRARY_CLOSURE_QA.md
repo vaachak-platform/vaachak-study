@@ -1,0 +1,58 @@
+# S02.6 — Reader and Library closure candidate
+
+Base: `db8319c5a5a7fdb2a4ed19e834d41b8252364fcc` (merged PR #22). Status: implementation candidate; Android, Room/KSP, visual acceptance and hosted CI pending. This record must be updated from actual evidence before closure.
+
+## Implemented scope
+
+- UX-S02-WORKSPACE: Workspaces in Library opens a local workspace list. Create/rename/delete, explicitly select documents into multiple workspaces, and show a workspace-filtered Library. Delete a workspace removes memberships, not documents. Removing a document cascades memberships. Names are bounded to 60 characters and cleaned; maximum 128 workspaces per profile. Duplicate names are allowed and records have distinct IDs. Current workspace is a UI filter; it does not change the source edition or the global document collection. Use Show all documents to exit the filter. Import continues to add to the global Library; assignment is explicit.
+- UX-S02-DETAIL: Edit metadata or relink opens a dialog. Title is required; author is optional; both use the existing metadata cleaning/length policy. Changes affect only the local document row, not the source, filename, identity, progress or bookmarks. Search and sorting use the updated title/author. DOI/year, independent tags and research fields are not introduced.
+- Relink missing copy opens the Android system picker. The stream is bounded to the recorded size and SHA-256 checked against the existing admitted edition. Only a missing private copy is restored; any present file (including a corrupt one or dangling symlink) is not overwritten. Recheck active profile, pending-removal flag, identity and destination within the existing library mutex and transaction before a same-directory staged move. The fsynced stage is removed or recovered on subsequent operations. No URI permission persistence, network, file-parser changes or external file modifications. Different editions must be imported as separate entries; no implicit transfer of source references. A corrupt but present private file needs a separately designed recovery workflow.
+- UX-S02-READER / S03 foundation: `PdfReaderSession.textRanges.capture(observed, start, endExclusive)` captures a bounded UTF-16 range within the complete isolated extracted page text. It validates the exact observed extraction against the current extraction and verifies document identity before and after. `resolve` returns that exact range only when the edition, page and full extracted-text fingerprint agree. It rejects truncation, changed extraction, stale profile, closed session, invalid indices, blank ranges and split surrogate pairs. Max range 4096 code units; API 35+ only. This API is not a raster-coordinate selection, persisted annotation, new selection gesture or EPUB text-range API. The existing selectable extracted-text panel remains available; S03 will connect actual selection to persistence.
+- Room schema v5 adds only `workspaces` and `workspace_members` tables, indexes and cascading membership foreign keys. Migration 4→5 is additive; older upgrade chains remain registered. Keep schema 1–4 unchanged; generate schema 5 with actual KSP. No destructive migration or automatic downgrade.
+
+Profile-bound writes reauthorize within Room transactions; workspace read queries require an active profile and membership joins check both document and workspace profile. The service validates both IDs before membership mutation; raw Room DAOs are internal engineering storage surfaces, not externally exposed authorization APIs. Production uses the existing singleton LibraryRepository and profile-keyed UI. No dependency, manifest, permission, signing, PDF worker protocol, or baseline changes.
+
+## Acceptance
+
+1. Verify exact clean base and apply the guarded candidate package. Run `bash tools/verify-local.sh` and compile Core/Study instrumentation APKs; inspect the actual generated `core/schemas/org.vaachak.study.core.StudyDatabase/5.json`. Check that old schemas and baseline references are untouched.
+2. During stabilization, run the affected native test(s) only, followed by all unchanged hosted CI gates. After CI is green, execute one normal dedicated E Ink API 35 local regression run on the exact CI-green source. Expected inventory: 26 Core tests (22 existing plus one v4 migration and three closure tests) and 7 Study tests (six existing plus the separate Library management test). Test the actual v4 schema with preserved profiles, documents, position, EPUB/PDF bookmarks; new workspace membership and cascade. Verify cross-profile and pending-removal rejection, idempotent membership, metadata-only changes, exact-byte restore (PDF and EPUB), wrong same-size/oversized source rejection, profile switch during staging, existing copy rejection, progress and bookmark continuity, extracted text range resolution/rejection. Unit tests cover exact offsets, Unicode and truncation. Study UI exercises workspace create/rename/assign/filter/delete confirmation and metadata edits, and asserts the relink control. Actual system picker selection is not automated by this UI test; core restoration uses synthetic fixture streams.
+3. Preserve 101 historical pinned PNGs and original receipts. The Library Workspaces button changes six empty/populated Library frames (three themes); details frames may also change due to the new management action. Review actual pixel diffs, not assumed counts. E Ink PDF jump still resolves through the approved S02.5 overlay. New modal captures `s026-workspace.png`, `s026-metadata.png` are supplemental actual native evidence, not new approved references. Existing 29 strict comparisons, masks/system-bar policy and QA thresholds are unchanged. The modal-only capture accepts both light/dark content without requiring a majority-bright dimmed background; still requires two equal sampled frames and monochrome. Do not rewrite historical baselines or receipts; owner approval is required for a separate overlay. Phone references remain strict and phone S02.6 remains unobserved unless qualified separately.
+4. Review coverage and all five hosted CI workflows before full local regression; do not weaken thresholds. Requalify the affected scope and rerun required CI if source changes after CI. Review the final native evidence before merge. Existing eight isolated worker snapshots and aggregation remain required. This candidate is not a signed release or universal reader certification.
+
+## Proposed residual scope after functional closure
+
+- S03: persistent source-linked annotations/notes, actual selection handoff and exact EPUB ranges, research metadata and source-jump behavior. Do not represent approximate EPUB locators as exact selections.
+- S09/advanced reader: embedded PDF outline support (current qualified PdfRenderer API does not expose a suitable document outline), full PDF raster selection/highlights, continuous page mode/crop and OCR where feasible; no substitute outline generated from guessed headings. Standalone tags/collections beyond workspace membership remain unimplemented.
+- S06/release: wider corpus, API 30/physical phone and E Ink, larger font/rotation/accessibility, performance and signed distribution. Retain prior licensing/attribution obligations and unresolved dependency/security maintenance; no new license audit or release build in this candidate.
+
+These are proposed scope dispositions, not an owner waiver of P0 requirements. A03 remains partially evidenced until outstanding requirements are implemented or explicitly re-scoped. Forward-only migration: restore a verified pre-upgrade backup for rollback; never open a v5 database with v4 production code or destructively recreate user data.
+
+## Stabilization record — 2026-12-08
+
+R1 local static gates and instrumentation compilation passed; KSP generated schema v5. Initial native Core failed on a legacy EPUB fixture; R2 used the previously qualified EPUB and all 26 Core tests passed. Study R2 stopped at the PDF Tools empty-bookmarks wait; subsequent runs reached Library management. R3 stopped at the workspace screenshot with the IME toolbar visible. R4 reached the metadata save but failed the `metadata-author` focus assertion. These are failed/partial native receipts, not final acceptance.
+
+R5 moves the metadata focus and keyboard controller lookup inside the AlertDialog content, matching the workspace editor. Workspace and metadata checks now run as `StudyAppTest#libraryManagementAndMetadata`, separate from the existing shell/reader sequence. The original functional and modal capture assertions remain. The focused development run does not produce a full qualification receipt; both new frames are still required by the complete runner. See [qualification policy](QUALIFICATION_POLICY.md). Actual R5 Android compilation, targeted execution, hosted checks and final regression remain pending.
+
+
+## R5.1 targeted acceptance — 2026-12-08
+
+- Local quality verification and instrumentation compilation: PASS.
+- Core instrumentation: 26/26 PASS on the earlier R2 candidate.
+- R5 isolated test initially failed because Library was opened
+  before fixtures were seeded through a separate Room instance.
+- R5.1 seeds fixtures before reopening Library, preserving
+  production database behavior and functional assertions.
+- Targeted StudyAppTest#libraryManagementAndMetadata: 1/1 PASS.
+- Workspace and metadata supplemental native captures: PASS.
+- Targeted execution: 36 seconds.
+- Run ID: `15a57eee382848d2bd543d69c7036d6c`.
+- Tested source SHA-256: `eaf96c2dd5e442bdae758d6dbc81152ff19f689df5b04e9efd19e25fa300ce4d`.
+- Tested debug APK SHA-256: `ed5b1caa9ae5b772a1940666d3a3bef66579131e2dc90b506271fc787f439ccf`.
+
+The source fingerprint identifies the tested checkout before this
+documentation update. Full native regression, official hosted
+quality/security gates and owner visual approval remain pending.
+No historical baseline was modified or promoted.
+
+Per the owner-approved impact-based testing policy, proceed to
+hosted CI before running full local regression.
