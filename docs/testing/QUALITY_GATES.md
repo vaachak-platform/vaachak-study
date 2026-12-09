@@ -7,3 +7,7 @@ Minimum new-code coverage 80%; target 0% new-code duplication; zero unresolved b
 Test data: synthetic/redistributable PDFs and EPUBs, large/scanned/encrypted/malformed examples, equations, tables, multilingual text, invalid archives, lifecycle and profile cases. Use controlled network fixtures; no live keys in CI.
 
 Release: verify package, monotonic versionCode, minified signed APK, registered public signing certificate, SHA-256, upgrade/migration and exact-artifact phone/E Ink acceptance; release notes and verification evidence; SBOM proposed. Local signing only, no production private key in CI. Publish manual GitHub Release from verified tagged commit.
+
+## S02.SEC manifest and alert review
+
+Required Lint workflow validates actual merged debug/release manifests and the extraction rules; MobSF release snapshot must pass the same gate. Review all findings by actual source and exposure; retain owner-approved residual risks. See [security acceptance](../security/S02_SECURITY_HARDENING.md).

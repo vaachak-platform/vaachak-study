@@ -23,6 +23,7 @@ License decision: MIT proposed to match the platform direction; owner confirmati
 | S02.4 | Merged, PR #21 | [Phone/E Ink EPUB acceptance](docs/testing/S02_EPUB_ACCEPTANCE.md) |
 | S02.5 | Merged, PR #22 | [E Ink PDF tools and anchors](docs/testing/S02_INTEGRATED_READER_QA.md); phone S02.5 not qualified |
 | S02.6 | E Ink accepted; reference-only final CI pending (PR #23) | [Workspaces, metadata, relink and range API](docs/testing/S02_LIBRARY_CLOSURE_QA.md) |
+| S02.SEC | Candidate — security hardening | [Manifest, confirmation and privacy policy](docs/security/S02_SECURITY_HARDENING.md) |
 | S03 | Planned | Source-linked annotation, notes, research and export |
 | S04–S10 | Planned | Practice, Tutor, release, AI, sync and advanced workflows |
 

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -145,7 +144,7 @@ internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: B
             Text(if (document.pendingRemoval) "Retry removal" else "Remove from library")
         }
     }
-    if (confirm) AlertDialog(onDismissRequest = { confirm = false }, title = { Text("Remove document?") },
+    if (confirm) GuardedConfirmation(onDismissRequest = { confirm = false }, title = { Text("Remove document?") },
         text = { Text("Remove ${document.title} from ${profile.name}? Your original file will not be changed.") },
         confirmButton = { Button(onClick = { confirm = false; remove() }) { Text("Remove") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancel") } })

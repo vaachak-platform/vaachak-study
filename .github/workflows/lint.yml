@@ -50,8 +50,14 @@ jobs:
           "$RUNNER_TEMP/vaachak-visual/bin/python" tools/qa/test_qualification.py
           "$RUNNER_TEMP/vaachak-visual/bin/python" tools/qa/test_release.py
           "$RUNNER_TEMP/vaachak-visual/bin/python" tools/qa/test_library_candidate.py
+      - run: python3 tools/ci/test_manifest_security.py
       - run: python3 tools/ci/test_mobsf_input.py
-      - run: ./gradlew detekt :core:lintDebug :study:lintDebug --no-daemon --no-configuration-cache --console=plain --stacktrace
+      - name: Lint and build effective security manifests
+        run: >-
+          ./gradlew detekt :core:lintDebug :study:lintDebug
+          :study:processDebugMainManifest :study:processReleaseMainManifest
+          --no-daemon --no-configuration-cache --console=plain --stacktrace
+      - run: python3 tools/ci/manifest_security.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -118,7 +118,7 @@ private fun WorkspaceEditor(data: LibraryPanelData, snapshot: WorkspaceSnapshot,
     TextButton(onClick = { confirm = true }, enabled = !busy, modifier = Modifier.testTag("workspace-delete")) {
         Text("Delete workspace")
     }
-    if (confirm) AlertDialog(onDismissRequest = { confirm = false }, title = { Text("Delete workspace?") },
+    if (confirm) GuardedConfirmation(onDismissRequest = { confirm = false }, title = { Text("Delete workspace?") },
         text = { Text("Only the workspace and its memberships are removed. All documents remain in Library.") },
         confirmButton = { TextButton(enabled = !busy, onClick = {
             confirm = false
