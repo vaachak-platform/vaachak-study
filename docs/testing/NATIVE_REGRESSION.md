@@ -57,3 +57,11 @@ The [overlay manifest](../design/native-s024-epub/manifest.json) pins 30 approve
 ## S02.5 E Ink reader overlay — 2026-12-08
 
 [One approved native override](../design/native-s025-reader/manifest.json) changes only E Ink `reader-jump.png`. The historical PDF manifest and all prior baselines remain immutable. All seven PDF frames per profile remain strict; the phone still compares against its historical reference and is not S02.5-qualified. The original E Ink receipt is FAIL for the approved pixel difference. Archived replay on a fresh copy is not a fresh instrumented PASS or release receipt. Future live runs and release qualification require the current overlay identity. See [S02.5 acceptance](S02_INTEGRATED_READER_QA.md).
+
+## S02.6 supplemental modal evidence
+
+The runner also collects `s026-workspace.png` and `s026-metadata.png` from the same native test session. These are owner-review candidates, not extra exact-comparison goldens. The existing 22 shell/library + seven reader comparisons, baseline fingerprints and system-bar policy remain unchanged. Modal-only stable capture requires monochrome and dark/bright content without the majority-bright condition used by normal light screens, because the Android modal background is dimmed. Normal screenshot policy is unchanged. Preserve the original receipt and review actual diffs; never auto-approve new PNGs. See [S02.6 QA](S02_LIBRARY_CLOSURE_QA.md).
+
+## S02.6 owner-approved E Ink overlay
+
+[Overlay manifest](../design/native-s026-library/manifest.json) pins eight strict overrides and two supplemental frames. Phone routing, all prior reference bytes and system-bar exclusions remain unchanged. Archived replay is not a new device PASS; future live qualification requires the current overlay identity.

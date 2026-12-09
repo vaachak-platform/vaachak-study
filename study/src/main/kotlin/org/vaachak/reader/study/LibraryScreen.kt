@@ -1,9 +1,6 @@
 package org.vaachak.reader.study
 
-import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -54,6 +51,9 @@ internal data class LibraryCallbacks(
     val dismiss: () -> Unit,
     val reader: ((LibraryDocument) -> PdfReaderController)? = null,
     val epub: (suspend (LibraryDocument) -> EpubSession)? = null,
+    val workspaces: (() -> Unit)? = null,
+    val manage: ((LibraryDocument) -> Unit)? = null,
+    val allDocuments: (() -> Unit)? = null,
 )
 
 @Composable
@@ -63,21 +63,13 @@ internal fun LibraryScreen(profile: Profile, wide: Boolean, actions: LibraryActi
             .catch { emit(LibraryLoad.Failed) }
     }.collectAsStateWithLifecycle(initialValue = LibraryLoad.Loading)
     val operation by actions.operation.collectAsStateWithLifecycle()
-    var pendingProfile by rememberSaveable { mutableStateOf<String?>(null) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
-        val target = pendingProfile
-        pendingProfile = null
-        if (uri != null && target != null && target == profile.id) actions.importDocument(target, uri)
-    }
-    val callbacks = LibraryCallbacks(pick = {
-        pendingProfile = profile.id
-        picker.launch(arrayOf("application/pdf", "application/epub+zip"))
-    }, remove = { actions.remove(profile.id, it) }, cancel = actions::cancel, dismiss = actions::dismiss,
-        reader = actions::reader, epub = actions::epub)
+    val picker = rememberLibraryPicker(profile.id, actions)
+    val callbacks = LibraryCallbacks(pick = picker.importFile, remove = { actions.remove(profile.id, it) },
+        cancel = actions::cancel, dismiss = actions::dismiss, reader = actions::reader, epub = actions::epub)
     when (val loaded = records) {
-        is LibraryLoad.Ready -> LibraryPanel(
+        is LibraryLoad.Ready -> ManagedLibraryPanel(
             LibraryPanelData(profile, loaded.documents.filter { it.profileId == profile.id }, wide, operation),
-            callbacks,
+            callbacks, actions, picker,
         )
         LibraryLoad.Loading -> Text("Loading local library…", Modifier.padding(16.dp))
         LibraryLoad.Failed -> Text("Library could not load. Reopen Library to retry.", Modifier.padding(16.dp))
@@ -102,6 +94,7 @@ internal data class LibraryPanelData(
     val documents: List<LibraryDocument>,
     val wide: Boolean,
     val operation: LibraryOperation,
+    val workspaceName: String? = null,
 )
 
 @Composable
@@ -110,7 +103,6 @@ internal fun LibraryPanel(
     callbacks: LibraryCallbacks,
     scroll: LazyGridState = rememberLazyGridState(),
 ) {
-    val profile = data.profile
     val documents = data.documents
     val wide = data.wide
     val operation = data.operation
@@ -133,18 +125,11 @@ internal fun LibraryPanel(
     LaunchedEffect(selection) { scroll.scrollToItem(0) }
     BackHandler(detail != null && !reading) { selected = null }
     if (detail != null) {
-        val available = readerAvailable(detail, callbacks)
-        LibraryDetails(profile, detail, operation.busy, LibraryDetailActions(
-            onBack = { selected = null },
-            open = if (available) ({ reading = true }) else null,
-            remove = {
-                callbacks.remove(detail.id)
-                selected = null
-            },
-        ))
+        SelectedDocument(data, detail, callbacks, { selected = null }) { reading = true }
     } else {
         LibraryBrowser(
-            LibraryBrowserData(documents.isEmpty(), visible, selection, operation, profile.id, wide),
+            LibraryBrowserData(documents.isEmpty() && data.workspaceName == null, visible, selection, operation,
+                data.profile.id, wide, data.workspaceName),
             scroll, LibraryBrowserActions(choose, { importing = true }, { selected = it }), callbacks,
         )
     }
@@ -159,6 +144,17 @@ internal fun LibraryPanel(
         importing = false
         callbacks.pick()
     }
+}
+
+@Composable
+private fun SelectedDocument(data: LibraryPanelData, document: LibraryDocument, callbacks: LibraryCallbacks,
+                             back: () -> Unit, open: () -> Unit) {
+    val available = readerAvailable(document, callbacks)
+    LibraryDetails(data.profile, document, data.operation.busy, LibraryDetailActions(
+        onBack = back, open = open.takeIf { available },
+        manage = callbacks.manage?.let { action -> { action(document) } },
+        remove = { callbacks.remove(document.id); back() },
+    ))
 }
 
 private fun readerAvailable(document: LibraryDocument, callbacks: LibraryCallbacks): Boolean = when (document.format) {
@@ -190,6 +186,7 @@ private data class LibraryBrowserData(
     val operation: LibraryOperation,
     val profileId: String,
     val wide: Boolean,
+    val workspaceName: String?,
 )
 
 private data class LibraryBrowserActions(
@@ -228,7 +225,7 @@ private fun LibraryBrowser(data: LibraryBrowserData, scroll: LazyGridState,
                     }
                 }
                 if (data.visible.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
-                    LibraryEmpty(data.empty, data.operation.busy, onImport) {
+                    LibraryEmpty(data.empty, data.operation.busy, onImport, data.workspaceName != null) {
                         choose(data.selection.copy(filter = DocumentFilter.ALL, query = ""))
                     }
                 }
@@ -250,7 +247,13 @@ private fun LibraryControls(data: LibraryBrowserData, choose: (LibrarySelection)
         Button(onClick = onImport, enabled = !data.operation.busy, modifier = Modifier.testTag("library-import")) {
             Text("Import")
         }
-        OutlinedButton(onClick = {}, enabled = false) { Text("Workspaces · Later") }
+        OutlinedButton(onClick = { callbacks.workspaces?.invoke() },
+            enabled = callbacks.workspaces != null && !data.operation.busy,
+            modifier = Modifier.testTag("library-workspaces")) { Text("Workspaces") }
+    }
+    data.workspaceName?.let { name ->
+        Text("Workspace: $name", Modifier.testTag("library-workspace-name"))
+        TextButton(onClick = { callbacks.allDocuments?.invoke() }) { Text("Show all documents") }
     }
     if (data.operation.busy) {
         LinearProgressIndicator(Modifier.fillMaxWidth())

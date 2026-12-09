@@ -67,7 +67,16 @@ internal object QaFrames {
         outputFile("design-checks.json").writeText(report.toString(2) + "\n")
     }
 
-    fun capture(name: String, light: Boolean) {
+    fun capture(name: String, light: Boolean) = captureStable(name, light)
+
+    // Supplemental modal evidence: a dimmed background need not be predominantly bright.
+    // Existing shell/theme captures still require their original majority and monochrome rules.
+    fun captureModal(name: String) {
+        check(name in setOf("s026-workspace", "s026-metadata"))
+        captureStable(name, null)
+    }
+
+    private fun captureStable(name: String, light: Boolean?) {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         var previous: List<Int>? = null
         repeat(ATTEMPTS) {
@@ -106,11 +115,14 @@ internal object QaFrames {
         }
     }
 
-    private fun valid(samples: List<Int>, light: Boolean): Boolean {
+    private fun valid(samples: List<Int>, light: Boolean?): Boolean {
         val dark = samples.count { it < DARK_LIMIT }
         val bright = samples.count { it > LIGHT_LIMIT }
-        return if (light) bright > samples.size / 2 && dark >= MIN_INK
-        else dark > samples.size / 2 && bright >= MIN_INK
+        return when (light) {
+            true -> bright > samples.size / 2 && dark >= MIN_INK
+            false -> dark > samples.size / 2 && bright >= MIN_INK
+            null -> dark >= MIN_INK && bright >= MIN_INK
+        }
     }
 
     private fun save(bitmap: Bitmap, file: File) {

@@ -20,6 +20,7 @@ from design_contract import verify as verify_design, verify_report
 import native_goldens
 
 SCREENS = native_goldens.ALL_SCREENS
+S026_SCREENS = ('s026-workspace', 's026-metadata')
 READER_SCREENS = native_goldens.READER_SCREENS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -138,7 +139,7 @@ def collect(evidence, run_id, expected_hash, profile, require_complete=False, de
         verify_report(report, design_hash)
         shutil.copy2(report, evidence / 'design-checks.json')
     expected_size = tuple(map(int, PROFILES[profile][1].split('x')))
-    for screen in SCREENS:
+    for screen in (*SCREENS, *S026_SCREENS):
         for suffix in ('', '-rejected'):
             name = screen + suffix + '.png'
             file = locate(name)
@@ -150,6 +151,8 @@ def collect(evidence, run_id, expected_hash, profile, require_complete=False, de
             if (len(raw) < 33 or raw[:8] != b'\x89PNG\r\n\x1a\n' or raw[12:16] != b'IHDR'
                     or struct.unpack('>II', raw[16:24]) != expected_size):
                 raise ValueError(f'Invalid screenshot header or geometry: {name}')
+            if screen in S026_SCREENS:
+                native_goldens.read_rgb(file, expected_size).close()
             (evidence / name).write_bytes(raw)
 
 
@@ -225,6 +228,7 @@ def main():
                'native_baseline_sha256': native_goldens.APPROVED_SHA256,
                'epub_overlay_sha256': native_goldens.EPUB_SHA256,
                'integrated_reader_overlay_sha256': native_goldens.INTEGRATED_SHA256,
+               'library_closure_overlay_sha256': native_goldens.LIBRARY_CLOSURE_SHA256,
                'physical_size': PROFILES[args.profile][1], 'physical_density': int(PROFILES[args.profile][2])}
     started = time.time()
     run_id = uuid.uuid4().hex
@@ -275,6 +279,7 @@ def main():
             shutil.copy2(file, dest)
         target(args.serial, args.profile, args.allow_other_devices)
         collect(evidence, run_id, receipt['apk_sha256'], args.profile, require_complete=True, design_hash=design_hash)
+        receipt['s026_candidate_frames'] = list(S026_SCREENS)
         receipt['reader_candidate_frames'] = collect_reader(evidence, run_id, args.profile)
         receipt['reader_candidate_status'] = 'OWNER_APPROVED_REPEATABILITY_REQUIRED'
         receipt['design_checks'] = verify_report(evidence / 'design-checks.json', design_hash)['checks']

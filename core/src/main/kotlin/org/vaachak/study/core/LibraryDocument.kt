@@ -55,6 +55,10 @@ interface LibraryDao {
     @Query("DELETE FROM documents WHERE profileId = :profile AND id = :id AND pendingRemoval = 1")
     suspend fun finishRemoval(profile: String, id: String): Int
 
+    @Query("UPDATE documents SET title = :title, author = :author " +
+        "WHERE profileId = :profile AND id = :id AND pendingRemoval = 0")
+    suspend fun updateMetadata(profile: String, id: String, title: String, author: String?): Int
+
     @Query("UPDATE documents SET readingPosition = :position " +
         "WHERE profileId = :profile AND id = :id AND pendingRemoval = 0")
     suspend fun updatePosition(profile: String, id: String, position: String): Int

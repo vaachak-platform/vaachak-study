@@ -45,3 +45,7 @@ Owner approved the R2 native PDF reader on both profiles (see [approval](S02_PDF
 ## S02.5 integrated reader scope
 
 [Acceptance](../testing/S02_INTEGRATED_READER_QA.md) extends UX-S02-READER with PDF bookmarks, API 35+ bounded text search/extraction and PDF/EPUB edition anchors. E Ink-only approval covers the changed page-jump frame, not every Tools panel, phone, full selection/annotation, or UX-S02-WORKSPACE.
+
+## S02.6 candidate scope (not yet accepted)
+
+UX-S02-WORKSPACE: Workspaces button, create/rename/delete, explicit many-to-many document membership, workspace-filtered Library and return to all documents. UX-S02-DETAIL: local title/author editing and explicit missing-copy restore. UX-S02-READER / UX-S03-SELECTION foundation: verified extracted PDF text-range API only; no raster selection, annotation UI or exact EPUB ranges claimed. Review six expected Library button changes, any details changes and the two new modal captures. See [S02.6 QA](../testing/S02_LIBRARY_CLOSURE_QA.md). All existing native references, V1 and original acceptance records remain unchanged.

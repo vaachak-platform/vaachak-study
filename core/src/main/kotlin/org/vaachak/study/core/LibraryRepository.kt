@@ -34,6 +34,8 @@ class LibraryRepository(
     internal val epubReading = EpubReadingStore(db, ioDispatcher, mutex, root)
 
     private val epubAccess = EpubLibraryAccess(app, db, epubReading, root)
+    val organizer = LibraryOrganizer(db)
+    val relink = LibraryRelink(db, app, ioDispatcher, mutex, root)
 
     suspend fun openEpub(document: LibraryDocument): EpubSession = epubAccess.open(document)
 

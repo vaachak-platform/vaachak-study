@@ -27,10 +27,46 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual(sum(len(p['images']) for p in data['epub']['profiles'].values()), 30)
         self.assertEqual(len(golden.EPUB_SCREENS), 14)
         for profile in golden.PROFILES:
-            self.assertEqual(golden.reference_path(ROOT, profile, 'library-details-eink'),
-                             golden.epub_reference_path(ROOT, profile, 'library-details-eink'))
-            self.assertEqual(golden.reference_path(ROOT, profile, 'library-populated-light'),
-                             ROOT / 'docs/design/native-s02-library' / profile / 'library-populated-light.png')
+            folder = ROOT / 'docs/design/native-s026-library/eink'
+            details = folder / 'library-details-eink.png' if profile == 'eink' else golden.epub_reference_path(
+                ROOT, profile, 'library-details-eink')
+            populated = folder / 'library-populated-light.png' if profile == 'eink' else (
+                ROOT / 'docs/design/native-s02-library' / profile / 'library-populated-light.png')
+            self.assertEqual(golden.reference_path(ROOT, profile, 'library-details-eink'), details)
+            self.assertEqual(golden.reference_path(ROOT, profile, 'library-populated-light'), populated)
+
+    def test_library_closure_overlay_routing(self):
+        data = golden.verify(ROOT)['library_closure']
+        self.assertEqual(set(data['profiles']), {'eink'})
+        self.assertEqual(len(data['profiles']['eink']['images']), 8)
+        self.assertEqual(len(data['profiles']['eink']['supplemental']), 2)
+        folder = ROOT / 'docs/design/native-s026-library/eink'
+        for screen in golden.LIBRARY_CLOSURE_SCREENS:
+            if screen == 'reader-details':
+                self.assertEqual(golden.reader_reference_path(ROOT, 'eink', 'details'), folder / 'reader-details.png')
+                self.assertEqual(golden.reader_reference_path(ROOT, 'phone', 'details'),
+                                 ROOT / 'docs/design/native-s02-reader/phone/reader-details.png')
+            else:
+                self.assertEqual(golden.reference_path(ROOT, 'eink', screen), folder / (screen + '.png'))
+                self.assertNotEqual(golden.reference_path(ROOT, 'phone', screen), folder / (screen + '.png'))
+        self.assertEqual(golden.reader_reference_path(ROOT, 'eink', 'jump'),
+                         ROOT / 'docs/design/native-s025-reader/eink/reader-jump.png')
+
+    def test_library_closure_tamper_fails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / 'docs/design/native-s026-library'
+            shutil.copytree(ROOT / 'docs/design/native-s026-library', folder)
+            for name in ('eink/library-light.png', 'supplemental/s026-metadata.png'):
+                image = folder / name
+                original = image.read_bytes()
+                image.write_bytes(original + b'changed')
+                with self.assertRaisesRegex(ValueError, 'Library closure overlay image changed'):
+                    golden.verify_library_closure(root)
+                image.write_bytes(original)
+            (folder / 'manifest.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'Library closure overlay manifest fingerprint'):
+                golden.verify_library_closure(root)
 
     def test_epub_overlay_tamper_fails(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -204,6 +240,8 @@ class ReaderBaselineTests(unittest.TestCase):
         for profile in golden.PROFILES:
             for screen in golden.READER_SCREENS:
                 folder = 'native-s025-reader' if (profile, screen) == ('eink', 'jump') else 'native-s02-reader'
+                if (profile, screen) == ('eink', 'details'):
+                    folder = 'native-s026-library'
                 self.assertEqual(golden.reader_reference_path(ROOT, profile, screen),
                                  ROOT / 'docs/design' / folder / profile / f'reader-{screen}.png')
 

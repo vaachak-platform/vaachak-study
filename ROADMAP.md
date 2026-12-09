@@ -26,8 +26,14 @@ All S01–S10 UI work follows [approved design V1](docs/design/README.md) and it
 
 ## S02.4 — production EPUB reader
 
-Engineering and owner visual qualification completed on phone and E Ink API 35 for the same R4.1 candidate. Final PR/CI closes S02.4; no claim of signed release or completion of the entire S02 milestone. See [acceptance and deferred scope](docs/testing/S02_EPUB_ACCEPTANCE.md). Next: return to the remaining integrated roadmap scope after merge.
+Engineering and owner visual qualification completed on phone and E Ink API 35 for the same R4.1 candidate. PR #21 merged at `cba5e106ef1cebd544174f2bd30e4ba98da06c66`; all five required workflows passed; no claim of signed release or completion of the entire S02 milestone. See [acceptance and deferred scope](docs/testing/S02_EPUB_ACCEPTANCE.md). Superseded by the S02.5 and S02.6 progress entries below.
 
 ## S02.5 — integrated reader tools
 
-PDF bookmarks, API 35+ isolated text search/extraction and edition-bound PDF/EPUB page/locator anchors passed E Ink native functional acceptance; owner approved the changed page-jump frame. See [acceptance](docs/testing/S02_INTEGRATED_READER_QA.md). Final CI/merge pending. S02 is not fully certified: embedded PDF outlines, exact selection anchors, workspaces, relink and other outstanding requirements remain to be reconciled before S03.
+PDF bookmarks, API 35+ isolated text search/extraction and edition-bound PDF/EPUB page/locator anchors passed E Ink native functional acceptance; owner approved the changed page-jump frame. See [acceptance](docs/testing/S02_INTEGRATED_READER_QA.md). PR #22 merged on 2026-12-08 at `db8319c5a5a7fdb2a4ed19e834d41b8252364fcc`; all seven hosted checks passed. S02 is not fully certified: embedded PDF outlines, exact selection anchors, workspaces, relink and other outstanding requirements remain to be reconciled before S03.
+
+## S02.6 — Reader and Library closure
+
+**E Ink functional and owner visual acceptance recorded — final reference-only CI pending (PR #23).** Profile-bound workspaces, editable local title/author, exact missing-copy relink, additive Room v5 and API 35+ extracted PDF text-range anchor API. See [scope and acceptance](docs/testing/S02_LIBRARY_CLOSURE_QA.md). Preserve all native references and qualify the new UI on E Ink; phone acceptance remains separate. No production release or full S02 certification claimed.
+
+Next deliverable: S02.SEC security hardening before S03. Next major milestone: S03 source-linked annotations, notebooks, research and export, after S02.6 acceptance and explicit disposition of residual requirements. Exact EPUB selection, on-raster PDF selection/highlighting, embedded PDF outlines, continuous mode/crop and remaining advanced reader requirements need explicit implementation or owner-approved re-scoping. Wider device/accessibility/release qualification remains planned. Do not mark A03 fully complete merely because this PR merges.

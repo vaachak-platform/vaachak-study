@@ -14,3 +14,22 @@ P0 = production baseline; P1 = differentiators; P2 = later feasibility. Grouped 
 | Sync | Optional authenticated encrypted progress/notes/cards/attempts/Tutor sync, conflict handling, OPDS/Calibre, Anki | P1 | S08 |
 | Research/technical | OCR, column reading/reflow, multi-document, Markdown/HTML, linked notes, figures, LaTeX/code, semantic highlights, BibTeX/RIS, citations/Zotero, paper notebook, technical procedures, Research/Technical Tutor, numeric/matching/ordering/image/long answers | P1 | S09 |
 | Advanced | Voice/viva, stylus and handwriting evaluation, simulations, semantic retrieval, concept maps, paper discovery/comparison, DOCX/DjVu, version comparison, sandboxed programming, local models and extra providers, WebDAV | P2 | S10 |
+
+## Reader / Library engineering progress — December 8, 2026
+
+| Capability | Status / limitation |
+|---|---|
+| Local PDF/EPUB import, deduplication, profile library | Delivered scope (S02.2–S02.4) |
+| PDF raster, page navigation, zoom, focus and resume | Delivered scope (S02.3) |
+| EPUB contents, chapter navigation, bookmarks, search, resume | Merged S02.4; qualified corpus only |
+| PDF page bookmarks, API 35+ isolated text search/extraction | Merged S02.5; E Ink evidence |
+| Edition-bound PDF page / approximate EPUB locator anchors | Merged S02.5 |
+| Workspace CRUD, multi-membership and filtering | S02.6 candidate; pending qualification |
+| Editable title and author | S02.6 candidate; pending qualification |
+| Exact missing-copy relink (PDF/EPUB) | S02.6 candidate; no overwrite or changed-edition mapping |
+| Exact extracted PDF text range API | S02.6 candidate; no annotation persistence or raster selection |
+| Exact EPUB ranges and selection handoff | Planned S03 |
+| Embedded PDF outlines, standalone tags, continuous PDF mode, full crop, OCR | Unimplemented / proposed residual scope; owner disposition required |
+| Broad hardware, API 30, accessibility and release | Not certified; S06 qualification |
+
+Evidence and explicit residual scope: [S02.6 acceptance](../testing/S02_LIBRARY_CLOSURE_QA.md). The grouped P0 requirements above are not weakened or automatically marked complete.

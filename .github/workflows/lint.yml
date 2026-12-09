@@ -40,12 +40,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 tools/qa/design_contract.py
-      - run: python3 tools/qa/test_contract.py
       - run: python3 tools/qa/native_goldens.py verify
       - name: Native golden comparator regression tests
         run: |
           python3 -m venv "$RUNNER_TEMP/vaachak-visual"
           "$RUNNER_TEMP/vaachak-visual/bin/python" -m pip install --only-binary=:all: -r tools/qa/requirements-visual.txt
+          "$RUNNER_TEMP/vaachak-visual/bin/python" tools/qa/test_contract.py
           "$RUNNER_TEMP/vaachak-visual/bin/python" tools/qa/test_native_goldens.py
           "$RUNNER_TEMP/vaachak-visual/bin/python" tools/qa/test_qualification.py
           "$RUNNER_TEMP/vaachak-visual/bin/python" tools/qa/test_release.py

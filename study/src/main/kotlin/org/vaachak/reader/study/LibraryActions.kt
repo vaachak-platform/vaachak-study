@@ -21,6 +21,7 @@ internal data class LibraryOperation(
 internal class LibraryActions(private val repository: LibraryRepository, private val scope: CoroutineScope) {
     private val mutableOperation = MutableStateFlow(LibraryOperation())
     val operation = mutableOperation.asStateFlow()
+    val management = LibraryManagementActions(repository, ::perform)
     private var job: Job? = null
 
     fun documents(profile: String) = repository.observe(profile)
