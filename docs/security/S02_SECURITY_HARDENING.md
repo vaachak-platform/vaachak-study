@@ -132,3 +132,57 @@ thresholds to get a green dashboard. A passing scanner job does not prove zero r
 5. Record exact source/APK identities, receipts, CI and owner decisions; no signed
    release/physical-device claim without actual evidence. Rollback is a normal code
    revert (no database or data-format migration); retain security risk disclosure.
+
+## R2/R3 qualification evidence — 2026-12-09
+
+### Application candidate
+
+- R2 commit: `2e8a9cd05c571e79f06a8417045b4d7fa95e74a5`.
+- Five required hosted workflows passed.
+- Official new-code coverage: 96.29629629629629%.
+- New-code duplication: 0.0%.
+- Targeted E Ink security instrumentation: 2/2 passed.
+- Full E Ink run `20261209-085742-eink`: 26 Core and 8 Study
+  tests passed; 29 strict visual comparisons passed; both
+  supplemental management captures preserved.
+- All 73 receipt-listed evidence fingerprints verified.
+- E Ink archive SHA-256:
+  `99fd4103962e920aed79b9e8da3a61c6f4b7bfb5a65aecdf70f78dea272b0303`.
+- Qualified application APK SHA-256:
+  `b06d86cb7852d0189e4779854d38d20f917e34b6a679d0e62559fa563975b05f`.
+
+### Compact phone qualification
+
+- API 35 synthetic overlay test passed in the initial phone run.
+- Initial management failure and R2 navigation failure retained.
+- R3 corrects instrumentation navigation and captures failure
+  screenshots and semantics. No application source changes.
+- R3 run `27e42339ab1f4db492ddca1145c85259`: 1/1 management test
+  passed without failures, errors or skips.
+- Both supplemental phone modal captures reviewed at 1080x2400.
+- All eight R3 evidence file hashes verified.
+- Embedded E Ink receipt is byte-identical to the original.
+- R3 tested the same application APK as accepted E Ink qualification.
+- R3 instrumentation SHA-256:
+  `c8a4dfda2469dbf5e20bc244f8969821cc7dfdbbfad648c5bfb90721a7bb02e9`.
+- Phone R3 archive SHA-256:
+  `3f00719f61b4f2e991e827922b1b7e8f880920518b44467d48aee1ff77a96809`.
+
+### Residual limitations and final gates
+
+- Earlier PDF bookmark-loading timeout did not recur in targeted
+  diagnosis or clean full qualification. Root cause remains unknown.
+- No assertion deadlines, scanner rules or quality thresholds relaxed.
+- No historical golden or database schema changed.
+- Full phone regression and strict phone visual comparison not run.
+- Real overlay suppression, API 30, physical-device and actual
+  accessibility-service behavior remain unqualified.
+- Alert #2 remains tracked; no dismissal authorized by this record.
+- Current scanner inventory and residual-risk owner disposition
+  remain required before merge.
+- Final hosted CI and impacted-workflow qualification remain pending
+  for the R3 instrumentation/documentation commit.
+- Existing evidence applies to its recorded source and APK identities;
+  it is not a fresh full regression receipt for a subsequent commit.
+- Encryption-at-rest design approval remains required before S03
+  persists private research notes.
