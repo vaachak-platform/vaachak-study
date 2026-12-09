@@ -1,0 +1,25 @@
+name: CI Scope & Documentation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  documentation:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test Git change-scope policy
+        run: python3 tools/ci/test_ci_scope.py
+      - name: Verify documentation and classify changes
+        run: python3 tools/ci/ci_scope.py validate

@@ -96,6 +96,68 @@ class InputTests(unittest.TestCase):
         self.assertEqual(json.loads((evidence / 'coverage-inputs.json').read_text()), q.coverage_inputs(self.root))
 
 
+    def test_nonproduction_docs_and_guard_maintenance(self):
+        base = q.git(self.root, 'rev-parse', 'HEAD')
+        for name in ('README.md', 'docs/security/design.md', 'tools/ci/sonar_quality.py',
+                     'tools/ci/test_sonar_quality.py'):
+            p = self.root / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text('fixture\n')
+        # Coverage reports are untracked in this fixture, not part of the PR.
+        self.git('add', 'README.md', 'docs', 'tools')
+        self.git('-c', 'user.name=QA', '-c', 'user.email=qa@example.invalid', 'commit', '-qm', 'docs')
+        self.assertEqual(q.nonproduction_changes(self.root, base), [
+            'README.md', 'docs/security/design.md', 'tools/ci/sonar_quality.py', 'tools/ci/test_sonar_quality.py'])
+
+    def test_nonproduction_rejects_runtime_changes_and_deleted_sources(self):
+        base = q.git(self.root, 'rev-parse', 'HEAD')
+        path = self.root / 'core/src/main/kotlin/example/Main.kt'
+        path.unlink()
+        (self.root / 'README.md').write_text('docs')
+        self.git('add', '-u', 'core/src')
+        self.git('add', 'README.md')
+        self.git('-c', 'user.name=QA', '-c', 'user.email=qa@example.invalid', 'commit', '-qm', 'delete')
+        with self.assertRaisesRegex(ValueError, 'scope not approved'):
+            q.nonproduction_changes(self.root, base)
+
+    def test_nonproduction_rejects_other_tools_and_workflows(self):
+        base = q.git(self.root, 'rev-parse', 'HEAD')
+        for name in ('tools/ci/other.py', '.github/workflows/other.yml',
+                     'study/src/main/AndroidManifest.xml', 'study/src/test/kotlin/example/New.kt',
+                     'gradle/libs.versions.toml'):
+            with self.subTest(name=name):
+                p = self.root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('fixture')
+                self.git('add', name)
+                self.git('-c', 'user.name=QA', '-c', 'user.email=qa@example.invalid', 'commit', '-qm', name)
+                with self.assertRaisesRegex(ValueError, 'scope not approved'):
+                    q.nonproduction_changes(self.root, base)
+                self.git('reset', '--hard', base)
+
+    def test_nonproduction_rejects_executable_and_symlink(self):
+        base = q.git(self.root, 'rev-parse', 'HEAD')
+        path = self.root / 'README.md'
+        for symlink in (False, True):
+            with self.subTest(symlink=symlink):
+                if symlink:
+                    path.symlink_to('core/src/main/kotlin/example/Main.kt')
+                else:
+                    path.write_text('fixture')
+                    path.chmod(0o755)
+                self.git('add', 'README.md')
+                if not symlink:
+                    self.git('update-index', '--chmod=+x', 'README.md')
+                self.git('-c', 'user.name=QA', '-c', 'user.email=qa@example.invalid', 'commit', '-qm', 'mode')
+                with self.assertRaisesRegex(ValueError, 'scope not approved'):
+                    q.nonproduction_changes(self.root, base)
+                self.git('reset', '--hard', base)
+
+    def test_nonproduction_rejects_empty_changes(self):
+        with self.assertRaisesRegex(ValueError, 'No explicit'):
+            q.nonproduction_changes(self.root, q.git(self.root, 'rev-parse', 'HEAD'))
+
+
 class OfficialTests(unittest.TestCase):
     def setUp(self):
         self.sources = {m: f'{m}/src/main/kotlin/example/Main.kt' for m in q.MODULES}
@@ -230,6 +292,61 @@ class OfficialTests(unittest.TestCase):
             return self.api(endpoint, **args)
         result = q.qualify(api, 'task', {'branch': 'main'}, self.inputs, set(self.sources.values()), False)
         self.assertEqual(result['enforced_metrics']['prefix'], '')
+
+    def run_nonproduction(self):
+        return q.qualify(self.api, 'task', {'pullRequest': '2'}, self.inputs, set(), True,
+                         nonproduction_paths=['README.md', 'tools/ci/sonar_quality.py'])
+
+    def empty_new_metrics(self):
+        self.component['measures'] = []
+        self.gate['conditions'] = []
+        self.files = []
+
+    def test_nonproduction_missing_metrics_not_fabricated(self):
+        self.empty_new_metrics()
+        result = self.run_nonproduction()
+        self.assertEqual(result['status'], 'PASS')
+        self.assertEqual(result['coverage_applicability'], 'NOT_APPLICABLE')
+        self.assertIsNone(result['enforced_metrics']['coverage'])
+        self.assertEqual(result['nonproduction_paths'], ['README.md', 'tools/ci/sonar_quality.py'])
+        self.assertEqual(result['test_sources_in_reported_inventory'], 0)
+        self.assertIn('measures/component_tree', [e for e, _ in self.calls])
+
+    def test_nonproduction_zero_lines_and_reported_zero_metrics(self):
+        self.empty_new_metrics()
+        for key in ('new_lines_to_cover', 'new_uncovered_lines', 'new_coverage',
+                    'new_duplicated_lines_density', 'new_security_hotspots'):
+            self.set_metric(key, 0)
+        self.assertEqual(self.run_nonproduction()['coverage_applicability'], 'NOT_APPLICABLE')
+        self.assertIsNone(self.run_nonproduction()['enforced_metrics']['coverage'])
+
+    def test_nonproduction_cannot_hide_executable_changes(self):
+        for key, value in (('new_lines_to_cover', 1), ('new_uncovered_lines', 1),
+                           ('new_duplicated_lines_density', 0.1), ('new_security_hotspots', 1)):
+            with self.subTest(key=key):
+                self.empty_new_metrics()
+                self.set_metric(key, value)
+                with self.assertRaises(ValueError):
+                    self.run_nonproduction()
+
+    def test_nonproduction_bad_gate_or_bad_inventory_still_stops(self):
+        self.empty_new_metrics()
+        self.gate['status'] = 'ERROR'
+        with self.assertRaisesRegex(ValueError, 'quality gate'):
+            self.run_nonproduction()
+        self.gate['status'] = 'OK'
+        self.files = [{'path': 'study/src/androidTest/kotlin/StudyTest.kt', 'qualifier': 'UTS', 'measures': []}]
+        with self.assertRaisesRegex(ValueError, 'indexed test source'):
+            self.run_nonproduction()
+
+    def test_nonproduction_cannot_be_requested_for_production(self):
+        self.empty_new_metrics()
+        with self.assertRaisesRegex(ValueError, 'Invalid non-production'):
+            q.qualify(self.api, 'task', {'pullRequest': '2'}, self.inputs, set(self.sources.values()), True,
+                      nonproduction_paths=['README.md'])
+        with self.assertRaisesRegex(ValueError, 'Invalid non-production'):
+            q.qualify(self.api, 'task', {'pullRequest': '2'}, self.inputs, set(), True,
+                      nonproduction_paths=['study/src/main/AndroidManifest.xml'])
 
     def test_metadata_identity(self):
         with tempfile.TemporaryDirectory() as tmp:
