@@ -1,0 +1,43 @@
+{
+  "apk_sha256": "e1b34dd82d8054c4e21eeddc791aaad458ffdbd219d787808fa4bdde9b87ccc1",
+  "approval": "OWNER_APPROVED",
+  "archive_sha256": "7fe16ff2eb4ce18ecce098f0b6fe1409fb66e512be33bfa6716bf2acf35a1b9d",
+  "design_sha256": "02075f1d0db4426f0641fd5d11bf3a769785aae3c3488e8fff6e05c798be6aed",
+  "epub_manifest_sha256": "8bcdd262c244e99cc9bc9473b7913c80f74385f6b62db43f6256791a640df84e",
+  "integrated_manifest_sha256": "82e9d9ba31824cd54b4e9677d3ca6946e1152340694f45e8fa4092f00e64b5dc",
+  "library_manifest_sha256": "e309e326b3131f9f9284563f21a43716cfef0cb30050f46bb47783368830fabb",
+  "original_receipt_sha256": "89e5edde8f59865b8e14538313f2084e84d2a1fb5ef1f2626203892d837a8c72",
+  "original_receipt_status": "FAIL",
+  "owner_approval_date": "2026-12-08",
+  "profiles": {
+    "eink": {
+      "density": 280,
+      "images": {
+        "library-dark.png": "60ff01b20e8bc1b7a709648197a662678d3be51e006d04543d277d4fba2e53a0",
+        "library-details-eink.png": "45ef53fac66057dbc8ffae1e4a798fa9e1c2964e3a198a64ff71d3ca1276e9e4",
+        "library-eink.png": "6870bc3ef6db556d9ee67ddb7229b659d142a3bb9af874bcec6081d5974cdad4",
+        "library-light.png": "27fa58da67070d8bd89789742d2dea23764fbf20d2c7a2cddceb395e9d5ae518",
+        "library-populated-dark.png": "d6bd993318c8202a4190c26179d71b9c98b4b3a0f345d8fe4e60656ad343ad5d",
+        "library-populated-eink.png": "78f0e803fe38419602deb346b81f5648f3d1847d01f4bf05bf300299168e5fb1",
+        "library-populated-light.png": "7c881def427cc4628f4bffed9b4adc14655937e75b84cc73c13556dbbbd28fb6",
+        "reader-details.png": "bacce767779810344bc2ed96673a1b9bdf1db5871eac4a70cd2c30050eb56061"
+      },
+      "size": [
+        1404,
+        1872
+      ],
+      "supplemental": {
+        "s026-metadata.png": "4e86d84fab90af13c99652d1a2758a414da513a137d9768b21e11c19cc0ccae0",
+        "s026-workspace.png": "b2bbdbc1795a41191560ce32f09c85143840a9f7b51c2e63ee631d6d3870a525"
+      },
+      "system_bars": [
+        42,
+        42
+      ]
+    }
+  },
+  "qualification": "ARCHIVED_EINK_REPLAY_ONLY",
+  "reader_manifest_sha256": "048cbd7c33cea375f37fce45aceecc6918ef1e804b5caf5a93504460f1d5567a",
+  "source_sha256": "df4c4c6bfa918fbe9d2fabf897a7ecd581058f6e8b09013704d565d9be2d2b00",
+  "tested_commit": "3efe1b0c72af4fce311b4236615eb491538596d3"
+}

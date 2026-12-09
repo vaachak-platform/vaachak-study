@@ -16,6 +16,10 @@ READER_SHA256 = '048cbd7c33cea375f37fce45aceecc6918ef1e804b5caf5a93504460f1d5567
 READER_SCREENS = ('details', 'eink', 'zoom', 'focus', 'jump', 'light', 'dark')
 INTEGRATED_SHA256 = '82e9d9ba31824cd54b4e9677d3ca6946e1152340694f45e8fa4092f00e64b5dc'
 EPUB_SHA256 = '8bcdd262c244e99cc9bc9473b7913c80f74385f6b62db43f6256791a640df84e'
+LIBRARY_CLOSURE_SHA256 = 'f74f2ae02bbbee168359fe7f0050c08cbb2274278a2236b88743a2659a2c1824'
+LIBRARY_CLOSURE_SCREENS = ('library-light', 'library-dark', 'library-eink',
+                           'library-populated-light', 'library-populated-dark',
+                           'library-populated-eink', 'library-details-eink', 'reader-details')
 EPUB_SCREENS = ('epub-corpus-candle', 'epub-corpus-candle-second', 'epub-corpus-science', 'epub-corpus-science-second', 'epub-corpus-geometry', 'epub-corpus-geometry-second', 'epub-reader', 'epub-contents', 'epub-bookmarks', 'epub-search', 'epub-display', 'epub-focus', 'epub-resume', 'epub-containment')
 EXTRA = ('library-populated-light', 'library-populated-dark', 'library-populated-eink', 'library-details-eink')
 CHANGED = {f'{screen}-{theme}' for screen in ('today', 'library') for theme in ('light', 'dark', 'eink')}
@@ -85,7 +89,8 @@ def verify(root=ROOT):
     } != expected:
         raise ValueError('Active native baseline inventory mismatch')
     return {'historical': historical, 'active': active, 'reader': verify_reader(root),
-            'epub': verify_epub(root), 'integrated_reader': verify_integrated_reader(root)}
+            'epub': verify_epub(root), 'integrated_reader': verify_integrated_reader(root),
+            'library_closure': verify_library_closure(root)}
 
 
 def verify_reader(root=ROOT):
@@ -188,13 +193,55 @@ def verify_integrated_reader(root=ROOT):
     return data
 
 
+def verify_library_closure(root=ROOT):
+    """Verify the owner-approved S02.6 E Ink overlay and supplemental evidence."""
+    root = Path(root).resolve(strict=True)
+    folder = root / 'docs/design/native-s026-library'
+    manifest = folder / 'manifest.json'
+    if manifest.resolve() != manifest or not manifest.is_file() or digest(manifest) != LIBRARY_CLOSURE_SHA256:
+        raise ValueError('Library closure overlay manifest fingerprint mismatch')
+    data = json.loads(manifest.read_text())
+    if (data['approval'], data['qualification'], data['design_sha256'], data['library_manifest_sha256'],
+            data['reader_manifest_sha256'], data['epub_manifest_sha256'], data['integrated_manifest_sha256']) != (
+            'OWNER_APPROVED', 'ARCHIVED_EINK_REPLAY_ONLY', APPROVED_V1_SHA256, APPROVED_SHA256,
+            READER_SHA256, EPUB_SHA256, INTEGRATED_SHA256):
+        raise ValueError('Library closure overlay approval mismatch')
+    if set(data['profiles']) != {'eink'}:
+        raise ValueError('Library closure overlay profile inventory mismatch')
+    item = data['profiles']['eink']
+    size, density, bars = PROFILES['eink']
+    if (tuple(item['size']), item['density'], tuple(item['system_bars'])) != (size, density, bars):
+        raise ValueError('Library closure overlay geometry mismatch')
+    expected = {'manifest.json'}
+    if set(item['images']) != {name + '.png' for name in LIBRARY_CLOSURE_SCREENS}:
+        raise ValueError('Library closure overlay image inventory mismatch')
+    if set(item['supplemental']) != {'s026-workspace.png', 's026-metadata.png'}:
+        raise ValueError('Library closure supplemental inventory mismatch')
+    for group, hashes in (('eink', item['images']), ('supplemental', item['supplemental'])):
+        for name, fingerprint in hashes.items():
+            path = folder / group / name
+            expected.add(f'{group}/{name}')
+            if path.resolve() != path or not path.is_file() or digest(path) != fingerprint:
+                raise ValueError(f'Library closure overlay image changed: {group}/{name}')
+    entries = list(folder.rglob('*'))
+    if any(p.is_symlink() for p in entries) or {
+        p.relative_to(folder).as_posix() for p in entries if p.is_file()
+    } != expected:
+        raise ValueError('Library closure overlay inventory mismatch')
+    return data
+
+
 def reader_reference_path(root, profile, screen):
+    if (profile, screen) == ('eink', 'details'):
+        return Path(root) / 'docs/design/native-s026-library/eink/reader-details.png'
     if (profile, screen) == ('eink', 'jump'):
         return Path(root) / 'docs/design/native-s025-reader/eink/reader-jump.png'
     return Path(root) / 'docs/design/native-s02-reader' / profile / f'reader-{screen}.png'
 
 
 def reference_path(root, profile, screen):
+    if profile == 'eink' and screen in LIBRARY_CLOSURE_SCREENS and screen != 'reader-details':
+        return Path(root) / 'docs/design/native-s026-library/eink' / (screen + '.png')
     if screen == 'library-details-eink':
         return epub_reference_path(root, profile, screen)
     folder = 'native-s02-library' if screen in CHANGED or screen in EXTRA else 'native-v1'
@@ -257,7 +304,8 @@ def compare(root, evidence, profile, baseline=None, *, include_library=True):
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': APPROVED_SHA256,
               'ignored_system_bar_rows': list(bars),
               'scope': 'S02 library and shell' if include_library else 'shell only',
-              'epub_overlay_sha256': EPUB_SHA256, 'screens': {}}
+              'epub_overlay_sha256': EPUB_SHA256,
+              'library_closure_overlay_sha256': LIBRARY_CLOSURE_SHA256, 'screens': {}}
     diff_dir = evidence / 'visual-diffs'
     report_path = evidence / 'visual-comparison.json'
     if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():
@@ -291,6 +339,7 @@ def compare_reader(root, evidence, profile, baseline=None):
               'library_baseline_sha256': APPROVED_SHA256, 'ignored_system_bar_rows': list(bars),
               'scope': 'S02.3 reader with S02.5 E Ink overlay',
               'integrated_reader_overlay_sha256': INTEGRATED_SHA256,
+              'library_closure_overlay_sha256': LIBRARY_CLOSURE_SHA256,
               'integrated_reader_reference_status': 'OWNER_APPROVED_EINK' if profile == 'eink'
               else 'HISTORICAL_PHONE_REFERENCE_S025_UNQUALIFIED', 'screens': {}}
     diff_dir = evidence / 'reader-visual-diffs'
@@ -364,6 +413,7 @@ def main():
         print(f'PASS: 58 pinned native views; 36 historical images preserved; library SHA-256 {APPROVED_SHA256}')
         print(f'PASS: reader manifest SHA-256 {READER_SHA256}; live repeatability is separate')
         print(f'PASS: one S02.5 E Ink override; phone historical reference retained; SHA-256 {INTEGRATED_SHA256}')
+        print(f'PASS: eight S02.6 E Ink overrides and two supplemental frames; SHA-256 {LIBRARY_CLOSURE_SHA256}')
         print(f'PASS: 30 pinned S02.4 overlay images (2 active detail overrides, 28 EPUB references); SHA-256 {EPUB_SHA256}')
     else:
         if not args.profile or not args.evidence:

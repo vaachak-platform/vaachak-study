@@ -187,6 +187,8 @@ def main():
         raise ValueError('Fresh passing E Ink golden receipt required')
     if receipt.get('integrated_reader_overlay_sha256') != qa.native_goldens.INTEGRATED_SHA256:
         raise ValueError('Current integrated reader overlay receipt required')
+    if receipt.get('library_closure_overlay_sha256') != qa.native_goldens.LIBRARY_CLOSURE_SHA256:
+        raise ValueError('Current S02.6 library closure overlay receipt required')
     if receipt.get('epub_overlay_sha256') != qa.native_goldens.EPUB_SHA256:
         raise ValueError('Fresh passing S02.4 overlay receipt required')
     if (receipt.get('reader_baseline_sha256'), receipt.get('reader_golden_comparison')) != (

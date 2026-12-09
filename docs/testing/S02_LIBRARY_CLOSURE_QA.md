@@ -1,6 +1,6 @@
 # S02.6 — Reader and Library closure candidate
 
-Base: `db8319c5a5a7fdb2a4ed19e834d41b8252364fcc` (merged PR #22). Status: implementation candidate; Android, Room/KSP, visual acceptance and hosted CI pending. This record must be updated from actual evidence before closure.
+Base: `db8319c5a5a7fdb2a4ed19e834d41b8252364fcc` (merged PR #22). Status: E Ink functional and owner visual acceptance recorded; archived reconciliation and final CI required before merge.
 
 ## Implemented scope
 
@@ -82,3 +82,36 @@ R6 targeted execution and hosted checks are pending; the full native
 regression remains deferred until required CI is green. No quality
 thresholds, security boundaries, approved references or test inventory
 are changed.
+
+## R6 owner-approved final reconciliation — 2026-12-08 (US Eastern)
+
+PR #23 tested commit `3efe1b0c72af4fce311b4236615eb491538596d3`; all five hosted workflows passed (seven checks),
+with official new-code coverage 86.64596273291926% and duplication 0.0%.
+Local run `20261208-214032-eink`: Core 26/26, Study 7/7, native design checks 5/5,
+eight isolated worker snapshots and 132 newly covered source lines.
+The original native receipt remains FAIL solely for eight approved visual differences.
+
+- Original archive SHA-256: `7fe16ff2eb4ce18ecce098f0b6fe1409fb66e512be33bfa6716bf2acf35a1b9d`.
+- Original receipt SHA-256: `89e5edde8f59865b8e14538313f2084e84d2a1fb5ef1f2626203892d837a8c72`.
+- Tested source SHA-256: `df4c4c6bfa918fbe9d2fabf897a7ecd581058f6e8b09013704d565d9be2d2b00`.
+- Tested APK SHA-256: `e1b34dd82d8054c4e21eeddc791aaad458ffdbd219d787808fa4bdde9b87ccc1`.
+- S02.6 overlay manifest SHA-256: `f74f2ae02bbbee168359fe7f0050c08cbb2274278a2236b88743a2659a2c1824`.
+- Owner explicitly approved six Library button changes (3797/3826/3838 pixels
+  for light/dark/E Ink, in both empty and populated views), and two details
+  management sections (25567 pixels each), plus both supplemental modal captures.
+- 21 of 29 original comparisons exact; no additional application-pixel exclusions.
+- Preserve all 101 prior pinned PNGs and original receipts. The new overlay
+  contains eight strict E Ink overrides and two supplemental captures, not phone references.
+
+The reconciliation installer must reproduce the original reports and then obtain
+29/29 exact matches on the same archived frames. Its separate ARCHIVED_REPLAY_PASS
+record is not a fresh native PASS receipt. Final reference-only hosted CI and
+security review remain required before merge. No Kotlin/Gradle/Room or app behavior
+changes are made by reconciliation. Phone, wider accessibility, physical devices,
+signed release and unimplemented A03/A04 requirements remain unqualified.
+
+Security review: 21 warning findings reviewed as false positives (synthetic SQL,
+Compose item keys, debug overlay inheritance); effective debug/release backup and
+cleartext controls verified. Six advisory notes reviewed with owner agreement;
+verify actual dismissal state separately. Tapjacking note #2 remains tracked in
+S02.SEC. No scanner suppression or threshold relaxation.

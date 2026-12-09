@@ -362,6 +362,7 @@ def main():
     result = {'status': 'FAIL', 'scope': 'exact signed APK black-box synthetic-data portrait E Ink AVD',
               'apk_sha256': expected, 'design_contract_sha256': design,
               'native_baseline_sha256': goldens.APPROVED_SHA256, 'serial': args.serial,
+              'library_closure_overlay_sha256': goldens.LIBRARY_CLOSURE_SHA256,
               'checks': {}, 'physical_device': 'NOT_TESTED', 'release_performance': 'OBSERVATIONAL_ONLY'}
     d = None
     def passed(name):

@@ -61,3 +61,7 @@ The [overlay manifest](../design/native-s024-epub/manifest.json) pins 30 approve
 ## S02.6 supplemental modal evidence
 
 The runner also collects `s026-workspace.png` and `s026-metadata.png` from the same native test session. These are owner-review candidates, not extra exact-comparison goldens. The existing 22 shell/library + seven reader comparisons, baseline fingerprints and system-bar policy remain unchanged. Modal-only stable capture requires monochrome and dark/bright content without the majority-bright condition used by normal light screens, because the Android modal background is dimmed. Normal screenshot policy is unchanged. Preserve the original receipt and review actual diffs; never auto-approve new PNGs. See [S02.6 QA](S02_LIBRARY_CLOSURE_QA.md).
+
+## S02.6 owner-approved E Ink overlay
+
+[Overlay manifest](../design/native-s026-library/manifest.json) pins eight strict overrides and two supplemental frames. Phone routing, all prior reference bytes and system-bar exclusions remain unchanged. Archived replay is not a new device PASS; future live qualification requires the current overlay identity.

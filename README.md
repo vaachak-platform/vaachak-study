@@ -2,7 +2,7 @@
 
 Offline-first academic reading, research and personalized learning for Android phones, tablets and E Ink readers. Part of the Vaachak platform alongside [Leisure Vaachak](https://github.com/vaachak-platform/vaachak-mobile).
 
-**Status (December 8, 2026):** S02.5 integrated reader tools merged in [PR #22](https://github.com/vaachak-platform/vaachak-study/pull/22) (`db8319c`); all seven hosted checks passed, with 22 Core and 6 Study E Ink API 35 tests and owner-approved page-jump reference. S02.4 EPUB reader merged in PR #21. S02.6 workspace, metadata, missing-copy recovery and extracted PDF range API are an implementation candidate; fresh acceptance and final CI are pending. This is not a signed release claim.
+**Status (December 8, 2026):** S02.5 integrated reader tools merged in [PR #22](https://github.com/vaachak-platform/vaachak-study/pull/22) (`db8319c`); all seven hosted checks passed, with 22 Core and 6 Study E Ink API 35 tests and owner-approved page-jump reference. S02.4 EPUB reader merged in PR #21. S02.6 workspace, metadata, missing-copy recovery and extracted PDF range API passed E Ink native functional acceptance; owner-approved visual reconciliation and final CI are tracked in PR #23. This is not a signed release claim.
 
 Read PDF and EPUB textbooks, papers and technical manuals; organize source-linked notes; learn with structured lessons and optional AI Tutor; practice with question banks and spaced repetition; track evidence of understanding. Core workflows must not require cloud accounts or AI subscriptions.
 
@@ -22,7 +22,7 @@ License decision: MIT proposed to match the platform direction; owner confirmati
 | S02.1–S02.3 | Delivered reader scope | PDF engine decision, private Library import, PDF reader and navigation |
 | S02.4 | Merged, PR #21 | [Phone/E Ink EPUB acceptance](docs/testing/S02_EPUB_ACCEPTANCE.md) |
 | S02.5 | Merged, PR #22 | [E Ink PDF tools and anchors](docs/testing/S02_INTEGRATED_READER_QA.md); phone S02.5 not qualified |
-| S02.6 | Candidate — targeted acceptance passed; CI and regression pending | [Workspaces, metadata, relink and range API](docs/testing/S02_LIBRARY_CLOSURE_QA.md) |
+| S02.6 | E Ink accepted; reference-only final CI pending (PR #23) | [Workspaces, metadata, relink and range API](docs/testing/S02_LIBRARY_CLOSURE_QA.md) |
 | S03 | Planned | Source-linked annotation, notes, research and export |
 | S04–S10 | Planned | Practice, Tutor, release, AI, sync and advanced workflows |
 

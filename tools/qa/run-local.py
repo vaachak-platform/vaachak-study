@@ -228,6 +228,7 @@ def main():
                'native_baseline_sha256': native_goldens.APPROVED_SHA256,
                'epub_overlay_sha256': native_goldens.EPUB_SHA256,
                'integrated_reader_overlay_sha256': native_goldens.INTEGRATED_SHA256,
+               'library_closure_overlay_sha256': native_goldens.LIBRARY_CLOSURE_SHA256,
                'physical_size': PROFILES[args.profile][1], 'physical_density': int(PROFILES[args.profile][2])}
     started = time.time()
     run_id = uuid.uuid4().hex
