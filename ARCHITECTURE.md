@@ -13,3 +13,7 @@ Tutor orchestrates curriculum/topic/prerequisite, lesson/session, assessment and
 All storage operations enforce profile scope; atomic writes, versioned schemas, migrations, cancellation and interrupted-session recovery are required. Optional sync uses independently reviewed versioned protocol and authenticated encryption; append-only attempts/review events use stable IDs and idempotency. No assumption that existing leisure sync schema supports Study.
 
 See [ADR](docs/adr/0001-platform-direction.md) and [threat model](docs/security/THREAT_MODEL.md).
+
+## S03 approved private-note storage design
+
+[Encryption-at-rest architecture](docs/security/S03_ENCRYPTION_ARCHITECTURE.md) is the owner-approved decision record (2026-12-09) for new encrypted note content, key/session policy, profile routing, source anchors, search and export. The initial note key policy does not require a device PIN or unlocked-device-required key; foreground/profile checks are application policy, not cryptographic authentication. Implementation and acceptance evidence remain required; existing Room v5 and documents are unchanged.

@@ -34,10 +34,14 @@ PDF bookmarks, API 35+ isolated text search/extraction and edition-bound PDF/EPU
 
 ## S02.6 — Reader and Library closure
 
-**E Ink functional and owner visual acceptance recorded — final reference-only CI pending (PR #23).** Profile-bound workspaces, editable local title/author, exact missing-copy relink, additive Room v5 and API 35+ extracted PDF text-range anchor API. See [scope and acceptance](docs/testing/S02_LIBRARY_CLOSURE_QA.md). Preserve all native references and qualify the new UI on E Ink; phone acceptance remains separate. No production release or full S02 certification claimed.
+**Merged PR #23 (`4bc6a41`); E Ink functional and owner visual acceptance recorded, final CI passed.** Profile-bound workspaces, editable local title/author, exact missing-copy relink, additive Room v5 and API 35+ extracted PDF text-range anchor API. See [scope and acceptance](docs/testing/S02_LIBRARY_CLOSURE_QA.md). Preserve all native references and qualify the new UI on E Ink; phone acceptance remains separate. No production release or full S02 certification claimed.
 
-Next deliverable: S02.SEC security hardening before S03. Next major milestone: S03 source-linked annotations, notebooks, research and export, after S02.6 acceptance and explicit disposition of residual requirements. Exact EPUB selection, on-raster PDF selection/highlighting, embedded PDF outlines, continuous mode/crop and remaining advanced reader requirements need explicit implementation or owner-approved re-scoping. Wider device/accessibility/release qualification remains planned. Do not mark A03 fully complete merely because this PR merges.
+S02.SEC security hardening merged before S03. Next major milestone: S03 source-linked annotations, notebooks, research and export, after S02.6 acceptance and explicit disposition of residual requirements. Exact EPUB selection, on-raster PDF selection/highlighting, embedded PDF outlines, continuous mode/crop and remaining advanced reader requirements need explicit implementation or owner-approved re-scoping. Wider device/accessibility/release qualification remains planned. Do not mark A03 fully complete merely because this PR merges.
 
 ## S02.SEC — Security hardening before S03
 
-Candidate: merged-manifest security gate and protected destructive confirmations; encryption-at-rest design approval remains required before S03 notes. See [security hardening](docs/security/S02_SECURITY_HARDENING.md). Impact-based tests before CI; full regression after green CI.
+Merged PR #24 (`312d05c`): merged-manifest security gate and protected destructive confirmations. Owner accepted R2 full regression plus R3 impacted qualification; alert #2 and physical/API 30/accessibility limitations remain tracked. The pre-S03 encryption-at-rest architecture gate is satisfied by the owner approval recorded below; implementation and qualification remain required. See [security hardening](docs/security/S02_SECURITY_HARDENING.md). Impact-based tests before CI; full regression after green CI.
+
+## S03.0 — Owner-approved encryption architecture
+
+[Approved design and owner decisions](docs/security/S03_ENCRYPTION_ARCHITECTURE.md), 2026-12-09. S03.1 is the next implementation slice after this documentation PR merges. Private persistence requires implementation and security qualification; A04 remains not run. Remaining A03 selection and reader gaps require implementation or explicit owner-approved re-scoping. No runtime or schema changes in S03.0.

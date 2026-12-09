@@ -1,8 +1,28 @@
 # S02.SEC — Security hardening before S03
 
-Status: implementation candidate, not a security certification. Designed against PR #23
-R6 (`3efe1b0c72af4fce311b4236615eb491538596d3`); its five hosted workflows passed.
-Complete S02.6 local regression, visual disposition and merge before this separate PR.
+Status: merged and owner-accepted with residual risks; not a security certification.
+S02.6 PR #23 and S02.SEC PR #24 are merged. See the final merge disposition below.
+The original candidate scope and historical gate descriptions are retained for traceability.
+
+## Final merge disposition — 2026-12-09
+
+PR #24 squash-merged at `312d05c9c06a1b10567615fdeb6fda72acdea309`, final
+qualified head `9e9c1f9e8bf19be51b059cb1a10b757b115c02aa`. All five final
+hosted workflows passed; official new-code coverage 96.29629629629629%,
+duplication 0.0%. See [engineering acceptance](https://github.com/vaachak-platform/vaachak-study/pull/24#issuecomment-7556536830)
+and [owner acceptance](https://github.com/vaachak-platform/vaachak-study/pull/24#issuecomment-7556672878).
+The owner accepted carried-forward R2 full regression with unchanged application APK,
+R3 phone and final E Ink impacted tests, and the documented residual risks. Final impact
+run `e5ad7f986b3747019bd0863b150712b9`, archive SHA-256
+`c02edce8e327211c73db166afa63207dbcba95b81683603cf8e4784431b39649`.
+Supplemental captures differ only in the fixture profile-name header (1,175 pixels each);
+no golden changes. Owner terminal output confirmed 20 reviewed findings dismissed and
+only tapjacking note #2 open on main and the PR merge ref before merge. Actual API 30,
+real overlays, physical accessibility and signed release remain unqualified. The prior
+intermittent bookmark timeout is unresolved. Historical pending statements below describe
+pre-merge checkpoints, not current status. The encryption design approval gate was
+satisfied on 2026-12-09; see [S03 owner-approved architecture](S03_ENCRYPTION_ARCHITECTURE.md).
+Implementation and security qualification remain required before private research notes ship.
 
 ## Scope and owner decisions
 
