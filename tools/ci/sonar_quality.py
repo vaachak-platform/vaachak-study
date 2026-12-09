@@ -14,6 +14,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
+from ci_scope import allowed_nonproduction_path, nonproduction_changes
 
 ROOT = Path(__file__).resolve().parents[2]
 MODULES = ('core', 'study')
@@ -226,7 +227,7 @@ def inspect_components(components, inputs, expected, pr):
     return evidence
 
 
-def qualify(get, task_id, scope, inputs, expected, require_new):
+def qualify(get, task_id, scope, inputs, expected, require_new, nonproduction_paths=None):
     task = get('ce/task', id=task_id)['task']
     if task.get('id') != task_id or task.get('componentKey') != PROJECT or task.get('status') != 'SUCCESS' or not task.get('analysisId'):
         raise ValueError('Sonar CE task not successful for the expected project')
@@ -243,16 +244,33 @@ def qualify(get, task_id, scope, inputs, expected, require_new):
             raise ValueError(f'Unexpected Sonar measure scope: {key}')
     measures = measure_map(component)
     prefix = 'new_' if require_new else ''
-    lines = metric(measures, prefix + 'lines_to_cover')
-    coverage = metric(measures, prefix + 'coverage')
-    duplication = metric(measures, prefix + 'duplicated_lines_density')
-    hotspots = metric(measures, prefix + 'security_hotspots')
+    nonproduction = nonproduction_paths is not None
+    if nonproduction and (not require_new or 'pullRequest' not in scope or expected or
+                          not nonproduction_paths or
+                          not all(allowed_nonproduction_path(p) for p in nonproduction_paths)):
+        raise ValueError('Invalid non-production qualification scope')
+    lines = metric(measures, prefix + 'lines_to_cover', not nonproduction)
+    coverage = metric(measures, prefix + 'coverage', not nonproduction)
+    duplication = metric(measures, prefix + 'duplicated_lines_density', not nonproduction)
+    hotspots = metric(measures, prefix + 'security_hotspots', not nonproduction)
     reviewed = metric(measures, prefix + 'security_hotspots_reviewed', False)
-    # Enforce even if the server quality gate omits or ignores a condition.
-    if lines <= 0 or not 80 <= coverage <= 100:
-        raise ValueError(f'Official {prefix}coverage must be >=80% with nonzero lines to cover; got {coverage}% / {lines}')
-    if duplication != 0:
-        raise ValueError(f'Official {prefix}duplication target is 0%; got {duplication}%')
+    # The exemption is only for absent executable change metrics. It cannot
+    # authorize positive new lines, duplication, or unreviewed hotspots.
+    if nonproduction:
+        if lines not in (None, 0):
+            raise ValueError('Non-production PR has reported new lines to cover')
+        if metric(measures, 'new_uncovered_lines', False) not in (None, 0):
+            raise ValueError('Non-production PR has reported new uncovered lines')
+        if duplication not in (None, 0):
+            raise ValueError(f'Official {prefix}duplication target is 0%; got {duplication}%')
+        if coverage is not None and coverage > 100:
+            raise ValueError('Invalid official coverage percentage')
+    else:
+        # Existing production thresholds remain exactly unchanged.
+        if lines <= 0 or not 80 <= coverage <= 100:
+            raise ValueError(f'Official {prefix}coverage must be >=80% with nonzero lines to cover; got {coverage}% / {lines}')
+        if duplication != 0:
+            raise ValueError(f'Official {prefix}duplication target is 0%; got {duplication}%')
     if hotspots and reviewed != 100:
         raise ValueError(f'Unreviewed {prefix}security hotspots: {hotspots}, reviewed={reviewed}')
     files, page = [], 1
@@ -282,7 +300,9 @@ def qualify(get, task_id, scope, inputs, expected, require_new):
             'ce_task': task_id, 'analysis_id': analysis, 'scope': scope, 'gate': gate,
             'official_measures': component['measures'], 'covered_production_files': per_module,
             'analysed_file_count': len(files), 'test_sources_in_reported_inventory': 0,
-            'enforced_metrics': {'coverage': coverage, 'duplication': duplication,
+            'coverage_applicability': 'NOT_APPLICABLE' if nonproduction else 'REQUIRED',
+            'nonproduction_paths': nonproduction_paths,
+            'enforced_metrics': {'coverage': None if nonproduction else coverage, 'duplication': duplication,
                                  'hotspots': hotspots, 'reviewed': reviewed, 'prefix': prefix}}
 
 
@@ -295,6 +315,7 @@ def run(root):
         raise ValueError('Official qualification is restricted to GitHub Actions')
     event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
     pr = event.get('pull_request')
+    nonproduction_paths = None
     all_sources = {name for item in inputs['modules'].values() for name in item['sources']}
     if pr:
         if inputs['revision'] != pr['head']['sha']:
@@ -302,18 +323,22 @@ def run(root):
         scope = {'pullRequest': str(pr['number'])}
         changed = set(git(root, 'diff', '--name-only', pr['base']['sha'] + '...HEAD').splitlines())
         expected = all_sources & changed
-        # S01 PR #2 introduces all production code. Explicitly stop rather than
-        # claim a coverage pass on a PR with no production files to qualify.
         if not expected:
-            raise ValueError('No changed production sources to qualify; review scope explicitly')
+            nonproduction_paths = nonproduction_changes(root, pr['base']['sha'])
     else:
         scope = {'branch': os.environ['GITHUB_REF_NAME']}
         expected = all_sources
     get = api_client(os.environ.get('SONAR_TOKEN', ''))
-    receipt = qualify(get, read_task(evidence / 'report-task.txt'), scope, inputs, expected, bool(pr))
+    receipt = qualify(get, read_task(evidence / 'report-task.txt'), scope, inputs, expected, bool(pr),
+                      nonproduction_paths=nonproduction_paths)
     write_json(evidence / 'official-quality.json', receipt)
     m = receipt['enforced_metrics']
-    print(f'PASS: official {m["prefix"]}coverage {m["coverage"]}%; duplication {m["duplication"]}%; test sources in reported inventory 0')
+    if nonproduction_paths is not None:
+        print('PASS: verified non-production PR; new-code coverage NOT_APPLICABLE; '
+              'official gate OK; test sources in reported inventory 0')
+        print('Verified changed paths: ' + ', '.join(nonproduction_paths))
+    else:
+        print(f'PASS: official {m["prefix"]}coverage {m["coverage"]}%; duplication {m["duplication"]}%; test sources in reported inventory 0')
 
 
 if __name__ == '__main__':

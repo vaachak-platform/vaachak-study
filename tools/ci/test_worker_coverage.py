@@ -224,7 +224,7 @@ class AggregationTests(unittest.TestCase):
         (self.root / '.gitignore').write_text('core/build/\nstudy/build/\n')
         scripts = Path(__file__).resolve().parent
         names = ('test_sonar_quality.py', 'sonar_quality.py', 'coverage-paths.py',
-                 'worker_coverage.py', 'worker_snapshot.py')
+                 'worker_coverage.py', 'worker_snapshot.py', 'ci_scope.py')
         for name in names:
             self.put(Path('tools/ci') / name, (scripts / name).read_bytes())
         unit = Path('build/reports/jacoco/jacocoDebugUnitTestReport/jacocoDebugUnitTestReport.xml')
