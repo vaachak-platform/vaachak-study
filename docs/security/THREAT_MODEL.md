@@ -20,3 +20,7 @@ Residual risks: compromised OS/process may access unlocked plaintext; provider s
 ## S02.SEC — Updated decisions
 
 See [S02 security hardening](S02_SECURITY_HARDENING.md) for owner decisions, obscured-touch protection, remaining physical overlay evidence, and the pre-S03 encryption-at-rest design gate. Current Room/document data is not independently encrypted by Vaachak. Do not claim implementation of future controls.
+
+## S03 approved threat boundaries
+
+See [S03 encryption architecture](S03_ENCRYPTION_ARCHITECTURE.md) for data classification, key loss, authenticated record substitution, replay limitations, profile/session cancellation, plaintext leakage, export and recovery. Owner-approved design as of 2026-12-09: no mandatory device credential or unlocked-device-required key. An accessible active profile or compromised process may decrypt notes; foreground checks are not cryptographic authentication. No claim that the new controls exist.
