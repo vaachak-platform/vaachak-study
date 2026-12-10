@@ -2,15 +2,19 @@ package org.vaachak.study.core.vault
 
 import android.app.KeyguardManager
 import android.content.Context
+import android.os.ParcelFileDescriptor
 import android.os.PowerManager
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertThrows
@@ -47,6 +51,7 @@ class VaultDevicePersistenceTest {
                 fixture.verify()
             }
             "locked" -> fixture.requireLocked()
+            "screen" -> fixture.verifyScreenRevocation()
             "cleanup" -> fixture.cleanup()
             else -> error("Unknown synthetic probe mode")
         }
@@ -83,6 +88,64 @@ private class DeviceVaultFixture(private val context: Context, runId: UUID) {
             assertThrows(VaultSessionExpired::class.java) { lifecycle.enter(profile) {} }
         } finally { activity.pause() }
         Unit
+    }
+
+    // Explicit local mode only: dedicated no-credential emulator. Default self mode is unchanged.
+    suspend fun verifyScreenRevocation() {
+        requireUnlocked(false)
+        val lifecycle = withContext(Dispatchers.Main) { VaultLifecycle() }
+        val activity = withContext(Dispatchers.Main) {
+            VaultActivityLifecycle(context, lifecycle) { profile.toString() }
+        }
+        val cleared = CompletableDeferred<Unit>()
+        try {
+            val lease = withContext(Dispatchers.Main) {
+                activity.resume(true)
+                lifecycle.enter(profile) { cleared.complete(Unit) }
+            }
+            lifecycle.session.requireCurrent(lease.token)
+            screenCommand("input keyevent KEYCODE_SLEEP")
+            withTimeout(SCREEN_TIMEOUT_MS) { cleared.await() }
+            withTimeout(SCREEN_TIMEOUT_MS) {
+                while (power.isInteractive) delay(SCREEN_POLL_MS)
+            }
+            assertThrows(VaultSessionExpired::class.java) { lifecycle.session.requireCurrent(lease.token) }
+            restoreScreen()
+            withContext(Dispatchers.Main) {
+                assertThrows(VaultSessionExpired::class.java) { lifecycle.session.requireCurrent(lease.token) }
+                activity.focusChanged(true)
+                val fresh = lifecycle.enter(profile) {}
+                lifecycle.session.requireCurrent(fresh.token)
+            }
+        } finally {
+            try {
+                withContext(Dispatchers.Main) { activity.pause() }
+            } finally {
+                restoreScreen()
+            }
+        }
+    }
+
+    private suspend fun screenCommand(command: String) = withContext(Dispatchers.IO) {
+        val fd = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
+        ParcelFileDescriptor.AutoCloseInputStream(fd).use { it.readBytes() }
+        Unit
+    }
+
+    private suspend fun restoreScreen() {
+        screenCommand("input keyevent KEYCODE_WAKEUP")
+        screenCommand("wm dismiss-keyguard")
+        withTimeout(SCREEN_TIMEOUT_MS) {
+            while (!power.isInteractive || keyguard.isDeviceLocked || keyguard.isKeyguardLocked) {
+                delay(SCREEN_POLL_MS)
+            }
+        }
+        requireUnlocked(false)
+    }
+
+    private companion object {
+        const val SCREEN_TIMEOUT_MS = 10_000L
+        const val SCREEN_POLL_MS = 100L
     }
 
     suspend fun seed() {

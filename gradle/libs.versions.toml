@@ -19,6 +19,7 @@ readium = "3.1.2"
 jsoup = "1.24.1"
 desugar = "2.1.5"
 [libraries]
+androidx-core = { module = "androidx.core:core", version = "1.16.0" }
 readium-shared = { module = "org.readium.kotlin-toolkit:readium-shared", version.ref = "readium" }
 readium-streamer = { module = "org.readium.kotlin-toolkit:readium-streamer", version.ref = "readium" }
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }

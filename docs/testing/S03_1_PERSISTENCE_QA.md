@@ -118,3 +118,87 @@ Co-locate the two unchanged DAO declarations with their Room entities in `VaultR
 consistent with `LibraryDocument.kt`. No SQL, type, schema, runtime logic, coverage guard,
 coverage exclusion, or quality threshold changes. Earlier APK evidence remains historical;
 require fresh integrated CI and final native qualification for the revised source layout.
+
+## Integrated CI security-rating remediation (PR #28)
+
+Reviewed head `9966f536391ae1f0716fc3d0b47858933eedb1d5`: reported Sonar security D (A required),
+89.41% new coverage, 0.0% new duplication, zero hotspots, eight open findings. Candidate not accepted.
+Replace the SDK-specific receiver registration with AndroidX ContextCompat RECEIVER_NOT_EXPORTED
+using the already-resolved Study runtime AndroidX Core version (explicit dependency in :core).
+Require consistent versions across nonempty debug graphs; :core compile was absent before the fix.
+Retain the three screen
+broadcast actions, revocation-only receiver, application context and lifecycle unregistration.
+Inject the repository IO dispatcher; default remains Dispatchers.IO. Preserve synchronous commit,
+rollback, active-profile and cancellation checks, key generation policy and all schema bytes.
+
+The explicit non-authentication-bound key setting is owner-approved in S03.0, section 9 decision 2;
+no new PIN/biometric/secure-screen-lock requirement and no suppression. The medium key finding
+requires an explicit risk disposition if it persists. Four Room deprecations remain intentionally
+visible pending a transaction redesign with equivalent commit authorization; no suppression.
+The explicit local `vaultMode=screen` probe checks actual screen-off revocation and stale-lease denial
+on dedicated no-credential API 30/34/35 AVDs; default hosted self mode remains unchanged.
+This is planned remediation, not a passed test or gate. Record actual focused results, new hosted
+analysis and final native evidence before merge; prior B4/B5 results remain historical.
+
+### SONAR-R2 / R2.1 focused qualification — 2026-12-09
+
+R2 host checks reported BUILD SUCCESSFUL (Detekt, Core/Study lint, unit tests,
+APK and instrumentation compilation); individual host reports were not independently
+inspected. The four debug compile/runtime graphs resolve AndroidX Core 1.16.0.
+The reviewed six-file candidate diff SHA-256 is
+`638cbfbef4f5124b6f81c33e6b2c745c2b2bfae90b8c96aa00f7813bab05d6f1`.
+The Room v6 schema hash remains the value above. No key policy, synchronous commit
+boundary, historical schemas, CI or quality thresholds changed.
+
+Independent review of the four submitted ZIPs: CRC checks, archive SHA-256, byte-identical
+candidate diff, individual instrumentation status codes, build logs, manifest and signer
+reports, recorded APK inventories and installed package version/UID records. Successful
+runs used dedicated no-credential AVDs with the SwiftShader launch override. Each ran
+3 Keystore, 2 lifecycle, 5 repository, 1 synthetic persistence and 1 explicit screen-off
+probe execution: **36/36 passed** (12 per API; not 36 distinct test methods).
+
+| API | AVD | UID before/after replacement | Tests passed |
+|---|---|---|---|
+| 30 | Vaachak_Security_API30 | 10166 | 12/12 |
+| 34 | Vaachak_Security_API34 | 10192 | 12/12 |
+| 35 | Vaachak_Security_API35 | 10207 | 12/12 |
+
+All three forward test APKs had explicit version 3 and recorded SHA-256
+`eddd2e4ccd5cc35c0ab376f8c3b8917ea7eada5e0a50ac4524bf1904c97d2337`;
+the installed APK hash matched it on each device. The version-2 predecessor hash and
+signer match the historical B5 record. The runner compared non-manifest payloads and
+restored the ordinary build before installation; the reviewed 224-entry inventory is
+identical across the three runs. Normalized manifest reports differ only in version
+metadata. API 30 standard and restored whole-APK hashes differ, so ordinary APK
+byte reproducibility is not established. APK binaries were not included in these ZIPs;
+APK hash and payload equivalence are runner-reported, not independently recomputed
+from APK bytes. This is Core test-package qualification, not production-package upgrade.
+
+R1 stopped before writing source because AndroidX Core was absent from Core's compile
+classpath. R2 resolved the existing Study runtime version. The initial API 30 R2 install
+was blocked by version downgrade (no tests); its archive naming defect was corrected in
+R2.1. API 30 startup had graphics/ADB errors; SwiftShader enabled the successful run.
+API 34 initially reported `pkg=null`, and the registered APK path was missing; the failed
+archive is retained and excluded from test totals. API 35 also reported `pkg=null` and
+an unavailable package path. The exact historical version-2 APK was restored before
+qualification on API 34/35; the reviewed successful archives confirm its hash and UID
+before the forward upgrade. Raw recovery logs were not included in this review; the
+underlying cause of the inconsistent emulator package state is unknown. UID continuity
+alone does not establish survival of historical application data or Keystore state.
+
+| Archive | SHA-256 | Disposition |
+|---|---|---|
+| `s03.1-sonar-r2.1-api30-20261209-215602-496216.zip` | `fdb2b349391d711ac6637ffda3e40b41b27f04a040367fcc1524d0533933f291` | PASS |
+| `s03.1-sonar-r2.1-api34-20261209-220049-526109.zip` | `c254ce7edfb332b154301199467a329e4f1247e3483af12a480f694c5fa6859b` | Incomplete, no tests |
+| `s03.1-sonar-r2.1-api34-20261209-220752-269335.zip` | `7abee6777b2d10c7c13a0b540eb846eb9d748a7075f162ed77921d52ad8ea7a9` | PASS |
+| `s03.1-sonar-r2.1-api35-20261209-221328-969887.zip` | `f138483574ccea87be891d2a0cb35ec4607a1f3d0d7413c05eff55b5e9f7ef9f` | PASS |
+
+The focused remediation candidate may proceed to hosted CI; this documentation-only
+closeout does not change the qualified code. Do not merge until the exact committed
+candidate passes required hosted checks and the final E Ink native/golden gate, with
+phone smoke disposition and owner review. The two high receiver findings and dispatcher
+finding are targeted fixes, not yet confirmed resolved by Sonar. If the medium key
+policy finding persists, review its exact rule and obtain explicit risk disposition;
+no issue status changes or false-positive classification are authorized by this record.
+The four Room deprecations remain documented technical debt. No full native regression,
+Sonar acceptance, physical-device acceptance, production release, or A04 pass is claimed.

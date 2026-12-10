@@ -5,8 +5,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.PowerManager
+import androidx.core.content.ContextCompat
 import java.util.UUID
 
 /** Main-thread Activity adapter; no note data, persisted state or Activity reference is retained. */
@@ -28,11 +28,8 @@ class VaultActivityLifecycle(
     fun resume(focused: Boolean) {
         if (!resumed) {
             val filter = IntentFilter().apply { SCREEN_EVENTS.forEach { addAction(it) } }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                app.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
-            } else {
-                app.registerReceiver(receiver, filter)
-            }
+            // The receiver only revokes leases; it never grants access from intent data.
+            ContextCompat.registerReceiver(app, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
             resumed = true
         }
         focusChanged(focused)

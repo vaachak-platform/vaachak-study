@@ -1,5 +1,6 @@
 package org.vaachak.study.core.vault
 
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -15,6 +16,7 @@ internal class VaultRecord(val identity: VaultIdentity, val payload: VaultPayloa
 internal class VaultRepository(
     private val db: StudyDatabase,
     private val session: VaultSession,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     private val registry = VaultKeyRegistry(AndroidRegistryKeys)
     private val keys get() = db.vaultRegistry()
@@ -106,7 +108,7 @@ internal class VaultRepository(
      * A cancellation observed before commit rolls back. Once committed, cancellation cannot undo it.
      */
     private suspend fun <T> transaction(token: VaultSessionToken, action: () -> T): T {
-        val result = withContext(Dispatchers.IO) {
+        val result = withContext(ioDispatcher) {
             coroutineContext.ensureActive()
             session.requireCurrent(token)
             db.beginTransaction()
