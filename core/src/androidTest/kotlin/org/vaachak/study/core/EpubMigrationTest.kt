@@ -58,7 +58,7 @@ class EpubMigrationTest {
         }
         val db = Room.databaseBuilder(context, StudyDatabase::class.java, name)
             .addMigrations(StudyDatabase.MIGRATION_1_2, StudyDatabase.MIGRATION_2_3,
-                StudyDatabase.MIGRATION_3_4, StudyDatabase.MIGRATION_4_5).build()
+                StudyDatabase.MIGRATION_3_4, StudyDatabase.MIGRATION_4_5, StudyDatabase.MIGRATION_5_6).build()
         try {
             assertEquals(Profile(profile, "Migration", true, "Preserve goal"), db.profiles().observe().first().single())
             assertEquals(LibraryDocument(pdf, profile, pdfHash, "PDF", "a.pdf", "PDF title", "Author", 100, 10,

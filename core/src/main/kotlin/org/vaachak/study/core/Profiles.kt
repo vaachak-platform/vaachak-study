@@ -14,6 +14,11 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID
+import org.vaachak.study.core.vault.VaultKeyRow
+import org.vaachak.study.core.vault.VaultNotebookRow
+import org.vaachak.study.core.vault.VaultNoteRow
+import org.vaachak.study.core.vault.VaultRecordDao
+import org.vaachak.study.core.vault.VaultRegistryDao
 
 @Entity(tableName = "profiles")
 data class Profile(
@@ -64,11 +69,13 @@ abstract class ProfileDao {
 private const val BOOKMARK_SCHEMA_VERSION = 3
 private const val PDF_BOOKMARK_SCHEMA_VERSION = 4
 private const val WORKSPACE_SCHEMA_VERSION = 5
+private const val VAULT_SCHEMA_VERSION = 6
 
 @Database(
     entities = [Profile::class, LibraryDocument::class, EpubBookmark::class, PdfBookmark::class,
-        Workspace::class, WorkspaceMember::class],
-    version = WORKSPACE_SCHEMA_VERSION,
+        Workspace::class, WorkspaceMember::class, VaultKeyRow::class, VaultNotebookRow::class,
+        VaultNoteRow::class],
+    version = VAULT_SCHEMA_VERSION,
     exportSchema = true,
 )
 abstract class StudyDatabase : RoomDatabase() {
@@ -77,6 +84,8 @@ abstract class StudyDatabase : RoomDatabase() {
     abstract fun epubBookmarks(): EpubBookmarkDao
     abstract fun pdfBookmarks(): PdfBookmarkDao
     abstract fun workspaces(): WorkspaceDao
+    abstract fun vaultRegistry(): VaultRegistryDao
+    abstract fun vaultRecords(): VaultRecordDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -135,9 +144,32 @@ abstract class StudyDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_5_6 = object : Migration(WORKSPACE_SCHEMA_VERSION, VAULT_SCHEMA_VERSION) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS `vault_keys` (
+                    `profileId` TEXT NOT NULL, `epoch` INTEGER NOT NULL, `proof` BLOB NOT NULL,
+                    PRIMARY KEY(`profileId`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`)
+                    ON UPDATE NO ACTION ON DELETE RESTRICT)""".trimIndent())
+                db.execSQL("""CREATE TABLE IF NOT EXISTS `vault_notebooks` (
+                    `profileId` TEXT NOT NULL, `id` TEXT NOT NULL, `epoch` INTEGER NOT NULL,
+                    `revision` INTEGER NOT NULL, `envelope` BLOB NOT NULL,
+                    PRIMARY KEY(`profileId`, `id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`)
+                    ON UPDATE NO ACTION ON DELETE RESTRICT)""".trimIndent())
+                db.execSQL("""CREATE TABLE IF NOT EXISTS `vault_notes` (
+                    `profileId` TEXT NOT NULL, `id` TEXT NOT NULL, `notebookId` TEXT NOT NULL,
+                    `sourceId` TEXT, `kind` INTEGER NOT NULL, `epoch` INTEGER NOT NULL,
+                    `revision` INTEGER NOT NULL, `envelope` BLOB NOT NULL,
+                    PRIMARY KEY(`profileId`, `id`), FOREIGN KEY(`profileId`, `notebookId`)
+                    REFERENCES `vault_notebooks`(`profileId`, `id`) ON UPDATE NO ACTION ON DELETE RESTRICT)
+                    """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_vault_notes_profileId_notebookId` " +
+                    "ON `vault_notes` (`profileId`, `notebookId`)")
+            }
+        }
+
         fun open(context: Context): StudyDatabase = Room.databaseBuilder(
             context.applicationContext, StudyDatabase::class.java, "study.db"
-        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build()
+        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6).build()
     }
 }
 

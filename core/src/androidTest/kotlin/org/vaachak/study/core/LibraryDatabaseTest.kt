@@ -38,7 +38,7 @@ class LibraryDatabaseTest {
         }
         val db = Room.databaseBuilder(context, StudyDatabase::class.java, name)
             .addMigrations(StudyDatabase.MIGRATION_1_2, StudyDatabase.MIGRATION_2_3,
-                StudyDatabase.MIGRATION_3_4, StudyDatabase.MIGRATION_4_5).build()
+                StudyDatabase.MIGRATION_3_4, StudyDatabase.MIGRATION_4_5, StudyDatabase.MIGRATION_5_6).build()
         try {
             val profile = db.profiles().observe().first().single()
             assertEquals(Profile(id, "Original", true, "Preserve goal"), profile)
