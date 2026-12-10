@@ -107,3 +107,14 @@ output; its reported archive hash was not independently inspected in this review
    Run full phone qualification if impact or smoke warrants it, and record the actual disposition.
 3. Review evidence and owner acceptance before merge; no release, A04 remains Not run. Production
    note UI, export, physical-device and actual production-package upgrade qualification remain open.
+
+## Integrated CI source-layout correction (PR #28)
+
+Initial head `7375c608a285a59da5707872c2f6003f890c0fcd`: five workflows passed;
+SonarCloud analysis stopped before scanning because `VaultDao.kt` contains only abstract
+Room interface declarations and has no JaCoCo executable source lines. Hosted native tests
+completed (38 Core, 8 Study). No official Sonar measures were obtained from that run.
+Co-locate the two unchanged DAO declarations with their Room entities in `VaultRows.kt`,
+consistent with `LibraryDocument.kt`. No SQL, type, schema, runtime logic, coverage guard,
+coverage exclusion, or quality threshold changes. Earlier APK evidence remains historical;
+require fresh integrated CI and final native qualification for the revised source layout.
