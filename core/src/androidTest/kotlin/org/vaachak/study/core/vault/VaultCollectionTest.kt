@@ -68,7 +68,9 @@ class VaultCollectionTest {
         VaultFixture().use { f ->
             val token = f.initialize()
             val notebook = f.repository.createNotebook(token, "Notebook")
-            val ids = List(2) { f.repository.createNote(token, notebook, VaultPayload("Synthetic")) }.sortedBy(UUID::toString)
+            val ids = List(2) {
+                f.repository.createNote(token, notebook, VaultPayload("Synthetic"))
+            }.sortedBy(UUID::toString)
             val corruptId = ids.last()
             withContext(Dispatchers.IO) {
                 val dao = f.db.vaultRecords()
@@ -133,7 +135,10 @@ class VaultCollectionTest {
             rejects<VaultSessionExpired> { f.repository.listNotes(token, notebook, VaultPageRequest()) }
             rejects<VaultSessionExpired> { f.repository.deleteNote(token, note, 1) }
             val fresh = f.session.begin(f.profile)
-            assertEquals(note, f.repository.listNotes(fresh, notebook, VaultPageRequest()).records.single().identity.record)
+            assertEquals(
+                note,
+                f.repository.listNotes(fresh, notebook, VaultPageRequest()).records.single().identity.record,
+            )
         }
     }
 }
