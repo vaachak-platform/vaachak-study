@@ -1,5 +1,7 @@
 package org.vaachak.study.core
 
+private const val NCX_PAGES = "ncx-pages"
+
 
 internal class EpubNcxAdmission(private val content: ContentAdmission, private val here: String) {
     fun verify(root: Node) {
@@ -56,21 +58,21 @@ internal class EpubNcxAdmission(private val content: ContentAdmission, private v
 
     private fun pages(pages: Node) {
         attributes(pages, "id", "class")
-        need(pages.text().isBlank(), "ncx-pages")
+        need(pages.text().isBlank(), NCX_PAGES)
         val children = pages.children
         val targets = if (children.firstOrNull()?.name == "navLabel") {
             label(children.first(), "navLabel")
             children.drop(1)
         } else children
-        need(targets.isNotEmpty(), "ncx-pages")
+        need(targets.isNotEmpty(), NCX_PAGES)
         for (page in targets) {
             structure(page, NCX, "pageTarget", "navLabel", "content")
             attributes(page, "id", "value", "type", "playOrder")
             need(identifier.matches(page.attr("id")) && page.attr("type") in setOf("normal", "front", "special"),
-                "ncx-pages")
-            need(page.attr("value").all { it.isDigit() } && page.attr("playOrder").all { it.isDigit() }, "ncx-pages")
+                NCX_PAGES)
+            need(page.attr("value").all { it.isDigit() } && page.attr("playOrder").all { it.isDigit() }, NCX_PAGES)
             label(page.one("navLabel"), "navLabel")
-            link(page.one("content"), "ncx-pages")
+            link(page.one("content"), NCX_PAGES)
         }
     }
 }

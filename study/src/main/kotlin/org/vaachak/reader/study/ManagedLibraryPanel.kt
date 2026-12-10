@@ -25,7 +25,7 @@ internal fun ManagedLibraryPanel(data: LibraryPanelData, callbacks: LibraryCallb
     var showWorkspaces by rememberSaveable(profile) { mutableStateOf(false) }
     var manageDocument by rememberSaveable(profile) { mutableStateOf<String?>(null) }
     val workspace = snapshot?.workspaces?.firstOrNull { it.id == selected }
-    val documents = if (workspace == null || snapshot == null) data.documents else {
+    val documents = if (workspace == null) data.documents else {
         val ids = snapshot.documents(workspace.id)
         data.documents.filter { it.id in ids }
     }

@@ -1,5 +1,7 @@
 package org.vaachak.study.core
 
+private const val REFINES = "metadata-refines"
+
 
 internal fun verifyMetadata(metadata: Node, opf: Node) {
     attributes(metadata)
@@ -42,12 +44,12 @@ private fun verifyMeta(n: Node, metadata: Node) {
 private fun verifyRefinement(n: Node, metadata: Node) {
     attributes(n, "property", "refines", "scheme")
     val ref = n.attr("refines").removePrefix("#")
-    need(n.attr("refines") == "#$ref" && identifier.matches(ref), "metadata-refines")
+    need(n.attr("refines") == "#$ref" && identifier.matches(ref), REFINES)
     need(metadata.children.count {
         it.ns == DC && it.attrs["id"] == ref && it.name in setOf("creator", "contributor")
-    } == 1, "metadata-refines")
+    } == 1, REFINES)
     val validScheme = if (n.attr("property") == "role") {
         n.attrs["scheme"] == "marc:relators" && Regex("[a-z]{3}").matches(n.text())
     } else "scheme" !in n.attrs
-    need(validScheme, "metadata-refines")
+    need(validScheme, REFINES)
 }

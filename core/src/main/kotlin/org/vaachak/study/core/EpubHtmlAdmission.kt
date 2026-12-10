@@ -1,29 +1,33 @@
 package org.vaachak.study.core
 
+private const val SVG_COVER = "svg-cover"
+private const val EPUB_TYPE = "epub:type"
+private const val XML_LANG = "xml:lang"
+
 
 internal class EpubHtmlAdmission(private val content: ContentAdmission, private val item: Item) {
     private val knownIds = mutableSetOf<String>()
     private var tocLinks = 0
     private val inline = StringBuilder()
     private var inlineCount = 0
-    private val common = setOf("id", "class", "title", "xml:lang", "lang", "dir", "style", "role",
+    private val common = setOf("id", "class", "title", XML_LANG, "lang", "dir", "style", "role",
         "aria-label", "aria-labelledby", "data-summary")
 
     fun verify(root: Node) {
         structure(root, XHTML, "html", "head", "body")
-        attributes(root, "xml:lang", "lang", "dir")
+        attributes(root, XML_LANG, "lang", "dir")
         need(root.attrs["dir"] in listOf(null, "ltr", "rtl", "auto"), "direction")
         val head = root.one("head")
         verifyHead(head, item, content.resources)
         content.ids[item.href] = knownIds
         val body = root.one("body")
-        attributes(body, "id", "class", "title", "xml:lang", "lang", "dir", "epub:type")
-        need(body.attrs["epub:type"] in listOf(null, "frontmatter"), "body-type")
+        attributes(body, "id", "class", "title", XML_LANG, "lang", "dir", EPUB_TYPE)
+        need(body.attrs[EPUB_TYPE] in listOf(null, "frontmatter"), "body-type")
         verifyIdAndDirection(body)
         for (child in body.children) visit(child)
         if (inline.isNotEmpty()) appendStyle(head)
         if (item.nav) need(body.children.count {
-            it.name == "nav" && it.attrs["epub:type"] == "toc"
+            it.name == "nav" && it.attrs[EPUB_TYPE] == "toc"
         } == 1 && tocLinks > 0, "navigation")
     }
 
@@ -45,9 +49,9 @@ internal class EpubHtmlAdmission(private val content: ContentAdmission, private 
 
     private fun verifyElement(n: Node) {
         val extra = when (n.name) {
-            "a" -> setOf("href", "epub:type")
+            "a" -> setOf("href", EPUB_TYPE)
             "img" -> setOf("src", "alt")
-            "nav" -> setOf("epub:type")
+            "nav" -> setOf(EPUB_TYPE)
             else -> emptySet()
         }
         need(n.attrs.keys.all { it in common || it in extra }, "attribute-policy")
@@ -55,12 +59,12 @@ internal class EpubHtmlAdmission(private val content: ContentAdmission, private 
             "a" -> verifyLink(n)
             "img" -> need(content.resources[EpubLocalPath.resolve(item.href, n.attr("src"))]?.type in
                 setOf("image/png", "image/jpeg") && "alt" in n.attrs, "image-reference")
-            "nav" -> need(item.nav && n.attr("epub:type") in setOf("toc", "landmarks", "page-list"), "navigation")
+            "nav" -> need(item.nav && n.attr(EPUB_TYPE) in setOf("toc", "landmarks", "page-list"), "navigation")
         }
     }
 
     private fun verifyLink(n: Node) {
-        need(n.attrs["epub:type"] in listOf(null, "normal", "frontmatter"), "link-type")
+        need(n.attrs[EPUB_TYPE] in listOf(null, "normal", "frontmatter"), "link-type")
         val href = n.attrs["href"]
         if (href != null && href.startsWith("https://") && !item.nav) {
             val uri = try { java.net.URI(href) } catch (failure: java.net.URISyntaxException) {
@@ -101,7 +105,7 @@ internal class EpubHtmlAdmission(private val content: ContentAdmission, private 
 }
 
 private fun verifySvgCover(n: Node, item: Item, resources: Map<String, Item>) {
-    need(n.name == "svg" && n.children.size == 1 && n.text().isBlank() && !item.nav, "svg-cover")
+    need(n.name == "svg" && n.children.size == 1 && n.text().isBlank() && !item.nav, SVG_COVER)
     attributes(n, "height", "width", "preserveAspectRatio", "version", "viewBox")
     val image = n.children.single()
     leaf(image, SVG, "image")
@@ -109,9 +113,9 @@ private fun verifySvgCover(n: Node, item: Item, resources: Map<String, Item>) {
     val w = image.attr("width").toIntOrNull() ?: 0
     val h = image.attr("height").toIntOrNull() ?: 0
     need(w in 1..MAX_IMAGE_DIMENSION && h in 1..MAX_IMAGE_DIMENSION && w.toLong() * h <= MAX_IMAGE_PIXELS,
-        "svg-cover")
-    need(n.attr("viewBox") == "0 0 $w $h" && n.attr("height") == "100%" && n.attr("width") == "100%", "svg-cover")
-    need(n.attr("version") == "1.1" && n.attr("preserveAspectRatio") == "xMidYMid meet", "svg-cover")
+        SVG_COVER)
+    need(n.attr("viewBox") == "0 0 $w $h" && n.attr("height") == "100%" && n.attr("width") == "100%", SVG_COVER)
+    need(n.attr("version") == "1.1" && n.attr("preserveAspectRatio") == "xMidYMid meet", SVG_COVER)
     need(image.text().isBlank() && resources[EpubLocalPath.resolve(item.href, image.attr("xlink:href"))]?.type in
-        setOf("image/png", "image/jpeg"), "svg-cover")
+        setOf("image/png", "image/jpeg"), SVG_COVER)
 }

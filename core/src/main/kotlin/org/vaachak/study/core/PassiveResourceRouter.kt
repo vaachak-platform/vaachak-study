@@ -3,6 +3,8 @@ package org.vaachak.study.core
 import java.net.URI
 import java.util.UUID
 
+private const val XHTML_MIME = "application/xhtml+xml"
+
 /** Only an in-memory, admitted publication is addressable; never a filesystem path. */
 internal class PassiveResourceRouter(entries: Map<String, Resource>, val token: String = UUID.randomUUID().toString()) {
     class Resource(val mime: String, bytes: ByteArray) {
@@ -14,7 +16,7 @@ internal class PassiveResourceRouter(entries: Map<String, Resource>, val token: 
     private val resources = entries.toMap()
     private val host = "book-$token.invalid"
     private val pathPattern = Regex("[A-Za-z0-9_-][A-Za-z0-9_.-]{0,79}")
-    private val allowedTypes = setOf("application/xhtml+xml", "text/css", "image/png", "image/jpeg")
+    private val allowedTypes = setOf(XHTML_MIME, "text/css", "image/png", "image/jpeg")
 
     init {
         require(UUID.fromString(token).toString() == token)
@@ -29,7 +31,7 @@ internal class PassiveResourceRouter(entries: Map<String, Resource>, val token: 
         path.split('/').all { it != "." && it != ".." && pathPattern.matches(it) }
 
     fun chapterUrl(path: String): String {
-        require(resources[path]?.mime == "application/xhtml+xml") { "Unknown chapter" }
+        require(resources[path]?.mime == XHTML_MIME) { "Unknown chapter" }
         return "https://$host/$path"
     }
 
@@ -47,7 +49,7 @@ internal class PassiveResourceRouter(entries: Map<String, Resource>, val token: 
     private fun localResource(uri: URI, mainFrame: Boolean): Resource? {
         val raw = uri.rawPath.orEmpty()
         val resource = if (raw.startsWith('/') && validPath(raw.drop(1))) resources[raw.drop(1)] else null
-        return resource?.takeIf { mainFrame == (it.mime == "application/xhtml+xml") }
+        return resource?.takeIf { mainFrame == (it.mime == XHTML_MIME) }
     }
 
     companion object {

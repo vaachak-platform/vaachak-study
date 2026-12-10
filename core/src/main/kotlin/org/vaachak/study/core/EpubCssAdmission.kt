@@ -1,5 +1,7 @@
 package org.vaachak.study.core
 
+private const val CSS_POLICY = "css-policy"
+
 
 internal fun cssDeclarations(text: String): String {
     val allowed = setOf("color", "background", "background-color", "font-weight", "font-style", "font-size", "width",
@@ -50,7 +52,7 @@ private class CssRules(private val text: String) {
             while (offset < text.length && text[offset].isWhitespace()) offset++
             if (offset < text.length) readRule()
         }
-        need(!media, "css-policy")
+        need(!media, CSS_POLICY)
         return out.toString().toByteArray()
     }
 
@@ -61,7 +63,7 @@ private class CssRules(private val text: String) {
             offset++
         } else {
             val start = text.indexOf('{', offset)
-            need(start >= 0 && ++rules <= MAX_CSS_RULES, "css-policy")
+            need(start >= 0 && ++rules <= MAX_CSS_RULES, CSS_POLICY)
             val head = text.substring(offset, start).trim()
             if (head in setOf("@media screen", "@media handheld") && !media) {
                 out.append(head).append(" {\n")
@@ -73,9 +75,9 @@ private class CssRules(private val text: String) {
 
     private fun declaration(head: String, start: Int) {
         need(selector.matches(head) && "vaachak-inline-" !in head &&
-            head.replace("[href]", "").replace(":first-letter", "").none { it in "[]:" }, "css-policy")
+            head.replace("[href]", "").replace(":first-letter", "").none { it in "[]:" }, CSS_POLICY)
         val end = text.indexOf('}', start + 1)
-        need(end >= 0, "css-policy")
+        need(end >= 0, CSS_POLICY)
         out.append(head).append(" { ").append(cssDeclarations(text.substring(start + 1, end))).append("}\n")
         offset = end + 1
     }
