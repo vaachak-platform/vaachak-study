@@ -18,6 +18,7 @@ from xml.etree import ElementTree as ET
 sys.dont_write_bytecode = True
 from design_contract import verify as verify_design, verify_report
 import native_goldens
+from device_readiness import verify as verify_device_readiness
 
 SCREENS = native_goldens.ALL_SCREENS
 S026_SCREENS = ('s026-workspace', 's026-metadata')
@@ -81,7 +82,7 @@ def target(serial, profile, allow_other_devices=False):
         raise ValueError(f'Unexpected viewport: {actual_size}; {actual_density}')
     if output(adb + ['shell', 'settings', 'get', 'system', 'font_scale']) not in ('1.0', '1', 'null'):
         raise ValueError('Set baseline font scale to 1.0 in the dedicated AVD')
-    output(adb + ['shell', 'pm', 'path', 'android'])
+    verify_device_readiness(adb, output)
     return adb, props
 
 

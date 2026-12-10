@@ -296,6 +296,7 @@ private class StudyAppExercise(private val rule: StudyRule) {
             rule.onNodeWithTag("pdf-open").performScrollTo().performClick()
             awaitText("Page 12 of 12")
             awaitRaster()
+            awaitText("Saved page 12")
             PdfReaderEvidence.capture("reader-$theme")
             rule.onNodeWithTag("pdf-back").performClick()
             rule.onNodeWithText("‹ Library").performClick()

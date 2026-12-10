@@ -16,7 +16,9 @@ import java.time.ZoneId
 internal class LibraryNativeFixture : AutoCloseable {
     private val registry = InstrumentationRegistry.getInstrumentation()
     private val db = StudyDatabase.open(registry.targetContext)
-    private val repository = LibraryRepository(db, registry.targetContext, Dispatchers.IO)
+    private var nextDate = LocalDate.parse("2026-12-06").atTime(LocalTime.NOON)
+        .atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+    private val repository = LibraryRepository(db, registry.targetContext, Dispatchers.IO) { nextDate++ }
     private val profile = runBlocking { db.profiles().observe().first().single { it.active } }
     private val entries = mutableListOf<LibraryDocument>()
 
@@ -27,30 +29,10 @@ internal class LibraryNativeFixture : AutoCloseable {
             } as ImportResult.Added
             entries.add(imported.document)
         }
-        freezeFixtureDates()
         entries.forEach { document ->
             check(db.library().find(profile.id, document.id) == document) { "Fixture date was not persisted" }
         }
         entries.toList()
-    }
-
-    // Preserve the approved date without changing the real import path, system clock or production UI.
-    private fun freezeFixtureDates() {
-        val noon = LocalDate.parse("2026-12-06").atTime(LocalTime.NOON)
-            .atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        db.runInTransaction(Runnable {
-            val sql = "UPDATE documents SET addedAt = ? WHERE profileId = ? AND id = ?"
-            db.openHelper.writableDatabase.compileStatement(sql).use { statement ->
-                entries.forEachIndexed { index, document ->
-                    val addedAt = noon + index.toLong()
-                    statement.bindLong(1, addedAt)
-                    statement.bindString(2, profile.id)
-                    statement.bindString(3, document.id)
-                    check(statement.executeUpdateDelete() == 1) { "Expected one synthetic fixture record" }
-                    entries[index] = document.copy(addedAt = addedAt)
-                }
-            }
-        })
     }
 
     override fun close() {

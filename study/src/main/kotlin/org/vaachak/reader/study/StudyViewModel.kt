@@ -15,6 +15,7 @@ import org.vaachak.study.core.DisplayMode
 import org.vaachak.study.core.Profile
 import org.vaachak.study.core.ProfileRepository
 import org.vaachak.study.core.StudyPreferences
+import org.vaachak.study.core.vault.VaultLifecycle
 import javax.inject.Inject
 
 @HiltViewModel
@@ -23,6 +24,7 @@ class StudyViewModel @Inject constructor(
     private val preferences: StudyPreferences,
     libraryRepository: org.vaachak.study.core.LibraryRepository,
 ) : ViewModel() {
+    internal val vaultLifecycle = VaultLifecycle()
     internal val library = LibraryActions(libraryRepository, viewModelScope)
     private val mutableError = MutableStateFlow(false)
     val error = mutableError.asStateFlow()
@@ -38,14 +40,23 @@ class StudyViewModel @Inject constructor(
 
     init { perform { repository.initialize() } }
 
-    fun createProfile(name: String) = perform { repository.create(name) }
-    fun selectProfile(id: String) = perform { repository.activate(id) }
+    fun createProfile(name: String) = perform(profileChange = true) { repository.create(name) }
+    fun selectProfile(id: String) = perform(profileChange = true) { repository.activate(id) }
     fun saveGoal(id: String, goal: String) = perform { repository.saveGoal(id, goal) }
     fun setDisplay(mode: DisplayMode) = perform { preferences.setDisplay(mode) }
     fun clearError() { mutableError.value = false }
 
-    private fun perform(block: suspend () -> Unit) {
+    override fun onCleared() {
+        try {
+            vaultLifecycle.leaveProtected()
+        } finally {
+            super.onCleared()
+        }
+    }
+
+    private fun perform(profileChange: Boolean = false, block: suspend () -> Unit) {
         if (mutableBusy.value) return
+        if (profileChange) vaultLifecycle.leaveProtected()
         mutableBusy.value = true
         viewModelScope.launch {
             try {

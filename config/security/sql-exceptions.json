@@ -1,0 +1,39 @@
+{
+  "baseline_head": "480af70289a3154f67dc30af16f640bd0073cfea",
+  "exceptions": {
+    "core/src/main/kotlin/org/vaachak/study/core/LibraryRepository.kt": {
+      "hits": [
+        [
+          48,
+          "query("
+        ]
+      ],
+      "kind": "non-sql",
+      "reason": "Android ContentResolver display-name projection; no selection SQL",
+      "sha256": "f3f6e283a5bd38e6d1af1d4e4948228e1f553a05f32f74d666da463f985648d0"
+    },
+    "core/src/main/kotlin/org/vaachak/study/core/PassiveResourceRouter.kt": {
+      "hits": [
+        [
+          42,
+          "rawQuery"
+        ]
+      ],
+      "kind": "non-sql",
+      "reason": "URI rawQuery property, not a database API",
+      "sha256": "82c3f3c5b8f7ba4a31226b7bc30dddf04a3d85fefb1c34be729f2c1809edd8f5"
+    },
+    "study/src/debug/kotlin/org/vaachak/reader/study/EpubSentinelProvider.kt": {
+      "hits": [
+        [
+          16,
+          "query("
+        ]
+      ],
+      "kind": "non-sql",
+      "reason": "Debug synthetic image provider; query override returns null without executing SQL",
+      "sha256": "f180e6f876f638336caa3004fb15857ab52337f2c7b37e727f824cd4d7cddb95"
+    }
+  },
+  "version": 2
+}

@@ -33,6 +33,7 @@ android {
 room { schemaDirectory("$projectDir/schemas") }
 dependencies {
     coreLibraryDesugaring(libs.desugar)
+    implementation(libs.androidx.core)
     implementation(libs.readium.shared)
     implementation(libs.readium.streamer)
     implementation(libs.jsoup)

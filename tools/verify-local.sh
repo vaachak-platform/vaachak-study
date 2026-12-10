@@ -14,3 +14,6 @@ python3 tools/ci/test_sonar_quality.py
 python3 tools/ci/test_worker_coverage.py
 ./gradlew detekt :core:lintDebug :study:lintDebug :core:jacocoDebugUnitTestReport :study:jacocoDebugUnitTestReport :study:assembleDebug :study:processDebugMainManifest :study:processReleaseMainManifest --no-daemon --no-configuration-cache --stacktrace --console=plain
 python3 tools/ci/manifest_security.py
+python3 -B tools/ci/test_sql_security.py
+python3 -B tools/ci/sql_security.py
+python3 -B tools/qa/test_device_readiness.py
