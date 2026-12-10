@@ -1,12 +1,12 @@
 {
   "formatVersion": 1,
   "database": {
-    "version": 5,
-    "identityHash": "e11d0cd93d54d86e11dee85e8d298d59",
+    "version": 7,
+    "identityHash": "c057e49a0a50fe43617c801ea68810e8",
     "entities": [
       {
         "tableName": "profiles",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `active` INTEGER NOT NULL, `goal` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` BLOB NOT NULL, `active` INTEGER NOT NULL, `goal` BLOB NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -17,7 +17,7 @@
           {
             "fieldPath": "name",
             "columnName": "name",
-            "affinity": "TEXT",
+            "affinity": "BLOB",
             "notNull": true
           },
           {
@@ -29,7 +29,7 @@
           {
             "fieldPath": "goal",
             "columnName": "goal",
-            "affinity": "TEXT",
+            "affinity": "BLOB",
             "notNull": true
           }
         ],
@@ -42,7 +42,7 @@
       },
       {
         "tableName": "documents",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `profileId` TEXT NOT NULL, `sha256` TEXT NOT NULL, `format` TEXT NOT NULL, `filename` TEXT NOT NULL, `title` TEXT NOT NULL, `author` TEXT, `sizeBytes` INTEGER NOT NULL, `addedAt` INTEGER NOT NULL, `pendingRemoval` INTEGER NOT NULL, `readingPosition` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `profileId` TEXT NOT NULL, `editionToken` TEXT NOT NULL, `sha256` BLOB NOT NULL, `format` BLOB NOT NULL, `filename` BLOB NOT NULL, `title` BLOB NOT NULL, `author` BLOB NOT NULL, `sizeBytes` BLOB NOT NULL, `addedAt` BLOB NOT NULL, `pendingRemoval` INTEGER NOT NULL, `readingPosition` BLOB NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
         "fields": [
           {
             "fieldPath": "id",
@@ -57,44 +57,51 @@
             "notNull": true
           },
           {
+            "fieldPath": "editionToken",
+            "columnName": "editionToken",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
             "fieldPath": "sha256",
             "columnName": "sha256",
-            "affinity": "TEXT",
+            "affinity": "BLOB",
             "notNull": true
           },
           {
             "fieldPath": "format",
             "columnName": "format",
-            "affinity": "TEXT",
+            "affinity": "BLOB",
             "notNull": true
           },
           {
             "fieldPath": "filename",
             "columnName": "filename",
-            "affinity": "TEXT",
+            "affinity": "BLOB",
             "notNull": true
           },
           {
             "fieldPath": "title",
             "columnName": "title",
-            "affinity": "TEXT",
+            "affinity": "BLOB",
             "notNull": true
           },
           {
             "fieldPath": "author",
             "columnName": "author",
-            "affinity": "TEXT"
+            "affinity": "BLOB",
+            "notNull": true
           },
           {
             "fieldPath": "sizeBytes",
             "columnName": "sizeBytes",
-            "affinity": "INTEGER",
+            "affinity": "BLOB",
             "notNull": true
           },
           {
             "fieldPath": "addedAt",
             "columnName": "addedAt",
-            "affinity": "INTEGER",
+            "affinity": "BLOB",
             "notNull": true
           },
           {
@@ -106,7 +113,8 @@
           {
             "fieldPath": "readingPosition",
             "columnName": "readingPosition",
-            "affinity": "TEXT"
+            "affinity": "BLOB",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -117,14 +125,14 @@
         },
         "indices": [
           {
-            "name": "index_documents_profileId_sha256",
+            "name": "index_documents_profileId_editionToken",
             "unique": true,
             "columnNames": [
               "profileId",
-              "sha256"
+              "editionToken"
             ],
             "orders": [],
-            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_documents_profileId_sha256` ON `${TABLE_NAME}` (`profileId`, `sha256`)"
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_documents_profileId_editionToken` ON `${TABLE_NAME}` (`profileId`, `editionToken`)"
           }
         ],
         "foreignKeys": [
@@ -143,7 +151,7 @@
       },
       {
         "tableName": "epub_bookmarks",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `documentId` TEXT NOT NULL, `profileId` TEXT NOT NULL, `sourceSha256` TEXT NOT NULL, `locator` TEXT NOT NULL, `addedAt` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`documentId`) REFERENCES `documents`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `documentId` TEXT NOT NULL, `profileId` TEXT NOT NULL, `editionToken` TEXT NOT NULL, `locator` BLOB NOT NULL, `addedAt` BLOB NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`documentId`) REFERENCES `documents`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -164,21 +172,21 @@
             "notNull": true
           },
           {
-            "fieldPath": "sourceSha256",
-            "columnName": "sourceSha256",
+            "fieldPath": "editionToken",
+            "columnName": "editionToken",
             "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "locator",
             "columnName": "locator",
-            "affinity": "TEXT",
+            "affinity": "BLOB",
             "notNull": true
           },
           {
             "fieldPath": "addedAt",
             "columnName": "addedAt",
-            "affinity": "INTEGER",
+            "affinity": "BLOB",
             "notNull": true
           }
         ],
@@ -190,15 +198,15 @@
         },
         "indices": [
           {
-            "name": "index_epub_bookmarks_documentId_profileId_sourceSha256",
+            "name": "index_epub_bookmarks_documentId_profileId_editionToken",
             "unique": false,
             "columnNames": [
               "documentId",
               "profileId",
-              "sourceSha256"
+              "editionToken"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_epub_bookmarks_documentId_profileId_sourceSha256` ON `${TABLE_NAME}` (`documentId`, `profileId`, `sourceSha256`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_epub_bookmarks_documentId_profileId_editionToken` ON `${TABLE_NAME}` (`documentId`, `profileId`, `editionToken`)"
           }
         ],
         "foreignKeys": [
@@ -217,7 +225,7 @@
       },
       {
         "tableName": "pdf_bookmarks",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`documentId` TEXT NOT NULL, `profileId` TEXT NOT NULL, `sourceSha256` TEXT NOT NULL, `page` INTEGER NOT NULL, PRIMARY KEY(`documentId`, `profileId`, `sourceSha256`, `page`), FOREIGN KEY(`documentId`) REFERENCES `documents`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`documentId` TEXT NOT NULL, `profileId` TEXT NOT NULL, `editionToken` TEXT NOT NULL, `pageToken` TEXT NOT NULL, `page` BLOB NOT NULL, PRIMARY KEY(`documentId`, `profileId`, `editionToken`, `pageToken`), FOREIGN KEY(`documentId`) REFERENCES `documents`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "documentId",
@@ -232,15 +240,21 @@
             "notNull": true
           },
           {
-            "fieldPath": "sourceSha256",
-            "columnName": "sourceSha256",
+            "fieldPath": "editionToken",
+            "columnName": "editionToken",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pageToken",
+            "columnName": "pageToken",
             "affinity": "TEXT",
             "notNull": true
           },
           {
             "fieldPath": "page",
             "columnName": "page",
-            "affinity": "INTEGER",
+            "affinity": "BLOB",
             "notNull": true
           }
         ],
@@ -249,8 +263,8 @@
           "columnNames": [
             "documentId",
             "profileId",
-            "sourceSha256",
-            "page"
+            "editionToken",
+            "pageToken"
           ]
         },
         "indices": [
@@ -280,7 +294,7 @@
       },
       {
         "tableName": "workspaces",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `profileId` TEXT NOT NULL, `name` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `profileId` TEXT NOT NULL, `name` BLOB NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
         "fields": [
           {
             "fieldPath": "id",
@@ -297,7 +311,7 @@
           {
             "fieldPath": "name",
             "columnName": "name",
-            "affinity": "TEXT",
+            "affinity": "BLOB",
             "notNull": true
           }
         ],
@@ -391,11 +405,197 @@
             ]
           }
         ]
+      },
+      {
+        "tableName": "vault_keys",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `epoch` INTEGER NOT NULL, `proof` BLOB NOT NULL, PRIMARY KEY(`profileId`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epoch",
+            "columnName": "epoch",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proof",
+            "columnName": "proof",
+            "affinity": "BLOB",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "profiles",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "vault_notebooks",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `id` TEXT NOT NULL, `epoch` INTEGER NOT NULL, `revision` INTEGER NOT NULL, `envelope` BLOB NOT NULL, PRIMARY KEY(`profileId`, `id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epoch",
+            "columnName": "epoch",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "envelope",
+            "columnName": "envelope",
+            "affinity": "BLOB",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "id"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "profiles",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "vault_notes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`profileId` TEXT NOT NULL, `id` TEXT NOT NULL, `notebookId` TEXT NOT NULL, `sourceId` TEXT, `kind` INTEGER NOT NULL, `epoch` INTEGER NOT NULL, `revision` INTEGER NOT NULL, `envelope` BLOB NOT NULL, PRIMARY KEY(`profileId`, `id`), FOREIGN KEY(`profileId`, `notebookId`) REFERENCES `vault_notebooks`(`profileId`, `id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "profileId",
+            "columnName": "profileId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notebookId",
+            "columnName": "notebookId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceId",
+            "columnName": "sourceId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epoch",
+            "columnName": "epoch",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "envelope",
+            "columnName": "envelope",
+            "affinity": "BLOB",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "profileId",
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_vault_notes_profileId_notebookId",
+            "unique": false,
+            "columnNames": [
+              "profileId",
+              "notebookId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_vault_notes_profileId_notebookId` ON `${TABLE_NAME}` (`profileId`, `notebookId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "vault_notebooks",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "profileId",
+              "notebookId"
+            ],
+            "referencedColumns": [
+              "profileId",
+              "id"
+            ]
+          }
+        ]
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e11d0cd93d54d86e11dee85e8d298d59')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c057e49a0a50fe43617c801ea68810e8')"
     ]
   }
 }

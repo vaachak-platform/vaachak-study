@@ -1,5 +1,7 @@
 # S03.0 — Encryption-at-rest and source-linked annotation architecture
 
+**Superseding candidate:** [S03.1 clean secure baseline](S03_1_SECURE_BASELINE.md) retires legacy schema support and expands metadata encryption. This original approval is retained as historical evidence; no mandatory credential policy change.
+
 **Status: owner-approved architecture; implementation and qualification pending.** 2026-12-09.
 Baseline: `312d05c9c06a1b10567615fdeb6fda72acdea309` (merged PR #24).
 This is a design decision record, not implemented security, A04 acceptance or a release.

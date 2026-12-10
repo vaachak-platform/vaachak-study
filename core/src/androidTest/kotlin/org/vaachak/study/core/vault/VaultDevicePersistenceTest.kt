@@ -215,11 +215,12 @@ private class DeviceVaultFixture(private val context: Context, runId: UUID) {
         if (state.exists()) check(state.delete()) { "Fixture metadata cleanup failed" }
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         store.deleteEntry(AndroidVaultKeys.alias(profile, 1))
+        org.vaachak.study.core.deleteMetadataKeys(profile.toString())
         check(!context.getDatabasePath(name).exists()) { "Fixture database cleanup failed" }
     }
 }
 
-private class VaultCanaryInspector(private val context: Context, private val marker: String) {
+internal class VaultCanaryInspector(private val context: Context, private val marker: String) {
     private val encodings = listOf(Charsets.UTF_8, Charsets.UTF_16LE, Charsets.UTF_16BE)
     private fun needles() = encodings.map { marker.toByteArray(it).toString(Charsets.ISO_8859_1) }
 

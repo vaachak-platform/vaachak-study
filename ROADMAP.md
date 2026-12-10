@@ -7,14 +7,14 @@ Deliver independently useful vertical slices in substantial PRs. Version labels 
 | S00 | Planning | Product, Tutor, architecture, threat model, acceptance and governance baseline |
 | S01 | v0.1.0 | Complete Android foundation, adaptive app shell, profiles, persistence, secure storage, five CI workflows, governance templates, local release tooling and registration verification build |
 | S02 | v0.2.0 | PDF engine evaluation plus qualified PDF/EPUB reader, import, library, metadata, workspaces, search, bookmarks and reading state |
-| S03 | v0.3.0 | Source-linked annotation, notebooks, search, export, research metadata, technical reference notes |
+| S03 | v0.3.0 | Source-linked annotation, notebooks, search, export, research metadata, technical reference notes; S03.3 offline stylus and handwriting |
 | S04 | v0.4.0 | Flashcards, spaced repetition, question banks, practice and mock exams, scoring, attempt history |
 | S05 | v0.5.0 | Offline Tutor, curriculum, prerequisites, lessons, diagnostic assessments, evidence-based adaptation, planner and dashboard |
-| S06 | v1.0.0 | Integrated hardening, regression, accessibility, migrations, phone/E Ink qualification and signed production release |
+| S06 | v1.0.0 | Integrated hardening, regression, accessibility, migrations, phone/E Ink and physical BOOX stylus qualification, signed production release |
 | S07 | v1.1.0 | AI provider security, local retrieval, grounded assistant and Personal/Socratic/Problem-Solving/Exam Tutor, reviewed generated lessons/cards/tests |
 | S08 | v1.2.0 | Encrypted study sync, conflict handling, restore, OPDS, portable exports and Anki interoperability |
 | S09 | v1.3–1.4 | Research and technical Tutor, OCR, academic citations, Zotero, advanced PDF and manual tools |
-| S10 | v1.5–2.0 | Voice/oral Tutor, stylus, advanced assessment, semantic retrieval and local AI feasibility |
+| S10 | v1.5–2.0 | Voice/oral Tutor, advanced handwriting recognition, advanced assessment, semantic retrieval and local AI feasibility |
 
 The PDF choice is an engineering risk within S02. If evaluation exposes a hard blocker, explicitly re-scope rather than ship unsupported capabilities. Cross-device sync is independent of AI and may be advanced if needed. Release versions may be adjusted without relaxing acceptance.
 
@@ -45,3 +45,7 @@ Merged PR #24 (`312d05c`): merged-manifest security gate and protected destructi
 ## S03.0 — Owner-approved encryption architecture
 
 [Approved design and owner decisions](docs/security/S03_ENCRYPTION_ARCHITECTURE.md), 2026-12-09. S03.1 is the next implementation slice after this documentation PR merges. Private persistence requires implementation and security qualification; A04 remains not run. Remaining A03 selection and reader gaps require implementation or explicit owner-approved re-scoping. No runtime or schema changes in S03.0.
+
+## S03.1-FINAL — Clean secure baseline (candidate)
+
+The owner has discontinued support for pre-release development schemas v1–v6. Room v7 is the first supported schema; explicit development reset only, no destructive fallback. See [secure baseline](docs/security/S03_1_SECURE_BASELINE.md). No implementation acceptance claimed until integrated evidence is reviewed. S03.3 basic offline stylus support is required before S06, with physical BOOX Note Air 2 Plus acceptance; detailed ink design deferred.

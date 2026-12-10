@@ -180,7 +180,9 @@ class TargetingTest(unittest.TestCase):
             run.assert_called_once()
     def test_concurrent_preflight(self):
         values = ['List of devices attached\nTITAN2 device\nemulator-5554 device', 'Vaachak_Phone_API35\nOK',
-                  '1', '35', '1', 'arm64-v8a', 'Physical size: 1080x2400', 'Physical density: 420', '1.0', 'package:/system/framework/framework-res.apk']
+                  '1', '35', '1', 'arm64-v8a', 'Physical size: 1080x2400', 'Physical density: 420', '1.0',
+                  '0', 'Started users state: [0=RUNNING_UNLOCKED]', 'showing=false\nsecure=true',
+                  'mWakefulness=Awake', 'package:/system/framework/framework-res.apk']
         with patch.object(qa.platform, 'machine', return_value='arm64'), patch.object(qa, 'output', side_effect=values) as output:
             adb, _ = qa.target('emulator-5554', 'phone', True)
             self.assertEqual(adb, ['adb', '-s', 'emulator-5554'])

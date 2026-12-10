@@ -25,6 +25,7 @@ class LibraryRepository(
     private val db: StudyDatabase,
     context: Context,
     private val ioDispatcher: CoroutineDispatcher,
+    private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val app = context.applicationContext
     private val dao = db.library()
@@ -72,7 +73,7 @@ class LibraryRepository(
                         val filename = LibraryRules.filename(name)
                         val document = LibraryDocument(id, profile, copied.sha256, meta.format, filename,
                             meta.title ?: LibraryRules.title(filename), meta.author, copied.size,
-                            System.currentTimeMillis())
+                            clock())
                         currentCoroutineContext().ensureActive()
                         withContext(NonCancellable) { publish(document, stage, directory) }
                         ImportResult.Added(document)

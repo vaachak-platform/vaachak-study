@@ -7,15 +7,17 @@ import androidx.room.Index
 import androidx.room.Insert
 import androidx.room.PrimaryKey
 import androidx.room.Query
-import org.vaachak.study.core.Profile
+import org.vaachak.study.core.ProfileRow
+import org.vaachak.study.core.DocumentRow
+import org.vaachak.study.core.authenticatedHash
 
 @Entity(tableName = "vault_keys", foreignKeys = [ForeignKey(
-    entity = Profile::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.RESTRICT,
+    entity = ProfileRow::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.RESTRICT,
 )])
 data class VaultKeyRow(@PrimaryKey val profileId: String, val epoch: Int, val proof: ByteArray)
 
 @Entity(tableName = "vault_notebooks", primaryKeys = ["profileId", "id"], foreignKeys = [ForeignKey(
-    entity = Profile::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.RESTRICT,
+    entity = ProfileRow::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.RESTRICT,
 )])
 data class VaultNotebookRow(
     val profileId: String,
@@ -62,27 +64,29 @@ interface VaultRegistryDao {
 }
 
 @Dao
-interface VaultRecordDao {
+abstract class VaultRecordDao {
     @Query("SELECT * FROM vault_notebooks WHERE profileId = :profile AND id = :id")
-    fun notebook(profile: String, id: String): VaultNotebookRow?
+    abstract fun notebook(profile: String, id: String): VaultNotebookRow?
 
     @Query("SELECT * FROM vault_notes WHERE profileId = :profile AND id = :id")
-    fun note(profile: String, id: String): VaultNoteRow?
+    abstract fun note(profile: String, id: String): VaultNoteRow?
 
-    @Query("SELECT sha256 FROM documents WHERE profileId = :profile AND id = :id AND pendingRemoval = 0")
-    fun sourceHash(profile: String, id: String): String?
+    @Query("SELECT * FROM documents WHERE profileId = :profile AND id = :id AND pendingRemoval = 0")
+    protected abstract fun sourceRow(profile: String, id: String): DocumentRow?
+
+    fun sourceHash(profile: String, id: String): String? = sourceRow(profile, id)?.authenticatedHash()
 
     @Insert
-    fun insertNotebook(row: VaultNotebookRow)
+    abstract fun insertNotebook(row: VaultNotebookRow)
 
     @Insert
-    fun insertNote(row: VaultNoteRow)
+    abstract fun insertNote(row: VaultNoteRow)
 
     @Query("UPDATE vault_notebooks SET revision = :revision, envelope = :envelope " +
         "WHERE profileId = :profile AND id = :id AND revision = :expected")
-    fun updateNotebook(profile: String, id: String, expected: Long, revision: Long, envelope: ByteArray): Int
+    abstract fun updateNotebook(profile: String, id: String, expected: Long, revision: Long, envelope: ByteArray): Int
 
     @Query("UPDATE vault_notes SET revision = :revision, envelope = :envelope " +
         "WHERE profileId = :profile AND id = :id AND revision = :expected")
-    fun updateNote(profile: String, id: String, expected: Long, revision: Long, envelope: ByteArray): Int
+    abstract fun updateNote(profile: String, id: String, expected: Long, revision: Long, envelope: ByteArray): Int
 }

@@ -1,5 +1,7 @@
 # Initial threat model
 
+See [S03.1 secure baseline](S03_1_SECURE_BASELINE.md) for the proposed encrypted metadata, key loss, equality leakage, and pre-release compatibility boundary.
+
 Design-stage review. Assets: unpublished research, manuals, notes, indexed excerpts, learner history, test results, credentials, signing key, sync keys, backups and AI context. Trust boundaries: profile, Android sandbox/Keystore, document parser, external intents, remote OPDS/sync/AI, logs and CI/release pipeline.
 
 | Threat | Required mitigation / evidence |

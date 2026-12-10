@@ -6,6 +6,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.vaachak.study.core.StudyDatabase
 import java.util.UUID
+import java.util.concurrent.Callable
 import javax.crypto.SecretKey
 
 internal class VaultConflict : IllegalStateException("Vault revision conflict")
@@ -102,30 +103,28 @@ internal class VaultRepository(
     }
 
     /**
-     * Legacy Room transaction primitives provide a synchronous commit boundary. Run on IO;
-     * all database operations use the same thread. Session invalidation and successful commit
-     * share the same monitor, but encryption and SQL preparation do not hold that monitor.
-     * A cancellation observed before commit rolls back. Once committed, cancellation cannot undo it.
+     * Room commits synchronously after the Callable returns. Acquire the same
+     * revocation lock only at the final check and hold it until that call returns.
+     * Do not nest this operation inside an enclosing transaction.
      */
     private suspend fun <T> transaction(token: VaultSessionToken, action: () -> T): T {
         val result = withContext(ioDispatcher) {
             coroutineContext.ensureActive()
             session.requireCurrent(token)
-            db.beginTransaction()
-            var ended = false
+            check(!db.inTransaction()) { "Vault transaction must own commit" }
+            var locked = false
             try {
-                requireActive(token)
-                val value = action()
-                synchronized(session) {
+                db.runInTransaction(Callable {
+                    requireActive(token)
+                    val value = action()
+                    session.lockCommit()
+                    locked = true
                     coroutineContext.ensureActive()
                     requireActive(token)
-                    db.setTransactionSuccessful()
-                    ended = true
-                    db.endTransaction()
-                }
-                value
+                    value
+                })
             } finally {
-                if (!ended) db.endTransaction()
+                if (locked) session.unlockCommit()
             }
         }
         session.requireCurrent(token)

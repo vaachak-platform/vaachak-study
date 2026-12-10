@@ -19,6 +19,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Database SQL and schema policy
+        run: |
+          python3 -B tools/ci/test_sql_security.py
+          python3 -B tools/ci/sql_security.py
+          python3 -B tools/qa/test_device_readiness.py
       - name: Classify CI scope
         id: scope
         run: python3 tools/ci/ci_scope.py

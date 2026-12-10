@@ -107,7 +107,7 @@ internal fun LibraryPanel(
     val wide = data.wide
     val operation = data.operation
     var filter by rememberSaveable { mutableStateOf(DocumentFilter.ALL) }
-    var query by rememberSaveable { mutableStateOf("") }
+    var query by remember(data.profile.id) { mutableStateOf("") }
     var sort by rememberSaveable { mutableStateOf(DocumentSort.RECENT) }
     var grid by rememberSaveable { mutableStateOf(true) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }

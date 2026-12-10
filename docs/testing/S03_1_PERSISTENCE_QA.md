@@ -1,5 +1,7 @@
 # S03.1 — Encrypted persistence foundation qualification
 
+**Historical qualification record:** the v6 upgrade tests and receipts below apply only to the retired development candidate. The new v7 candidate requires fresh qualification as described in [secure baseline](../security/S03_1_SECURE_BASELINE.md). No data upgrade from v1–v6 is supported.
+
 **Status: development checkpoints passed; integrated hosted CI and final native regression pending.**
 Baseline: `cd49b615cc9b0979b05b8573a94cecc7d6668ee9` (PR #27). Evidence collected 2026-12-09.
 Design: [approved encryption architecture](../security/S03_ENCRYPTION_ARCHITECTURE.md).

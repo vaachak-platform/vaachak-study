@@ -1,7 +1,6 @@
 package org.vaachak.study.core
 
 import android.content.Context
-import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -22,33 +21,6 @@ import java.util.UUID
 @RunWith(AndroidJUnit4::class)
 class LibraryDatabaseTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
-
-    @Test fun migrationPreservesProfilesAndGoals() = runBlocking {
-        val name = "migration-${UUID.randomUUID()}.db"
-        val path = context.getDatabasePath(name)
-        check(path.parentFile?.let { it.isDirectory || it.mkdirs() } == true)
-        val id = UUID.randomUUID().toString()
-        SQLiteDatabase.openOrCreateDatabase(path, null).use { old ->
-            old.execSQL("CREATE TABLE profiles (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, " +
-                "active INTEGER NOT NULL, goal TEXT NOT NULL)")
-            old.execSQL("INSERT INTO profiles VALUES (?, ?, ?, ?)", arrayOf<Any>(id, "Original", 1, "Preserve goal"))
-            old.execSQL("CREATE TABLE room_master_table (id INTEGER PRIMARY KEY, identity_hash TEXT)")
-            old.execSQL("INSERT INTO room_master_table VALUES (42, '58d45e716fc2e2bfb7922d964d7de0a4')")
-            old.version = 1
-        }
-        val db = Room.databaseBuilder(context, StudyDatabase::class.java, name)
-            .addMigrations(StudyDatabase.MIGRATION_1_2, StudyDatabase.MIGRATION_2_3,
-                StudyDatabase.MIGRATION_3_4, StudyDatabase.MIGRATION_4_5, StudyDatabase.MIGRATION_5_6).build()
-        try {
-            val profile = db.profiles().observe().first().single()
-            assertEquals(Profile(id, "Original", true, "Preserve goal"), profile)
-            assertTrue(db.library().observe(id).first().isEmpty())
-        } finally {
-            db.close()
-            context.deleteDatabase(name)
-        }
-        Unit
-    }
 
     @Test fun importDuplicateIsolationPositionAndRemoval() = runBlocking {
         val db = Room.inMemoryDatabaseBuilder(context, StudyDatabase::class.java).build()

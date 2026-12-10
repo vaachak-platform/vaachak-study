@@ -1,8 +1,10 @@
 package org.vaachak.study.core.vault
 
 import java.util.UUID
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 
-/** A snapshot supplied by the eventual foreground controller, not a device credential check. */
+/** A snapshot supplied by the foreground controller, not a device credential check. */
 internal data class VaultEligibility(
     val activeProfile: UUID?,
     val foreground: Boolean,
@@ -13,32 +15,22 @@ internal data class VaultEligibility(
 }
 
 internal class VaultSessionExpired : IllegalStateException("Vault session unavailable")
-
-/** Identity, not a persisted credential. Tokens are valid only on their issuing session. */
 internal class VaultSessionToken internal constructor(val profile: UUID)
 
-/**
- * In-memory generation gate. Call invalidate on every background, screen-off/lock,
- * profile switch and protected-screen exit, even if eligibility later becomes true again.
- * The integration must also cancel work and clear UI/cache state; this gate retains no payloads.
- */
+/** The commit guard is acquired only at the final validation boundary, never during encryption. */
 internal class VaultSession(private val eligibility: () -> VaultEligibility) {
+    private val guard = ReentrantLock()
     private var current: VaultSessionToken? = null
 
-    @Synchronized
-    fun begin(profile: UUID): VaultSessionToken {
+    fun begin(profile: UUID): VaultSessionToken = guard.withLock {
         current = null
         if (!eligibility().permits(profile)) throw VaultSessionExpired()
-        return VaultSessionToken(profile).also { current = it }
+        VaultSessionToken(profile).also { current = it }
     }
 
-    @Synchronized
-    fun invalidate() {
-        current = null
-    }
+    fun invalidate() = guard.withLock { current = null }
 
-    @Synchronized
-    fun requireCurrent(token: VaultSessionToken) {
+    fun requireCurrent(token: VaultSessionToken) = guard.withLock {
         if (current !== token) throw VaultSessionExpired()
         var permitted = false
         try {
@@ -48,4 +40,8 @@ internal class VaultSession(private val eligibility: () -> VaultEligibility) {
             if (!permitted) current = null
         }
     }
+
+    // Same IO thread must hold this through Room's synchronous transaction return.
+    fun lockCommit() = guard.lock()
+    fun unlockCommit() = guard.unlock()
 }

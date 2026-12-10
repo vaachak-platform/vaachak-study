@@ -108,8 +108,8 @@ class VaultRepositoryTest {
                 this[lastIndex] = (this[lastIndex].toInt() xor 1).toByte()
             }
             withContext(Dispatchers.IO) {
-                fixture.db.openHelper.writableDatabase.execSQL("UPDATE vault_notes SET envelope = ? WHERE id = ?",
-                    arrayOf(corrupt, note.toString()))
+                assertEquals(1, fixture.db.vaultRecords().updateNote(fixture.profile.toString(), note.toString(),
+                    original.revision, original.revision, corrupt))
             }
             rejects<AEADBadTagException> { fixture.repository.readNote(token, note) }
             rejects<AEADBadTagException> { fixture.repository.updateNote(token, note, 1, VaultPayload("Replacement")) }
@@ -203,5 +203,7 @@ private class VaultFixture : AutoCloseable {
         context.deleteDatabase(name)
         removeKey(profile)
         removeKey(other)
+        org.vaachak.study.core.deleteMetadataKeys(profile.toString())
+        org.vaachak.study.core.deleteMetadataKeys(other.toString())
     }
 }
