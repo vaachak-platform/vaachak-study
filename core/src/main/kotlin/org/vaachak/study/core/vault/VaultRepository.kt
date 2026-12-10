@@ -13,16 +13,60 @@ internal class VaultConflict : IllegalStateException("Vault revision conflict")
 internal class VaultReferenceUnavailable : IllegalStateException("Vault reference unavailable")
 internal class VaultRecord(val identity: VaultIdentity, val payload: VaultPayload)
 
-/** Only synthetic callers until lifecycle integration and export acceptance. */
-internal class VaultRepository(
+/** Shared session-authorized transaction boundary. No decrypted data is published here. */
+internal abstract class VaultTransaction(
     private val db: StudyDatabase,
     private val session: VaultSession,
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val ioDispatcher: CoroutineDispatcher,
 ) {
-    private val registry = VaultKeyRegistry(AndroidRegistryKeys)
-    private val keys get() = db.vaultRegistry()
-    private val rows get() = db.vaultRecords()
+    protected val registry = VaultKeyRegistry(AndroidRegistryKeys)
+    protected val keys get() = db.vaultRegistry()
+    protected val rows get() = db.vaultRecords()
 
+    protected fun existingKey(profile: UUID): SecretKey =
+        registry.open(RegistryTransaction(keys), profile) ?: throw VaultReferenceUnavailable()
+
+    private fun requireActive(token: VaultSessionToken) {
+        session.requireCurrent(token)
+        if (keys.activeCount() != 1 || !keys.isActive(token.profile.toString())) throw VaultSessionExpired()
+    }
+
+    /**
+     * Room commits synchronously after the Callable returns. Acquire the same
+     * revocation lock only at the final check and hold it until that call returns.
+     * Do not nest this operation inside an enclosing transaction.
+     */
+    protected suspend fun <T> transaction(token: VaultSessionToken, action: () -> T): T {
+        val result = withContext(ioDispatcher) {
+            coroutineContext.ensureActive()
+            session.requireCurrent(token)
+            check(!db.inTransaction()) { "Vault transaction must own commit" }
+            var locked = false
+            try {
+                db.runInTransaction(Callable {
+                    requireActive(token)
+                    val value = action()
+                    session.lockCommit()
+                    locked = true
+                    coroutineContext.ensureActive()
+                    requireActive(token)
+                    value
+                })
+            } finally {
+                if (locked) session.unlockCommit()
+            }
+        }
+        session.requireCurrent(token)
+        return result
+    }
+}
+
+/** Only synthetic callers until lifecycle integration and export acceptance. */
+internal class VaultRepository(
+    db: StudyDatabase,
+    session: VaultSession,
+    ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+) : VaultTransaction(db, session, ioDispatcher) {
     suspend fun createNotebook(token: VaultSessionToken, title: String): UUID = transaction(token) {
         val id = UUID.randomUUID()
         val identity = VaultIdentity(token.profile, id, VaultKind.NOTEBOOK, EPOCH, FIRST_REVISION)
@@ -86,49 +130,37 @@ internal class VaultRepository(
             identity.revision
         }
 
+    suspend fun listNotebooks(token: VaultSessionToken, request: VaultPageRequest): VaultPage = transaction(token) {
+        val key = registry.open(RegistryTransaction(keys), token.profile)
+        val page = rows.notebookPage(token.profile.toString(), request.afterKey, request.fetchLimit)
+        request.page(page.map { decrypt(requireNotNull(key), it.identity(), it.envelope) })
+    }
+
+    suspend fun listNotes(token: VaultSessionToken, notebook: UUID, request: VaultPageRequest): VaultPage =
+        transaction(token) {
+            val profile = token.profile.toString()
+            val key = existingKey(token.profile)
+            val parent = rows.notebook(profile, notebook.toString()) ?: throw VaultReferenceUnavailable()
+            decrypt(key, parent.identity(), parent.envelope)
+            val page = rows.notePage(profile, notebook.toString(), request.afterKey, request.fetchLimit)
+            request.page(page.map { decrypt(key, it.identity(), it.envelope) })
+        }
+
+    suspend fun deleteNote(token: VaultSessionToken, id: UUID, expected: Long): Unit = transaction(token) {
+        val profile = token.profile.toString()
+        val key = existingKey(token.profile)
+        val row = rows.note(profile, id.toString()) ?: throw VaultReferenceUnavailable()
+        val previous = decrypt(key, row.identity(), row.envelope)
+        if (previous.identity.revision != expected) throw VaultConflict()
+        checkUpdated(rows.deleteNote(profile, id.toString(), expected))
+    }
+
     private fun validateSource(profile: String, source: UUID?, payload: VaultPayload) {
         if (source == null) {
             require(payload.sourceSha256.isEmpty() && payload.locator.isEmpty()) { "Unexpected source fields" }
         } else if (rows.sourceHash(profile, source.toString()) != payload.sourceSha256) {
             throw VaultReferenceUnavailable()
         }
-    }
-
-    private fun existingKey(profile: UUID): SecretKey =
-        registry.open(RegistryTransaction(keys), profile) ?: throw VaultReferenceUnavailable()
-
-    private fun requireActive(token: VaultSessionToken) {
-        session.requireCurrent(token)
-        if (keys.activeCount() != 1 || !keys.isActive(token.profile.toString())) throw VaultSessionExpired()
-    }
-
-    /**
-     * Room commits synchronously after the Callable returns. Acquire the same
-     * revocation lock only at the final check and hold it until that call returns.
-     * Do not nest this operation inside an enclosing transaction.
-     */
-    private suspend fun <T> transaction(token: VaultSessionToken, action: () -> T): T {
-        val result = withContext(ioDispatcher) {
-            coroutineContext.ensureActive()
-            session.requireCurrent(token)
-            check(!db.inTransaction()) { "Vault transaction must own commit" }
-            var locked = false
-            try {
-                db.runInTransaction(Callable {
-                    requireActive(token)
-                    val value = action()
-                    session.lockCommit()
-                    locked = true
-                    coroutineContext.ensureActive()
-                    requireActive(token)
-                    value
-                })
-            } finally {
-                if (locked) session.unlockCommit()
-            }
-        }
-        session.requireCurrent(token)
-        return result
     }
 
     private companion object {
