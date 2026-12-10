@@ -1,7 +1,6 @@
 package org.vaachak.reader.study
 
 import android.content.Context
-import android.graphics.Color
 import android.webkit.CookieManager
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceError
@@ -10,6 +9,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.core.graphics.toColorInt
 import org.vaachak.study.core.EpubRenderPage
 import org.vaachak.study.core.EpubTarget
 import org.vaachak.study.core.HybridAppearance
@@ -51,7 +51,7 @@ internal class EpubWebView(context: Context) : WebView(context) {
             setAcceptCookie(false)
             setAcceptThirdPartyCookies(this@EpubWebView, false)
         }
-        setBackgroundColor(Color.parseColor(appearance.paper.paper))
+        setBackgroundColor(appearance.paper.paper.toColorInt())
         checkPolicy()
     }
 

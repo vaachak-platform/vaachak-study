@@ -64,20 +64,20 @@ interface VaultRegistryDao {
 }
 
 /** Bounded ciphertext queries, never exposed as a decrypted collection. */
-abstract class VaultCollectionQueries {
+interface VaultCollectionQueries {
     @Query("SELECT * FROM vault_notebooks WHERE profileId = :profile AND id > :after ORDER BY id LIMIT :limit")
-    abstract fun notebookPage(profile: String, after: String, limit: Int): List<VaultNotebookRow>
+    fun notebookPage(profile: String, after: String, limit: Int): List<VaultNotebookRow>
 
     @Query("SELECT * FROM vault_notes WHERE profileId = :profile AND notebookId = :notebook " +
         "AND id > :after ORDER BY id LIMIT :limit")
-    abstract fun notePage(profile: String, notebook: String, after: String, limit: Int): List<VaultNoteRow>
+    fun notePage(profile: String, notebook: String, after: String, limit: Int): List<VaultNoteRow>
 
     @Query("DELETE FROM vault_notes WHERE profileId = :profile AND id = :id AND revision = :expected")
-    abstract fun deleteNote(profile: String, id: String, expected: Long): Int
+    fun deleteNote(profile: String, id: String, expected: Long): Int
 }
 
 @Dao
-abstract class VaultRecordDao : VaultCollectionQueries() {
+abstract class VaultRecordDao : VaultCollectionQueries {
     @Query("SELECT * FROM vault_notebooks WHERE profileId = :profile AND id = :id")
     abstract fun notebook(profile: String, id: String): VaultNotebookRow?
 

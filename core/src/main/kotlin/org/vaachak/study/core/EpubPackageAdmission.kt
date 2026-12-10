@@ -1,5 +1,7 @@
 package org.vaachak.study.core
 
+private const val MEDIA_TYPE = "media-type"
+
 
 internal class EpubPackageAdmission(
     private val entries: LinkedHashMap<String, ByteArray>, private val checkpoint: () -> Unit,
@@ -45,9 +47,9 @@ internal class EpubPackageAdmission(
         attributes(roots)
         val root = roots.one("rootfile")
         leaf(root, CONTAINER, "rootfile")
-        attributes(root, "full-path", "media-type")
+        attributes(root, "full-path", MEDIA_TYPE)
         val opfPath = root.attr("full-path")
-        need(root.text().isBlank() && root.attr("media-type") == "application/oebps-package+xml", "package-path")
+        need(root.text().isBlank() && root.attr(MEDIA_TYPE) == "application/oebps-package+xml", "package-path")
         need(path(opfPath) && opfPath.endsWith(".opf"), "package-path")
         return opfPath
     }
@@ -94,7 +96,7 @@ internal class EpubPackageAdmission(
             need(folder + href !in entries, "generated-style-collision")
             entries[folder + href] = data
             manifest.content.add(Node(OPF, "item", linkedMapOf("id" to "vaachak-inline-${generated.keys.indexOf(href)}",
-                "href" to href, "media-type" to "text/css")))
+                "href" to href, MEDIA_TYPE to "text/css")))
         }
         need(entries.size <= MAX_ENTRIES, "entry-count")
     }

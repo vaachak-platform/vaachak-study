@@ -4,6 +4,8 @@ import java.io.DataInputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 
+private const val HEAD_END = "</head>"
+
 private const val DISPLAY_NAME = "__vaachak_display.css"
 
 /** Only admitted publication resources are loaded into the page router. */
@@ -59,7 +61,7 @@ private fun resourceBytes(zip: ZipFile, entry: ZipEntry): ByteArray {
 
 private fun displayMarkup(bytes: ByteArray): ByteArray {
     val markup = bytes.toString(Charsets.UTF_8)
-    require(markup.indexOf("</head>") >= 0 && markup.indexOf("</head>") == markup.lastIndexOf("</head>"))
-    return markup.replace("</head>", "<link rel=\"stylesheet\" href=\"$DISPLAY_NAME\" /></head>")
+    require(markup.indexOf(HEAD_END) >= 0 && markup.indexOf(HEAD_END) == markup.lastIndexOf(HEAD_END))
+    return markup.replace(HEAD_END, "<link rel=\"stylesheet\" href=\"$DISPLAY_NAME\" /></head>")
         .toByteArray(Charsets.UTF_8)
 }

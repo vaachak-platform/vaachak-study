@@ -4,6 +4,8 @@ import androidx.room.withTransaction
 import kotlinx.coroutines.flow.combine
 import java.util.UUID
 
+private const val NOT_FOUND = "Workspace not found."
+
 private const val MAX_WORKSPACES = 128
 
 /** No changes to source files or edition identity. All writes reauthorize in the transaction. */
@@ -25,18 +27,18 @@ class LibraryOrganizer internal constructor(private val db: StudyDatabase) {
 
     suspend fun rename(profile: String, id: String, name: String) = db.withTransaction {
         authorize(profile)
-        ensureImport(spaces.rename(profile, ProfileRules.id(id), workspaceName(name)) == 1, "Workspace not found.")
+        ensureImport(spaces.rename(profile, ProfileRules.id(id), workspaceName(name)) == 1, NOT_FOUND)
     }
 
     suspend fun delete(profile: String, id: String) = db.withTransaction {
         authorize(profile)
-        ensureImport(spaces.delete(profile, ProfileRules.id(id)) == 1, "Workspace not found.")
+        ensureImport(spaces.delete(profile, ProfileRules.id(id)) == 1, NOT_FOUND)
     }
 
     suspend fun setMember(profile: String, workspace: String, document: String, included: Boolean) =
         db.withTransaction {
             authorize(profile)
-            ensureImport(spaces.find(profile, ProfileRules.id(workspace)) != null, "Workspace not found.")
+            ensureImport(spaces.find(profile, ProfileRules.id(workspace)) != null, NOT_FOUND)
             val entry = library.find(profile, ProfileRules.id(document))
             ensureImport(entry != null && !entry.pendingRemoval, "Document unavailable.")
             if (included) spaces.add(WorkspaceMember(workspace, document)) else spaces.remove(workspace, document)

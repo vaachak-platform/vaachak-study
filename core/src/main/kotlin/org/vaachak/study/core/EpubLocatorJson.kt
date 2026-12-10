@@ -39,9 +39,11 @@ internal object EpubLocatorJson {
         var depth = 0
         for (char in text) {
             if (quoted) {
-                if (escaped) escaped = false
-                else if (char == '\\') escaped = true
-                else if (char == '"') quoted = false
+                when {
+                    escaped -> escaped = false
+                    char == '\\' -> escaped = true
+                    char == '"' -> quoted = false
+                }
             } else {
                 when (char) {
                     '"' -> quoted = true

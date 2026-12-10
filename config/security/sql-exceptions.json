@@ -15,13 +15,13 @@
     "core/src/main/kotlin/org/vaachak/study/core/PassiveResourceRouter.kt": {
       "hits": [
         [
-          42,
+          44,
           "rawQuery"
         ]
       ],
       "kind": "non-sql",
       "reason": "URI rawQuery property, not a database API",
-      "sha256": "82c3f3c5b8f7ba4a31226b7bc30dddf04a3d85fefb1c34be729f2c1809edd8f5"
+      "sha256": "0056541bd1ccf225cd1ff543d90cc54140d2e53ec04f0c69b451fd7fd70369e4"
     },
     "study/src/debug/kotlin/org/vaachak/reader/study/EpubSentinelProvider.kt": {
       "hits": [

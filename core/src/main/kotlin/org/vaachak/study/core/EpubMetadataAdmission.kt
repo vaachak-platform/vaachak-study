@@ -1,5 +1,8 @@
 package org.vaachak.study.core
 
+private const val REFINES = "metadata-refines"
+private const val METADATA_POLICY = "metadata-policy"
+
 
 internal fun verifyMetadata(metadata: Node, opf: Node) {
     attributes(metadata)
@@ -9,7 +12,7 @@ internal fun verifyMetadata(metadata: Node, opf: Node) {
         when {
             n.ns == DC && n.name in dcFields -> attributes(n, "id", "xml:lang")
             n.ns == OPF && n.name == "meta" -> verifyMeta(n, metadata)
-            else -> throw Rejected("metadata-policy")
+            else -> throw Rejected(METADATA_POLICY)
         }
     }
     need(metadata.children.count { it.ns == DC && it.name == "title" } == 1, "metadata")
@@ -25,7 +28,7 @@ private fun verifyMeta(n: Node, metadata: Node) {
     when (n.attrs["property"]) {
         "dcterms:modified" -> {
             attributes(n, "property")
-            need(Regex("[0-9TZ:.-]{1,40}").matches(n.text()), "metadata-policy")
+            need(Regex("[0-9TZ:.-]{1,40}").matches(n.text()), METADATA_POLICY)
         }
         "file-as", "role" -> verifyRefinement(n, metadata)
         "schema:accessMode", "schema:accessibilityFeature", "schema:accessibilityHazard",
@@ -35,19 +38,19 @@ private fun verifyMeta(n: Node, metadata: Node) {
             need(n.attr("name") == "cover" && identifier.matches(n.attr("content")) && n.text().isBlank(),
                 "metadata-cover")
         }
-        else -> throw Rejected("metadata-policy")
+        else -> throw Rejected(METADATA_POLICY)
     }
 }
 
 private fun verifyRefinement(n: Node, metadata: Node) {
     attributes(n, "property", "refines", "scheme")
     val ref = n.attr("refines").removePrefix("#")
-    need(n.attr("refines") == "#$ref" && identifier.matches(ref), "metadata-refines")
+    need(n.attr("refines") == "#$ref" && identifier.matches(ref), REFINES)
     need(metadata.children.count {
         it.ns == DC && it.attrs["id"] == ref && it.name in setOf("creator", "contributor")
-    } == 1, "metadata-refines")
+    } == 1, REFINES)
     val validScheme = if (n.attr("property") == "role") {
         n.attrs["scheme"] == "marc:relators" && Regex("[a-z]{3}").matches(n.text())
     } else "scheme" !in n.attrs
-    need(validScheme, "metadata-refines")
+    need(validScheme, REFINES)
 }

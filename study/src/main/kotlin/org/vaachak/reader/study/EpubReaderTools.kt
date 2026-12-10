@@ -26,6 +26,8 @@ import org.vaachak.study.core.ReaderFamily
 import org.vaachak.study.core.ReaderPaper
 import org.vaachak.study.core.ReaderSpacing
 
+private const val SELECTED = " · Selected"
+
 private const val MAX_VISIBLE_CONTENT_DEPTH = 4
 private const val CONTENT_INDENT_DP = 8
 private const val SEARCH_QUERY_LIMIT = 100
@@ -117,7 +119,7 @@ private fun EpubDisplay(model: EpubReaderController) {
             Text("Font family")
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 ReaderFamily.entries.forEachIndexed { i, family ->
-                    EpubButton(family.name + if (family == value.family) " · Selected" else "",
+                    EpubButton(family.name + if (family == value.family) SELECTED else "",
                         "epub-family-$i", !model.busy) { model.changeDisplay(value.copy(family = family)) }
                 }
             }
@@ -126,7 +128,7 @@ private fun EpubDisplay(model: EpubReaderController) {
             Text("Line spacing")
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 ReaderSpacing.entries.forEachIndexed { i, spacing ->
-                    EpubButton(spacing.name + if (spacing == value.spacing) " · Selected" else "",
+                    EpubButton(spacing.name + if (spacing == value.spacing) SELECTED else "",
                         "epub-spacing-$i", !model.busy) { model.changeDisplay(value.copy(spacing = spacing)) }
                 }
             }
@@ -135,7 +137,7 @@ private fun EpubDisplay(model: EpubReaderController) {
             Text("Page theme")
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 ReaderPaper.entries.forEachIndexed { i, paper ->
-                    EpubButton(paper.name + if (paper == value.paper) " · Selected" else "",
+                    EpubButton(paper.name + if (paper == value.paper) SELECTED else "",
                         "epub-paper-$i", !model.busy) { model.changeDisplay(value.copy(paper = paper)) }
                 }
             }
