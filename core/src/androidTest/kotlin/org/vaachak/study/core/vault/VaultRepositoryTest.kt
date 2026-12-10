@@ -147,11 +147,11 @@ class VaultRepositoryTest {
     }
 }
 
-private inline fun <reified T : Throwable> rejects(crossinline action: suspend () -> Unit) {
+internal inline fun <reified T : Throwable> rejects(crossinline action: suspend () -> Unit) {
     assertThrows(T::class.java) { runBlocking { action() } }
 }
 
-private class VaultFixture : AutoCloseable {
+internal class VaultFixture : AutoCloseable {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val name = "vault-test-${UUID.randomUUID()}.db"
     val profile = UUID.randomUUID()
