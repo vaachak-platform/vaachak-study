@@ -12,6 +12,7 @@ import javax.crypto.Mac
 import javax.crypto.SecretKey
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -114,7 +115,10 @@ internal class MetadataCipher(private val profile: String, private val aes: Secr
     }
 }
 
-internal suspend fun <T> metadataIo(action: () -> T): T = withContext(Dispatchers.IO) { action() }
+internal suspend fun <T> metadataIo(
+    dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    action: () -> T,
+): T = withContext(dispatcher) { action() }
 
 /** A validated handle lives only for one repository operation. */
 internal suspend fun editionLookup(profile: String, hash: String) = metadataIo {

@@ -46,10 +46,7 @@ abstract class ProfileRowQueries {
 
     @Query("UPDATE profiles SET goal = :goal WHERE id = :id AND active = 1")
     protected abstract suspend fun updateGoalRow(id: String, goal: ByteArray): Int
-}
 
-@Dao
-abstract class ProfileDao : ProfileRowQueries() {
     fun observe(): Flow<List<Profile>> = observeRows().map { rows -> metadataIo {
         rows.map { row ->
             val key = MetadataKeys.existing(row.id)
@@ -57,7 +54,10 @@ abstract class ProfileDao : ProfileRowQueries() {
                 key.open(row.goal, "profile", "goal", row.id))
         }.sortedWith(compareBy<Profile> { asciiSortKey(it.name) }.thenBy { it.id })
     } }
+}
 
+@Dao
+abstract class ProfileDao : ProfileRowQueries() {
     @Transaction
     open suspend fun insert(profile: Profile) {
         check(findRow(profile.id) == null) { "Profile already exists" }

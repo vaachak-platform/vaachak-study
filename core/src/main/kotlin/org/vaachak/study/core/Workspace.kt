@@ -67,14 +67,14 @@ abstract class WorkspaceRowQueries {
 
     @Query("DELETE FROM workspace_members WHERE workspaceId = :workspace AND documentId = :document")
     abstract suspend fun remove(workspace: String, document: String): Int
+
+    fun observe(profile: String): Flow<List<Workspace>> = observeRows(profile).map { rows ->
+        metadataIo { decodeRows(profile, rows) }
+    }
 }
 
 @Dao
 abstract class WorkspaceDao : WorkspaceRowQueries() {
-    fun observe(profile: String): Flow<List<Workspace>> = observeRows(profile).map { rows ->
-        metadataIo { decodeRows(profile, rows) }
-    }
-
     suspend fun find(profile: String, id: String): Workspace? {
         val row = findRow(profile, id) ?: return null
         return metadataIo { row.domain(MetadataKeys.existing(profile)) }

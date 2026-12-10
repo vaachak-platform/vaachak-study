@@ -7,6 +7,8 @@ import androidx.room.Index
 import androidx.room.Insert
 import androidx.room.Query
 
+private const val PDF_PAGE_TOKEN_DOMAIN = "pdf-page"
+
 data class PdfBookmark(val documentId: String, val profileId: String, val sourceSha256: String, val page: Int)
 
 @Entity(tableName = "pdf_bookmarks", primaryKeys = ["documentId", "profileId", "editionToken", "pageToken"],
@@ -27,7 +29,9 @@ abstract class PdfBookmarkDao {
         return metadataIo {
             rows.map { row ->
                 val value = key.open(row.page, "pdf", document, token, row.pageToken)
-                check(key.token("pdf-page", document, token, value) == row.pageToken) { "Invalid bookmark token" }
+                check(key.token(PDF_PAGE_TOKEN_DOMAIN, document, token, value) == row.pageToken) {
+                    "Invalid bookmark token"
+                }
                 value.toInt()
             }.sorted()
         }
@@ -40,7 +44,7 @@ abstract class PdfBookmarkDao {
         val key = MetadataKeys.existing(bookmark.profileId)
         val edition = key.token("edition", bookmark.sourceSha256)
         val page = bookmark.page.toString()
-        val token = key.token("pdf-page", bookmark.documentId, edition, page)
+        val token = key.token(PDF_PAGE_TOKEN_DOMAIN, bookmark.documentId, edition, page)
         PdfBookmarkRow(bookmark.documentId, bookmark.profileId, edition, token,
             key.seal(page, "pdf", bookmark.documentId, edition, token))
     })
@@ -53,7 +57,7 @@ abstract class PdfBookmarkDao {
         val tokens = metadataIo {
             val key = MetadataKeys.existing(profile)
             val edition = key.token("edition", hash)
-            edition to key.token("pdf-page", document, edition, page.toString())
+            edition to key.token(PDF_PAGE_TOKEN_DOMAIN, document, edition, page.toString())
         }
         return removeRow(profile, document, tokens.first, tokens.second)
     }

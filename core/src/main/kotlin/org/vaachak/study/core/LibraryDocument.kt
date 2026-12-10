@@ -111,17 +111,13 @@ abstract class DocumentRowQueries {
         profile: String, id: String, title: ByteArray, author: ByteArray,
     ): Int
 
-    @Query("UPDATE documents SET readingPosition = :position " +
-        "WHERE profileId = :profile AND id = :id AND pendingRemoval = 0")
-    protected abstract suspend fun updatePositionRow(profile: String, id: String, position: ByteArray): Int
+    fun observe(profile: String): Flow<List<LibraryDocument>> = observeRows(profile).map { rows ->
+        metadataIo { decodeRows(profile, rows) }
+    }
 }
 
 @Dao
 abstract class LibraryDao : DocumentRowQueries() {
-    fun observe(profile: String): Flow<List<LibraryDocument>> = observeRows(profile).map { rows ->
-        metadataIo { decodeRows(profile, rows) }
-    }
-
     suspend fun duplicate(profile: String, hash: String): LibraryDocument? {
         val (key, token) = editionLookup(profile, hash)
         val row = duplicateRow(profile, token) ?: return null
@@ -145,6 +141,10 @@ abstract class LibraryDao : DocumentRowQueries() {
         }
         return updateMetadataRow(profile, id, encrypted.first, encrypted.second)
     }
+
+    @Query("UPDATE documents SET readingPosition = :position " +
+        "WHERE profileId = :profile AND id = :id AND pendingRemoval = 0")
+    protected abstract suspend fun updatePositionRow(profile: String, id: String, position: ByteArray): Int
 
     @Transaction
     open suspend fun updatePosition(profile: String, id: String, position: String): Int {
