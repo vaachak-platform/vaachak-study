@@ -12,6 +12,7 @@ import java.security.MessageDigest
 /** Native display evidence, not a golden-image comparison. Synthetic test data only. */
 internal object QaFrames {
     private const val SAMPLE_GRID = 40
+    private const val CONTRAST_GRID = 160
     private const val DARK_LIMIT = 100
     private const val LIGHT_LIMIT = 175
     private const val ATTEMPTS = 8
@@ -84,7 +85,8 @@ internal object QaFrames {
             val bitmap = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
             try {
                 val samples = samples(bitmap)
-                val qualifies = valid(samples, light) && monochrome(bitmap)
+                val contrast = if (light == null) samples else samples(bitmap, CONTRAST_GRID)
+                val qualifies = valid(samples, contrast, light) && monochrome(bitmap)
                 if (qualifies && samples == previous) {
                     save(bitmap, outputFile("$name.png"))
                     return
@@ -108,20 +110,27 @@ internal object QaFrames {
         }
     }
 
-    private fun samples(bitmap: Bitmap): List<Int> = (1 until SAMPLE_GRID).flatMap { y ->
-        (1 until SAMPLE_GRID).map { x ->
-            val pixel = bitmap.getPixel(x * bitmap.width / SAMPLE_GRID, y * bitmap.height / SAMPLE_GRID)
+    private fun samples(bitmap: Bitmap, grid: Int = SAMPLE_GRID): List<Int> = (1 until grid).flatMap { y ->
+        (1 until grid).map { x ->
+            val pixel = bitmap.getPixel(x * bitmap.width / grid, y * bitmap.height / grid)
             (Color.red(pixel) + Color.green(pixel) + Color.blue(pixel)) / 3
         }
     }
 
-    private fun valid(samples: List<Int>, light: Boolean?): Boolean {
+    private fun valid(samples: List<Int>, contrast: List<Int>, light: Boolean?): Boolean {
         val dark = samples.count { it < DARK_LIMIT }
         val bright = samples.count { it > LIGHT_LIMIT }
-        return when (light) {
-            true -> bright > samples.size / 2 && dark >= MIN_INK
-            false -> dark > samples.size / 2 && bright >= MIN_INK
-            null -> dark >= MIN_INK && bright >= MIN_INK
+        if (light == null) return dark >= MIN_INK && bright >= MIN_INK
+        // Thin text can fall between coarse samples. Preserve the original ink fraction
+        // on a denser grid, using integer arithmetic to round the minimum upward.
+        val denseDark = contrast.count { it < DARK_LIMIT }
+        val denseBright = contrast.count { it > LIGHT_LIMIT }
+        val enoughDark = denseDark * samples.size >= MIN_INK * contrast.size
+        val enoughBright = denseBright * samples.size >= MIN_INK * contrast.size
+        return if (light) {
+            bright > samples.size / 2 && denseBright > contrast.size / 2 && enoughDark
+        } else {
+            dark > samples.size / 2 && denseDark > contrast.size / 2 && enoughBright
         }
     }
 
