@@ -3,7 +3,7 @@ package org.vaachak.study.core
 import android.content.Context
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -28,7 +28,7 @@ private const val MAX_CONTENT_LINKS = 512
 /** Tracks ownership explicitly across cancellable dispatcher returns. */
 internal class HybridBookOpener(
     private val context: Context, private val store: EpubReadingStore,
-    private val sourceRoot: File, private val workspace: File,
+    private val sourceRoot: File, private val workspace: File, private val io: CoroutineDispatcher,
 ) {
     private val attempts = AtomicInteger(0)
 
@@ -36,13 +36,13 @@ internal class HybridBookOpener(
         var opened: HybridBook? = null
         var transferred = false
         try {
-            val book = withContext(Dispatchers.IO) {
+            val book = withContext(io) {
                 withTimeout(EPUB_OPEN_TIMEOUT_MS) { build(document).also { opened = it } }
             }
             transferred = true
             return book
         } finally {
-            if (!transferred) withContext(NonCancellable + Dispatchers.IO) { opened?.close() }
+            if (!transferred) withContext(NonCancellable + io) { opened?.close() }
         }
     }
 
@@ -83,7 +83,7 @@ internal class HybridBookOpener(
                 EpubLocation(spine[index], locator.toJSON().toString()).also(EpubLocatorJson::validate)
             }
         }
-        val reading = HybridReadingAccess(store, identity, spine.toSet(), attempts)
+        val reading = HybridReadingAccess(store, identity, spine.toSet(), attempts, io)
         return HybridBook(prepared, publication, reading, chapters, HybridPositions(chapters, locations), toc)
     }
 

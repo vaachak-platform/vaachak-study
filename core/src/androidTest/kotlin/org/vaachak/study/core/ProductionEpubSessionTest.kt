@@ -7,6 +7,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.cancel
@@ -28,7 +31,8 @@ class ProductionEpubSessionTest {
         val profile = UUID.randomUUID().toString()
         val other = UUID.randomUUID().toString()
         val root = File(context.noBackupFilesDir, "study-documents-v1")
-        val repo = LibraryRepository(db, context, Dispatchers.IO)
+        val io = TrackingIo()
+        val repo = LibraryRepository(db, context, io)
         try {
             db.profiles().insert(Profile(profile, "Reader", true))
             db.profiles().insert(Profile(other, "Other", false))
@@ -37,13 +41,13 @@ class ProductionEpubSessionTest {
             } as ImportResult.Added).document
             val target = EpubTarget(0, progression = 0.75)
             val display = HybridAppearance(ReaderPaper.SEPIA, ReaderFamily.SANS, ReaderSpacing.RELAXED, 140)
-            val first = repo.openEpub(doc)
+            val first = openObserved(repo, doc, io)
             val restored = try {
                 check(runCatching { repo.openEpub(doc) }.isFailure)
                 val competing = LibraryRepository(db, context, Dispatchers.IO)
                 check(runCatching { competing.openEpub(doc) }.isFailure)
-                exerciseFirstSession(first, target, display)
-            } finally { closeFromCancelledCaller(first) }
+                io.observed { exerciseFirstSession(first, target, display) }
+            } finally { io.observed { closeFromCancelledCaller(first) } }
             val workspace = File(context.cacheDir.canonicalFile, EpubWorkspace.NAME)
             check(!workspace.exists()) { "EPUB workspace retained after close" }
             check(runCatching { repo.openEpub(doc.copy(sha256 = "0".repeat(SHA_HEX_LENGTH))) }.isFailure)
@@ -54,7 +58,7 @@ class ProductionEpubSessionTest {
                 val anchor = verifySourceAnchor(second, restored, doc.sha256, other)
                 check(second.state().bookmarks.single().target == restored)
                 check(second.appearance() == display)
-                check(second.search("vaachakneedle").any { it.target.chapter == 1 })
+                check(io.observed { second.search("vaachakneedle") }.any { it.target.chapter == 1 })
                 val page = second.page(restored, display)
                 db.profiles().activate(other)
                 withTimeout(REVOKE_TIMEOUT_MS) {
@@ -78,6 +82,26 @@ class ProductionEpubSessionTest {
             context.getSharedPreferences("study-epub-display-v1", Context.MODE_PRIVATE).edit().remove(profile).commit()
         }
         Unit
+    }
+
+    private suspend fun openObserved(repo: LibraryRepository, doc: LibraryDocument, io: TrackingIo): EpubSession {
+        verifyCancelledOpen(repo, doc)
+        val before = io.count
+        val session = repo.openEpub(doc)
+        if (io.count <= before) {
+            session.close()
+            error("Opening EPUB did not use the injected dispatcher")
+        }
+        return session
+    }
+
+    private suspend fun verifyCancelledOpen(repo: LibraryRepository, doc: LibraryDocument) = coroutineScope {
+        launch(start = CoroutineStart.UNDISPATCHED) {
+            currentCoroutineContext().cancel()
+            val result = runCatching { repo.openEpub(doc) }
+            result.getOrNull()?.close()
+            check(result.exceptionOrNull() is kotlinx.coroutines.CancellationException)
+        }.join()
     }
 
     private suspend fun verifySourceAnchor(
@@ -120,5 +144,19 @@ class ProductionEpubSessionTest {
         const val SHA_HEX_LENGTH = 64
         const val REVOKE_TIMEOUT_MS = 10_000L
         const val REVOKE_POLL_MS = 50L
+    }
+}
+
+/** Delegates scheduling to real IO, but verifies the injected boundary is exercised. */
+private class TrackingIo : CoroutineDispatcher() {
+    private val calls = AtomicInteger()
+    val count get() = calls.get()
+    suspend fun <T> observed(action: suspend () -> T): T {
+        val before = calls.get()
+        return action().also { check(calls.get() > before) }
+    }
+    override fun dispatch(context: CoroutineContext, block: Runnable) {
+        calls.incrementAndGet()
+        Dispatchers.IO.dispatch(context, block)
     }
 }

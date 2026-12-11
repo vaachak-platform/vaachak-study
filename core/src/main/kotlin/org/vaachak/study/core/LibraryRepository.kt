@@ -34,7 +34,7 @@ class LibraryRepository(
     private val pdfAccess = PdfLibraryAccess(db, app, ioDispatcher, mutex, root)
     internal val epubReading = EpubReadingStore(db, ioDispatcher, mutex, root)
 
-    private val epubAccess = EpubLibraryAccess(app, db, epubReading, root)
+    private val epubAccess = EpubLibraryAccess(app, db, epubReading, root, ioDispatcher)
     val organizer = LibraryOrganizer(db)
     val relink = LibraryRelink(db, app, ioDispatcher, mutex, root)
 

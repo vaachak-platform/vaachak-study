@@ -10,7 +10,7 @@
       ],
       "kind": "non-sql",
       "reason": "Android ContentResolver display-name projection; no selection SQL",
-      "sha256": "f3f6e283a5bd38e6d1af1d4e4948228e1f553a05f32f74d666da463f985648d0"
+      "sha256": "a47ba38ff3a55d89d870a8849596ba2edea8a346ac52c7d616b07a6ddf24a7db"
     },
     "core/src/main/kotlin/org/vaachak/study/core/PassiveResourceRouter.kt": {
       "hits": [

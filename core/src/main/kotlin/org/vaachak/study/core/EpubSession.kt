@@ -2,7 +2,7 @@ package org.vaachak.study.core
 
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.sync.Mutex
@@ -13,6 +13,7 @@ class EpubSession internal constructor(
     private val book: HybridBook,
     private val preferences: EpubDisplayPreferences,
     authorization: Flow<Boolean>,
+    private val io: CoroutineDispatcher,
     private val cleanup: () -> Unit,
 ) {
     private val gate = Mutex()
@@ -67,7 +68,7 @@ class EpubSession internal constructor(
     }
     suspend fun close() {
         valid.set(false)
-        withContext(NonCancellable + Dispatchers.IO) {
+        withContext(NonCancellable + io) {
             gate.withLock {
                 if (!closed) {
                     closed = true
@@ -79,7 +80,7 @@ class EpubSession internal constructor(
             }
         }
     }
-    private suspend fun <T> access(action: suspend () -> T): T = withContext(Dispatchers.IO) {
+    private suspend fun <T> access(action: suspend () -> T): T = withContext(io) {
         gate.withLock {
             check(!closed && valid.get()) { "EPUB session closed" }
             runCatching { book.reading.authorize() }.getOrElse {

@@ -4,11 +4,19 @@ package org.vaachak.study.core
  * Comments and CDATA remain intact for XML well-formedness checking and text semantics.
  */
 internal object PassiveXmlSyntax {
-    private val declaration = Regex(
-        """<\?xml[ \t\r\n]+version[ \t\r\n]*=[ \t\r\n]*(['"])1\.0\1""" +
-            """(?:[ \t\r\n]+encoding[ \t\r\n]*=[ \t\r\n]*(['"])[Uu][Tt][Ff]-8\2)?""" +
-            """(?:[ \t\r\n]+standalone[ \t\r\n]*=[ \t\r\n]*(['"])(?:yes|no)\3)?[ \t\r\n]*\?>""",
-    )
+    private val version = Regex("""<\?xml[ \t\r\n]+version[ \t\r\n]*=[ \t\r\n]*(['"])1\.0\1""")
+    private val encoding = Regex("""[ \t\r\n]+encoding[ \t\r\n]*=[ \t\r\n]*(['"])[Uu][Tt][Ff]-8\1""")
+    private val standalone = Regex("""[ \t\r\n]+standalone[ \t\r\n]*=[ \t\r\n]*(['"])(?:yes|no)\1""")
+    private val declarationClose = Regex("""[ \t\r\n]*\?>""")
+
+    private fun declarationEnd(text: String): Int {
+        val first = version.matchAt(text, 0) ?: reject("xml-declaration-format")
+        var end = first.range.last + 1
+        encoding.matchAt(text, end)?.let { end = it.range.last + 1 }
+        standalone.matchAt(text, end)?.let { end = it.range.last + 1 }
+        val close = declarationClose.matchAt(text, end) ?: reject("xml-declaration-format")
+        return close.range.last + 1
+    }
     private val htmlDoctype = Regex("""<!DOCTYPE[ \t\r\n]+html[ \t\r\n]*>""")
     private fun reject(reason: String): Nothing = throw EpubBoundary.Rejected(reason)
     private fun space(c: Char) = c == ' ' || c == '\t' || c == '\r' || c == '\n'
@@ -26,8 +34,7 @@ internal object PassiveXmlSyntax {
 
         fun scan(): String {
             if (text.startsWith("<?xml") && text.getOrNull("<?xml".length)?.let(::space) == true) {
-                val match = declaration.matchAt(text, 0) ?: reject("xml-declaration-format")
-                at = match.range.last + 1
+                at = declarationEnd(text)
             }
             while (at < text.length) {
                 checkpoint()
