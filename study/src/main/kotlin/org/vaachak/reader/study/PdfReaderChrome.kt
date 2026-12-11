@@ -45,6 +45,7 @@ internal fun PdfDisplay(view: ReaderView, update: (ReaderView) -> Unit, dismiss:
 }
 
 @Composable
-internal fun readerSurround(): Color = if (MaterialTheme.colorScheme.background.luminance() < DARK_BACKGROUND_LUMINANCE) {
-    Color(DARK_SURROUND_ARGB)
-} else Color(PAPER_SURROUND_ARGB)
+internal fun readerSurround(): Color {
+    val luminance = MaterialTheme.colorScheme.background.luminance()
+    return if (luminance < DARK_BACKGROUND_LUMINANCE) Color(DARK_SURROUND_ARGB) else Color(PAPER_SURROUND_ARGB)
+}

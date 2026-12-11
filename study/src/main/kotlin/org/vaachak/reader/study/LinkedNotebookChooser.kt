@@ -24,7 +24,8 @@ internal fun LinkedNotebookChooser(model: NotesUiModel) {
         NoteButton("Create notebook", "notes-save-notebook", creating.title.isNotBlank()) { model.saveLinkedNotebook() }
         NoteButton("Cancel new notebook", "linked-notebook-cancel", action = model::cancelLinkedNotebook)
     } else {
-        if (chosen != null) NoteButton(if (expanded) "Hide notebooks" else "Change notebook", "linked-notebook-change") {
+        if (chosen != null) NoteButton(if (expanded) "Hide notebooks" else "Change notebook",
+            "linked-notebook-change") {
             expanded = !expanded
         }
         if (chosen == null || expanded) LinkedNotebookOptions(model) { expanded = false }

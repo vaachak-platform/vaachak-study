@@ -123,7 +123,9 @@ private fun ReaderBody(title: String, controller: PdfReaderController, dismiss: 
 private fun ReaderHeader(title: String, state: ReaderState, dismiss: () -> Unit, focus: () -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        ReaderButton("‹", "pdf-back", description = "Return to Library", action = dismiss)
+        ReaderButton("‹", "pdf-back", modifier = Modifier.semantics {
+            contentDescription = "Return to Library"
+        }, action = dismiss)
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text("PDF · Local document", style = MaterialTheme.typography.bodySmall)
@@ -193,10 +195,12 @@ internal fun ReaderFitControls(view: ReaderView, update: (ReaderView) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         FitButton("Fit page", "pdf-fit-page", !view.widthFit) { update(view.copy(widthFit = false)) }
         FitButton("Fit width", "pdf-fit-width", view.widthFit) { update(view.copy(widthFit = true)) }
-        ReaderButton("−", "pdf-zoom-out", view.zoom > 1, description = "Zoom out") {
+        ReaderButton("−", "pdf-zoom-out", view.zoom > 1,
+            modifier = Modifier.semantics { contentDescription = "Zoom out" }) {
             update(view.copy(zoom = view.zoom - 1))
         }
-        ReaderButton("+", "pdf-zoom-in", view.zoom < READER_MAX_ZOOM, description = "Zoom in") {
+        ReaderButton("+", "pdf-zoom-in", view.zoom < READER_MAX_ZOOM,
+            modifier = Modifier.semantics { contentDescription = "Zoom in" }) {
             update(view.copy(zoom = view.zoom + 1))
         }
     }
@@ -226,11 +230,9 @@ private fun ReaderPageControls(state: ReaderState, controller: PdfReaderControll
 
 @Composable
 internal fun ReaderButton(label: String, tag: String, enabled: Boolean = true,
-                         description: String? = null, modifier: Modifier = Modifier, action: () -> Unit) {
+                         modifier: Modifier = Modifier, action: () -> Unit) {
     val target = modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag(tag)
-    OutlinedButton(onClick = action, enabled = enabled, modifier = target.semantics {
-        if (description != null) contentDescription = description
-    }) {
+    OutlinedButton(onClick = action, enabled = enabled, modifier = target) {
         Text(label)
     }
 }

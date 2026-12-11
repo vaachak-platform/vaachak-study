@@ -36,7 +36,8 @@ internal fun NotesUiModel.openSource(onSource: (ReaderSourceAnchor) -> Unit) {
             is NotesSource.Available -> onSource(result.anchor)
             NotesSource.Missing -> message = "Original source record is missing. Your saved note is retained."
             NotesSource.Changed -> message = "Different edition. Your note is retained; no automatic relocation."
-            NotesSource.Unavailable -> message = "Original source unavailable. Restore the exact private copy from Library when possible."
+            NotesSource.Unavailable -> message = "Original source unavailable. " +
+                "Restore the exact private copy from Library when possible."
             NotesSource.Standalone -> message = "This note has no linked source."
         }
     }

@@ -28,30 +28,20 @@ private const val SEARCH_IDLE_MS = 300_000L
 @Composable
 internal fun NotesPanel(profile: String, model: NotesUiModel) {
     val route = LocalNotesRoute.current
-    val privacy = LocalNotesPrivacy.current
     val linked = route?.linked
-    if (linked != null) {
-        ContextualNotesPanel(profile, model, linked)
-        return
-    }
+    if (linked != null) ContextualNotesPanel(profile, model, linked)
+    else StandardNotesPanel(profile, model, route)
+}
+
+@Composable
+private fun StandardNotesPanel(profile: String, model: NotesUiModel, route: NotesRoute?) {
+    val privacy = LocalNotesPrivacy.current
     val export = rememberNotesExport(profile, model, privacy)
+    NotesEffects(profile, model, export)
+    NotesBackHandler(model)
     val currentEditor = model.editor
-    LaunchedEffect(currentEditor?.original?.id, currentEditor?.original?.revision, currentEditor?.editing) {
-        export.clearUnsent()
-    }
-    DisposableEffect(profile, model) { onDispose { model.close() } }
-    LaunchedEffect(model.searchVersion) {
-        if (model.matches != null) {
-            val version = model.searchVersion
-            delay(SEARCH_IDLE_MS)
-            model.expireSearch(version)
-        }
-    }
-    BackHandler(model.opened && (model.editor != null || model.notebookEdit != null || model.notebook != null)) {
-        if (model.busy) return@BackHandler
-        if (model.editor != null || model.notebookEdit != null) model.cancelEditor() else model.browseNotebooks()
-    }
-    if (model.opened && !model.busy && model.confirmation == null && currentEditor?.editing == true) {
+    val ready = model.opened && !model.busy
+    if (ready && model.confirmation == null && currentEditor?.editing == true) {
         CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
             PrivateNoteEditorLayout(model, currentEditor)
         }
@@ -71,6 +61,31 @@ internal fun NotesPanel(profile: String, model: NotesUiModel) {
                 NotesBody(model, route, export)
             }
         }
+    }
+}
+
+@Composable
+private fun NotesEffects(profile: String, model: NotesUiModel, export: NotesExportUi) {
+    val currentEditor = model.editor
+    LaunchedEffect(currentEditor?.original?.id, currentEditor?.original?.revision, currentEditor?.editing) {
+        export.clearUnsent()
+    }
+    DisposableEffect(profile, model) { onDispose { model.close() } }
+    LaunchedEffect(model.searchVersion) {
+        if (model.matches != null) {
+            val version = model.searchVersion
+            delay(SEARCH_IDLE_MS)
+            model.expireSearch(version)
+        }
+    }
+}
+
+@Composable
+private fun NotesBackHandler(model: NotesUiModel) {
+    val nested = model.editor != null || model.notebookEdit != null || model.notebook != null
+    BackHandler(model.opened && nested) {
+        if (model.busy) return@BackHandler
+        if (model.editor != null || model.notebookEdit != null) model.cancelEditor() else model.browseNotebooks()
     }
 }
 

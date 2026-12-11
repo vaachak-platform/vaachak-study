@@ -33,8 +33,11 @@ internal fun NoteDraftFields(draft: NoteDraft, change: (NoteDraft) -> Unit) {
     OutlinedTextField(draft.body, { change(NoteDraft(draft.title, it.take(NOTE_BODY_LIMIT), draft.excerpt)) },
         Modifier.fillMaxWidth().testTag("notes-body"), label = { Text("Note") }, minLines = 4, maxLines = 8)
     var expanded by remember { mutableStateOf(draft.excerpt.isNotEmpty()) }
-    NoteButton(if (expanded) "Hide excerpt" else "Add optional excerpt", "notes-excerpt-toggle") { expanded = !expanded }
-    if (expanded) OutlinedTextField(draft.excerpt, { change(NoteDraft(draft.title, draft.body, it.take(NOTE_EXCERPT_LIMIT))) },
+    NoteButton(if (expanded) "Hide excerpt" else "Add optional excerpt", "notes-excerpt-toggle") {
+        expanded = !expanded
+    }
+    if (expanded) OutlinedTextField(draft.excerpt,
+        { change(NoteDraft(draft.title, draft.body, it.take(NOTE_EXCERPT_LIMIT))) },
         Modifier.fillMaxWidth().testTag("notes-excerpt"), label = { Text("Optional excerpt") }, maxLines = 4)
 }
 

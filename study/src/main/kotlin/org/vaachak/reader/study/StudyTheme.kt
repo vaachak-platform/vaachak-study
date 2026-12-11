@@ -20,6 +20,7 @@ import org.vaachak.study.core.DisplayMode
 private const val SOFT_WHITE_ARGB = 0xFFFAFAF7L
 private const val LIGHT_GRAY_ARGB = 0xFFECEEE8L
 private const val DARK_SURFACE_ARGB = 0xFF1F221FL
+private const val DARK_BACKGROUND_ARGB = 0xFF151715L
 private const val DARK_GRAY_ARGB = 0xFF30352FL
 private const val MID_GRAY_ARGB = 0xFF51564EL
 private const val PALE_GRAY_ARGB = 0xFFBBC3B8L
@@ -73,7 +74,8 @@ private val NightColors = darkColorScheme(
     primary = Color.White, onPrimary = Color.Black, primaryContainer = DarkGray, onPrimaryContainer = Color.White,
     secondary = PaleGray, onSecondary = Color.Black, secondaryContainer = DarkGray, onSecondaryContainer = Color.White,
     tertiary = Color.White, onTertiary = Color.Black, tertiaryContainer = DarkGray, onTertiaryContainer = Color.White,
-    background = Color(0xFF151715), onBackground = Color.White, surface = DarkSurface, onSurface = Color.White,
+    background = Color(DARK_BACKGROUND_ARGB), onBackground = Color.White,
+    surface = DarkSurface, onSurface = Color.White,
     surfaceVariant = DarkGray, onSurfaceVariant = PaleGray, outline = DarkOutline, outlineVariant = DarkOutline,
     error = Color.White, onError = Color.Black, errorContainer = DarkGray, onErrorContainer = Color.White,
     inverseSurface = Color.White, inverseOnSurface = Color.Black, inversePrimary = Color.Black,
