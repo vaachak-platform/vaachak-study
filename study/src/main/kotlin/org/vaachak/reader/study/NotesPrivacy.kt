@@ -46,13 +46,14 @@ internal class NotesPrivacy(private val window: Window) {
 }
 
 internal class NotesRoute(
-    val anchor: ReaderSourceAnchor?,
+    val linked: LinkedNoteContext?,
     val source: ReaderSourceAnchor?,
     val fromReader: (ReaderSourceAnchor) -> Unit,
     val openSource: (ReaderSourceAnchor) -> Unit,
-    val consumeAnchor: () -> Unit,
     val dismissSource: () -> Unit,
-)
+) {
+    val anchor get() = linked?.anchor
+}
 
 internal val LocalNotesRoute = staticCompositionLocalOf<NotesRoute?> { null }
 internal val LocalNotesPrivacy = staticCompositionLocalOf<NotesPrivacy?> { null }

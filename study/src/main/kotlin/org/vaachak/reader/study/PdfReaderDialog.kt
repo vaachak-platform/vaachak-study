@@ -2,6 +2,8 @@ package org.vaachak.reader.study
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,6 +55,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.vaachak.study.core.LibraryDocument
 
 private const val PAGE_JUMP_MAX_INPUT_LENGTH = 10
+private const val PAGE_LABEL_WEIGHT = 1.5f
 
 @Composable
 internal fun PdfReaderDialog(document: LibraryDocument, create: (LibraryDocument) -> PdfReaderController,
@@ -78,14 +81,15 @@ internal fun PdfReaderDialog(document: LibraryDocument, create: (LibraryDocument
     }
 }
 
-private data class ReaderView(val widthFit: Boolean = false, val zoom: Int = 1, val focus: Boolean = false)
+internal data class ReaderView(val widthFit: Boolean = false, val zoom: Int = 1, val focus: Boolean = false)
 
 @Composable
 private fun ReaderBody(title: String, controller: PdfReaderController, dismiss: () -> Unit, retryOpen: () -> Unit) {
     val state by controller.state.collectAsStateWithLifecycle()
     var view by remember { mutableStateOf(ReaderView()) }
     var jump by remember { mutableStateOf(false) }
-    var tools by remember { mutableStateOf(false) }
+    var tools by remember { mutableStateOf<PdfTool?>(null) }
+    var display by remember { mutableStateOf(false) }
     val update: (ReaderView) -> Unit = { next ->
         if (readerEdge(next.zoom) != readerEdge(view.zoom) && state.count > 0) {
             controller.request(state.target, readerEdge(next.zoom))
@@ -96,25 +100,23 @@ private fun ReaderBody(title: String, controller: PdfReaderController, dismiss: 
         if (view.focus) ReaderButton("Show tools", "pdf-tools") { update(view.copy(focus = false)) }
         else {
             ReaderHeader(title, state, dismiss) { update(view.copy(focus = true)) }
-            ReaderFitControls(view, update)
+            PdfActionStrip(controller, state, { tools = it }, { display = true })
         }
         ReaderCanvas(state, view, controller, Modifier.weight(1f).fillMaxWidth(), retryOpen)
         if (!view.focus) ReaderPageControls(state, controller) { jump = true }
     }
-    if (jump) PageJump(state.count, { jump = false }, {
-        jump = false
-        tools = true
-    }, controller.toolsSession() != null) { page ->
+    if (jump) PageJump(state.count, { jump = false }) { page ->
         jump = false
         controller.request(page)
     }
-    if (tools) {
+    tools?.let { initial ->
         val session = controller.toolsSession()
-        if (session != null) PdfReaderTools(session, state.target, { tools = false }) { page ->
-            tools = false
+        if (session != null) PdfReaderTools(session, state.target, { tools = null }, initial) { page ->
+            tools = null
             controller.request(page)
         }
     }
+    if (display) PdfDisplay(view, update) { display = false }
 }
 
 @Composable
@@ -136,7 +138,9 @@ private fun ReaderHeader(title: String, state: ReaderState, dismiss: () -> Unit,
 @Composable
 private fun ReaderCanvas(state: ReaderState, view: ReaderView, controller: PdfReaderController,
                          modifier: Modifier, retryOpen: () -> Unit) {
-    Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
+    Box(modifier.clipToBounds().background(readerSurround())
+        .border(1.dp, MaterialTheme.colorScheme.outlineVariant).testTag("pdf-canvas"),
+        contentAlignment = Alignment.Center) {
         when {
             state.failed -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("PDF could not be opened or rendered. Return to Library or restart Study if the problem persists.")
@@ -184,7 +188,7 @@ private fun ReaderImage(frame: ReaderFrame, view: ReaderView, controller: PdfRea
 }
 
 @Composable
-private fun ReaderFitControls(view: ReaderView, update: (ReaderView) -> Unit) {
+internal fun ReaderFitControls(view: ReaderView, update: (ReaderView) -> Unit) {
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         FitButton("Fit page", "pdf-fit-page", !view.widthFit) { update(view.copy(widthFit = false)) }
@@ -208,20 +212,23 @@ private fun FitButton(label: String, tag: String, selected: Boolean, action: () 
 
 @Composable
 private fun ReaderPageControls(state: ReaderState, controller: PdfReaderController, jump: () -> Unit) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        ReaderButton("Previous", "pdf-prev", state.target > 0) { controller.request(state.target - 1) }
+    Row(Modifier.fillMaxWidth().testTag("pdf-footer"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        ReaderButton("Previous", "pdf-prev", state.target > 0, modifier = Modifier.weight(1f)) {
+            controller.request(state.target - 1)
+        }
         ReaderButton(if (state.count > 0) "Page ${state.target + 1} of ${state.count}" else "Page",
-            "pdf-jump", state.count > 0, action = jump)
-        ReaderButton("Next", "pdf-next", state.target + 1 < state.count) { controller.request(state.target + 1) }
+            "pdf-jump", state.count > 0, modifier = Modifier.weight(PAGE_LABEL_WEIGHT), action = jump)
+        ReaderButton("Next", "pdf-next", state.target + 1 < state.count, modifier = Modifier.weight(1f)) {
+            controller.request(state.target + 1)
+        }
     }
 }
 
 @Composable
-private fun ReaderButton(label: String, tag: String, enabled: Boolean = true,
-                         description: String? = null, action: () -> Unit) {
-    val modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag(tag)
-    OutlinedButton(onClick = action, enabled = enabled, modifier = modifier.semantics {
+internal fun ReaderButton(label: String, tag: String, enabled: Boolean = true,
+                         description: String? = null, modifier: Modifier = Modifier, action: () -> Unit) {
+    val target = modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag(tag)
+    OutlinedButton(onClick = action, enabled = enabled, modifier = target.semantics {
         if (description != null) contentDescription = description
     }) {
         Text(label)
@@ -229,7 +236,7 @@ private fun ReaderButton(label: String, tag: String, enabled: Boolean = true,
 }
 
 @Composable
-private fun PageJump(count: Int, dismiss: () -> Unit, tools: () -> Unit, toolsEnabled: Boolean, select: (Int) -> Unit) {
+private fun PageJump(count: Int, dismiss: () -> Unit, select: (Int) -> Unit) {
     var text by remember { mutableStateOf("") }
     val page = jumpIndex(text, count)
     AlertDialog(onDismissRequest = dismiss, title = { Text("Jump to page") }, text = {
@@ -243,9 +250,6 @@ private fun PageJump(count: Int, dismiss: () -> Unit, tools: () -> Unit, toolsEn
         Button(onClick = { page?.let(select) }, enabled = page != null,
             modifier = Modifier.testTag("pdf-jump-confirm")) { Text("Go") }
     }, dismissButton = {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            ReaderButton("Tools", "pdf-study-tools", toolsEnabled, action = tools)
-            ReaderButton("Cancel", "pdf-jump-cancel", action = dismiss)
-        }
+        ReaderButton("Cancel", "pdf-jump-cancel", action = dismiss)
     })
 }

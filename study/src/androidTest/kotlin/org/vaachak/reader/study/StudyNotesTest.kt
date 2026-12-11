@@ -36,11 +36,46 @@ class StudyNotesTest {
         ui.awaitUnprotected()
     }
 
+    @Test fun discardAndSearchExpiryKeepSavedRevision() = withNotesProfile(rule) {
+        val ui = NotesExercise(rule)
+        ui.openNotes()
+        ui.createNotebook()
+        ui.createNote()
+        ui.click("notes-edit-note")
+        ui.type("notes-body", "Draft not committed")
+        ui.click("notes-cancel", scroll = false)
+        ui.awaitText("Discard unsaved changes? Saved notes remain unchanged.")
+        ui.click("notes-keep")
+        ui.awaitTag("notes-body")
+        ui.click("notes-cancel", scroll = false)
+        ui.click("notes-confirm")
+        ui.clickText("Synthetic title")
+        ui.awaitText("Synthetic body")
+        ui.click("notes-cancel")
+        ui.click("notes-all-notebooks")
+        ui.type("notes-search-query", "Synthetic title")
+        ui.click("notes-search")
+        ui.awaitText("Synthetic title")
+        val model = rule.runOnIdle { ViewModelProvider(rule.activity)[StudyViewModel::class.java].notesUi }
+        rule.runOnIdle {
+            val version = model.searchVersion
+            model.expireSearch(version - 1)
+            check(model.matches != null)
+            model.expireSearch(version)
+            check(model.matches == null && model.queryText.isEmpty())
+        }
+        rule.onNodeWithText("Synthetic title").assertDoesNotExist()
+        ui.click("notes-lock")
+        ui.click("nav-today", scroll = false)
+        ui.awaitUnprotected()
+    }
+
     @Test fun backgroundClearsDraftAndRequiresExplicitReentry() = withNotesProfile(rule) {
         val ui = NotesExercise(rule)
         ui.openNotes()
         ui.createNotebook()
         ui.createNote()
+        ui.click("notes-edit-note")
         ui.type("notes-body", "Unsaved synthetic replacement")
         rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
@@ -128,14 +163,16 @@ internal class NotesExercise(private val rule: NotesRule) {
         click("notes-new-note")
         type("notes-title", "Synthetic title")
         type("notes-body", "Synthetic body")
-        click("notes-save-note")
-        awaitTag("notes-export-text")
+        click("notes-save-note", scroll = false)
+        awaitTag("notes-export")
     }
 
     fun editAndCancelExport() {
+        click("notes-edit-note")
         type("notes-body", "Synthetic edited body")
-        click("notes-save-note")
-        awaitTag("notes-export-text")
+        click("notes-save-note", scroll = false)
+        awaitTag("notes-export")
+        click("notes-export")
         click("notes-export-text")
         awaitTag("notes-export-choose")
         click("notes-export-cancel")

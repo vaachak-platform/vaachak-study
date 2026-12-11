@@ -29,7 +29,16 @@ private const val SEARCH_IDLE_MS = 300_000L
 internal fun NotesPanel(profile: String, model: NotesUiModel) {
     val route = LocalNotesRoute.current
     val privacy = LocalNotesPrivacy.current
+    val linked = route?.linked
+    if (linked != null) {
+        ContextualNotesPanel(profile, model, linked)
+        return
+    }
     val export = rememberNotesExport(profile, model, privacy)
+    val currentEditor = model.editor
+    LaunchedEffect(currentEditor?.original?.id, currentEditor?.original?.revision, currentEditor?.editing) {
+        export.clearUnsent()
+    }
     DisposableEffect(profile, model) { onDispose { model.close() } }
     LaunchedEffect(model.searchVersion) {
         if (model.matches != null) {
@@ -41,6 +50,12 @@ internal fun NotesPanel(profile: String, model: NotesUiModel) {
     BackHandler(model.opened && (model.editor != null || model.notebookEdit != null || model.notebook != null)) {
         if (model.busy) return@BackHandler
         if (model.editor != null || model.notebookEdit != null) model.cancelEditor() else model.browseNotebooks()
+    }
+    if (model.opened && !model.busy && model.confirmation == null && currentEditor?.editing == true) {
+        CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
+            PrivateNoteEditorLayout(model, currentEditor)
+        }
+        return
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -60,7 +75,7 @@ internal fun NotesPanel(profile: String, model: NotesUiModel) {
 }
 
 @Composable
-private fun NotesEntry(enabled: Boolean, open: () -> Unit) {
+internal fun NotesEntry(enabled: Boolean, open: () -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth().testTag("empty-notes")) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Open private notes")
@@ -78,10 +93,10 @@ private fun NotesBody(model: NotesUiModel, route: NotesRoute?, export: NotesExpo
     val notebookEdit = model.notebookEdit
     when {
         confirmation != null -> NotesConfirm(model, confirmation)
-        editor != null -> NoteEditor(model, editor, route, export)
+        editor != null -> SavedNoteDetail(model, editor, route, export)
         notebookEdit != null -> NotebookEditor(model, notebookEdit)
-        model.notebook != null -> NotebookContents(model, route)
-        else -> NotebookBrowser(model, route)
+        model.notebook != null -> NotebookContents(model)
+        else -> NotebookBrowser(model)
     }
 }
 

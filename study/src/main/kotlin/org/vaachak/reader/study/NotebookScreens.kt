@@ -10,8 +10,8 @@ import androidx.compose.ui.unit.dp
 import java.util.UUID
 
 @Composable
-internal fun NotebookBrowser(model: NotesUiModel, route: NotesRoute?) {
-    if (route?.anchor != null) Text("Choose a notebook for the linked reader position.")
+internal fun NotebookBrowser(model: NotesUiModel) {
+    Text("Your notebooks")
     NoteButton("New notebook", "notes-new-notebook") { model.editNotebook() }
     NotesSearch(model)
     if (model.notebooks.items.isEmpty()) Text("No notebooks on this page")
@@ -22,17 +22,13 @@ internal fun NotebookBrowser(model: NotesUiModel, route: NotesRoute?) {
 }
 
 @Composable
-internal fun NotebookContents(model: NotesUiModel, route: NotesRoute?) {
+internal fun NotebookContents(model: NotesUiModel) {
     val item = model.notebook ?: return
     Text(item.title)
     NoteButton("All notebooks", "notes-all-notebooks") { model.browseNotebooks() }
     NoteButton("Rename notebook", "notes-rename-notebook") { model.editNotebook(item) }
     NoteButton("Delete empty notebook", "notes-delete-notebook") { model.ask(NotesConfirmation.DELETE_NOTEBOOK) }
-    val anchor = route?.anchor
-    NoteButton(if (anchor != null) "New linked note" else "New note", "notes-new-note") {
-        model.startNote(anchor)
-        route?.consumeAnchor?.invoke()
-    }
+    NoteButton("New note", "notes-new-note") { model.startNote(null) }
     if (model.notes.items.isEmpty()) Text("No notes on this page")
     model.notes.items.forEach { note ->
         NoteButton(note.title, "notes-note-${note.id}") { model.openNote(note.id) }

@@ -13,17 +13,24 @@ internal fun NotesUiModel.openNote(id: UUID) = task({ note(id) }) {
     clearSearch()
 }
 
-internal fun NotesUiModel.draft(value: NoteDraft) = guarded { editor = editor?.withDraft(value) }
+internal fun NotesUiModel.draft(value: NoteDraft) = guarded {
+    editor?.takeIf { it.editing }?.let { editor = it.withDraft(value) }
+}
 
-internal fun NotesUiModel.saveNote() {
+internal fun NotesUiModel.beginEdit() = guarded { editor = editor?.beginEdit() }
+
+internal fun NotesUiModel.saveNote(onSaved: ((UUID) -> Unit)? = null) {
     val state = editor ?: return
     val parent = state.original?.notebook ?: notebook?.id
-    if (parent == null || state.draft.title.isBlank()) return
+    if (parent == null || state.draft.title.isBlank() || !state.editing) return
     task({
         val original = state.original
         if (original == null) createNote(parent, state.draft, state.anchor)
         else { updateNote(original.id, original.revision, state.draft); original.id }
-    }) { id -> editor = null; openNote(id) }
+    }) { id ->
+        editor = null
+        if (onSaved == null) openNote(id) else onSaved(id)
+    }
 }
 
 internal fun NotesUiModel.cancelEditor() = guarded {

@@ -31,6 +31,14 @@ import org.vaachak.study.core.StudyDatabase
 class ProductionEpubReaderTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
+    private fun assertEpubGeometry() {
+        val strip = rule.onNodeWithTag("epub-action-strip").fetchSemanticsNode().boundsInRoot
+        val canvas = rule.onNodeWithTag("epub-canvas").fetchSemanticsNode().boundsInRoot
+        val footer = rule.onNodeWithTag("epub-footer").fetchSemanticsNode().boundsInRoot
+        check(strip.bottom <= canvas.top && canvas.bottom <= footer.top && canvas.height > 0f)
+        rule.onNodeWithTag("epub-create-note").assertIsDisplayed()
+    }
+
     @Test fun referenceCorpusAndReaderControls() {
         val registry = InstrumentationRegistry.getInstrumentation()
         val db = StudyDatabase.open(registry.targetContext)
@@ -123,6 +131,7 @@ class ProductionEpubReaderTest {
     private fun exercise(document: LibraryDocument) {
         open(document)
         verifyControlSemantics()
+        assertEpubGeometry()
         capture("epub-reader")
         click("epub-contents")
         capture("epub-contents")

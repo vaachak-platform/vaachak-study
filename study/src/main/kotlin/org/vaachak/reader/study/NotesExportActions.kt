@@ -10,7 +10,9 @@ internal fun NotesUiModel.exportTicket(type: NotesExportType): NoteExportTicket?
     guarded {
         val id = profile
         val note = editor?.original
-        if (id != null && note != null && !dirty) ticket = NoteExportTicket(id, note.id, note.revision, type)
+        if (id != null && note != null && !dirty && editor?.editing == false) {
+            ticket = NoteExportTicket(id, note.id, note.revision, type)
+        }
     }
     return ticket
 }

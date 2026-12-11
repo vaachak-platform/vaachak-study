@@ -139,13 +139,14 @@ internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: B
             OutlinedButton(onClick = manage, enabled = !busy && !document.pendingRemoval,
                 modifier = Modifier.testTag("library-manage")) { Text("Edit metadata or relink") }
         }
-        Text("Removing this entry deletes its private library copy, not the original file.")
+        Text("Removing this entry deletes its private library copy, not the original file. Linked notes are retained.")
         OutlinedButton(onClick = { confirm = true }, enabled = !busy, modifier = Modifier.testTag("library-remove")) {
             Text(if (document.pendingRemoval) "Retry removal" else "Remove from library")
         }
     }
     if (confirm) GuardedConfirmation(onDismissRequest = { confirm = false }, title = { Text("Remove document?") },
-        text = { Text("Remove ${document.title} from ${profile.name}? Your original file will not be changed.") },
+        text = { Text("Remove ${document.title} from ${profile.name}? Your original file and saved notes remain. " +
+            "Links to this record may become unavailable.") },
         confirmButton = { Button(onClick = { confirm = false; remove() }) { Text("Remove") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancel") } })
 }

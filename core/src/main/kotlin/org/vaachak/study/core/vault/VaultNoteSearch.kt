@@ -21,12 +21,12 @@ internal class VaultNoteSearch(
     private val io: CoroutineDispatcher,
 ) {
     suspend fun find(token: VaultSessionToken, text: String): VaultSearchResult {
-        val result = withContext(io) { scan(token, text) }
+        val result = scan(token, text)
         session.requireCurrent(token)
         return result
     }
 
-    private suspend fun scan(token: VaultSessionToken, text: String): VaultSearchResult {
+    private suspend fun scan(token: VaultSessionToken, text: String): VaultSearchResult = withContext(io) {
         require(text.length in 1..MAX_INPUT) { "Invalid search text" }
         val needle = normalizedNoteText(text.trim())
         require(needle.isNotBlank() && needle.length <= MAX_NORMALIZED) { "Invalid search text" }
@@ -38,13 +38,13 @@ internal class VaultNoteSearch(
             for (record in page.records) {
                 if (!scan.accept(record) || !scanNotes(token, record.identity.record, scan)) {
                     session.requireCurrent(token)
-                    return scan.result(incomplete = true)
+                    return@withContext scan.result(incomplete = true)
                 }
             }
             cursor = page.nextAfter
         } while (cursor != null)
         session.requireCurrent(token)
-        return scan.result(incomplete = false)
+        scan.result(incomplete = false)
     }
 
     private suspend fun scanNotes(token: VaultSessionToken, notebook: UUID, scan: Scan): Boolean {

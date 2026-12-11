@@ -1,6 +1,8 @@
 package org.vaachak.reader.study
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -167,7 +169,10 @@ private fun EpubReaderBody(title: String, model: EpubReaderController, dismiss: 
         if (!focus) {
             Text(if (model.saved) "Reading position saved · approximate" else "EPUB · Local document",
                 Modifier.testTag("epub-status"))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(Modifier.testTag("epub-action-strip"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                ReaderNoteAction("epub-create-note", model.ready && !model.busy) {
+                    model.session.source.anchor(checkNotNull(model.bookmarkTarget))
+                }
                 EpubPanel.entries.forEach { item ->
                     EpubButton(item.name.lowercase().replaceFirstChar { it.uppercase() },
                         "epub-${item.name.lowercase()}") {
@@ -204,7 +209,8 @@ private fun EpubPhoneSheet(panel: EpubPanel, model: EpubReaderController,
 
 @Composable
 private fun EpubCanvas(model: EpubReaderController, modifier: Modifier, hidePanel: () -> Unit) {
-    Box(modifier, contentAlignment = Alignment.Center) {
+    Box(modifier.clipToBounds().border(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        .testTag("epub-canvas"), contentAlignment = Alignment.Center) {
         val page = model.page
         val appearance = model.appearance
         val query = model.highlight
@@ -242,7 +248,7 @@ private fun EpubReaderController.webCallbacks(page: EpubRenderPage,
 @Composable
 private fun EpubFooter(model: EpubReaderController) {
     val index = model.page?.target?.chapter ?: 0
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment =
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("epub-footer"), verticalAlignment =
         Alignment.CenterVertically) {
         EpubButton("Previous", "epub-prev", model.ready && !model.busy && index > 0) {
             model.navigate(EpubTarget(index - 1))

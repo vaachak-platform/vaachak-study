@@ -52,7 +52,7 @@ class ProtectedNotes(db: StudyDatabase, private val lifecycle: VaultLifecycle,
                 lifecycle.publish(lease) { publish(result) }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: VaultSessionExpired) {
-                if (current === lease) close()
+                expire(lease)
             } catch (failure: IllegalStateException) {
                 reportFailure(lease, failed, NotesFailure.of(failure))
             } catch (failure: IllegalArgumentException) {
@@ -63,6 +63,10 @@ class ProtectedNotes(db: StudyDatabase, private val lifecycle: VaultLifecycle,
                 reportFailure(lease, failed, NotesFailure.FAILED)
             }
         }
+    }
+
+    private fun expire(lease: VaultLease) {
+        if (current === lease) close()
     }
 
     private fun reportFailure(lease: VaultLease, failed: (NotesFailure) -> Unit, failure: NotesFailure) {

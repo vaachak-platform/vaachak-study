@@ -227,15 +227,16 @@ private class StudyAppExercise(private val rule: StudyRule) {
         awaitText("Page 1 of 12")
         awaitRaster()
         awaitText("Saved page 1")
+        assertPdfGeometry()
         PdfReaderEvidence.capture("reader-eink")
         exerciseReaderTools()
         rule.onNodeWithTag("pdf-prev").assertIsNotEnabled()
-        rule.onNodeWithTag("pdf-next").performScrollTo().performClick()
+        rule.onNodeWithTag("pdf-next").performClick()
         awaitText("Page 2 of 12")
         awaitRaster()
         awaitText("Saved page 2")
         exercisePdfStudyTools()
-        rule.onNodeWithTag("pdf-jump").performScrollTo().performClick()
+        rule.onNodeWithTag("pdf-jump").performClick()
         rule.onNodeWithTag("pdf-jump-input").performTextReplacement("13")
         rule.onNodeWithTag("pdf-jump-confirm").assertIsNotEnabled()
         PdfReaderEvidence.capture("reader-jump")
@@ -258,9 +259,19 @@ private class StudyAppExercise(private val rule: StudyRule) {
         captureReaderThemes(id)
     }
 
+    private fun assertPdfGeometry() {
+        val strip = rule.onNodeWithTag("pdf-action-strip").fetchSemanticsNode().boundsInRoot
+        val canvas = rule.onNodeWithTag("pdf-canvas").fetchSemanticsNode().boundsInRoot
+        val footer = rule.onNodeWithTag("pdf-footer").fetchSemanticsNode().boundsInRoot
+        check(strip.bottom <= canvas.top && canvas.bottom <= footer.top && canvas.height > 0f) {
+            "Reader chrome overlaps its document viewport"
+        }
+        rule.onNodeWithTag("pdf-create-note").assertIsDisplayed()
+        rule.onNodeWithTag("pdf-search-direct").assertIsDisplayed()
+    }
+
     private fun exercisePdfStudyTools() {
-        rule.onNodeWithTag("pdf-jump").performScrollTo().performClick()
-        rule.onNodeWithTag("pdf-study-tools").performClick()
+        rule.onNodeWithTag("pdf-study-tools").performScrollTo().performClick()
         awaitText("No saved bookmarks")
         rule.onNodeWithTag("pdf-bookmark-toggle").performScrollTo().performClick()
         awaitText("Remove current bookmark")
@@ -277,17 +288,21 @@ private class StudyAppExercise(private val rule: StudyRule) {
     }
 
     private fun exerciseReaderTools() {
+        rule.onNodeWithTag("pdf-display").performScrollTo().performClick()
         rule.onNodeWithTag("pdf-fit-width").performScrollTo().performClick()
         rule.onNodeWithTag("pdf-zoom-in").performScrollTo().performClick()
+        rule.onNodeWithTag("pdf-display-close").performClick()
         awaitRaster()
         PdfReaderEvidence.capture("reader-zoom")
         rule.onNodeWithTag("pdf-focus").assertIsDisplayed().performClick()
         rule.onNodeWithTag("pdf-tools").assertIsDisplayed()
         PdfReaderEvidence.capture("reader-focus")
         rule.onNodeWithTag("pdf-tools").performClick()
+        rule.onNodeWithTag("pdf-display").performScrollTo().performClick()
         rule.onNodeWithTag("pdf-zoom-out").performScrollTo().performClick()
-        awaitRaster()
         rule.onNodeWithTag("pdf-fit-page").performScrollTo().performClick()
+        rule.onNodeWithTag("pdf-display-close").performClick()
+        awaitRaster()
     }
 
     private fun captureReaderThemes(id: String) {

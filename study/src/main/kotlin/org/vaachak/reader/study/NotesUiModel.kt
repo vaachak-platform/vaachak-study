@@ -30,14 +30,20 @@ internal class NotesUiModel(internal val access: ProtectedNotes) {
     internal var searchGeneration = 0L
     internal var exporting = false
     internal var profile: UUID? = null
+    private var onRevoked: (() -> Unit)? = null
     val dirty get() = editor?.dirty == true || notebookEdit?.dirty == true
 
-    fun enter(id: String, browse: Boolean = true): Boolean {
+    fun enter(id: String, browse: Boolean = true, revoked: (() -> Unit)? = null): Boolean {
         if (!access.open(id, ::clear)) {
             message = "Notes unavailable. Return to an active unlocked profile and retry."
             return false
         }
-        val ready = access.guarded { opened = true; profile = UUID.fromString(id); message = null }
+        val ready = access.guarded {
+            opened = true
+            profile = UUID.fromString(id)
+            message = null
+            onRevoked = revoked
+        }
         if (ready && browse) browseNotebooks()
         return ready
     }
@@ -59,6 +65,9 @@ internal class NotesUiModel(internal val access: ProtectedNotes) {
         confirmation = null
         clearSearch()
         message = warning
+        val notify = onRevoked
+        onRevoked = null
+        notify?.invoke()
     }
 
     internal fun guarded(action: () -> Unit) {

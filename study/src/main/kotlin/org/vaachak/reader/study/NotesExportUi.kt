@@ -21,6 +21,7 @@ internal class NotesExportUi(private val profile: String, private val model: Not
     private var ticket by mutableStateOf<NoteExportTicket?>(null)
     private var uri by mutableStateOf<Uri?>(null)
     private var choosing by mutableStateOf(false)
+    private var choosingFormat by mutableStateOf(false)
     private var notice by mutableStateOf<String?>(null)
     private var text: ManagedActivityResultLauncher<String, Uri?>? = null
     private var markdown: ManagedActivityResultLauncher<String, Uri?>? = null
@@ -32,9 +33,17 @@ internal class NotesExportUi(private val profile: String, private val model: Not
         this.markdown = markdown
     }
 
-    fun request(type: NotesExportType) {
+    fun formats() {
+        reset()
+        choosingFormat = true
+    }
+
+    fun clearUnsent() { if (!pending) reset() }
+
+    private fun request(type: NotesExportType) {
         ticket = model.exportTicket(type)
-        notice = null
+        choosingFormat = ticket == null
+        notice = if (ticket == null) "Saved revision unavailable. Reopen the note." else null
     }
 
     fun result(value: Uri?) {
@@ -49,6 +58,7 @@ internal class NotesExportUi(private val profile: String, private val model: Not
         ticket = null
         uri = null
         choosing = false
+        choosingFormat = false
     }
 
     private fun choose() {
@@ -86,7 +96,14 @@ internal class NotesExportUi(private val profile: String, private val model: Not
 
     @Composable
     fun Consent() {
-        if (ticket != null && !pending) {
+        if (choosingFormat) {
+            notice?.let { Text(it) }
+            Text("1 · Choose export format")
+            NoteButton("Plain text (.txt)", "notes-export-text") { request(NotesExportType.TEXT) }
+            NoteButton("Markdown (.md)", "notes-export-markdown") { request(NotesExportType.MARKDOWN) }
+            NoteButton("Cancel export", "notes-export-cancel", action = ::reset)
+        } else if (ticket != null && !pending) {
+            Text("2 · Choose destination")
             Text("Export creates a readable plaintext copy outside Study. Other apps or the provider may retain it.")
             NoteButton("Choose destination", "notes-export-choose", action = ::choose)
             NoteButton("Cancel export", "notes-export-cancel", action = ::reset)
@@ -97,6 +114,7 @@ internal class NotesExportUi(private val profile: String, private val model: Not
     fun Handoff() {
         notice?.let { Text(it) }
         if (uri != null && ticket != null) {
+            Text("3 · Confirm plaintext export")
             Text("Confirm writing the saved revision to your chosen plaintext destination. " +
                 "Partial writes are possible.")
             NoteButton("Write export", "notes-export-write", action = ::finish)

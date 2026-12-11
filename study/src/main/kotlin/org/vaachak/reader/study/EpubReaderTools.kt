@@ -85,9 +85,6 @@ private fun EpubBookmarks(model: EpubReaderController, close: () -> Unit) {
         item {
             EpubButton("Add bookmark", "epub-add-bookmark", model.ready && !model.busy) {
                 model.tools.addBookmark(model.bookmarkTarget) }
-            ReaderNoteAction("epub-create-note", model.ready && !model.busy) {
-                model.session.source.anchor(checkNotNull(model.bookmarkTarget))
-            }
             if (model.bookmarks.isEmpty()) Text("No bookmarks yet")
         }
         itemsIndexed(model.bookmarks) { index, record ->

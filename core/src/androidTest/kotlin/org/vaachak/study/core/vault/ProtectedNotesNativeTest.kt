@@ -71,6 +71,40 @@ class ProtectedNotesNativeTest {
         }
     }
 
+    @Test fun scopedCollectionsSearchAndPlaintextFailure() = runBlocking {
+        VaultFixture().use { fixture ->
+            fixture.initialize()
+            withContext(Dispatchers.Main) {
+                val lifecycle = VaultLifecycle()
+                val access = bridge(fixture, lifecycle)
+                foreground(fixture, lifecycle)
+                assertTrue(access.open(fixture.profile.toString()) {})
+                try {
+                    val notebook = success(access) { createNotebook("Synthetic collection") }
+                    val note = success(access) { createNote(notebook, NoteDraft("Needle", "CAFÉ"), null) }
+                    assertEquals(notebook, success(access) { notebook(notebook) }.id)
+                    assertEquals(note, success(access) { find("cafe\u0301") }.items.single().id)
+                    assertFalse(success(access) { find("not present") }.incomplete)
+                    assertTrue(success(access) { find("not present") }.items.isEmpty())
+                    assertEquals(NotesSource.Standalone, success(access) { source(note) })
+                    assertEquals(NotesFailure.UNAVAILABLE, failure(access) { note(UUID.randomUUID()); Unit })
+                    val ticket = NoteExportTicket(fixture.profile, note, 1, NotesExportType.TEXT)
+                    val output = ByteArrayOutputStream()
+                    success(access) { write(ticket) { output } }
+                    assertTrue(output.toString("UTF-8").contains("CAFÉ"))
+                    assertEquals(NotesFailure.FAILED, failure(access) {
+                        write(ticket) { throw java.io.IOException("Synthetic destination unavailable") }
+                    })
+                    success(access) { deleteNote(note, 1) }
+                    success(access) { renameNotebook(notebook, 1, "Renamed") }
+                    assertEquals("Renamed", success(access) { notebook(notebook) }.title)
+                    success(access) { deleteNotebook(notebook, 2) }
+                    assertTrue(success(access) { notebooks() }.items.isEmpty())
+                } finally { access.close() }
+            }
+        }
+    }
+
     private suspend fun verifyRevocation(access: ProtectedNotes, lifecycle: VaultLifecycle) {
         val entered = CompletableDeferred<Unit>()
         val release = CompletableDeferred<Unit>()

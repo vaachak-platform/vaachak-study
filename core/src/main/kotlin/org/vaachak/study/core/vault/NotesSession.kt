@@ -74,7 +74,10 @@ class NoteDraft(val title: String, val body: String, val excerpt: String = "") {
 }
 
 private fun VaultRecord.notebookView() = NotebookView(identity.record, identity.revision, payload.title)
-private fun VaultRecord.noteView() = NoteView(identity.record, requireNotNull(identity.parent), identity.revision,
-    NoteDraft(payload.title, payload.body, payload.excerpt), identity.source != null)
+private fun VaultRecord.noteView(): NoteView {
+    val notebook = identity.parent ?: throw VaultReferenceUnavailable()
+    return NoteView(identity.record, notebook, identity.revision,
+        NoteDraft(payload.title, payload.body, payload.excerpt), identity.source != null)
+}
 
 private fun notebookTitle(title: String): String = title.trim().also { require(it.isNotEmpty()) }

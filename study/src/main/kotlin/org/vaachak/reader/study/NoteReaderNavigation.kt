@@ -1,6 +1,11 @@
 package org.vaachak.reader.study
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,7 +27,7 @@ internal fun ReaderNoteAction(tag: String, enabled: Boolean, anchor: suspend () 
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
-    NoteButton("Create linked note", tag, enabled && !busy) {
+    Button(enabled = enabled && !busy, modifier = Modifier.heightIn(min = 48.dp).testTag(tag), onClick = {
         busy = true
         failed = false
         scope.launch {
@@ -31,7 +36,7 @@ internal fun ReaderNoteAction(tag: String, enabled: Boolean, anchor: suspend () 
             catch (_: Exception) { failed = true }
             finally { busy = false }
         }
-    }
+    }) { Text("Add note") }
     if (failed) Text("Reader position unavailable. No note was created.")
 }
 

@@ -37,15 +37,17 @@ internal class VaultNoteExport(
 ) {
     suspend fun write(token: VaultSessionToken, id: UUID, expected: Long, format: NoteExportFormat,
                       open: () -> OutputStream) {
-        withContext(io) { writeCurrent(token, id, expected, format, open) }
+        val record = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
+        if (record.identity.revision != expected) throw VaultConflict()
+        // Formatting and blocking provider IO must not execute on the owner UI thread.
+        withContext(io) {
+            val bytes = formatNote(record.payload, format).toByteArray(Charsets.UTF_8)
+            writeBytes(token, bytes, open)
+        }
         session.requireCurrent(token)
     }
 
-    private suspend fun writeCurrent(token: VaultSessionToken, id: UUID, expected: Long,
-                                     format: NoteExportFormat, open: () -> OutputStream) {
-        val record = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
-        if (record.identity.revision != expected) throw VaultConflict()
-        val bytes = formatNote(record.payload, format).toByteArray(Charsets.UTF_8)
+    private suspend fun writeBytes(token: VaultSessionToken, bytes: ByteArray, open: () -> OutputStream) {
         try {
             currentCoroutineContext().ensureActive()
             session.requireCurrent(token)

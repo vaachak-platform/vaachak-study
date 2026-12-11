@@ -34,6 +34,9 @@ class VaultIntegratedNotesTest {
                     linked.createPdf(token, notebook, NoteText("Title", "Body"), it, 0)
                 }
                 assertEquals(0, (linked.resolve(token, note) as NoteSourceResolution.Pdf).page)
+                val access = scoped(f, linked, token)
+                val source = access.source(note) as NotesSource.Available
+                assertEquals(0, (source.anchor as ReaderSourceAnchor.Pdf).page)
                 val anchor = library.openPdf(document.profileId, document.id).use { it.anchor(1) }
                 val reopened = linked.createFromAnchor(token, notebook, NoteText("Reopened", "Text"), anchor)
                 assertEquals(1, (linked.resolve(token, reopened) as NoteSourceResolution.Pdf).page)
@@ -44,6 +47,7 @@ class VaultIntegratedNotesTest {
                 assertEquals(2L, linked.edit(token, note, 1, NoteText("Edited", "Body")))
                 library.remove(document.profileId, document.id)
                 assertEquals(NoteSourceResolution.Missing, linked.resolve(token, note))
+                assertEquals(NotesSource.Missing, access.source(note))
                 assertEquals("Edited", f.repository.readNote(token, note)?.payload?.title)
             } finally {
                 if (f.db.library().find(document.profileId, document.id) != null) {
@@ -66,6 +70,8 @@ class VaultIntegratedNotesTest {
                     linked.createEpub(token, notebook, NoteText("Title", "Body"), reader, EpubTarget(0))
                 } finally { reader.close() }
                 assertEquals(0, (linked.resolve(token, note) as NoteSourceResolution.Epub).target.chapter)
+                val resolved = scoped(f, linked, token).source(note) as NotesSource.Available
+                assertTrue(resolved.anchor is ReaderSourceAnchor.Epub)
                 val source = library.openEpub(document)
                 val anchor = try { source.source.anchor(EpubTarget(1)) } finally { source.close() }
                 val reopened = linked.createFromAnchor(token, notebook, NoteText("Reopened", "Text"), anchor)
@@ -159,6 +165,10 @@ class VaultIntegratedNotesTest {
         }
         override fun close() { closed = true }
     }
+
+    private fun scoped(f: VaultFixture, linked: VaultLinkedNotes, token: VaultSessionToken) = NotesSession(
+        f.repository, linked, VaultNoteSearch(f.repository, f.session, Dispatchers.IO),
+        VaultNoteExport(f.repository, f.session, Dispatchers.IO), token)
 
     private fun library(f: VaultFixture) = LibraryRepository(f.db,
         ApplicationProvider.getApplicationContext<Context>(), Dispatchers.IO)
