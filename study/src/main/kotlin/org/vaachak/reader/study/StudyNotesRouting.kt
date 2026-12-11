@@ -15,14 +15,19 @@ internal class StudyNotesRouting(private val model: NotesUiModel, window: Window
     private var source by mutableStateOf<ReaderSourceAnchor?>(null)
 
     fun select(current: Destination, next: Destination): Boolean {
-        if (current == Destination.NOTES && next != current) {
-            if (model.busy) return false
-            if (model.dirty) { model.cancelEditor(); return false }
-            model.close()
-        }
+        val leavingNotes = current == Destination.NOTES && next != current
+        if (leavingNotes && !canLeaveNotes()) return false
+        if (leavingNotes) model.close()
         anchor = null
         source = null
         return true
+    }
+
+    private fun canLeaveNotes(): Boolean {
+        if (model.busy) return false
+        val dirty = model.dirty
+        if (dirty) model.cancelEditor()
+        return !dirty
     }
 
     fun profileChanged(active: String?) {

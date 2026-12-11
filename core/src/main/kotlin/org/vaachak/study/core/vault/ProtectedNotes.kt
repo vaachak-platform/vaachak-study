@@ -1,5 +1,6 @@
 package org.vaachak.study.core.vault
 
+import java.security.GeneralSecurityException
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -52,10 +53,20 @@ class ProtectedNotes(db: StudyDatabase, private val lifecycle: VaultLifecycle,
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: VaultSessionExpired) {
                 if (current === lease) close()
-            } catch (failure: Exception) {
-                if (current === lease) guarded { failed(NotesFailure.of(failure)) }
+            } catch (failure: IllegalStateException) {
+                reportFailure(lease, failed, NotesFailure.of(failure))
+            } catch (failure: IllegalArgumentException) {
+                reportFailure(lease, failed, NotesFailure.of(failure))
+            } catch (failure: GeneralSecurityException) {
+                reportFailure(lease, failed, NotesFailure.of(failure))
+            } catch (_: Exception) {
+                reportFailure(lease, failed, NotesFailure.FAILED)
             }
         }
+    }
+
+    private fun reportFailure(lease: VaultLease, failed: (NotesFailure) -> Unit, failure: NotesFailure) {
+        if (current === lease) guarded { failed(failure) }
     }
 }
 

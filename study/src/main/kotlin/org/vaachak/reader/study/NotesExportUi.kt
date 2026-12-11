@@ -55,8 +55,7 @@ internal class NotesExportUi(private val profile: String, private val model: Not
         val value = ticket ?: return
         // Recheck the saved revision and active lease before the external activity takes focus.
         val fresh = model.exportTicket(value.type)
-        if (fresh == null || fresh.id != value.id || fresh.revision != value.revision ||
-            fresh.profile != value.profile) { reset(); return }
+        if (fresh == null || !fresh.sameRevision(value)) { reset(); return }
         model.close()
         choosing = true
         try {
@@ -108,6 +107,9 @@ internal class NotesExportUi(private val profile: String, private val model: Not
         } else if (choosing) Text("Waiting for file picker…")
     }
 }
+
+private fun NoteExportTicket.sameRevision(other: NoteExportTicket): Boolean =
+    id == other.id && revision == other.revision && profile == other.profile
 
 @Composable
 internal fun rememberNotesExport(profile: String, model: NotesUiModel, privacy: NotesPrivacy?): NotesExportUi {

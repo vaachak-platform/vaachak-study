@@ -50,8 +50,8 @@ internal class VaultLinkedNotes(
         requireCurrentProfile(token)
         val edition = anchor.edition
         val document = db.library().find(edition.profileId, edition.documentId)
+            ?.takeUnless { it.pendingRemoval || it.sha256 != edition.sha256 }
             ?: throw VaultReferenceUnavailable()
-        if (document.pendingRemoval || document.sha256 != edition.sha256) throw VaultReferenceUnavailable()
         val resolved = resolveReader(anchor, document)
         if (resolved !is NoteSourceResolution.Pdf && resolved !is NoteSourceResolution.Epub) {
             throw VaultReferenceUnavailable()
@@ -103,25 +103,29 @@ internal class VaultLinkedNotes(
     private suspend fun resolveReader(anchor: ReaderSourceAnchor, document: LibraryDocument):
         NoteSourceResolution = try {
         when (anchor) {
-            is ReaderSourceAnchor.Pdf -> {
-                if (document.format != "PDF") NoteSourceResolution.Changed else {
-                    library.openPdf(document.profileId, document.id).use { reader ->
-                        NoteSourceResolution.Pdf(anchor, reader.resolve(anchor))
-                    }
-                }
-            }
-            is ReaderSourceAnchor.Epub -> {
-                if (document.format != "EPUB") NoteSourceResolution.Changed else {
-                    val reader = library.openEpub(document)
-                    try { NoteSourceResolution.Epub(anchor, reader.source.resolve(anchor)) }
-                    finally { reader.close() }
-                }
-            }
+            is ReaderSourceAnchor.Pdf -> resolvePdf(anchor, document)
+            is ReaderSourceAnchor.Epub -> resolveEpub(anchor, document)
         }
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (_: Exception) {
         // Missing private copy, invalid source range, unsupported or corrupt edition: no fallback jump.
         NoteSourceResolution.Unavailable
+    }
+
+    private suspend fun resolvePdf(anchor: ReaderSourceAnchor.Pdf, document: LibraryDocument):
+        NoteSourceResolution {
+        if (document.format != "PDF") return NoteSourceResolution.Changed
+        return library.openPdf(document.profileId, document.id).use { reader ->
+            NoteSourceResolution.Pdf(anchor, reader.resolve(anchor))
+        }
+    }
+
+    private suspend fun resolveEpub(anchor: ReaderSourceAnchor.Epub, document: LibraryDocument):
+        NoteSourceResolution {
+        if (document.format != "EPUB") return NoteSourceResolution.Changed
+        val reader = library.openEpub(document)
+        return try { NoteSourceResolution.Epub(anchor, reader.source.resolve(anchor)) }
+        finally { reader.close() }
     }
 }
