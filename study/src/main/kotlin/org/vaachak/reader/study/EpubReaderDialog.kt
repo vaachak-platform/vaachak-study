@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -151,7 +149,6 @@ private fun EpubUnavailable(failed: Boolean, dismiss: () -> Unit, retry: () -> U
 
 internal enum class EpubPanel { CONTENTS, SEARCH, BOOKMARKS, DISPLAY }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EpubReaderBody(title: String, model: EpubReaderController, dismiss: () -> Unit) {
     var panel by remember { mutableStateOf<EpubPanel?>(null) }
@@ -169,17 +166,7 @@ private fun EpubReaderBody(title: String, model: EpubReaderController, dismiss: 
         if (!focus) {
             Text(if (model.saved) "Reading position saved · approximate" else "EPUB · Local document",
                 Modifier.testTag("epub-status"))
-            FlowRow(Modifier.testTag("epub-action-strip"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                ReaderNoteAction("epub-create-note", model.ready && !model.busy) {
-                    model.session.source.anchor(checkNotNull(model.bookmarkTarget))
-                }
-                EpubPanel.entries.forEach { item ->
-                    EpubButton(item.name.lowercase().replaceFirstChar { it.uppercase() },
-                        "epub-${item.name.lowercase()}") {
-                        panel = if (panel == item) null else item
-                    }
-                }
-            }
+            EpubActionStrip(model) { item -> panel = if (panel == item) null else item }
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val wide = StudyLayout.wide(maxWidth.value, LocalDensity.current.fontScale)

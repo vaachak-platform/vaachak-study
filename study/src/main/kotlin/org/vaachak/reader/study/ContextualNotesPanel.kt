@@ -3,12 +3,15 @@ package org.vaachak.reader.study
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -16,6 +19,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.vaachak.study.core.ReaderSourceAnchor
@@ -37,20 +41,43 @@ internal fun ContextualNotesPanel(profile: String, model: NotesUiModel, route: L
     Column(Modifier.fillMaxSize().padding(16.dp).testTag("linked-note-context"),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Add note", style = MaterialTheme.typography.titleLarge)
-        Text(sourceLabel(route.anchor), style = MaterialTheme.typography.bodyMedium)
         model.message?.let { Text(it, Modifier.testTag("notes-message")) }
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!model.opened) NotesEntry(privacy != null) { enterLinked(profile, model, route, privacy) }
-            else if (model.busy) Text("Working…")
-            else CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
-                LinkedNoteBody(model, route)
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            val split = StudyLayout.wide(maxWidth.value, LocalDensity.current.fontScale)
+            if (split) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { LinkedSourceSummary(route) }
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                    LinkedProtectedBody(profile, model, route, privacy)
+                }
+            } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LinkedSourceSummary(route)
+                LinkedProtectedBody(profile, model, route, privacy)
             }
         }
         if (!model.busy && model.confirmation == null && model.notebookEdit == null) {
             LinkedNoteFooter(model, route, cancel)
         }
     }
+}
+
+@Composable
+private fun LinkedSourceSummary(route: LinkedNoteContext) {
+    OutlinedCard(Modifier.fillMaxWidth().testTag("linked-source-summary")) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Original source", style = MaterialTheme.typography.titleMedium)
+            Text(sourceLabel(route.anchor), style = MaterialTheme.typography.bodyMedium)
+            Text("Save & return reopens this edition at the admitted position. Reader is closed while editing.")
+        }
+    }
+}
+
+@Composable
+private fun LinkedProtectedBody(profile: String, model: NotesUiModel, route: LinkedNoteContext,
+                                privacy: NotesPrivacy?) {
+    if (!model.opened) NotesEntry(privacy != null) { enterLinked(profile, model, route, privacy) }
+    else if (model.busy) Text("Working…")
+    else CompositionLocalProvider(LocalSaveableStateRegistry provides null) { LinkedNoteBody(model, route) }
 }
 
 private fun enterLinked(profile: String, model: NotesUiModel, route: LinkedNoteContext, privacy: NotesPrivacy?) {

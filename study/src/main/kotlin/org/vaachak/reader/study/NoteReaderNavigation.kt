@@ -1,8 +1,13 @@
 package org.vaachak.reader.study
 
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -51,8 +56,12 @@ internal fun LinkedNoteReader(anchor: ReaderSourceAnchor, actions: LibraryAction
     val document = records?.singleOrNull { it.id == edition.documentId && it.profileId == edition.profileId &&
         it.sha256 == edition.sha256 && !it.pendingRemoval }
     if (records == null || document == null) {
-        Text(if (records == null) "Checking source edition…" else "Original source unavailable.")
-        NoteButton("Return to Library", "notes-source-back", action = dismiss)
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
+            Text("Original source", style = MaterialTheme.typography.titleLarge)
+            Text(if (records == null) "Checking source edition…" else "Original source unavailable.")
+            Text("Saved notes are retained. Only the original library record and exact edition can restore a link.")
+            NoteButton("Return to Library", "notes-source-back", action = dismiss)
+        }
     } else SourceReader(anchor, document, actions, dismiss)
 }
 

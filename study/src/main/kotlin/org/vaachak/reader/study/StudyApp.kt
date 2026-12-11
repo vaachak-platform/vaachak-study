@@ -60,7 +60,8 @@ fun StudyApp(model: StudyViewModel, window: Window? = null) {
         }
     }
     val route = routing.route(active, select)
-    CompositionLocalProvider(LocalNotesRoute provides route, LocalNotesPrivacy provides routing.privacy) {
+    CompositionLocalProvider(LocalNotesRoute provides route, LocalNotesPrivacy provides routing.privacy,
+        LocalStudyNavigation provides select) {
         StudyTheme(display) {
             StudyShell(model, ShellRoute(destination, previous, category, profiles.singleOrNull { it.active }?.name),
                 select) { category = it }
@@ -81,27 +82,20 @@ private fun StudyShell(model: StudyViewModel, state: ShellRoute, select: (Destin
                 if (state.destination == Destination.SETTINGS && state.category != null && !wide) setCategory(null)
                 else select(if (state.destination == Destination.SETTINGS) state.previous else Destination.TODAY)
             }
-            if (state.destination == Destination.NOTES && LocalNotesRoute.current?.anchor != null) {
-                StudyContent(state.destination, model, wide, state.category, setCategory)
-            } else Column {
-                StudyHeader(state.profileName,
+            val chrome = state.destination != Destination.NOTES || !privateEditorVisible(model)
+            Column {
+                if (chrome) StudyHeader(state.profileName,
                     onSettings = { select(Destination.SETTINGS) }, onProfile = {
                         select(Destination.SETTINGS)
                         setCategory(SettingsCategory.GENERAL)
                     })
-                if (wide) {
-                    Row(Modifier.weight(1f)) {
-                        StudyRail(state.destination, select)
-                        Column(Modifier.weight(1f)) {
-                            StudyContent(state.destination, model, wide, state.category, setCategory)
-                        }
-                    }
-                } else {
+                Row(Modifier.weight(1f)) {
+                    if (wide && chrome) StudyRail(state.destination, select)
                     Column(Modifier.weight(1f)) {
                         StudyContent(state.destination, model, wide, state.category, setCategory)
                     }
-                    StudyBottomBar(state.destination, select)
                 }
+                if (!wide && chrome) StudyBottomBar(state.destination, select)
             }
         }
     }

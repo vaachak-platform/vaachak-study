@@ -88,12 +88,15 @@ private class StudyAppExercise(private val rule: StudyRule) {
             rule.onNodeWithTag("settings-$label").performScrollTo()
             layout.fullyVisible("settings-$label", touchTarget = true)
         }
-        listOf("library", "reading", "learning", "ai", "sync").forEach { label ->
+        val guidance = mapOf("library" to "Import, workspaces, metadata and exact-copy recovery",
+            "reading" to "Open Display in a reader", "learning" to "Cards, practice and offline lessons",
+            "ai" to "AI providers are not available", "sync" to "Encrypted sync and backup are not available")
+        guidance.forEach { (label, explanation) ->
             category(label)
-            awaitText("controls are not available in the S01 foundation build.", substring = true)
+            awaitText(explanation, substring = true)
         }
         category("privacy")
-        awaitText("Vaachak Study 0.1.0 — engineering foundation")
+        awaitText("Vaachak Study · Local study space")
         if (!layout.wide()) {
             rule.onNodeWithTag("settings-back").assertIsDisplayed().performClick()
             rule.onNodeWithTag("settings-categories").assertIsDisplayed()

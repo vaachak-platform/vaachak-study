@@ -62,6 +62,27 @@ class StudyLinkedNotesTest {
         }
     }
 
+    @Test fun todayResumesSavedPdfPosition() = withNotesProfile(rule) {
+        val ui = NotesExercise(rule)
+        withDocument("s02/text.pdf") { document ->
+            ui.click("nav-today", scroll = false)
+            ui.awaitTag("today-read-${document.id}")
+            ui.click("today-read-${document.id}")
+            ui.awaitTag("pdf-raster")
+            val strip = rule.onNodeWithTag("pdf-action-strip").fetchSemanticsNode().boundsInRoot
+            val canvas = rule.onNodeWithTag("pdf-canvas").fetchSemanticsNode().boundsInRoot
+            val footer = rule.onNodeWithTag("pdf-footer").fetchSemanticsNode().boundsInRoot
+            check(strip.bottom <= canvas.top && canvas.bottom <= footer.top && canvas.height > 0f)
+            ui.click("pdf-next", scroll = false)
+            ui.awaitText("Saved page 2")
+            ui.click("pdf-back", scroll = false)
+            ui.click("today-read-${document.id}")
+            ui.awaitText("Saved page 2")
+            ui.awaitTag("pdf-raster")
+            ui.click("pdf-back", scroll = false)
+        }
+    }
+
     private fun createLinked(ui: NotesExercise) {
         ui.awaitTag("notes-enter")
         ui.click("notes-enter")

@@ -34,10 +34,11 @@ internal fun NotesUiModel.openSource(onSource: (ReaderSourceAnchor) -> Unit) {
     task({ source(note.id) }) { result ->
         when (result) {
             is NotesSource.Available -> onSource(result.anchor)
-            NotesSource.Missing -> message = "Original source record is missing. Your saved note is retained."
+            NotesSource.Missing -> message = "Original library record is missing. Your saved note is retained. " +
+                "Reimporting by filename will not restore this link."
             NotesSource.Changed -> message = "Different edition. Your note is retained; no automatic relocation."
             NotesSource.Unavailable -> message = "Original source unavailable. " +
-                "Restore the exact private copy from Library when possible."
+                "In Library, open the original record and choose Relink missing copy. Select the exact original file."
             NotesSource.Standalone -> message = "This note has no linked source."
         }
     }

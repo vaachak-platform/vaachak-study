@@ -6,6 +6,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.io.File
+import org.vaachak.study.core.ImportFailure
+import org.vaachak.study.core.LibraryDocument
 import java.io.OutputStream
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +40,7 @@ class VaultIntegratedNotesTest {
                 val access = scoped(f, linked, token)
                 val source = access.source(note) as NotesSource.Available
                 assertEquals(0, (source.anchor as ReaderSourceAnchor.Pdf).page)
+                verifyExactRestore(library, document, access, note)
                 val anchor = library.openPdf(document.profileId, document.id).use { it.anchor(1) }
                 val reopened = linked.createFromAnchor(token, notebook, NoteText("Reopened", "Text"), anchor)
                 assertEquals(1, (linked.resolve(token, reopened) as NoteSourceResolution.Pdf).page)
@@ -147,6 +151,26 @@ class VaultIntegratedNotesTest {
             rejects<VaultSessionExpired> { export.write(token, note, 1, NoteExportFormat.TEXT) { sink } }
             assertTrue(sink.closed && sink.written in 1..4096)
         }
+    }
+
+    private suspend fun verifyExactRestore(library: LibraryRepository, document: LibraryDocument,
+                                           access: NotesSession, note: UUID) {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val copy = File(context.noBackupFilesDir,
+            "study-documents-v1/${document.profileId}/${document.id}.document")
+        assertTrue(copy.delete())
+        assertEquals(NotesSource.Unavailable, access.source(note))
+        rejects<ImportFailure> {
+            library.relink.restoreStream(document.profileId, document.id) {
+                "Different synthetic edition".byteInputStream()
+            }
+        }
+        assertEquals(NotesSource.Unavailable, access.source(note))
+        library.relink.restoreStream(document.profileId, document.id) {
+            InstrumentationRegistry.getInstrumentation().context.assets.open("s02/text.pdf")
+        }
+        val restored = access.source(note) as NotesSource.Available
+        assertEquals(0, (restored.anchor as ReaderSourceAnchor.Pdf).page)
     }
 
     private class FailingSink : OutputStream() {
