@@ -42,5 +42,6 @@ internal fun NotesUiModel.discard() = guarded {
     editor = null
     notebookEdit = null
     confirmation = null
-    if (parent != null && parent != notebook?.id) browseNotes(parent)
+    // Refresh saved contents even when returning to the already selected notebook.
+    if (parent != null) browseNotes(parent)
 }

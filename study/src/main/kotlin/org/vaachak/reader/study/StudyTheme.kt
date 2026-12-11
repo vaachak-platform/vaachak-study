@@ -17,14 +17,14 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import org.vaachak.study.core.DisplayMode
 
-private const val SOFT_WHITE_ARGB = 0xFFFAFAF7L
-private const val LIGHT_GRAY_ARGB = 0xFFECEEE8L
-private const val DARK_SURFACE_ARGB = 0xFF1F221FL
-private const val DARK_BACKGROUND_ARGB = 0xFF151715L
-private const val DARK_GRAY_ARGB = 0xFF30352FL
-private const val MID_GRAY_ARGB = 0xFF51564EL
-private const val PALE_GRAY_ARGB = 0xFFBBC3B8L
-private const val DARK_OUTLINE_ARGB = 0xFF727B70L
+private const val SOFT_WHITE_ARGB = 0xFFFAFAFAL
+private const val LIGHT_GRAY_ARGB = 0xFFEDEDEDL
+private const val DARK_SURFACE_ARGB = 0xFF212121L
+private const val DARK_BACKGROUND_ARGB = 0xFF161616L
+private const val DARK_GRAY_ARGB = 0xFF343434L
+private const val MID_GRAY_ARGB = 0xFF545454L
+private const val PALE_GRAY_ARGB = 0xFFC1C1C1L
+private const val DARK_OUTLINE_ARGB = 0xFF787878L
 
 private val SoftWhite = Color(SOFT_WHITE_ARGB)
 private val LightGray = Color(LIGHT_GRAY_ARGB)
