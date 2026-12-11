@@ -1,6 +1,7 @@
 package org.vaachak.study.core
 
 import android.os.Build
+import androidx.annotation.ChecksSdkIntAtLeast
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** A profile-bound logical reader handle. Each page uses a separate isolated native exchange. */
@@ -28,6 +29,7 @@ class PdfReaderSession internal constructor(
         repository.savePage(document, pageIndex)
     }
 
+    @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.VANILLA_ICE_CREAM)
     val textAvailable: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
 
     suspend fun bookmarks(): List<Int> {

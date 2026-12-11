@@ -53,14 +53,18 @@ internal fun leaf(n: Node, ns: String, name: String) { need(n.ns == ns && n.name
     "structure") }
 private fun escape(value: String): String = value.replace("&", "&amp;").replace("<", "&lt;").replace(">",
     "&gt;").replace("\"", "&quot;").replace("'", "&apos;")
+private fun appendNamespaces(out: StringBuilder, node: Node, parent: String?) {
+    if (parent == null) out.append(" xmlns=\"").append(node.ns).append("\" xmlns:dc=\"").append(DC)
+        .append("\" xmlns:epub=\"").append(EPUB).append("\" xmlns:xlink=\"").append(XLINK).append('"')
+    else if (node.ns != parent && node.ns != DC) out.append(" xmlns=\"").append(node.ns).append('"')
+}
+
 internal fun canonical(n: Node): ByteArray {
     val out = StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
     fun emit(node: Node, parent: String?) {
         val tag = if (node.ns == DC) "dc:${node.name}" else node.name
         out.append('<').append(tag)
-        if (parent == null) out.append(" xmlns=\"").append(node.ns).append("\" xmlns:dc=\"").append(DC)
-            .append("\" xmlns:epub=\"").append(EPUB).append("\" xmlns:xlink=\"").append(XLINK).append('"')
-        else if (node.ns != parent && node.ns != DC) out.append(" xmlns=\"").append(node.ns).append('"')
+        appendNamespaces(out, node, parent)
         for ((k, v) in node.attrs) out.append(' ').append(k).append("=\"").append(escape(v)).append('"')
         if (node.ns == XHTML && node.name in voids) { out.append(" />"); return }
         out.append('>')

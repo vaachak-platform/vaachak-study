@@ -2,7 +2,7 @@ package org.vaachak.study.core
 
 import android.content.Context
 import java.io.File
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -16,7 +16,7 @@ internal class EpubLibraryAccess(
     private val app: Context,
     private val db: StudyDatabase,
     private val store: EpubReadingStore,
-    private val root: File,
+    private val root: File, private val io: CoroutineDispatcher,
 ) {
     suspend fun open(document: LibraryDocument): EpubSession {
         check(epubWorkspaceLease.tryLock()) { "Close the existing EPUB first" }
@@ -25,10 +25,10 @@ internal class EpubLibraryAccess(
         var session: EpubSession? = null
         var transferred = false
         try {
-            val result = withContext(Dispatchers.IO) {
+            val result = withContext(io) {
                 val dir = EpubWorkspace.create(app.cacheDir)
                 workspace = dir
-                val opened = HybridBook.open(app, store, document, root, dir)
+                val opened = HybridBook.open(app, store, document, root, dir, io)
                 book = opened
                 val validity = combine(db.profiles().observe(), db.library().observe(document.profileId)) { profiles,
                     docs ->
@@ -37,14 +37,14 @@ internal class EpubLibraryAccess(
                             it.format == "EPUB"
                     }
                 }.distinctUntilChanged()
-                EpubSession(opened, EpubDisplayPreferences(app, document.profileId), validity) {
+                EpubSession(opened, EpubDisplayPreferences(app, document.profileId), validity, io) {
                     try { EpubWorkspace.remove(dir) } finally { epubWorkspaceLease.unlock() }
                 }.also { session = it }
             }
             transferred = true
             return result
         } finally {
-            if (!transferred) withContext(NonCancellable + Dispatchers.IO) {
+            if (!transferred) withContext(NonCancellable + io) {
                 val result = session
                 if (result != null) result.close() else {
                     try { book?.close() } finally {

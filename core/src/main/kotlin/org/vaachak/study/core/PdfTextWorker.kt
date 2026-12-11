@@ -1,11 +1,11 @@
 package org.vaachak.study.core
 
-import android.annotation.TargetApi
 import android.graphics.pdf.PdfRenderer
 import android.os.Build
+import androidx.annotation.RequiresApi
 
 /** Runs only in the existing isolated PDF worker; no source path or renderer crosses Binder. */
-@TargetApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+@RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
 internal object PdfTextWorker {
     fun read(renderer: PdfRenderer, request: PdfTextRequest): PdfTextReply {
         val pages = request.range(renderer.pageCount)

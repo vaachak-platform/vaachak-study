@@ -3,7 +3,7 @@ package org.vaachak.study.core
 import android.content.Context
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -34,12 +34,12 @@ internal class HybridBook internal constructor(
     val title = publication.metadata.title.orEmpty()
     val httpAttempts get() = reading.httpAttempts
 
-    suspend fun router(appearance: HybridAppearance): PassiveResourceRouter = withContext(Dispatchers.IO) {
+    suspend fun router(appearance: HybridAppearance): PassiveResourceRouter = withContext(reading.io) {
         reading.authorize()
         passiveRouter(prepared, appearance)
     }
 
-    suspend fun search(query: String): List<HybridHit> = withContext(Dispatchers.IO) {
+    suspend fun search(query: String): List<HybridHit> = withContext(reading.io) {
         withTimeout(EPUB_OPEN_TIMEOUT_MS) {
             require(query.isNotBlank() && query.length <= MAX_SEARCH_QUERY)
             reading.authorize()
@@ -74,14 +74,14 @@ internal class HybridBook internal constructor(
 
     companion object {
         suspend fun open(context: Context, store: EpubReadingStore, document: LibraryDocument,
-                         sourceRoot: File, workspace: File): HybridBook =
-            HybridBookOpener(context, store, sourceRoot, workspace).open(document)
+                         sourceRoot: File, workspace: File, io: CoroutineDispatcher): HybridBook =
+            HybridBookOpener(context, store, sourceRoot, workspace, io).open(document)
     }
 }
 
 internal class HybridReadingAccess(
     private val store: EpubReadingStore, private val identity: EpubIdentity, private val spine: Set<String>,
-    val httpAttempts: AtomicInteger,
+    val httpAttempts: AtomicInteger, val io: CoroutineDispatcher,
 ) {
     suspend fun authorize() { check(store.authorize(identity.profile, identity.document) == identity) }
     fun anchor(location: EpubLocation): ReaderSourceAnchor.Epub {
