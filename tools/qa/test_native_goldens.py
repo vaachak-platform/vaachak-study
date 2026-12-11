@@ -28,12 +28,12 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual(len(golden.EPUB_SCREENS), 14)
         for profile in golden.PROFILES:
             folder = ROOT / 'docs/design/native-s026-library/eink'
-            details = folder / 'library-details-eink.png' if profile == 'eink' else golden.epub_reference_path(
+            details = folder / 'library-details-eink.png' if profile == 'eink' else golden.historical_epub_reference_path(
                 ROOT, profile, 'library-details-eink')
             populated = folder / 'library-populated-light.png' if profile == 'eink' else (
                 ROOT / 'docs/design/native-s032-notes' / profile / 'library-populated-light.png')
-            self.assertEqual(golden.reference_path(ROOT, profile, 'library-details-eink'), details)
-            self.assertEqual(golden.reference_path(ROOT, profile, 'library-populated-light'), populated)
+            self.assertEqual(golden.historical_reference_path(ROOT, profile, 'library-details-eink'), details)
+            self.assertEqual(golden.historical_reference_path(ROOT, profile, 'library-populated-light'), populated)
 
     def test_library_closure_overlay_routing(self):
         data = golden.verify(ROOT)['library_closure']
@@ -43,13 +43,13 @@ class BaselineTests(unittest.TestCase):
         folder = ROOT / 'docs/design/native-s026-library/eink'
         for screen in golden.LIBRARY_CLOSURE_SCREENS:
             if screen == 'reader-details':
-                self.assertEqual(golden.reader_reference_path(ROOT, 'eink', 'details'), folder / 'reader-details.png')
-                self.assertEqual(golden.reader_reference_path(ROOT, 'phone', 'details'),
+                self.assertEqual(golden.historical_reader_reference_path(ROOT, 'eink', 'details'), folder / 'reader-details.png')
+                self.assertEqual(golden.historical_reader_reference_path(ROOT, 'phone', 'details'),
                                  ROOT / 'docs/design/native-s02-reader/phone/reader-details.png')
             else:
-                self.assertEqual(golden.reference_path(ROOT, 'eink', screen), folder / (screen + '.png'))
-                self.assertNotEqual(golden.reference_path(ROOT, 'phone', screen), folder / (screen + '.png'))
-        self.assertEqual(golden.reader_reference_path(ROOT, 'eink', 'jump'),
+                self.assertEqual(golden.historical_reference_path(ROOT, 'eink', screen), folder / (screen + '.png'))
+                self.assertNotEqual(golden.historical_reference_path(ROOT, 'phone', screen), folder / (screen + '.png'))
+        self.assertEqual(golden.historical_reader_reference_path(ROOT, 'eink', 'jump'),
                          ROOT / 'docs/design/native-s025-reader/eink/reader-jump.png')
 
     def test_library_closure_tamper_fails(self):
@@ -132,11 +132,11 @@ class S032OverlayTests(unittest.TestCase):
         for profile, expected in (('eink', 3), ('phone', 11)):
             self.assertEqual(len(data['profiles'][profile]['images']), expected)
             for screen in golden.ALL_SCREENS:
-                actual = golden.reference_path(ROOT, profile, screen)
+                actual = golden.historical_reference_path(ROOT, profile, screen)
                 self.assertEqual('native-s032-notes' in actual.parts,
                                  screen + '.png' in golden.s032_goldens.IMAGES[profile])
             for screen in golden.READER_SCREENS:
-                actual = golden.reader_reference_path(ROOT, profile, screen)
+                actual = golden.historical_reader_reference_path(ROOT, profile, screen)
                 self.assertEqual('native-s032-notes' in actual.parts, (profile, screen) == ('phone', 'jump'))
 
     def test_overlay_tamper_and_extra_file_fail(self):
@@ -274,7 +274,7 @@ class ReaderBaselineTests(unittest.TestCase):
                     folder = 'native-s032-notes'
                 if (profile, screen) == ('eink', 'details'):
                     folder = 'native-s026-library'
-                self.assertEqual(golden.reader_reference_path(ROOT, profile, screen),
+                self.assertEqual(golden.historical_reader_reference_path(ROOT, profile, screen),
                                  ROOT / 'docs/design' / folder / profile / f'reader-{screen}.png')
 
     def test_integrated_reader_overlay_tamper_fails(self):

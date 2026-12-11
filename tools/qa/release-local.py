@@ -15,7 +15,6 @@ import uuid
 import zipfile
 
 sys.dont_write_bytecode = True
-import qualification as policy
 import native_goldens as goldens
 
 spec = importlib.util.spec_from_file_location('qa_runner', Path(__file__).with_name('run-local.py'))
@@ -31,7 +30,11 @@ SECOND_GOAL = 'Review chapter two'
 THEMES = ('Light', 'Dark', 'E Ink')
 CATEGORIES = ('General', 'Appearance', 'Library & storage', 'Reading', 'Tutor & Practice',
               'AI & providers', 'Sync & backup', 'About & privacy')
-# This dedicated process reuses only the pure accessibility helpers, not debug device operations.
+# Load a private policy module for signed release checks. Never mutate the
+# shared debug policy imported by qualify-local and combined QA test discovery.
+policy_spec = importlib.util.spec_from_file_location('release_policy', Path(__file__).with_name('qualification.py'))
+policy = importlib.util.module_from_spec(policy_spec)
+policy_spec.loader.exec_module(policy)
 policy.APP = APP
 
 
@@ -363,6 +366,7 @@ def main():
               'apk_sha256': expected, 'design_contract_sha256': design,
               'native_baseline_sha256': goldens.APPROVED_SHA256, 'serial': args.serial,
               'library_closure_overlay_sha256': goldens.LIBRARY_CLOSURE_SHA256,
+              'ux02_overlay_sha256': goldens.ux02_goldens.MANIFEST_SHA256,
               'checks': {}, 'physical_device': 'NOT_TESTED', 'release_performance': 'OBSERVATIONAL_ONLY'}
     d = None
     def passed(name):

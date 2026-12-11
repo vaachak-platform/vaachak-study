@@ -185,6 +185,8 @@ def main():
         receipt.get('design_contract_sha256'), receipt.get('native_baseline_sha256')) != (
             'PASS', 'eink', 'PASS', design, qa.native_goldens.APPROVED_SHA256):
         raise ValueError('Fresh passing E Ink golden receipt required')
+    if receipt.get('ux02_overlay_sha256') != qa.native_goldens.ux02_goldens.MANIFEST_SHA256:
+        raise ValueError('Fresh passing UX02 overlay receipt required')
     if receipt.get('integrated_reader_overlay_sha256') != qa.native_goldens.INTEGRATED_SHA256:
         raise ValueError('Current integrated reader overlay receipt required')
     if receipt.get('library_closure_overlay_sha256') != qa.native_goldens.LIBRARY_CLOSURE_SHA256:

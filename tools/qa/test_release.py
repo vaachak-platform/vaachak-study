@@ -9,6 +9,7 @@ import zipfile
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
+import qualification as debug_policy
 spec = importlib.util.spec_from_file_location('release', Path(__file__).with_name('release-local.py'))
 r = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r)
@@ -64,6 +65,31 @@ class ReleaseTests(unittest.TestCase):
 
     def test_wrong_package_hierarchy(self):
         with self.assertRaises(ValueError): r.policy.nodes('<hierarchy><node package="'+r.DEBUG+'"/></hierarchy>')
+
+    def test_policy_import_does_not_change_debug_identity(self):
+        self.assertIsNot(r.policy, debug_policy)
+        self.assertEqual(debug_policy.APP, r.DEBUG)
+        self.assertEqual(r.policy.APP, r.APP)
+        for policy, accepted, rejected in ((debug_policy, r.DEBUG, r.APP),
+                                          (r.policy, r.APP, r.DEBUG)):
+            def tree(package):
+                return '<hierarchy><node package="' + package + '"/></hierarchy>'
+            self.assertEqual(policy.nodes(tree(accepted)).tag, 'hierarchy')
+            with self.assertRaisesRegex(ValueError, 'Study accessibility hierarchy unavailable'):
+                policy.nodes(tree(rejected))
+
+    def test_policy_mixed_tree_actions_stay_package_scoped(self):
+        def node(package, label):
+            return (f'<node package="{package}" text="{label}" bounds="[0,0][100,100]" '
+                    'clickable="true" enabled="true"/>')
+        raw = '<hierarchy>' + node(r.APP, 'Release') + node(r.DEBUG, 'Debug') + '</hierarchy>'
+        for policy, accepted, rejected in ((debug_policy, 'Debug', 'Release'),
+                                          (r.policy, 'Release', 'Debug')):
+            tree = policy.nodes(raw)
+            self.assertEqual(policy.action(tree, accepted, r.SIZE), (50, 50))
+            self.assertFalse(policy.has_label(tree, rejected, r.SIZE))
+            with self.assertRaisesRegex(ValueError, 'enabled clickable'):
+                policy.action(tree, rejected, r.SIZE)
 
     def test_identity_guard(self):
         d=r.Device.__new__(r.Device);d.adb=['adb','-s','emulator-5554']

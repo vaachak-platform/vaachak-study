@@ -9,6 +9,7 @@ import sys
 sys.dont_write_bytecode = True
 from design_contract import APPROVED_V1_SHA256, SCREENS
 import s032_goldens
+import ux02_goldens
 
 ROOT = Path(__file__).resolve().parents[2]
 HISTORICAL_SHA256 = 'b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb29361083387'
@@ -92,7 +93,9 @@ def verify(root=ROOT):
     return {'historical': historical, 'active': active, 'reader': verify_reader(root),
             'epub': verify_epub(root), 'integrated_reader': verify_integrated_reader(root),
             'library_closure': verify_library_closure(root),
-            's032_notes': s032_goldens.verify(root, PROFILES, APPROVED_V1_SHA256)}
+            's032_notes': s032_goldens.verify(root, PROFILES, APPROVED_V1_SHA256),
+            'ux02_r3': ux02_goldens.verify(root, PROFILES, APPROVED_V1_SHA256, ALL_SCREENS,
+                                             READER_SCREENS, EPUB_SCREENS)}
 
 
 def verify_reader(root=ROOT):
@@ -160,7 +163,7 @@ def verify_epub(root=ROOT):
     return data
 
 
-def epub_reference_path(root, profile, screen):
+def historical_epub_reference_path(root, profile, screen):
     return Path(root) / 'docs/design/native-s024-epub' / profile / (screen + '.png')
 
 
@@ -233,7 +236,7 @@ def verify_library_closure(root=ROOT):
     return data
 
 
-def reader_reference_path(root, profile, screen):
+def historical_reader_reference_path(root, profile, screen):
     override = s032_goldens.reference(root, profile, f"reader-{screen}.png")
     if override is not None:
         return override
@@ -244,16 +247,28 @@ def reader_reference_path(root, profile, screen):
     return Path(root) / 'docs/design/native-s02-reader' / profile / f'reader-{screen}.png'
 
 
-def reference_path(root, profile, screen):
+def historical_reference_path(root, profile, screen):
     override = s032_goldens.reference(root, profile, screen + ".png")
     if override is not None:
         return override
     if profile == 'eink' and screen in LIBRARY_CLOSURE_SCREENS and screen != 'reader-details':
         return Path(root) / 'docs/design/native-s026-library/eink' / (screen + '.png')
     if screen == 'library-details-eink':
-        return epub_reference_path(root, profile, screen)
+        return historical_epub_reference_path(root, profile, screen)
     folder = 'native-s02-library' if screen in CHANGED or screen in EXTRA else 'native-v1'
     return Path(root) / 'docs/design' / folder / profile / (screen + '.png')
+
+
+def reference_path(root, profile, screen):
+    return ux02_goldens.reference(root, profile, screen + '.png')
+
+
+def reader_reference_path(root, profile, screen):
+    return ux02_goldens.reference(root, profile, f'reader-{screen}.png')
+
+
+def epub_reference_path(root, profile, screen):
+    return ux02_goldens.reference(root, profile, screen + '.png')
 
 
 def require_pillow():
@@ -310,7 +325,7 @@ def compare(root, evidence, profile, baseline=None, *, include_library=True):
     root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
     size, _, bars = PROFILES[profile]
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': APPROVED_SHA256,
-              'ignored_system_bar_rows': list(bars),
+              'ux02_overlay_sha256': ux02_goldens.MANIFEST_SHA256, 'ignored_system_bar_rows': list(bars),
               'scope': 'S02 library and shell' if include_library else 'shell only',
               'epub_overlay_sha256': EPUB_SHA256,
               'library_closure_overlay_sha256': LIBRARY_CLOSURE_SHA256,
@@ -345,7 +360,7 @@ def compare_reader(root, evidence, profile, baseline=None):
     root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
     size, _, bars = PROFILES[profile]
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': READER_SHA256,
-              'library_baseline_sha256': APPROVED_SHA256, 'ignored_system_bar_rows': list(bars),
+              'library_baseline_sha256': APPROVED_SHA256, 'ux02_overlay_sha256': ux02_goldens.MANIFEST_SHA256, 'ignored_system_bar_rows': list(bars),
               'scope': 'S02.3 reader with S02.5 E Ink overlay',
               'integrated_reader_overlay_sha256': INTEGRATED_SHA256,
               'library_closure_overlay_sha256': LIBRARY_CLOSURE_SHA256,
@@ -386,7 +401,7 @@ def compare_epub(root, evidence, profile):
     root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
     size, _, bars = PROFILES[profile]
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': EPUB_SHA256,
-              'ignored_system_bar_rows': list(bars), 'scope': 'S02.4 EPUB references', 'screens': {}}
+              'ux02_overlay_sha256': ux02_goldens.MANIFEST_SHA256, 'ignored_system_bar_rows': list(bars), 'scope': 'S02.4 EPUB references', 'screens': {}}
     diff_dir = evidence / 'epub-visual-diffs'
     report_path = evidence / 'epub-visual-comparison.json'
     if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():
@@ -420,6 +435,7 @@ def main():
     args = parser.parse_args()
     if args.command == 'verify':
         verify()
+        print(f'PASS: 86 UX02 R3 archived references; SHA-256 {ux02_goldens.MANIFEST_SHA256}')
         print(f'PASS: 58 pinned native views; 36 historical images preserved; library SHA-256 {APPROVED_SHA256}')
         print(f"PASS: 14 S03.2 overlay images; archived replay approval; SHA-256 {s032_goldens.MANIFEST_SHA256}")
         print(f'PASS: reader manifest SHA-256 {READER_SHA256}; live repeatability is separate')
