@@ -17,10 +17,14 @@ class Q01XmlGrammarTest {
             " encoding='UTF-8\"", "encoding='UTF-8'", " encoding='utf8'", " Encoding='UTF-8'")
         val standalones = listOf("", " standalone='yes'", "\tstandalone=\"no\"", " standalone='YES'",
             " standalone='no\"", "standalone='no'", " standalone='maybe'")
-        for (version in versions) for (encoding in encodings) for (standalone in standalones) {
-            for (end in listOf("?>", " \t\r\n?>", "? >", " ?>?>", "\u000B?>")) {
-                compare("<?xml$version$encoding$standalone$end")
-            }
+        for (version in versions) for (encoding in encodings) {
+            compareSuffixes("<?xml$version$encoding", standalones)
+        }
+    }
+
+    private fun compareSuffixes(prefix: String, standalones: List<String>) {
+        for (standalone in standalones) for (end in listOf("?>", " \t\r\n?>", "? >", " ?>?>", "\u000B?>")) {
+            compare("$prefix$standalone$end")
         }
     }
 

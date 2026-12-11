@@ -28,7 +28,7 @@ internal class EpubLibraryAccess(
             val result = withContext(io) {
                 val dir = EpubWorkspace.create(app.cacheDir)
                 workspace = dir
-                val opened = HybridBook.open(app, store, document, root, dir, io)
+                val opened = HybridBookOpener(app, store, root, dir, io).open(document)
                 book = opened
                 val validity = combine(db.profiles().observe(), db.library().observe(document.profileId)) { profiles,
                     docs ->

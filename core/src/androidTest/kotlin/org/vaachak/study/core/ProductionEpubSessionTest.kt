@@ -41,11 +41,8 @@ class ProductionEpubSessionTest {
             } as ImportResult.Added).document
             val target = EpubTarget(0, progression = 0.75)
             val display = HybridAppearance(ReaderPaper.SEPIA, ReaderFamily.SANS, ReaderSpacing.RELAXED, 140)
-            verifyCancelledOpen(repo, doc)
-            val beforeOpen = io.count
-            val first = repo.openEpub(doc)
+            val first = openObserved(repo, doc, io)
             val restored = try {
-                check(io.count > beforeOpen)
                 check(runCatching { repo.openEpub(doc) }.isFailure)
                 val competing = LibraryRepository(db, context, Dispatchers.IO)
                 check(runCatching { competing.openEpub(doc) }.isFailure)
@@ -85,6 +82,17 @@ class ProductionEpubSessionTest {
             context.getSharedPreferences("study-epub-display-v1", Context.MODE_PRIVATE).edit().remove(profile).commit()
         }
         Unit
+    }
+
+    private suspend fun openObserved(repo: LibraryRepository, doc: LibraryDocument, io: TrackingIo): EpubSession {
+        verifyCancelledOpen(repo, doc)
+        val before = io.count
+        val session = repo.openEpub(doc)
+        if (io.count <= before) {
+            session.close()
+            error("Opening EPUB did not use the injected dispatcher")
+        }
+        return session
     }
 
     private suspend fun verifyCancelledOpen(repo: LibraryRepository, doc: LibraryDocument) = coroutineScope {

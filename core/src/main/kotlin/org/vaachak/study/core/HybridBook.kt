@@ -1,7 +1,5 @@
 package org.vaachak.study.core
 
-import android.content.Context
-import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
@@ -71,12 +69,6 @@ internal class HybridBook internal constructor(
     }
 
     override fun close() { try { publication.close() } finally { prepared.close() } }
-
-    companion object {
-        suspend fun open(context: Context, store: EpubReadingStore, document: LibraryDocument,
-                         sourceRoot: File, workspace: File, io: CoroutineDispatcher): HybridBook =
-            HybridBookOpener(context, store, sourceRoot, workspace, io).open(document)
-    }
 }
 
 internal class HybridReadingAccess(
