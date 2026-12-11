@@ -142,8 +142,11 @@ private class StudyAppExercise(private val rule: StudyRule) {
             else {
                 if (label == "library") awaitText("No documents yet")
                 layout.fullyVisible("empty-$label")
-                if (label == "library") rule.onNodeWithText("No documents yet").assertIsDisplayed()
-                else rule.onNodeWithText("Not available in the S01 foundation build.").assertIsDisplayed()
+                when (label) {
+                    "library" -> rule.onNodeWithText("No documents yet").assertIsDisplayed()
+                    "notes" -> rule.onNodeWithTag("notes-enter").assertIsDisplayed()
+                    else -> rule.onNodeWithText("Not available in the S01 foundation build.").assertIsDisplayed()
+                }
             }
             capture("$label-$theme", theme != "dark")
         }

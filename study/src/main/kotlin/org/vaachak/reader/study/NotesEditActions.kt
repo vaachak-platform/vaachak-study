@@ -1,0 +1,39 @@
+package org.vaachak.reader.study
+
+import java.util.UUID
+import org.vaachak.study.core.ReaderSourceAnchor
+import org.vaachak.study.core.vault.NoteDraft
+
+internal fun NotesUiModel.startNote(anchor: ReaderSourceAnchor?) = guarded {
+    if (notebook != null) editor = NoteEditorState(null, NoteDraft("", ""), anchor)
+}
+
+internal fun NotesUiModel.openNote(id: UUID) = task({ note(id) }) {
+    editor = NoteEditorState(it, it.draft, null)
+    clearSearch()
+}
+
+internal fun NotesUiModel.draft(value: NoteDraft) = guarded { editor = editor?.withDraft(value) }
+
+internal fun NotesUiModel.saveNote() {
+    val state = editor ?: return
+    val parent = state.original?.notebook ?: notebook?.id
+    if (parent == null || state.draft.title.isBlank()) return
+    task({
+        val original = state.original
+        if (original == null) createNote(parent, state.draft, state.anchor)
+        else { updateNote(original.id, original.revision, state.draft); original.id }
+    }) { id -> editor = null; openNote(id) }
+}
+
+internal fun NotesUiModel.cancelEditor() = guarded {
+    if (dirty) confirmation = NotesConfirmation.DISCARD else discard()
+}
+
+internal fun NotesUiModel.discard() = guarded {
+    val parent = editor?.original?.notebook
+    editor = null
+    notebookEdit = null
+    confirmation = null
+    if (parent != null && parent != notebook?.id) browseNotes(parent)
+}

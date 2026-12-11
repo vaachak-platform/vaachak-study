@@ -42,7 +42,10 @@ internal fun StudyContent(
             when {
                 active == null -> Text("Preparing local profile…", Modifier.padding(16.dp))
                 destination == Destination.SETTINGS -> SettingsScreen(wide, category, model, onCategory)
-                destination == Destination.LIBRARY -> key(active.id) { LibraryScreen(active, wide, model.library) }
+                destination == Destination.LIBRARY -> key(active.id) {
+                    LibraryOrLinkedSource(active, wide, model.library)
+                }
+                destination == Destination.NOTES -> key(active.id) { NotesPanel(active.id, model.notesUi) }
                 else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ScreenTitle(destination)
@@ -107,7 +110,6 @@ private fun GoalCard(active: Profile, busy: Boolean, onSave: (String, String) ->
 @Composable
 private fun PlannedContent(destination: Destination) {
     val (title, explanation) = when (destination) {
-        Destination.NOTES -> "No notes yet" to "Source-linked notes and annotations are planned for S03."
         Destination.TUTOR -> "No lessons yet" to "Offline curriculum and guided lessons are planned for S05."
         Destination.PRACTICE -> "No reviews yet" to "Flashcards and tests are planned for S04."
         else -> error("Unsupported destination")

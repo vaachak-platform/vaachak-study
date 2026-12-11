@@ -1,6 +1,11 @@
 package org.vaachak.reader.study
 
+import android.view.Window
 import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,44 +24,69 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun StudyApp(model: StudyViewModel) {
+fun StudyApp(model: StudyViewModel, window: Window? = null) {
     val display by model.display.collectAsStateWithLifecycle()
     val profiles by model.profiles.collectAsStateWithLifecycle()
     var destination by rememberSaveable { mutableStateOf(Destination.TODAY) }
     var previous by rememberSaveable { mutableStateOf(Destination.TODAY) }
     var category by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
+    val routing = remember(model, window) { StudyNotesRouting(model.notesUi, window) }
+    val active = profiles.singleOrNull { it.active }?.id
     val select: (Destination) -> Unit = { next ->
-        if (destination != Destination.SETTINGS && next == Destination.SETTINGS) previous = destination
-        destination = next
-        category = null
+        if (routing.select(destination, next)) {
+            if (destination != Destination.SETTINGS && next == Destination.SETTINGS) previous = destination
+            destination = next
+            category = null
+        }
     }
-    StudyTheme(display) {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
-                val wide = StudyLayout.wide(maxWidth.value, LocalDensity.current.fontScale)
-                BackHandler(destination != Destination.TODAY) {
-                    if (destination == Destination.SETTINGS && category != null && !wide) category = null
-                    else select(if (destination == Destination.SETTINGS) previous else Destination.TODAY)
-                }
-                Column {
-                    StudyHeader(profiles.singleOrNull { it.active }?.name,
-                        onSettings = { select(Destination.SETTINGS) }, onProfile = {
-                            select(Destination.SETTINGS)
-                            category = SettingsCategory.GENERAL
-                        })
-                    if (wide) {
-                        Row(Modifier.weight(1f)) {
-                            StudyRail(destination, select)
-                            Column(Modifier.weight(1f)) {
-                                StudyContent(destination, model, wide, category) { category = it }
-                            }
-                        }
-                    } else {
+    LaunchedEffect(active) { routing.profileChanged(active) }
+    LaunchedEffect(destination) {
+        if (destination != Destination.NOTES) {
+            withFrameNanos { }
+            withFrameNanos { }
+            routing.privacy?.release()
+        }
+    }
+    val route = routing.route(active, select)
+    CompositionLocalProvider(LocalNotesRoute provides route, LocalNotesPrivacy provides routing.privacy) {
+        StudyTheme(display) {
+            StudyShell(model, ShellRoute(destination, previous, category, profiles.singleOrNull { it.active }?.name),
+                select) { category = it }
+        }
+    }
+}
+
+private class ShellRoute(val destination: Destination, val previous: Destination,
+                         val category: SettingsCategory?, val profileName: String?)
+
+@Composable
+private fun StudyShell(model: StudyViewModel, state: ShellRoute, select: (Destination) -> Unit,
+                       setCategory: (SettingsCategory?) -> Unit) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
+            val wide = StudyLayout.wide(maxWidth.value, LocalDensity.current.fontScale)
+            BackHandler(state.destination != Destination.TODAY) {
+                if (state.destination == Destination.SETTINGS && state.category != null && !wide) setCategory(null)
+                else select(if (state.destination == Destination.SETTINGS) state.previous else Destination.TODAY)
+            }
+            Column {
+                StudyHeader(state.profileName,
+                    onSettings = { select(Destination.SETTINGS) }, onProfile = {
+                        select(Destination.SETTINGS)
+                        setCategory(SettingsCategory.GENERAL)
+                    })
+                if (wide) {
+                    Row(Modifier.weight(1f)) {
+                        StudyRail(state.destination, select)
                         Column(Modifier.weight(1f)) {
-                            StudyContent(destination, model, wide, category) { category = it }
+                            StudyContent(state.destination, model, wide, state.category, setCategory)
                         }
-                        StudyBottomBar(destination, select)
                     }
+                } else {
+                    Column(Modifier.weight(1f)) {
+                        StudyContent(state.destination, model, wide, state.category, setCategory)
+                    }
+                    StudyBottomBar(state.destination, select)
                 }
             }
         }

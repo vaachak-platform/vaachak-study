@@ -74,6 +74,7 @@ internal fun PdfReaderTools(session: PdfReaderSession, page: Int, dismiss: () ->
                     }
                 }
             }
+            ReaderNoteAction("pdf-create-note", !state.busy) { session.anchor(page) }
             if (state.error) Text("Operation failed. Close and reopen tools to retry.")
             if (state.busy) Text("Working…")
             when (state.tab) {

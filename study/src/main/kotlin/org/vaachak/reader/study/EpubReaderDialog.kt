@@ -58,10 +58,15 @@ import org.vaachak.study.core.EpubRenderPage
 import org.vaachak.study.core.EpubSession
 import org.vaachak.study.core.EpubTarget
 import org.vaachak.study.core.LibraryDocument
+import org.vaachak.study.core.ReaderSourceAnchor
 
 @Composable
 internal fun EpubReaderDialog(document: LibraryDocument, open: suspend (LibraryDocument) -> EpubSession,
-    dismiss: () -> Unit) {
+    dismiss: () -> Unit) = EpubReaderDialog(document, open, null, dismiss)
+
+@Composable
+internal fun EpubReaderDialog(document: LibraryDocument, open: suspend (LibraryDocument) -> EpubSession,
+    anchor: ReaderSourceAnchor.Epub?, dismiss: () -> Unit) {
     var attempt by remember { mutableIntStateOf(0) }
     var controller by remember { mutableStateOf<EpubReaderController?>(null) }
     var openFailed by remember { mutableStateOf(false) }
@@ -85,7 +90,7 @@ internal fun EpubReaderDialog(document: LibraryDocument, open: suspend (LibraryD
                 controller = reader
                 val watcher = launch { opened.authorized.collect { if (!it) reader.stop(failure = true) } }
                 try {
-                    reader.initialize()
+                    reader.initialize(anchor)
                     snapshotFlow { reader.failed }.first { it }
                     failed = true
                 } finally { watcher.cancel() }

@@ -74,6 +74,10 @@ interface VaultCollectionQueries {
 
     @Query("DELETE FROM vault_notes WHERE profileId = :profile AND id = :id AND revision = :expected")
     fun deleteNote(profile: String, id: String, expected: Long): Int
+
+    @Query("DELETE FROM vault_notebooks WHERE profileId = :profile AND id = :id AND revision = :expected " +
+        "AND NOT EXISTS (SELECT 1 FROM vault_notes WHERE profileId = :profile AND notebookId = :id)")
+    fun deleteEmptyNotebook(profile: String, id: String, expected: Long): Int
 }
 
 @Dao

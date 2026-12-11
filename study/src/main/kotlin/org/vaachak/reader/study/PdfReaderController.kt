@@ -12,6 +12,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.vaachak.study.core.PdfReaderSession
+import org.vaachak.study.core.ReaderSourceAnchor
 
 internal data class ReaderFrame(val page: Int, val bitmap: Bitmap)
 internal data class ReaderState(
@@ -40,6 +41,13 @@ internal class PdfReaderController(
     private var generation = 0L
     private var edge = READER_MIN_EDGE
     private var acknowledged: ReaderFrame? = null
+
+    private var sourceAnchor: ReaderSourceAnchor.Pdf? = null
+
+    fun initialAnchor(anchor: ReaderSourceAnchor.Pdf) {
+        check(!started && !closed)
+        sourceAnchor = anchor
+    }
 
     fun start() {
         if (started || closed) return
@@ -72,6 +80,7 @@ internal class PdfReaderController(
         closed = true
         generation++
         acknowledged = null
+        sourceAnchor = null
         mutable.value = ReaderState()
         requests.close()
         session?.close()
@@ -82,8 +91,10 @@ internal class PdfReaderController(
             val opened = open()
             session = opened
             if (closed) return
-            mutable.value = ReaderState(count = opened.pageCount, target = opened.initialPage)
-            request(opened.initialPage)
+            val first = sourceAnchor?.let { opened.resolve(it) } ?: opened.initialPage
+            sourceAnchor = null
+            mutable.value = ReaderState(count = opened.pageCount, target = first)
+            request(first)
             for (request in requests) {
                 if (closed) break
                 render(opened, request)
