@@ -11,6 +11,7 @@ import org.vaachak.study.core.LibraryRepository
 import org.vaachak.study.core.ProfileRepository
 import org.vaachak.study.core.StudyDatabase
 import org.vaachak.study.core.StudyPreferences
+import org.vaachak.study.core.vault.ProtectedNotesFactory
 import javax.inject.Singleton
 
 @Module
@@ -28,6 +29,11 @@ object StudyModule {
     @Singleton
     fun library(database: StudyDatabase, @ApplicationContext context: Context): LibraryRepository =
         LibraryRepository(database, context, Dispatchers.IO)
+
+    @Provides
+    @Singleton
+    fun notesFactory(database: StudyDatabase, library: LibraryRepository): ProtectedNotesFactory =
+        ProtectedNotesFactory(database, library, Dispatchers.IO)
 
     @Provides
     @Singleton

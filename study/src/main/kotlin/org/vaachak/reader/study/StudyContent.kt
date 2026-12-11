@@ -2,7 +2,6 @@ package org.vaachak.reader.study
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -42,11 +41,16 @@ internal fun StudyContent(
             when {
                 active == null -> Text("Preparing local profile…", Modifier.padding(16.dp))
                 destination == Destination.SETTINGS -> SettingsScreen(wide, category, model, onCategory)
-                destination == Destination.LIBRARY -> key(active.id) { LibraryScreen(active, wide, model.library) }
+                destination == Destination.LIBRARY -> key(active.id) {
+                    LibraryOrLinkedSource(active, wide, model.library)
+                }
+                destination == Destination.NOTES -> key(active.id) { NotesPanel(active.id, model.notesUi) }
                 else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ScreenTitle(destination)
-                    if (destination == Destination.TODAY) TodayContent(active, busy, wide, model::saveGoal)
+                    if (destination == Destination.TODAY) key(active.id) {
+                        TodayDashboard(active, busy, wide, model)
+                    }
                     else PlannedContent(destination)
                 }
             }
@@ -62,40 +66,7 @@ internal fun ScreenTitle(destination: Destination) {
 }
 
 @Composable
-private fun TodayContent(active: Profile, busy: Boolean, wide: Boolean, onSave: (String, String) -> Unit) {
-    if (wide) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f)) { SessionCard() }
-            Column(Modifier.weight(1f)) { GoalCard(active, busy, onSave) }
-        }
-    } else {
-        SessionCard()
-        GoalCard(active, busy, onSave)
-    }
-    Text("Upcoming learning activities", style = MaterialTheme.typography.labelLarge)
-    OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("No scheduled activities yet", style = MaterialTheme.typography.titleMedium)
-            Text("Study plans, due reviews and recent notes will appear when those features are available.",
-                style = MaterialTheme.typography.bodySmall)
-        }
-    }
-}
-
-@Composable
-private fun SessionCard() {
-    Text("Your next study session", style = MaterialTheme.typography.labelLarge)
-    OutlinedCard(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("today-empty-session")) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Start your study library", style = MaterialTheme.typography.titleMedium)
-            Text("Import PDF or EPUB documents in Library.")
-            Text("Your documents remain on this device.", style = MaterialTheme.typography.bodySmall)
-        }
-    }
-}
-
-@Composable
-private fun GoalCard(active: Profile, busy: Boolean, onSave: (String, String) -> Unit) {
+internal fun GoalCard(active: Profile, busy: Boolean, onSave: (String, String) -> Unit) {
     Text("Personal study goal", style = MaterialTheme.typography.labelLarge)
     OutlinedCard(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("today-goal-card")) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -107,7 +78,6 @@ private fun GoalCard(active: Profile, busy: Boolean, onSave: (String, String) ->
 @Composable
 private fun PlannedContent(destination: Destination) {
     val (title, explanation) = when (destination) {
-        Destination.NOTES -> "No notes yet" to "Source-linked notes and annotations are planned for S03."
         Destination.TUTOR -> "No lessons yet" to "Offline curriculum and guided lessons are planned for S05."
         Destination.PRACTICE -> "No reviews yet" to "Flashcards and tests are planned for S04."
         else -> error("Unsupported destination")

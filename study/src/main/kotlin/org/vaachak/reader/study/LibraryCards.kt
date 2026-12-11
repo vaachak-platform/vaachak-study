@@ -116,13 +116,13 @@ internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: B
                 CardText(document)
                 if (document.format == "PDF") {
                     Button(onClick = { open?.invoke() }, enabled = open != null && !busy && !document.pendingRemoval,
-                        modifier = Modifier.testTag("pdf-open")) {
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pdf-open")) {
                         Text(if (document.readingPosition == null) "Open reader" else "Resume")
                     }
                     Text("Page-by-page reading · Original PDF unchanged")
                 } else if (document.format == "EPUB" && open != null) {
                     Button(onClick = open, enabled = !busy && !document.pendingRemoval,
-                        modifier = Modifier.testTag("epub-open")) {
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("epub-open")) {
                         Text(if (document.readingPosition == null) "Open EPUB" else "Resume EPUB")
                     }
                     Text("Reflowable reading · Original EPUB unchanged")
@@ -132,6 +132,8 @@ internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: B
                 }
             }
         }
+        Text("Source edition", style = MaterialTheme.typography.titleMedium)
+        Text("Links are bound to this original edition, not its filename.")
         Text("File information", style = MaterialTheme.typography.titleMedium)
         DocumentFacts(profile, document)
         Text("Manage document", style = MaterialTheme.typography.titleMedium)
@@ -139,13 +141,14 @@ internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: B
             OutlinedButton(onClick = manage, enabled = !busy && !document.pendingRemoval,
                 modifier = Modifier.testTag("library-manage")) { Text("Edit metadata or relink") }
         }
-        Text("Removing this entry deletes its private library copy, not the original file.")
+        Text("Removing this entry deletes its private library copy, not the original file. Linked notes are retained.")
         OutlinedButton(onClick = { confirm = true }, enabled = !busy, modifier = Modifier.testTag("library-remove")) {
             Text(if (document.pendingRemoval) "Retry removal" else "Remove from library")
         }
     }
     if (confirm) GuardedConfirmation(onDismissRequest = { confirm = false }, title = { Text("Remove document?") },
-        text = { Text("Remove ${document.title} from ${profile.name}? Your original file will not be changed.") },
+        text = { Text("Remove ${document.title} from ${profile.name}? Your original file and saved notes remain. " +
+            "Links to this record may become unavailable.") },
         confirmButton = { Button(onClick = { confirm = false; remove() }) { Text("Remove") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancel") } })
 }

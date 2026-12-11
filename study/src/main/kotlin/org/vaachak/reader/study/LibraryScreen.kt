@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -19,6 +20,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -243,13 +246,15 @@ private fun LibraryControls(data: LibraryBrowserData, choose: (LibrarySelection)
                             onImport: () -> Unit, callbacks: LibraryCallbacks) {
     val selection = data.selection
     ScreenTitle(Destination.LIBRARY)
+    Text("Your local documents", style = MaterialTheme.typography.titleMedium)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = onImport, enabled = !data.operation.busy, modifier = Modifier.testTag("library-import")) {
+        Button(onClick = onImport, enabled = !data.operation.busy,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("library-import")) {
             Text("Import")
         }
         OutlinedButton(onClick = { callbacks.workspaces?.invoke() },
             enabled = callbacks.workspaces != null && !data.operation.busy,
-            modifier = Modifier.testTag("library-workspaces")) { Text("Workspaces") }
+            modifier = Modifier.heightIn(min = 48.dp).testTag("library-workspaces")) { Text("Workspaces") }
     }
     data.workspaceName?.let { name ->
         Text("Workspace: $name", Modifier.testTag("library-workspace-name"))
@@ -263,6 +268,7 @@ private fun LibraryControls(data: LibraryBrowserData, choose: (LibrarySelection)
         Text(data.operation.message, Modifier.testTag("library-notice"))
         TextButton(onClick = callbacks.dismiss) { Text("Dismiss message") }
     }
+    HorizontalDivider()
     OutlinedTextField(selection.query, { choose(selection.copy(query = it.take(LibraryRules.MAX_NAME))) },
         modifier = Modifier.fillMaxWidth().testTag("library-search"), singleLine = true,
         label = { Text("Search library") }, placeholder = { Text("Titles, authors, filenames") })
@@ -270,7 +276,7 @@ private fun LibraryControls(data: LibraryBrowserData, choose: (LibrarySelection)
         DocumentFilter.entries.forEach { filter ->
             FilterChip(selected = selection.filter == filter, onClick = { choose(selection.copy(filter = filter)) },
                 label = { Text(if (filter == DocumentFilter.ALL) "All" else filter.name) },
-                modifier = Modifier.testTag("filter-${filter.name.lowercase()}"))
+                modifier = Modifier.heightIn(min = 48.dp).testTag("filter-${filter.name.lowercase()}"))
         }
     }
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -281,5 +287,6 @@ private fun LibraryControls(data: LibraryBrowserData, choose: (LibrarySelection)
             Text(if (selection.sort == DocumentSort.RECENT) "Recently added" else "Title A–Z")
         }
     }
-    Text("${data.visible.size} documents", Modifier.testTag("library-count"))
+    Text("${data.visible.size} documents", Modifier.testTag("library-count"),
+        style = MaterialTheme.typography.titleMedium)
 }

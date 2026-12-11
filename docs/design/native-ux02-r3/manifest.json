@@ -1,0 +1,1160 @@
+{
+  "apks": {
+    "core/build/outputs/apk/androidTest/debug/core-debug-androidTest.apk": "85eb391078ae5b28d14595d04e8c2ba398e88cfa606b391bb9a9256a48ce7863",
+    "study/build/outputs/apk/androidTest/debug/study-debug-androidTest.apk": "4f76520be0bb42f329a7420c5cf186d7589d875a21e44d2ca9209a10442d2917",
+    "study/build/outputs/apk/debug/study-debug.apk": "67d293d001a0f4c8c6a7983ff611661de6c3ae3dba2505f73ec0d34683c0a49e"
+  },
+  "approval": "OWNER_APPROVED",
+  "approval_statement": "I accept the UI changes as I said earlier, once in production, if there are any UI issues, we can fix them later. these differences are minimal",
+  "design_sha256": "02075f1d0db4426f0641fd5d11bf3a769785aae3c3488e8fff6e05c798be6aed",
+  "head": "826d125a884bfd6a478a10ec131ac567a6068540",
+  "images": {
+    "eink/epub-bookmarks.png": {
+      "capture": "eink/epub-candidate/epub-bookmarks.png",
+      "diff_sha256": "1457260726588b92f50e70a83f144f37fd971449ee6041ed5b6365720a5d8c8e",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 54643,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-bookmarks",
+      "sha256": "f40e44d16580b084abe98d0480f6d36c12a715115d406a9428118f6f7098c975"
+    },
+    "eink/epub-containment.png": {
+      "capture": "eink/epub-candidate/epub-containment.png",
+      "diff_sha256": "f767cc3ad72a3b8abef10bdc896416efa772c4fb52642ea67c375a37d6192004",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 746,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 98,
+        "status": "FAIL"
+      },
+      "screen": "epub-containment",
+      "sha256": "fa5d3fb54be1404edd7aa2e8f67bdcb75513229a1eeb04e38bb4bf965dccddde"
+    },
+    "eink/epub-contents.png": {
+      "capture": "eink/epub-candidate/epub-contents.png",
+      "diff_sha256": "4418068c48630d4495bae7abe100fa05784f22f6bdf26ea1329723d07d989359",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 52316,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-contents",
+      "sha256": "aeac91fc1d41935e27472d1105842bd5866fdf4b833f0c57642e225afa2a4766"
+    },
+    "eink/epub-corpus-candle-second.png": {
+      "capture": "eink/epub-candidate/epub-corpus-candle-second.png",
+      "diff_sha256": "419a66d8dbb9ff646d527e8d1c89537314da32558e6ba22ed892fe3a43cc02ca",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 48011,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-candle-second",
+      "sha256": "4c2dd7881375d55cdb3a7e85c86301d2b0be4540af8f7bbd8d7d1eca70592dd2"
+    },
+    "eink/epub-corpus-candle.png": {
+      "capture": "eink/epub-candidate/epub-corpus-candle.png",
+      "diff_sha256": "3e23903e22218cde607cf73b6a9e7d5b990a20890c4f756770bac7571a9d266b",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 1389811,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-candle",
+      "sha256": "63a0b488f1b228db1a078ab36968463bb696bd5357d4b9229e3edb11a49c841d"
+    },
+    "eink/epub-corpus-geometry-second.png": {
+      "capture": "eink/epub-candidate/epub-corpus-geometry-second.png",
+      "diff_sha256": "b6f15f2e4e19ec5b7d0f3c67f670352ffae3ef895d64326e18ebf55224c2c937",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 49311,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-geometry-second",
+      "sha256": "6fd1040d4f4fd40b7bd842a0aa3a06485e99f40b16a791edf2c63d4660f91503"
+    },
+    "eink/epub-corpus-geometry.png": {
+      "capture": "eink/epub-candidate/epub-corpus-geometry.png",
+      "diff_sha256": "877fe524812482fb3d591c5cd71f5dab701ff603a53b446f6de72641dcc6b199",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 48364,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-geometry",
+      "sha256": "a3ae7fc68177bbc502e562861a7413ca342640a932a025fd97f4d0f1c028e17c"
+    },
+    "eink/epub-corpus-science-second.png": {
+      "capture": "eink/epub-candidate/epub-corpus-science-second.png",
+      "diff_sha256": "0756b108157318fccbe414b23ae8e4199f320804831e438d3ff922bd4679d3f0",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 51838,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-science-second",
+      "sha256": "0135bae86ca22226d6297c2ca0695abb40736dcea9e1dd2c8ea52644fe6c308b"
+    },
+    "eink/epub-corpus-science.png": {
+      "capture": "eink/epub-candidate/epub-corpus-science.png",
+      "diff_sha256": "81a3700f45c9b5ef7305c0efa658077e233eaaf760b1fc488fb6943f3b393919",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 50891,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-science",
+      "sha256": "3d1c9b1265dbfeaf5992c74f352aae2facb15bb28c4555f9215505d1223d05c2"
+    },
+    "eink/epub-display.png": {
+      "capture": "eink/epub-candidate/epub-display.png",
+      "diff_sha256": "776a35b121da7c53c6aa5d24fffc0c1eeb8118a12d9e097dee4bdd9c88997090",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 65027,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-display",
+      "sha256": "95457edc44eb8e055cd902e00fd0ee99bb8c6acb6394c5a033afbc41973dabbb"
+    },
+    "eink/epub-focus.png": {
+      "capture": "eink/epub-candidate/epub-focus.png",
+      "diff_sha256": "ab9ee6b9ca9e212f9ed7fa948ca81707bf2db8037aa928d9a455e1fde4679b9a",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 21595,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-focus",
+      "sha256": "4e8014a13c54a1cf17853a9a470044333af34ccb88f0b06ce075d90119af99ee"
+    },
+    "eink/epub-reader.png": {
+      "capture": "eink/epub-candidate/epub-reader.png",
+      "diff_sha256": "0053465e7540fa412e8678801491de3a4ff51989770950326066eea0bb0c878e",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 44656,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-reader",
+      "sha256": "d5b50af603e680bf14f63933e3401697555aa061ff80cc9763398a486abaa2e4"
+    },
+    "eink/epub-resume.png": {
+      "capture": "eink/epub-candidate/epub-resume.png",
+      "diff_sha256": "cb6fd27d5333603a5ceb62e4a63339b2248f6e4d5c0e5a47aee7ee436fa10f4f",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 44870,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-resume",
+      "sha256": "83188f335105ed9d4cf34af1ffe6a11c3f9721cf027bcb84c18f5c5f780fdb5a"
+    },
+    "eink/epub-search.png": {
+      "capture": "eink/epub-candidate/epub-search.png",
+      "diff_sha256": "d0472367fab41a558f082fb8b0744b2e2a005c1ddc01c4a038fa7fcadaf5c91f",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 62390,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-search",
+      "sha256": "6ab8fa36f4f3b649425e067309fc18b1d8bc02fa6708a4376e7c3a23f0fce1fa"
+    },
+    "eink/library-dark.png": {
+      "capture": "eink/native/library-dark.png",
+      "diff_sha256": "c3cae056b6ff476b7c444456d43288b077c5a5808f951e1eed81f8815a804484",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2501529,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-dark",
+      "sha256": "dc240144bef13e657cdbfb72613c991d7c16dc1554f9cf1844dbb49992364380"
+    },
+    "eink/library-details-eink.png": {
+      "capture": "eink/native/library-details-eink.png",
+      "diff_sha256": "f2ae05d7a7462598c5a311ba1549c28aa82cbb401615f6412c262dbc69713f88",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 217052,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-details-eink",
+      "sha256": "a53838e405ee8f6d22a3d168793badd0d6272fcb40baace21f338308a6e62b93"
+    },
+    "eink/library-eink.png": {
+      "capture": "eink/native/library-eink.png",
+      "diff_sha256": "ab4b9bb99a8c24b016d422194073dfa5fdb6035abbe02de3a37e51feb53fbefa",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 131522,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-eink",
+      "sha256": "fa3164ccf3896758a942aec41cf89249f4de32b0f9e8ba00dd70337572eec90a"
+    },
+    "eink/library-light.png": {
+      "capture": "eink/native/library-light.png",
+      "diff_sha256": "cbac6f48e13c31fb18111c748570210d181a68311cc13263533771248b3ef986",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 333413,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-light",
+      "sha256": "20a649d837abc084dd1bb355d942d14377a7cc376d16e5f247f5ad5eba30796b"
+    },
+    "eink/library-populated-dark.png": {
+      "capture": "eink/native/library-populated-dark.png",
+      "diff_sha256": "67bc94a822968b4cd36e00e00e6691f582673f2d7441514de069b03a99cb38ff",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2484115,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-populated-dark",
+      "sha256": "5fabd1730b7f0b35c550390166a0fd17f9a0a99d19f5e765f8814c1c7bfc6b20"
+    },
+    "eink/library-populated-eink.png": {
+      "capture": "eink/native/library-populated-eink.png",
+      "diff_sha256": "83e19b18226e197d20a6842fc99aaa35880c0daf5743bf3db381b819cd0a8caa",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 128988,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-populated-eink",
+      "sha256": "16e93266c3fc2387f0b61d4ace8a3c164c8e29dcc62a8f21897d59475eebd688"
+    },
+    "eink/library-populated-light.png": {
+      "capture": "eink/native/library-populated-light.png",
+      "diff_sha256": "57632641cc085429c5b57662edd1d3905e6612017981e77e64218c0812ca9996",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 474787,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-populated-light",
+      "sha256": "fea6d55de060278f546e0dac0dc831eebede2568faad315ca416708f9640ef01"
+    },
+    "eink/notes-dark.png": {
+      "capture": "eink/native/notes-dark.png",
+      "diff_sha256": "34281873d8672473ffb1cc3f93b91b73267d505ad74cdaad09150544fe415b1e",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2497897,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "notes-dark",
+      "sha256": "d435c018949f7223857173584d505637c6c31c7b105d6ecf6dd652ac8a4a5890"
+    },
+    "eink/notes-eink.png": {
+      "capture": "eink/native/notes-eink.png",
+      "diff_sha256": "7f130bd1cde7dfb1677077b7aad1e1473221191e8f068dde4dcbcabfb3540552",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 74790,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "notes-eink",
+      "sha256": "4c04399f68d808e4e41dcbefecf0683a0b00571f05d0acf9d44c6f4d8e1a11b2"
+    },
+    "eink/notes-light.png": {
+      "capture": "eink/native/notes-light.png",
+      "diff_sha256": "2b8f054bcc50d86629ed708e1b9d8e7e9b696d368dc2721e8741fe31f97bc4ee",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 116334,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "notes-light",
+      "sha256": "2cdb3ea4f2bfd6ac0259048044ee92b93bd88c53ee80412c7ef0bc676a51d324"
+    },
+    "eink/practice-dark.png": {
+      "capture": "eink/native/practice-dark.png",
+      "diff_sha256": "990a1f6e87f61ce29b71869b1ccb72ae8f37d68e1980610fcb248258c1484593",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2505887,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "practice-dark",
+      "sha256": "9a110ac69010d1c177439f90b446633291075bbd06f31f4df022d934b85a2d59"
+    },
+    "eink/practice-eink.png": {
+      "capture": "eink/native/practice-eink.png",
+      "diff_sha256": "d360dc46928741108dbc3898e723cf5c63d79dea06d2eecab2bd7706ce487a5b",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 48703,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "practice-eink",
+      "sha256": "2a7601d44c2d767fa5a808ebb94894c1b812ca04648ee10fed9589ea9c4f6710"
+    },
+    "eink/practice-light.png": {
+      "capture": "eink/native/practice-light.png",
+      "diff_sha256": "a4e8bdd1c08d746adf54b251bfd692bf6741e20ad098803aa9f5693286a29518",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 99909,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "practice-light",
+      "sha256": "673604f56d450575c535db4b927fb10bfac6ec7e78d10813fed12831186994c7"
+    },
+    "eink/reader-dark.png": {
+      "capture": "eink/native/reader-candidate/reader-dark.png",
+      "diff_sha256": "4cb001bd62d1e1d47a4f3d98e291a1ddbee020d2368723717d2f628252e961c3",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 1043879,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "dark",
+      "sha256": "eb5a36184e79db1c57b8e6d4e8c3975641373e734f2c55ab6a69d53d301ef361"
+    },
+    "eink/reader-details.png": {
+      "capture": "eink/native/reader-candidate/reader-details.png",
+      "diff_sha256": "5c5dbf0aac68ec40e2b395b0a546d436de3c0e31193ece42b6a66a6e46de5539",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 209923,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "details",
+      "sha256": "545788c9ee493baffca85447d282a6a380a8b5b475f4ff050cba4485139d3703"
+    },
+    "eink/reader-eink.png": {
+      "capture": "eink/native/reader-candidate/reader-eink.png",
+      "diff_sha256": "912254115912f74f1207f7289a613a03b27bb8736f6cac62c53498139b79e7a1",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 611949,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "eink",
+      "sha256": "11e152e85fb061459ac307f171dd18e3ec7d56346749d77ee36c61f4754f74c1"
+    },
+    "eink/reader-focus.png": {
+      "capture": "eink/native/reader-candidate/reader-focus.png",
+      "diff_sha256": "cd819cd647bda09a1d67eeaf45c78b5833983d428de1a4c43c24153245a11e64",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 12500,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "focus",
+      "sha256": "8e7cf8d9571364c9cb7982bea24e695ccf4b13563655c95f4d356417e6704713"
+    },
+    "eink/reader-jump.png": {
+      "capture": "eink/native/reader-candidate/reader-jump.png",
+      "diff_sha256": "d2fcd1e05cc6410536ab9b97d94c180e656b2247e001915b9108d3c71c0430b7",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 557362,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "jump",
+      "sha256": "d5bb99f0df2c006dcdc023e5d54b17fc45d25115100c5a5a6e9975e3d6d0a323"
+    },
+    "eink/reader-light.png": {
+      "capture": "eink/native/reader-candidate/reader-light.png",
+      "diff_sha256": "4395ce40457fa841a2a4db49d1348f2f16d2ee3d17111f963ed78002e6dc7c63",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 621298,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "light",
+      "sha256": "249cc86b43056590af48c9bf23358bb0b1aab339b7a65e21f7a20eb4cdb6b33e"
+    },
+    "eink/reader-zoom.png": {
+      "capture": "eink/native/reader-candidate/reader-zoom.png",
+      "diff_sha256": "baa91b9e3a16d4d7af4e9ae65da1200f027b9af1e34595662846d60581473d31",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 418406,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "zoom",
+      "sha256": "b00223302918b8430f1d9223ee1b55950959e0d5bdc9ae977cfb7ed620b85e4a"
+    },
+    "eink/settings-dark.png": {
+      "capture": "eink/native/settings-dark.png",
+      "diff_sha256": "276552f84efb61182f0717bb58b0ba0b3f794090bbd12c06e39648fe13d9eb04",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2505742,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "settings-dark",
+      "sha256": "1db291f56437d7eacfa1d0fc85da784be97a5b64e1097f781345e41bfc41e5b1"
+    },
+    "eink/settings-eink.png": {
+      "capture": "eink/native/settings-eink.png",
+      "diff_sha256": "92a702e3954bb7807830a719775118cd730249802efa0d24105e5b9cd9ea6c0e",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 193748,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "settings-eink",
+      "sha256": "70e5b1cb6409c91f57a51b079023b46820788b885f559c8a6ed5f3c145784105"
+    },
+    "eink/settings-light.png": {
+      "capture": "eink/native/settings-light.png",
+      "diff_sha256": "85063747151a4b07b1573b1f76efa48a51fff2aeedca335864e298b8b3be7cde",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 204234,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "settings-light",
+      "sha256": "178cc833a8941231aeb8b1bf238c9acfd7a7268edf409185dffd57116a69d843"
+    },
+    "eink/today-dark.png": {
+      "capture": "eink/native/today-dark.png",
+      "diff_sha256": "9a561ec225586383c8398c36d1f9a11696c61fed4d9f315347e45efb3053fce1",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2504506,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "today-dark",
+      "sha256": "c08fa1c86195adb5bbd305bbb20871fc4697c24ad1dacb775b24ccefdf5d416d"
+    },
+    "eink/today-eink.png": {
+      "capture": "eink/native/today-eink.png",
+      "diff_sha256": "7c8d517a104fdd7442846c215787e6ddb1b6a8b1bb8c26fc4a25ac514c6e8b66",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 154935,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "today-eink",
+      "sha256": "f352fc0af413805290a733c5725a6c88c0abce397d643ce284aaf2b1843eb7b3"
+    },
+    "eink/today-light.png": {
+      "capture": "eink/native/today-light.png",
+      "diff_sha256": "3b984c3d30e7e50c1dc804195ee7acc2736e3c13082562bc5522384e99d4538d",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 342082,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "today-light",
+      "sha256": "464b92c30eb338ad4d829f84c6af81733dd1373cd35b91cb890bd592909b7e7a"
+    },
+    "eink/tutor-dark.png": {
+      "capture": "eink/native/tutor-dark.png",
+      "diff_sha256": "855fec7abca4ab7ee9c6b34c7dccf013912d784277b08da5db641a129d67b775",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2506072,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "tutor-dark",
+      "sha256": "9af263b6510b6ef8453801f2844de5e6d271b39bea92cf5563070b8dd3a43d18"
+    },
+    "eink/tutor-eink.png": {
+      "capture": "eink/native/tutor-eink.png",
+      "diff_sha256": "6d09a2953e4fc31167f42f1eb5ed97d320bdcdb3fcff55b3cc254b3693b37665",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 50341,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "tutor-eink",
+      "sha256": "d8dec18f6d6791bab81b4f7fcee93836970a67af48d7824649bcaa697ec7ffcc"
+    },
+    "eink/tutor-light.png": {
+      "capture": "eink/native/tutor-light.png",
+      "diff_sha256": "d5061abe3a611e994109fc46052adfb622d1e32d2d11fa19137f89358d9c6b9c",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 101547,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "tutor-light",
+      "sha256": "812a2a5d75a2267ddc1257e253c365c11e189fc098ac2378e3d1981759cc89c0"
+    },
+    "phone/epub-bookmarks.png": {
+      "capture": "phone/epub-candidate/epub-bookmarks.png",
+      "diff_sha256": "f5423b232f4d602aa990e3f69581e72028d4cde2e37efa523fd8ea792eae2e3e",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 453240,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 173,
+        "status": "FAIL"
+      },
+      "screen": "epub-bookmarks",
+      "sha256": "35bab45ac95806c4a889a7745b362ab3f0448d77c979082539586f5d8286e2a1"
+    },
+    "phone/epub-containment.png": {
+      "capture": "phone/epub-candidate/epub-containment.png",
+      "diff_sha256": "c9562342b9774dcbaeceacc2c8233a1e6250cd80cd08797ea0c2f646b3670d6e",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 1412,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 97,
+        "status": "FAIL"
+      },
+      "screen": "epub-containment",
+      "sha256": "e93be2ea7f9fb39c3f59a029da8edb7b16f0a083dcdc7cd833ee7dc1e31065d3"
+    },
+    "phone/epub-contents.png": {
+      "capture": "phone/epub-candidate/epub-contents.png",
+      "diff_sha256": "e928ef15f4cdab4832462b35ac869c801c52b08cb3fa3ba2dbf6da7fd5035fc9",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 441563,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 173,
+        "status": "FAIL"
+      },
+      "screen": "epub-contents",
+      "sha256": "fb1942d1268a349eaa3494ccb60e496500ee0ddd5d725577c9a7837c5801bcf5"
+    },
+    "phone/epub-corpus-candle-second.png": {
+      "capture": "phone/epub-candidate/epub-corpus-candle-second.png",
+      "diff_sha256": "4dc8db52b3caf6b3b5ec011912c744eccb33068f845268a61c66f24a75f2cd5b",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 492920,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-candle-second",
+      "sha256": "bfe3e6f53aaae253469a1e4513879c0ff09fda043994496491a9af417c14edcc"
+    },
+    "phone/epub-corpus-candle.png": {
+      "capture": "phone/epub-candidate/epub-corpus-candle.png",
+      "diff_sha256": "ed117ce002558ea212a74abc4cbbee20cc53576f1fb0dda516a19dc240a941b4",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 1837533,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-candle",
+      "sha256": "5f143c7e651e29905a095ab1190d0ccdc8d0ee61ffd4b913789c47e27e2ddab2"
+    },
+    "phone/epub-corpus-geometry-second.png": {
+      "capture": "phone/epub-candidate/epub-corpus-geometry-second.png",
+      "diff_sha256": "4a4bf1c8055aa52423d8a09bf305503d3f5648c9b372eda4f1ec28416f098358",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 472420,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-geometry-second",
+      "sha256": "21e5304f0de8a62400352c4e46a1b4ec5ceee9d941254625496ebcb57846afe2"
+    },
+    "phone/epub-corpus-geometry.png": {
+      "capture": "phone/epub-candidate/epub-corpus-geometry.png",
+      "diff_sha256": "02078170abea1fc4aaba785d0017a736a0a0c6fa9ad52ae3086f44ba162de651",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 1640459,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-geometry",
+      "sha256": "aee1c9125917caeabf033a330739e3fa2db2b7069e5f4e6d9c899ca669e05579"
+    },
+    "phone/epub-corpus-science-second.png": {
+      "capture": "phone/epub-candidate/epub-corpus-science-second.png",
+      "diff_sha256": "4eee9f4d9a9188fbd7c06787fb67340017f01e466f3dfceeee1e87a100bc021d",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 472094,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-science-second",
+      "sha256": "e3a8abacd9a6297476e99ccb46b8385bff63c8a3a77a69416c8a67511104a533"
+    },
+    "phone/epub-corpus-science.png": {
+      "capture": "phone/epub-candidate/epub-corpus-science.png",
+      "diff_sha256": "bee0f568511827b6d76935ef5310f6bfed50451418443228618e3ce04c255d10",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 1515434,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "epub-corpus-science",
+      "sha256": "e2cd45e9094fe3d9fe0237599792a9404b83001b62e3bcc01b9be2e8585af72a"
+    },
+    "phone/epub-display.png": {
+      "capture": "phone/epub-candidate/epub-display.png",
+      "diff_sha256": "fd139f6c19c32a74f9defafb74e477ea49f714e568f7230005b9774794e2ce5b",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 411413,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 173,
+        "status": "FAIL"
+      },
+      "screen": "epub-display",
+      "sha256": "6947d23bd94b6a02e84bce8c6eba5a98bd1db319ba6b7be593dc1e3eb5950625"
+    },
+    "phone/epub-focus.png": {
+      "capture": "phone/epub-candidate/epub-focus.png",
+      "diff_sha256": "2f8870727acee08f245d7a61b4f82a3d416f37b54ee60eb0ad98f58d3c3bbd54",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 36647,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "screen": "epub-focus",
+      "sha256": "59d404fecdc6b1b86c1c90cdfbb880bda5d92ede6dfe740cc6313f70941b6aad"
+    },
+    "phone/epub-reader.png": {
+      "capture": "phone/epub-candidate/epub-reader.png",
+      "diff_sha256": "89a0bdf37c491a2b38b670cff3f2b189144034e0d8a41bf4aff7d20c4ef77d58",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 513734,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "epub-reader",
+      "sha256": "30cb5c3b1ca651567964598a59c7cd9d774e8581520cafc4c8c77daa0f257456"
+    },
+    "phone/epub-resume.png": {
+      "capture": "phone/epub-candidate/epub-resume.png",
+      "diff_sha256": "3afdf27ad2a1701ca2c6a748a27ebe655a203e9901b16a00cb8ae37fc768956b",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 534757,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "epub-resume",
+      "sha256": "ba5f314cfb29f389ad17bf95e238a24413e0b5ac88f6717daf3954b5aaa18e3a"
+    },
+    "phone/epub-search.png": {
+      "capture": "phone/epub-candidate/epub-search.png",
+      "diff_sha256": "b7269f667c7c5dc098e3ca61b2c8573616ea9522123c8ce8f3b62dc8b0aa5513",
+      "group": "epub",
+      "historical_metrics": {
+        "changed_pixels": 439675,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 239,
+        "status": "FAIL"
+      },
+      "screen": "epub-search",
+      "sha256": "ad40b5599858cee4f0e167690e4e0222099e567b3ac7dd4da7df3d7bd3a299e7"
+    },
+    "phone/library-dark.png": {
+      "capture": "phone/native/library-dark.png",
+      "diff_sha256": "7f16159f2abdffba4d365da3dfa6f65288767429c7f581743478c8c8fba9cc02",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2420602,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-dark",
+      "sha256": "250d767073bfa9d7d647350a7bd5eb0e955c1a141412d3ac936909793c28fd36"
+    },
+    "phone/library-details-eink.png": {
+      "capture": "phone/native/library-details-eink.png",
+      "diff_sha256": "c788c5ff9dcc8d5a29a440586f75f61080d6df0a031ea7bf0ba13fcab0bc96d5",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 284780,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-details-eink",
+      "sha256": "597f3db89d386d8fe75272ae2ffb49271802a0d9612d3a779a2c6ab7a02a4e7b"
+    },
+    "phone/library-eink.png": {
+      "capture": "phone/native/library-eink.png",
+      "diff_sha256": "383f87b2bb646568c5acfcf35a58b501e2bb58c0037835eaebe337a470e92162",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 264771,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-eink",
+      "sha256": "627c80d629a75e6f2ff934ff54137602ecfdcc4a49488a19960016bb451c7c8e"
+    },
+    "phone/library-light.png": {
+      "capture": "phone/native/library-light.png",
+      "diff_sha256": "af2ddb037142b655715a1b5de38701f12714027e2f0c883d6da9cc0f0264f4ec",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 513559,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-light",
+      "sha256": "9921dc46d7d12a400adbf1d3bb3e3358e22ed489ae07f1d8cd7060abf1d4aa9f"
+    },
+    "phone/library-populated-dark.png": {
+      "capture": "phone/native/library-populated-dark.png",
+      "diff_sha256": "52f812388155c999a8efbb3f41c6a75d139393c92c8f79ab69d48a0527d7b0c8",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2425638,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-populated-dark",
+      "sha256": "1e3cba2f16c3a693b3b844c1af89d657008524d7a473bb23679a7fc05f5aa718"
+    },
+    "phone/library-populated-eink.png": {
+      "capture": "phone/native/library-populated-eink.png",
+      "diff_sha256": "a177bfa8f334da600caa0cc3c58997b3fb7a5fe08e5eb2f1d4e5c8800cfbee7e",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 256760,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-populated-eink",
+      "sha256": "9e1db95f31ecf633398c6a1c9e68ca347f2f4865a11b2b8c57fb033b15d79d1c"
+    },
+    "phone/library-populated-light.png": {
+      "capture": "phone/native/library-populated-light.png",
+      "diff_sha256": "88d50688862a1f3dd99760682c783ccc5d13f0032cf9115e152ed6f0dc6b4a71",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 794010,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "library-populated-light",
+      "sha256": "c489f0add724d7cb60630c2e1755345804cccd441dd78a26fa7042a2cf749071"
+    },
+    "phone/notes-dark.png": {
+      "capture": "phone/native/notes-dark.png",
+      "diff_sha256": "9de20306ba1e4c84163e0b66b4d5bee76d26722cf0942714999a966d2221ac85",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2412902,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "notes-dark",
+      "sha256": "61514fa9391f70487f0f88ec2fa4fabcc2482e7d2a37cef1215e747209f85de8"
+    },
+    "phone/notes-eink.png": {
+      "capture": "phone/native/notes-eink.png",
+      "diff_sha256": "85bdd5ac2b954b110e1b637cbd8dafc1d93ee7285ca3fffd1ebc0160d8ab0693",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 149389,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "notes-eink",
+      "sha256": "04ed63eb631dd09bd133480377a03c3d781bbb71720337b2e8ec115d401cf3ff"
+    },
+    "phone/notes-light.png": {
+      "capture": "phone/native/notes-light.png",
+      "diff_sha256": "686e3d107922dff1cea65cfa481cf34c988de5f5944e9ea401efac761f038938",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 199165,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "notes-light",
+      "sha256": "5dfd4a7703c9cf074b926e7b065ee42d0912e534e86b603fdba7c33cb4f5c76e"
+    },
+    "phone/practice-dark.png": {
+      "capture": "phone/native/practice-dark.png",
+      "diff_sha256": "3201e19ad865e63b52d6140e3356c7def5f1fb04b9b8ecd4d535f8adac901468",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2432164,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "practice-dark",
+      "sha256": "20e6194f509da1742f8ba2ea9b36d1bf7474598e4a8ff2a9a338094e67d6b329"
+    },
+    "phone/practice-eink.png": {
+      "capture": "phone/native/practice-eink.png",
+      "diff_sha256": "302cb3554f1bcf6ecab3ed9dff77034cf7ca2c2da2ca9e564ec233f607d27e8e",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 95044,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "practice-eink",
+      "sha256": "42d1faf259e103b2d58f3bae06ee50b8f9a565205a010e0de8a7ab49c424b31a"
+    },
+    "phone/practice-light.png": {
+      "capture": "phone/native/practice-light.png",
+      "diff_sha256": "30f940f76c57220a2d0a8d958f837abf4d723551e61fa9900924aabceb8c3af2",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 155777,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "practice-light",
+      "sha256": "f61aadb139c881666416fa83948ce22e8a4eaa970ae67f59fd3918c1c8311658"
+    },
+    "phone/reader-dark.png": {
+      "capture": "phone/native/reader-candidate/reader-dark.png",
+      "diff_sha256": "4f4382548326d96a5a56fc0cc69b76312d67f701f875894259769c92e0643f28",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 1208205,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "dark",
+      "sha256": "3d7ef38495172b52905b632aee1d9cd55f28535d025484f777dc58e6445c6ba7"
+    },
+    "phone/reader-details.png": {
+      "capture": "phone/native/reader-candidate/reader-details.png",
+      "diff_sha256": "ac1ee920bc569973d024608db4817695c73f59cec6ca9230f09d13c5143a47b2",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 268845,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "details",
+      "sha256": "a3ecc968dd189abc517eb74c82e13ae6482843a6373ac51a9b43bff9dc14ea44"
+    },
+    "phone/reader-eink.png": {
+      "capture": "phone/native/reader-candidate/reader-eink.png",
+      "diff_sha256": "b9065f341c7ca2d1cdd86964de2c0e83cda2752f0e24dd3e17b0df88e225b759",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 709713,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "eink",
+      "sha256": "3e848c7b090247e9c74b777baee6180b2fe0c06c19e888bb3fe76aba79433d1e"
+    },
+    "phone/reader-focus.png": {
+      "capture": "phone/native/reader-candidate/reader-focus.png",
+      "diff_sha256": "99f0641f0d751b021519b8cafc231e4beb24d820c8290dac47718a4b9286e58e",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 24214,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "focus",
+      "sha256": "a14a0b712f7460c69c0f5dee8fac084cdb27ed09b14318df9b2b1d40b599f1ed"
+    },
+    "phone/reader-jump.png": {
+      "capture": "phone/native/reader-candidate/reader-jump.png",
+      "diff_sha256": "8c08f47b39b6c0bdc9c977244e94a677b8955d4fde5dfe3de9e597c4cfe70527",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 611645,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "jump",
+      "sha256": "ce0d0441f090afd38257384a0acd8117066026db1a0aa827846a2ddf69279995"
+    },
+    "phone/reader-light.png": {
+      "capture": "phone/native/reader-candidate/reader-light.png",
+      "diff_sha256": "2c179da3d467d1b6f5246cd2cd24ef3306234654e12873bd1c657e26e101d36a",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 725018,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "light",
+      "sha256": "2a7117b9c394e1670c54a18630cf9eb13f92a6479186cb41103f80b31ad4ccdd"
+    },
+    "phone/reader-zoom.png": {
+      "capture": "phone/native/reader-candidate/reader-zoom.png",
+      "diff_sha256": "78523d14e5cb3b0eeeaeb3e703df462188ad68b1a8c2ad7c6e651aae3565ef61",
+      "group": "pdf",
+      "historical_metrics": {
+        "changed_pixels": 541229,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "zoom",
+      "sha256": "56a25f9bdbba64479205a6c63a827f1ea6a4d2a7a975ecfe68dde8e1647dcdbd"
+    },
+    "phone/settings-dark.png": {
+      "capture": "phone/native/settings-dark.png",
+      "diff_sha256": "92c824ed7bf673f94fc2e5bd5f15da0e9b34635c1d03d232df0777d5d00e7ca7",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2432183,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "settings-dark",
+      "sha256": "4ddc071fbdc1c4c3d49617e3c70376ad9df051197fe50ca5122fb5d0d4d1659b"
+    },
+    "phone/settings-eink.png": {
+      "capture": "phone/native/settings-eink.png",
+      "diff_sha256": "c89d52404d419c266dcd98c8b16331d8c24075bd0d6eb42141566792ddc2c3a9",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 261190,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "settings-eink",
+      "sha256": "72d7122f2a07a44fda3e58473c434f625e9b6a426845a8a89b21a2d9925775bf"
+    },
+    "phone/settings-light.png": {
+      "capture": "phone/native/settings-light.png",
+      "diff_sha256": "8360e15d12b2a1d4a78e99d47b6a7073c6f8f3bb269f99da9a7a86fcc2d64a33",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 265183,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "settings-light",
+      "sha256": "906522cbbb8df10f2908ceaedfe1f791b890bd1a10d7a487235ba2737ee75b94"
+    },
+    "phone/today-dark.png": {
+      "capture": "phone/native/today-dark.png",
+      "diff_sha256": "f34bef2b5babd5ddc097bb4ac271d989867e6bcbaeab2525546e2a3dd265a915",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2427566,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "today-dark",
+      "sha256": "598a701b1595bf68ee543b2217719f7d51e8d23323a4d50c1583caa5ed4c9755"
+    },
+    "phone/today-eink.png": {
+      "capture": "phone/native/today-eink.png",
+      "diff_sha256": "37ddf728fb1cb0e12e6f69dda49a5aa772e624e0ac255a0e9768aeecc6000d52",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 353856,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "today-eink",
+      "sha256": "c23874741deaa7d9b462edae202bb070e0c5bc52053cabc29767ed95d73674e1"
+    },
+    "phone/today-light.png": {
+      "capture": "phone/native/today-light.png",
+      "diff_sha256": "74662980a83dea21b02f0f843033715315a896772b226bd94febdc0dfb16a02a",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 801627,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "today-light",
+      "sha256": "0bddbc7f2732bbdcdb75f0665ad0539194dd844d75b7cd17bcd3549f458725e3"
+    },
+    "phone/tutor-dark.png": {
+      "capture": "phone/native/tutor-dark.png",
+      "diff_sha256": "d32bd4ff7a32785b7b54f79c4c105555a9565a515e885fe3212fd0df0ec120bf",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 2432614,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "tutor-dark",
+      "sha256": "93c91f564ec0d08398a8b2154d72659769d59930321d235c9fcf6cbc5478fe7c"
+    },
+    "phone/tutor-eink.png": {
+      "capture": "phone/native/tutor-eink.png",
+      "diff_sha256": "71930c07658787edade9b77b7ba7d52419dd4439befa94280fc1fdc0b62c37ab",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 98505,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "tutor-eink",
+      "sha256": "e7475b4bd6025a1caa3f6d5b73c250686c3fb535730d6b98c77448c346cac6c7"
+    },
+    "phone/tutor-light.png": {
+      "capture": "phone/native/tutor-light.png",
+      "diff_sha256": "71a648877716ca89468fedd4f1cc6cf18a1616515e491171d87759fb75ed9497",
+      "group": "shell",
+      "historical_metrics": {
+        "changed_pixels": 159604,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "screen": "tutor-light",
+      "sha256": "4a440efb70769ab47ff919111da95c41b850e057ba50730816f15f46ff2e0011"
+    }
+  },
+  "native_archive_sha256": "3bdf533865257d9acd807f5776448d5ac0377806157fa8664c1df5548b4ad866",
+  "profiles": {
+    "eink": {
+      "density": 280,
+      "size": [
+        1404,
+        1872
+      ],
+      "system_bars": [
+        42,
+        42
+      ]
+    },
+    "phone": {
+      "density": 420,
+      "size": [
+        1080,
+        2400
+      ],
+      "system_bars": [
+        74,
+        63
+      ]
+    }
+  },
+  "qualification": "ARCHIVED_R3_REPLAY_ONLY",
+  "schema_sha256": "a84b2a8ee43847c1d6abc15491f23fbe484b4236a674afd4b2489ed5c3983c57",
+  "source_sha256": "7183da70cd87cdf013c4fbe96e2780788014d8e0bf559df2957b93dbd08c6326",
+  "tree": "25144b1634fbc51dea871af0e3c38e051473f033"
+}

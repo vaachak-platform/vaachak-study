@@ -12,6 +12,7 @@ import org.vaachak.study.core.EpubRenderPage
 import org.vaachak.study.core.EpubSession
 import org.vaachak.study.core.EpubTarget
 import org.vaachak.study.core.HybridAppearance
+import org.vaachak.study.core.ReaderSourceAnchor
 
 private const val POSITION_SAVE_DELAY_MS = 350L
 
@@ -44,12 +45,12 @@ internal class EpubReaderController(val session: EpubSession, private val scope:
     private var closed = false
     private var actionJob: Job? = null
 
-    suspend fun initialize() {
+    suspend fun initialize(anchor: ReaderSourceAnchor.Epub? = null) {
         appearance = session.appearance()
         val state = session.state()
         tools.replaceBookmarks(state.bookmarks)
-        invalid = state.invalid
-        if (!invalid) load(state.target ?: EpubTarget(0), null)
+        invalid = anchor == null && state.invalid
+        if (!invalid) load(anchor?.let { session.source.resolve(it) } ?: state.target ?: EpubTarget(0), null)
     }
     fun navigate(target: EpubTarget, query: String? = null) = transition {
         invalid = false

@@ -10,6 +10,7 @@ import java.util.concurrent.Callable
 import javax.crypto.SecretKey
 
 internal class VaultConflict : IllegalStateException("Vault revision conflict")
+internal class VaultNotebookNotEmpty : IllegalStateException("Notebook contains notes")
 internal class VaultReferenceUnavailable : IllegalStateException("Vault reference unavailable")
 internal class VaultRecord(val identity: VaultIdentity, val payload: VaultPayload)
 
@@ -84,7 +85,7 @@ internal class VaultRepository(
         val parent = rows.notebook(profile, notebook.toString()) ?: throw VaultReferenceUnavailable()
         // Authenticate the parent, not just its existence in SQL.
         decrypt(key, parent.identity(), parent.envelope)
-        validateSource(profile, source, payload)
+        validateSource(rows, profile, source, payload)
         val identity = VaultIdentity(token.profile, UUID.randomUUID(), kind, EPOCH, FIRST_REVISION, notebook, source)
         rows.insertNote(identity.toRow(encrypt(key, identity, payload)))
         identity.record
@@ -124,6 +125,7 @@ internal class VaultRepository(
             val previous = decrypt(key, row.identity(), row.envelope)
             // Content edits preserve the original source edition even after document deletion.
             require(previous.payload.sourceSha256 == payload.sourceSha256) { "Source edition cannot change" }
+            require(previous.payload.locator == payload.locator) { "Source locator cannot change" }
             val identity = nextRevision(previous.identity, expected)
             val encrypted = encrypt(key, identity, payload)
             checkUpdated(rows.updateNote(profile, id.toString(), expected, identity.revision, encrypted))
@@ -155,12 +157,14 @@ internal class VaultRepository(
         checkUpdated(rows.deleteNote(profile, id.toString(), expected))
     }
 
-    private fun validateSource(profile: String, source: UUID?, payload: VaultPayload) {
-        if (source == null) {
-            require(payload.sourceSha256.isEmpty() && payload.locator.isEmpty()) { "Unexpected source fields" }
-        } else if (rows.sourceHash(profile, source.toString()) != payload.sourceSha256) {
-            throw VaultReferenceUnavailable()
-        }
+    suspend fun deleteNotebook(token: VaultSessionToken, id: UUID, expected: Long): Unit = transaction(token) {
+        val profile = token.profile.toString()
+        val key = existingKey(token.profile)
+        val row = rows.notebook(profile, id.toString()) ?: throw VaultReferenceUnavailable()
+        val previous = decrypt(key, row.identity(), row.envelope)
+        if (previous.identity.revision != expected) throw VaultConflict()
+        if (rows.notePage(profile, id.toString(), "", 1).isNotEmpty()) throw VaultNotebookNotEmpty()
+        checkUpdated(rows.deleteEmptyNotebook(profile, id.toString(), expected))
     }
 
     private companion object {

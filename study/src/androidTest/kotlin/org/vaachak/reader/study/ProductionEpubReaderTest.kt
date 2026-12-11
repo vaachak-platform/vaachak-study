@@ -31,6 +31,14 @@ import org.vaachak.study.core.StudyDatabase
 class ProductionEpubReaderTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
+    private fun assertEpubGeometry() {
+        val strip = rule.onNodeWithTag("epub-action-strip").fetchSemanticsNode().boundsInRoot
+        val canvas = rule.onNodeWithTag("epub-canvas").fetchSemanticsNode().boundsInRoot
+        val footer = rule.onNodeWithTag("epub-footer").fetchSemanticsNode().boundsInRoot
+        check(strip.bottom <= canvas.top && canvas.bottom <= footer.top && canvas.height > 0f)
+        rule.onNodeWithTag("epub-create-note").assertIsDisplayed()
+    }
+
     @Test fun referenceCorpusAndReaderControls() {
         val registry = InstrumentationRegistry.getInstrumentation()
         val db = StudyDatabase.open(registry.targetContext)
@@ -75,6 +83,9 @@ class ProductionEpubReaderTest {
         rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     }
     private fun click(tag: String) {
+        if (tag in setOf("epub-contents", "epub-bookmarks", "epub-display")) {
+            rule.onNodeWithTag("epub-more-tools").performClick()
+        }
         awaitTag(tag)
         val node = rule.onNodeWithTag(tag)
         if (tag in setOf("epub-find", "epub-hit-0", "epub-remove-0",
@@ -123,6 +134,7 @@ class ProductionEpubReaderTest {
     private fun exercise(document: LibraryDocument) {
         open(document)
         verifyControlSemantics()
+        assertEpubGeometry()
         capture("epub-reader")
         click("epub-contents")
         capture("epub-contents")
@@ -167,11 +179,17 @@ class ProductionEpubReaderTest {
         exitReader()
     }
     private fun verifyControlSemantics() {
-        val labels = mapOf("epub-back" to "Back", "epub-focus" to "Focus", "epub-contents" to "Contents",
-            "epub-search" to "Search", "epub-bookmarks" to "Bookmarks", "epub-display" to "Display")
+        val labels = mapOf("epub-back" to "Back", "epub-focus" to "Focus",
+            "epub-search" to "Search", "epub-more-tools" to "More tools")
         labels.forEach { (tag, label) ->
             rule.onNodeWithTag(tag).assert(hasClickAction() and hasText(label)).assertIsDisplayed()
         }
+        rule.onNodeWithTag("epub-more-tools").performClick()
+        mapOf("contents" to "Contents", "bookmarks" to "Bookmarks", "display" to "Display").forEach { (tag, label) ->
+            rule.onNodeWithTag("epub-$tag").assert(hasClickAction() and hasText(label)).assertIsDisplayed()
+        }
+        rule.onNodeWithTag("epub-contents").performClick()
+        click("epub-panel-close")
     }
     private fun capture(name: String) {
         rule.waitForIdle()

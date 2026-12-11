@@ -227,6 +227,7 @@ def main():
                'library_golden_comparison': 'NOT_RUN', 'reader_golden_comparison': 'NOT_RUN',
                'reader_baseline_sha256': native_goldens.READER_SHA256,
                'native_baseline_sha256': native_goldens.APPROVED_SHA256,
+               'ux02_overlay_sha256': native_goldens.ux02_goldens.MANIFEST_SHA256,
                'epub_overlay_sha256': native_goldens.EPUB_SHA256,
                'integrated_reader_overlay_sha256': native_goldens.INTEGRATED_SHA256,
                'library_closure_overlay_sha256': native_goldens.LIBRARY_CLOSURE_SHA256,

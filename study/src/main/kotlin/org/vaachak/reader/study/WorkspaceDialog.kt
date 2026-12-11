@@ -11,6 +11,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -45,8 +49,12 @@ internal fun WorkspaceDialog(data: LibraryPanelData, loaded: WorkspaceLoad, acti
                 WorkspaceLoad.Failed -> Text("Workspaces unavailable. Reopen Library to retry.")
                 is WorkspaceLoad.Ready -> {
                     if (workspace == null) {
+                        Text("Organize by subject or project", style = MaterialTheme.typography.titleMedium)
+                        Text("A document may belong to more than one workspace.")
                         CreateWorkspace(data, actions)
+                        HorizontalDivider()
                         TextButton(onClick = { choose(null) }) { Text("Show all documents") }
+                        Text("Your workspaces", style = MaterialTheme.typography.titleMedium)
                         WorkspaceList(loaded.snapshot.workspaces) { selected = it }
                     } else {
                         TextButton(onClick = { selected = null }) { Text("‹ Workspaces") }
@@ -64,12 +72,14 @@ private fun CreateWorkspace(data: LibraryPanelData, actions: LibraryActions) {
     val keyboard = LocalSoftwareKeyboardController.current
     var name by remember { mutableStateOf("") }
     WorkspaceName(name, { name = it }, "New workspace name", "workspace-name")
-    TextButton(enabled = name.isNotBlank() && !data.operation.busy, onClick = {
+    Button(enabled = name.isNotBlank() && !data.operation.busy, onClick = {
         keyboard?.hide()
         focus.clearFocus(force = true)
         actions.management.create(data.profile.id, name)
         name = ""
-    }, modifier = Modifier.testTag("workspace-create")) { Text("Create workspace") }
+    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workspace-create")) {
+        Text("Create workspace")
+    }
 }
 
 @Composable
@@ -83,7 +93,8 @@ private fun WorkspaceList(workspaces: List<Workspace>, select: (String) -> Unit)
     if (workspaces.isEmpty()) Text("No workspaces yet")
     LazyColumn(Modifier.heightIn(max = 160.dp)) {
         items(workspaces, key = { it.id }) { workspace ->
-            TextButton(onClick = { select(workspace.id) }, modifier = Modifier.testTag("workspace-${workspace.id}")) {
+            OutlinedButton(onClick = { select(workspace.id) }, modifier = Modifier.fillMaxWidth()
+                .heightIn(min = 48.dp).testTag("workspace-${workspace.id}")) {
                 Text(workspace.name)
             }
         }
@@ -99,7 +110,7 @@ private fun WorkspaceEditor(data: LibraryPanelData, snapshot: WorkspaceSnapshot,
     var confirm by remember(workspace.id) { mutableStateOf(false) }
     val busy = data.operation.busy
     val profile = data.profile.id
-    Text("Manage ${workspace.name}")
+    Text("Manage ${workspace.name}", style = MaterialTheme.typography.titleMedium)
     WorkspaceName(name, { name = it }, "Workspace name", "workspace-rename-name")
     TextButton(onClick = {
         keyboard?.hide()
@@ -108,13 +119,17 @@ private fun WorkspaceEditor(data: LibraryPanelData, snapshot: WorkspaceSnapshot,
     },
         enabled = !busy && name.isNotBlank() && name != workspace.name,
         modifier = Modifier.testTag("workspace-rename")) { Text("Rename") }
-    TextButton(onClick = { choose(workspace.id) }, modifier = Modifier.testTag("workspace-open")) {
+    Button(onClick = { choose(workspace.id) }, enabled = !busy,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workspace-open")) {
         Text("Show workspace documents")
     }
-    Text("Include documents")
+    HorizontalDivider()
+    Text("Include documents", style = MaterialTheme.typography.titleMedium)
+    Text("Membership changes do not remove documents from Library.")
     MembershipList(data.documents.filterNot { it.pendingRemoval }, snapshot.documents(workspace.id), busy) { id, set ->
         actions.management.membership(profile, workspace.id, id, set)
     }
+    HorizontalDivider()
     TextButton(onClick = { confirm = true }, enabled = !busy, modifier = Modifier.testTag("workspace-delete")) {
         Text("Delete workspace")
     }

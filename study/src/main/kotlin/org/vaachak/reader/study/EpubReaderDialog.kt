@@ -1,6 +1,8 @@
 package org.vaachak.reader.study
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -8,8 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -58,10 +58,15 @@ import org.vaachak.study.core.EpubRenderPage
 import org.vaachak.study.core.EpubSession
 import org.vaachak.study.core.EpubTarget
 import org.vaachak.study.core.LibraryDocument
+import org.vaachak.study.core.ReaderSourceAnchor
 
 @Composable
 internal fun EpubReaderDialog(document: LibraryDocument, open: suspend (LibraryDocument) -> EpubSession,
-    dismiss: () -> Unit) {
+    dismiss: () -> Unit) = EpubReaderDialog(document, open, null, dismiss)
+
+@Composable
+internal fun EpubReaderDialog(document: LibraryDocument, open: suspend (LibraryDocument) -> EpubSession,
+    anchor: ReaderSourceAnchor.Epub?, dismiss: () -> Unit) {
     var attempt by remember { mutableIntStateOf(0) }
     var controller by remember { mutableStateOf<EpubReaderController?>(null) }
     var openFailed by remember { mutableStateOf(false) }
@@ -85,7 +90,7 @@ internal fun EpubReaderDialog(document: LibraryDocument, open: suspend (LibraryD
                 controller = reader
                 val watcher = launch { opened.authorized.collect { if (!it) reader.stop(failure = true) } }
                 try {
-                    reader.initialize()
+                    reader.initialize(anchor)
                     snapshotFlow { reader.failed }.first { it }
                     failed = true
                 } finally { watcher.cancel() }
@@ -144,7 +149,6 @@ private fun EpubUnavailable(failed: Boolean, dismiss: () -> Unit, retry: () -> U
 
 internal enum class EpubPanel { CONTENTS, SEARCH, BOOKMARKS, DISPLAY }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EpubReaderBody(title: String, model: EpubReaderController, dismiss: () -> Unit) {
     var panel by remember { mutableStateOf<EpubPanel?>(null) }
@@ -162,14 +166,7 @@ private fun EpubReaderBody(title: String, model: EpubReaderController, dismiss: 
         if (!focus) {
             Text(if (model.saved) "Reading position saved · approximate" else "EPUB · Local document",
                 Modifier.testTag("epub-status"))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                EpubPanel.entries.forEach { item ->
-                    EpubButton(item.name.lowercase().replaceFirstChar { it.uppercase() },
-                        "epub-${item.name.lowercase()}") {
-                        panel = if (panel == item) null else item
-                    }
-                }
-            }
+            EpubActionStrip(model) { item -> panel = if (panel == item) null else item }
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val wide = StudyLayout.wide(maxWidth.value, LocalDensity.current.fontScale)
@@ -199,7 +196,8 @@ private fun EpubPhoneSheet(panel: EpubPanel, model: EpubReaderController,
 
 @Composable
 private fun EpubCanvas(model: EpubReaderController, modifier: Modifier, hidePanel: () -> Unit) {
-    Box(modifier, contentAlignment = Alignment.Center) {
+    Box(modifier.clipToBounds().border(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        .testTag("epub-canvas"), contentAlignment = Alignment.Center) {
         val page = model.page
         val appearance = model.appearance
         val query = model.highlight
@@ -237,7 +235,7 @@ private fun EpubReaderController.webCallbacks(page: EpubRenderPage,
 @Composable
 private fun EpubFooter(model: EpubReaderController) {
     val index = model.page?.target?.chapter ?: 0
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment =
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("epub-footer"), verticalAlignment =
         Alignment.CenterVertically) {
         EpubButton("Previous", "epub-prev", model.ready && !model.busy && index > 0) {
             model.navigate(EpubTarget(index - 1))

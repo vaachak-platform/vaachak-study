@@ -18,12 +18,13 @@ import androidx.core.view.WindowCompat
 import org.vaachak.study.core.DisplayMode
 
 private const val SOFT_WHITE_ARGB = 0xFFFAFAFAL
-private const val LIGHT_GRAY_ARGB = 0xFFF5F5F5L
-private const val DARK_SURFACE_ARGB = 0xFF121212L
-private const val DARK_GRAY_ARGB = 0xFF222222L
-private const val MID_GRAY_ARGB = 0xFF555555L
-private const val PALE_GRAY_ARGB = 0xFFCCCCCCL
-private const val DARK_OUTLINE_ARGB = 0xFF777777L
+private const val LIGHT_GRAY_ARGB = 0xFFEDEDEDL
+private const val DARK_SURFACE_ARGB = 0xFF212121L
+private const val DARK_BACKGROUND_ARGB = 0xFF161616L
+private const val DARK_GRAY_ARGB = 0xFF343434L
+private const val MID_GRAY_ARGB = 0xFF545454L
+private const val PALE_GRAY_ARGB = 0xFFC1C1C1L
+private const val DARK_OUTLINE_ARGB = 0xFF787878L
 
 private val SoftWhite = Color(SOFT_WHITE_ARGB)
 private val LightGray = Color(LIGHT_GRAY_ARGB)
@@ -35,15 +36,15 @@ private val DarkOutline = Color(DARK_OUTLINE_ARGB)
 
 private val StudyTypography = Typography(
     titleMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold,
-        fontSize = 18.sp, lineHeight = 24.sp),
+        fontSize = 20.sp, lineHeight = 28.sp),
     titleLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Bold,
-        fontSize = 22.sp, lineHeight = 28.sp),
+        fontSize = 28.sp, lineHeight = 36.sp),
     labelLarge = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp, lineHeight = 20.sp),
     labelMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Medium,
         fontSize = 12.sp, lineHeight = 16.sp),
     bodyMedium = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 16.sp, lineHeight = 24.sp),
-    bodySmall = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 12.sp, lineHeight = 18.sp),
+    bodySmall = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 14.sp, lineHeight = 20.sp),
 )
 
 private fun paperColors(eink: Boolean) = lightColorScheme(
@@ -73,7 +74,8 @@ private val NightColors = darkColorScheme(
     primary = Color.White, onPrimary = Color.Black, primaryContainer = DarkGray, onPrimaryContainer = Color.White,
     secondary = PaleGray, onSecondary = Color.Black, secondaryContainer = DarkGray, onSecondaryContainer = Color.White,
     tertiary = Color.White, onTertiary = Color.Black, tertiaryContainer = DarkGray, onTertiaryContainer = Color.White,
-    background = Color.Black, onBackground = Color.White, surface = DarkSurface, onSurface = Color.White,
+    background = Color(DARK_BACKGROUND_ARGB), onBackground = Color.White,
+    surface = DarkSurface, onSurface = Color.White,
     surfaceVariant = DarkGray, onSurfaceVariant = PaleGray, outline = DarkOutline, outlineVariant = DarkOutline,
     error = Color.White, onError = Color.Black, errorContainer = DarkGray, onErrorContainer = Color.White,
     inverseSurface = Color.White, inverseOnSurface = Color.Black, inversePrimary = Color.Black,

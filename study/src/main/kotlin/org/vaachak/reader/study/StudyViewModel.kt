@@ -16,6 +16,7 @@ import org.vaachak.study.core.Profile
 import org.vaachak.study.core.ProfileRepository
 import org.vaachak.study.core.StudyPreferences
 import org.vaachak.study.core.vault.VaultLifecycle
+import org.vaachak.study.core.vault.ProtectedNotesFactory
 import javax.inject.Inject
 
 @HiltViewModel
@@ -23,8 +24,10 @@ class StudyViewModel @Inject constructor(
     private val repository: ProfileRepository,
     private val preferences: StudyPreferences,
     libraryRepository: org.vaachak.study.core.LibraryRepository,
+    notesFactory: ProtectedNotesFactory,
 ) : ViewModel() {
     internal val vaultLifecycle = VaultLifecycle()
+    internal val notesUi = NotesUiModel(notesFactory.create(vaultLifecycle))
     internal val library = LibraryActions(libraryRepository, viewModelScope)
     private val mutableError = MutableStateFlow(false)
     val error = mutableError.asStateFlow()

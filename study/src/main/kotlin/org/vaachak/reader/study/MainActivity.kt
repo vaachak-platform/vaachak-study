@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
         vaultActivity = VaultActivityLifecycle(this, model.vaultLifecycle) {
             if (model.busy.value) null else model.profiles.value.singleOrNull { it.active }?.id
         }
-        setContent { StudyApp(model) }
+        setContent { StudyApp(model, window) }
     }
 
     override fun onResume() {

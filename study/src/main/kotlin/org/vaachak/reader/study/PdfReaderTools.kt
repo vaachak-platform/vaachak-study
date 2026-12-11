@@ -32,10 +32,10 @@ import org.vaachak.study.core.PdfReaderSession
 import org.vaachak.study.core.PdfSearchResult
 
 private const val QUERY_LIMIT = 100
-private enum class PdfTool { BOOKMARKS, SEARCH, TEXT }
+internal enum class PdfTool { BOOKMARKS, SEARCH, TEXT }
 
-private class PdfToolsState {
-    var tab by mutableStateOf(PdfTool.BOOKMARKS)
+private class PdfToolsState(initial: PdfTool) {
+    var tab by mutableStateOf(initial)
     var bookmarks by mutableStateOf<List<Int>>(emptyList())
     var bookmarksLoaded by mutableStateOf(false)
     var query by mutableStateOf("")
@@ -56,8 +56,9 @@ private class PdfToolsState {
 }
 
 @Composable
-internal fun PdfReaderTools(session: PdfReaderSession, page: Int, dismiss: () -> Unit, navigate: (Int) -> Unit) {
-    val state = remember(session, page) { PdfToolsState() }
+internal fun PdfReaderTools(session: PdfReaderSession, page: Int, dismiss: () -> Unit,
+                            initial: PdfTool, navigate: (Int) -> Unit) {
+    val state = remember(session, page, initial) { PdfToolsState(initial) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(state) { state.run {
         state.bookmarks = session.bookmarks()

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -44,7 +45,8 @@ internal fun SettingsScreen(
         } else if (category == null) {
             CategoryList(null, Modifier.weight(1f), onCategory)
         } else {
-            TextButton(onClick = { onCategory(null) }, modifier = Modifier.testTag("settings-back")) {
+            TextButton(onClick = { onCategory(null) },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("settings-back")) {
                 Text("All settings")
             }
             CategoryDetail(category, model)
@@ -61,7 +63,7 @@ private fun CategoryList(
     Column(modifier.testTag("settings-categories").verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
         SettingsCategory.entries.forEach { category ->
-            OutlinedButton(onClick = { onCategory(category) }, modifier = Modifier.fillMaxWidth()
+            OutlinedButton(onClick = { onCategory(category) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 .testTag("settings-${category.name.lowercase()}")
                 .semantics { selected = category == selectedCategory }) {
                 Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
@@ -82,7 +84,8 @@ private fun CategoryDetail(category: SettingsCategory, model: StudyViewModel) {
     key(category) {
         Column(Modifier.fillMaxSize().testTag("settings-detail").verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(category.label, style = MaterialTheme.typography.titleMedium)
+            Text(category.label, style = MaterialTheme.typography.titleLarge)
+            Text(category.summary, style = MaterialTheme.typography.bodySmall)
             when (category) {
                 SettingsCategory.GENERAL -> {
                     ProfileSettings(profiles, busy, model)
@@ -90,10 +93,12 @@ private fun CategoryDetail(category: SettingsCategory, model: StudyViewModel) {
                 }
                 SettingsCategory.APPEARANCE -> DisplaySettings(display, busy, model::setDisplay)
                 SettingsCategory.PRIVACY -> {
-                    Text("Vaachak Study 0.1.0 — engineering foundation")
+                    Text("Vaachak Study · Local study space")
+                    Text("Private notes are encrypted on this device. Key loss can prevent recovery.")
+                    Text("Explicit text exports are readable outside Study.")
                     Text("Study data stays local. Profiles organize data; they do not provide PIN protection.")
                 }
-                else -> Text("${category.label} controls are not available in the S01 foundation build.")
+                else -> SettingsGuidance(category)
             }
         }
     }
