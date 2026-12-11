@@ -31,7 +31,7 @@ class BaselineTests(unittest.TestCase):
             details = folder / 'library-details-eink.png' if profile == 'eink' else golden.epub_reference_path(
                 ROOT, profile, 'library-details-eink')
             populated = folder / 'library-populated-light.png' if profile == 'eink' else (
-                ROOT / 'docs/design/native-s02-library' / profile / 'library-populated-light.png')
+                ROOT / 'docs/design/native-s032-notes' / profile / 'library-populated-light.png')
             self.assertEqual(golden.reference_path(ROOT, profile, 'library-details-eink'), details)
             self.assertEqual(golden.reference_path(ROOT, profile, 'library-populated-light'), populated)
 
@@ -124,6 +124,36 @@ class BaselineTests(unittest.TestCase):
             file.symlink_to(ROOT / 'docs/design/native-v1/phone/today-light.png')
             with self.assertRaises(ValueError):
                 golden.verify_historical(root)
+
+
+class S032OverlayTests(unittest.TestCase):
+    def test_scope_and_routing(self):
+        data = golden.verify(ROOT)['s032_notes']
+        for profile, expected in (('eink', 3), ('phone', 11)):
+            self.assertEqual(len(data['profiles'][profile]['images']), expected)
+            for screen in golden.ALL_SCREENS:
+                actual = golden.reference_path(ROOT, profile, screen)
+                self.assertEqual('native-s032-notes' in actual.parts,
+                                 screen + '.png' in golden.s032_goldens.IMAGES[profile])
+            for screen in golden.READER_SCREENS:
+                actual = golden.reader_reference_path(ROOT, profile, screen)
+                self.assertEqual('native-s032-notes' in actual.parts, (profile, screen) == ('phone', 'jump'))
+
+    def test_overlay_tamper_and_extra_file_fail(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / golden.s032_goldens.FOLDER
+            shutil.copytree(ROOT / golden.s032_goldens.FOLDER, folder)
+            verify = lambda: golden.s032_goldens.verify(root, golden.PROFILES, golden.APPROVED_V1_SHA256)
+            image = folder / 'eink/notes-light.png'
+            original = image.read_bytes()
+            image.write_bytes(original + b'changed')
+            with self.assertRaisesRegex(ValueError, 'S03.2 overlay fingerprint mismatch'):
+                verify()
+            image.write_bytes(original)
+            (folder / 'extra.png').write_bytes(original)
+            with self.assertRaisesRegex(ValueError, 'inventory mismatch'):
+                verify()
 
 
 class PixelTests(unittest.TestCase):
@@ -240,6 +270,8 @@ class ReaderBaselineTests(unittest.TestCase):
         for profile in golden.PROFILES:
             for screen in golden.READER_SCREENS:
                 folder = 'native-s025-reader' if (profile, screen) == ('eink', 'jump') else 'native-s02-reader'
+                if (profile, screen) == ('phone', 'jump'):
+                    folder = 'native-s032-notes'
                 if (profile, screen) == ('eink', 'details'):
                     folder = 'native-s026-library'
                 self.assertEqual(golden.reader_reference_path(ROOT, profile, screen),

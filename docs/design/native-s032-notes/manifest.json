@@ -1,0 +1,50 @@
+{
+  "approval": "OWNER_APPROVED",
+  "candidate_head": "76b88397216709a3a2e38d3671e4b49395287ac7",
+  "candidate_tree": "268829bc07ffd794564a8df77b90cfbed425e44e",
+  "design_sha256": "02075f1d0db4426f0641fd5d11bf3a769785aae3c3488e8fff6e05c798be6aed",
+  "native_archive_sha256": "103c1450fadd1d13ea59fc03f370e7ff9dd5e90fbc1922736a2b7c04124d41a1",
+  "profiles": {
+    "eink": {
+      "density": 280,
+      "images": {
+        "notes-dark.png": "bdde3ee3c439ff456fda63a551321f6e83d94bf6f002dcc2cba813ab9be48652",
+        "notes-eink.png": "43bd95a895c6ec8f8d582be8c28b715290b576a5a5b4cef02a8cfb2260386493",
+        "notes-light.png": "d431f4967cff8855676bdbc98ad8888ad19439cfbd0fa63052b4575fbb4fb10e"
+      },
+      "size": [
+        1404,
+        1872
+      ],
+      "system_bars": [
+        42,
+        42
+      ]
+    },
+    "phone": {
+      "density": 420,
+      "images": {
+        "library-dark.png": "ca80e300433853f7b3879086cbbc48626a37f97d4e2a91c60c91f47b593ead43",
+        "library-eink.png": "577c11b0666c4db2e9360004bd2d1706fb2b80bb44182d88e8297112ffdd85f9",
+        "library-light.png": "b97ba0924ad289b5a14218f00325ece6f81fc3f53d92353f1cceeb4ee0e1c6fb",
+        "library-populated-dark.png": "21652d0d53efdeb8745a23af0d7c4bfbc6d03b66eefe8feb404692262091b148",
+        "library-populated-eink.png": "3c753e65d0a2d4d48f149d5de7b23c52dfd472a384ebe44dd0848de097fc1b0e",
+        "library-populated-light.png": "a347c9b50a2a422d4db7c2cfc3e4fd6d723e97c7a3e55456d67218a5abb1d719",
+        "notes-dark.png": "91a74543fc4b7129dde8b9a344a0a26d57d19a96dca778c63af008d388776c5e",
+        "notes-eink.png": "d44d545ae51907d4446f836b92e6d5aba73d900d36c73117ba3b411a0e551a9b",
+        "notes-light.png": "98f80c50b13c6587689bf725bb7065385e7fe60b7c014396395ff80cff58ee33",
+        "reader-jump.png": "5f315d5824618a2639124435e0c09b796ba4d24d6ff3df8fd6197427c73ed636",
+        "today-eink.png": "9ed9178613f329936a096461aedaed3a373567d1fd1305bd98eb9b6c5cd341a6"
+      },
+      "size": [
+        1080,
+        2400
+      ],
+      "system_bars": [
+        74,
+        63
+      ]
+    }
+  },
+  "qualification": "ARCHIVED_R2_REPLAY_ONLY"
+}

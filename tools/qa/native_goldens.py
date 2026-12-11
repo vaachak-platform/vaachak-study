@@ -8,6 +8,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from design_contract import APPROVED_V1_SHA256, SCREENS
+import s032_goldens
 
 ROOT = Path(__file__).resolve().parents[2]
 HISTORICAL_SHA256 = 'b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb29361083387'
@@ -90,7 +91,8 @@ def verify(root=ROOT):
         raise ValueError('Active native baseline inventory mismatch')
     return {'historical': historical, 'active': active, 'reader': verify_reader(root),
             'epub': verify_epub(root), 'integrated_reader': verify_integrated_reader(root),
-            'library_closure': verify_library_closure(root)}
+            'library_closure': verify_library_closure(root),
+            's032_notes': s032_goldens.verify(root, PROFILES, APPROVED_V1_SHA256)}
 
 
 def verify_reader(root=ROOT):
@@ -232,6 +234,9 @@ def verify_library_closure(root=ROOT):
 
 
 def reader_reference_path(root, profile, screen):
+    override = s032_goldens.reference(root, profile, f"reader-{screen}.png")
+    if override is not None:
+        return override
     if (profile, screen) == ('eink', 'details'):
         return Path(root) / 'docs/design/native-s026-library/eink/reader-details.png'
     if (profile, screen) == ('eink', 'jump'):
@@ -240,6 +245,9 @@ def reader_reference_path(root, profile, screen):
 
 
 def reference_path(root, profile, screen):
+    override = s032_goldens.reference(root, profile, screen + ".png")
+    if override is not None:
+        return override
     if profile == 'eink' and screen in LIBRARY_CLOSURE_SCREENS and screen != 'reader-details':
         return Path(root) / 'docs/design/native-s026-library/eink' / (screen + '.png')
     if screen == 'library-details-eink':
@@ -305,7 +313,8 @@ def compare(root, evidence, profile, baseline=None, *, include_library=True):
               'ignored_system_bar_rows': list(bars),
               'scope': 'S02 library and shell' if include_library else 'shell only',
               'epub_overlay_sha256': EPUB_SHA256,
-              'library_closure_overlay_sha256': LIBRARY_CLOSURE_SHA256, 'screens': {}}
+              'library_closure_overlay_sha256': LIBRARY_CLOSURE_SHA256,
+              's032_overlay_sha256': s032_goldens.MANIFEST_SHA256, 'screens': {}}
     diff_dir = evidence / 'visual-diffs'
     report_path = evidence / 'visual-comparison.json'
     if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():
@@ -340,8 +349,9 @@ def compare_reader(root, evidence, profile, baseline=None):
               'scope': 'S02.3 reader with S02.5 E Ink overlay',
               'integrated_reader_overlay_sha256': INTEGRATED_SHA256,
               'library_closure_overlay_sha256': LIBRARY_CLOSURE_SHA256,
+              's032_overlay_sha256': s032_goldens.MANIFEST_SHA256,
               'integrated_reader_reference_status': 'OWNER_APPROVED_EINK' if profile == 'eink'
-              else 'HISTORICAL_PHONE_REFERENCE_S025_UNQUALIFIED', 'screens': {}}
+              else 'OWNER_APPROVED_S032_ARCHIVED_PHONE', 'screens': {}}
     diff_dir = evidence / 'reader-visual-diffs'
     report_path = evidence / 'reader-visual-comparison.json'
     if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():
@@ -411,6 +421,7 @@ def main():
     if args.command == 'verify':
         verify()
         print(f'PASS: 58 pinned native views; 36 historical images preserved; library SHA-256 {APPROVED_SHA256}')
+        print(f"PASS: 14 S03.2 overlay images; archived replay approval; SHA-256 {s032_goldens.MANIFEST_SHA256}")
         print(f'PASS: reader manifest SHA-256 {READER_SHA256}; live repeatability is separate')
         print(f'PASS: one S02.5 E Ink override; phone historical reference retained; SHA-256 {INTEGRATED_SHA256}')
         print(f'PASS: eight S02.6 E Ink overrides and two supplemental frames; SHA-256 {LIBRARY_CLOSURE_SHA256}')
