@@ -4,6 +4,8 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
@@ -21,14 +23,21 @@ class StudyInkTest {
     @Test fun partialEraseUndoRedoSaveAndReopen() = withNotesProfile(rule) {
         val ui = NotesExercise(rule)
         createInk(ui)
+        rule.onNodeWithTag("ink-undo").assertIsNotEnabled()
+        rule.onNodeWithTag("ink-redo").assertIsNotEnabled()
         draw(ui)
+        rule.onNodeWithTag("ink-undo").assertIsEnabled()
+        rule.onNodeWithTag("ink-redo").assertIsNotEnabled()
         ui.click("ink-tool-eraser")
         gesture(ui, true)
         ui.awaitText("4/6000 points · 2/256 strokes")
         ui.click("ink-undo")
         ui.awaitText("2/6000 points · 1/256 strokes")
+        rule.onNodeWithTag("ink-redo").assertIsEnabled()
         ui.click("ink-redo")
         ui.awaitText("4/6000 points · 2/256 strokes")
+        rule.onNodeWithTag("ink-undo").assertIsEnabled()
+        rule.onNodeWithTag("ink-redo").assertIsNotEnabled()
         ui.click("notes-save-note", scroll = false)
         ui.awaitText("Handwritten note · 2 strokes")
         ui.assertProtected()

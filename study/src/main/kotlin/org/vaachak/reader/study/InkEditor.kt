@@ -109,7 +109,9 @@ private fun InkWorkspace(model: NotesUiModel, state: NoteEditorState) {
         }
         accepted
     }
-    InkToolbar(options, history, { options = it }, { model.guarded { model.inkPage(history.undo()) } },
+    // Pass values, not the stable identity of a mutable history object, across the composable boundary.
+    val availability = InkHistoryAvailability(history.canUndo, history.canRedo)
+    InkToolbar(options, availability, { options = it }, { model.guarded { model.inkPage(history.undo()) } },
         { model.guarded { model.inkPage(history.redo()) } })
     NoteButton(if (page.paper == InkPaper.RULED) "Paper: Ruled" else "Paper: Blank", "ink-paper") {
         commit(page.withPaper(if (page.paper == InkPaper.RULED) InkPaper.BLANK else InkPaper.RULED))
@@ -119,9 +121,11 @@ private fun InkWorkspace(model: NotesUiModel, state: NoteEditorState) {
     InkSurface(page, options, true, commit, { limit = true })
 }
 
+private data class InkHistoryAvailability(val canUndo: Boolean, val canRedo: Boolean)
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun InkToolbar(options: InkOptions, history: InkHistory, change: (InkOptions) -> Unit,
+private fun InkToolbar(options: InkOptions, availability: InkHistoryAvailability, change: (InkOptions) -> Unit,
                        undo: () -> Unit, redo: () -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         CanvasTool.entries.forEach { tool ->
@@ -130,10 +134,10 @@ private fun InkToolbar(options: InkOptions, history: InkHistory, change: (InkOpt
                 change(InkOptions(tool, options.width, options.eraser, options.finger, options.zoom))
             }
         }
-        OutlinedButton(undo, Modifier.heightIn(min = 48.dp).testTag("ink-undo"), enabled = history.canUndo) {
+        OutlinedButton(undo, Modifier.heightIn(min = 48.dp).testTag("ink-undo"), enabled = availability.canUndo) {
             Text("Undo")
         }
-        OutlinedButton(redo, Modifier.heightIn(min = 48.dp).testTag("ink-redo"), enabled = history.canRedo) {
+        OutlinedButton(redo, Modifier.heightIn(min = 48.dp).testTag("ink-redo"), enabled = availability.canRedo) {
             Text("Redo")
         }
     }
