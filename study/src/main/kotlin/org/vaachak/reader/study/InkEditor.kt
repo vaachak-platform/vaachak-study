@@ -176,5 +176,5 @@ private fun InkSurface(page: InkPage, options: InkOptions, editable: Boolean,
     val colors = MaterialTheme.colorScheme.surface.toArgb() to MaterialTheme.colorScheme.onSurface.toArgb()
     AndroidView(factory = { InkCanvasView(it) },
         modifier = Modifier.fillMaxWidth().height(420.dp).testTag("ink-canvas"),
-        update = { it.configure(page, options, colors, editable, commit, limit) })
+        update = { it.configure(page, options, colors, editable, InkCanvasCallbacks(commit, limit)) })
 }

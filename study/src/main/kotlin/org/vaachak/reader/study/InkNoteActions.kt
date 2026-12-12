@@ -10,7 +10,9 @@ internal fun NotesUiModel.startInkNote() = guarded {
 internal fun NotesUiModel.chooseInk() = guarded {
     val state = editor ?: return@guarded
     val draft = state.draft
-    if (state.original == null && state.editing && draft.ink == null && draft.excerpt.isEmpty()) {
+    val newDraft = state.original == null && state.editing
+    val canConvert = draft.ink == null && draft.excerpt.isEmpty()
+    if (newDraft && canConvert) {
         editor = state.withDraft(NoteDraft(draft.title, draft.body, ink = InkPage()))
     }
 }

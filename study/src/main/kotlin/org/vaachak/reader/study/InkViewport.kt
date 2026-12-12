@@ -35,8 +35,10 @@ internal class InkViewport {
         if (scale <= 0f || !x.isFinite() || !y.isFinite()) return null
         val px = (x - left) / scale
         val py = (y - top) / scale
-        if (!clamp && (px !in 0f..InkLimits.WIDTH || py !in 0f..InkLimits.HEIGHT)) return null
-        return InkPoint(px.coerceIn(0f, InkLimits.WIDTH), py.coerceIn(0f, InkLimits.HEIGHT),
-            if (pressure.isFinite()) pressure.coerceIn(0f, 1f) else FALLBACK_PRESSURE)
+        val inside = px in 0f..InkLimits.WIDTH && py in 0f..InkLimits.HEIGHT
+        return if (!clamp && !inside) null else InkPoint(
+            px.coerceIn(0f, InkLimits.WIDTH), py.coerceIn(0f, InkLimits.HEIGHT),
+            if (pressure.isFinite()) pressure.coerceIn(0f, 1f) else FALLBACK_PRESSURE,
+        )
     }
 }

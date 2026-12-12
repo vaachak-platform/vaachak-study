@@ -103,7 +103,8 @@ private fun circle(origin: Vector, direction: Vector, radius: Double): Interval?
     if (a < EPS) return if (c <= 0) unit else null
     val b = origin.dot(direction)
     val discriminant = b * b - a * c
-    if (discriminant < 0) return null
-    val root = sqrt(discriminant)
-    return unit.intersect(Interval((-b - root) / a, (-b + root) / a))
+    return if (discriminant < 0) null else {
+        val root = sqrt(discriminant)
+        unit.intersect(Interval((-b - root) / a, (-b + root) / a))
+    }
 }

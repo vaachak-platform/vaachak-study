@@ -13,8 +13,17 @@ object InkLimits {
 
 enum class InkPaper { BLANK, RULED }
 enum class InkTool { PEN, HIGHLIGHTER }
-enum class InkWidth(val units: Float) { THIN(2f), MEDIUM(4f), THICK(8f) }
-enum class InkEraser(val radius: Float) { THIN(12f), MEDIUM(24f), THICK(48f) }
+private const val THIN_PEN_UNITS = 2f
+private const val MEDIUM_PEN_UNITS = 4f
+private const val THICK_PEN_UNITS = 8f
+private const val THIN_ERASER_RADIUS = 12f
+private const val MEDIUM_ERASER_RADIUS = 24f
+private const val THICK_ERASER_RADIUS = 48f
+
+enum class InkWidth(val units: Float) { THIN(THIN_PEN_UNITS), MEDIUM(MEDIUM_PEN_UNITS), THICK(THICK_PEN_UNITS) }
+enum class InkEraser(val radius: Float) {
+    THIN(THIN_ERASER_RADIUS), MEDIUM(MEDIUM_ERASER_RADIUS), THICK(THICK_ERASER_RADIUS),
+}
 
 data class InkPoint(val x: Float, val y: Float, val pressure: Float) {
     init {

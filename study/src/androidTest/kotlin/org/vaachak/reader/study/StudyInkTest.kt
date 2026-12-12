@@ -96,10 +96,10 @@ class StudyInkTest {
     }
 
     private fun findInk(view: View): InkCanvasView? {
-        if (view is InkCanvasView) return view
-        if (view is ViewGroup) for (index in 0 until view.childCount) {
-            findInk(view.getChildAt(index))?.let { return it }
+        return when (view) {
+            is InkCanvasView -> view
+            is ViewGroup -> (0 until view.childCount).firstNotNullOfOrNull { findInk(view.getChildAt(it)) }
+            else -> null
         }
-        return null
     }
 }
