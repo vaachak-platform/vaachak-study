@@ -10,7 +10,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 
 /** Synthetic input only; never a physical stylus performance claim. */
-internal class InkTestInput(private val rule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>) {
+internal class InkTestInput(
+    private val rule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>
+) {
     fun gesture(ui: NotesExercise, erase: Boolean) {
         ui.awaitTag("ink-canvas")
         rule.onNodeWithTag("ink-canvas").performScrollTo()

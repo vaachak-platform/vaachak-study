@@ -38,8 +38,7 @@ internal class VaultNoteExport(
 ) {
     suspend fun write(token: VaultSessionToken, id: UUID, expected: Long, format: NoteExportFormat,
                       open: () -> OutputStream) {
-        val record = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
-        if (record.identity.revision != expected) throw VaultConflict()
+        val record = savedRevision(token, id, expected)
         require((record.identity.kind == VaultKind.INK) == (format == NoteExportFormat.PNG)) {
             "Export format does not match saved note kind"
         }
@@ -48,12 +47,17 @@ internal class VaultNoteExport(
             val bytes = if (format == NoteExportFormat.PNG) InkPng.encode(InkCodec.decode(record.payload.details))
             else formatNote(record.payload, format).toByteArray(Charsets.UTF_8)
             try {
-                val fresh = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
-                if (fresh.identity.revision != expected) throw VaultConflict()
+                savedRevision(token, id, expected)
                 writeBytes(token, bytes, open)
             } finally { bytes.fill(0) }
         }
         session.requireCurrent(token)
+    }
+
+    private suspend fun savedRevision(token: VaultSessionToken, id: UUID, expected: Long): VaultRecord {
+        val record = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
+        if (record.identity.revision != expected) throw VaultConflict()
+        return record
     }
 
     private suspend fun writeBytes(token: VaultSessionToken, bytes: ByteArray, open: () -> OutputStream) {
