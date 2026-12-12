@@ -54,6 +54,6 @@ The owner has discontinued support for pre-release development schemas v1–v6. 
 
 PR #32 merged at `e575e6d7d5f3acf007a5db4c2af25cff7e98f6f4`; exact approved tree retained, 117 JVM, 255 native executions, 100 QA-tooling tests and 86 archived visual comparisons passed; PR 8/8 and main 6/6 hosted checks passed. Manual acceptance and signed release remain separate.
 
-## S03.3 — offline ink (A candidate)
+## S03.3 — offline ink (B final candidate)
 
-[Approved precision-eraser design](docs/design/s033-ink/DESIGN.md); [candidate scope and qualification](docs/testing/S03_3_A_CANDIDATE.md). S03.3-A provides standalone and reader-linked handwriting; B covers fixed-page PDF markup, PNG export, physical optimization and final acceptance. Targets: Samsung Galaxy S25 Ultra, BOOX Leaf C and BOOX Note Air2 Plus. S04 and S05 remain prerequisites for S06 production release. No S03.3 acceptance is claimed until actual evidence passes.
+[Approved precision-eraser design](docs/design/s033-ink/DESIGN.md); [candidate scope and qualification](docs/testing/S03_3_A_CANDIDATE.md). S03.3-A R2 passed 130 JVM, 100 QA and 274 native executions; three EPUB visual differences were owner-approved. B candidate adds fixed-page PDF markup and ink-only PNG export, with physical and hosted qualification pending. See [final candidate and physical matrix](docs/testing/S03_3_B_FINAL.md). Targets: Samsung Galaxy S25 Ultra, BOOX Leaf C and BOOX Note Air2 Plus. S04 and S05 remain prerequisites for S06 production release. No S03.3 acceptance is claimed until actual evidence passes.

@@ -12,7 +12,7 @@ class NotesPage<T>(val items: List<T>, val next: UUID?)
 class NoteMatch(val id: UUID, val notebook: UUID?, val title: String)
 class NoteMatches(val items: List<NoteMatch>, val incomplete: Boolean)
 
-enum class NotesExportType { TEXT, MARKDOWN }
+enum class NotesExportType { TEXT, MARKDOWN, PNG }
 /** An opaque in-memory picker handoff; contains no private strings or plaintext. */
 class NoteExportTicket(val profile: UUID, val id: UUID, val revision: Long, val type: NotesExportType)
 
@@ -58,6 +58,7 @@ class NotesSession internal constructor(
     suspend fun deleteNotebook(id: UUID, expected: Long) = repository.deleteNotebook(token, id, expected)
 
     suspend fun createNote(notebook: UUID, draft: NoteDraft, anchor: ReaderSourceAnchor?): UUID {
+        require(draft.ink?.pdf == null || anchor is ReaderSourceAnchor.Pdf) { "PDF markup requires PDF source" }
         val text = draft.text()
         return if (anchor == null) repository.createNote(token, notebook, text.payload(), kind = text.kind)
         else linked.createFromAnchor(token, notebook, text, anchor)

@@ -7,10 +7,11 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
-internal enum class NoteExportFormat { TEXT, MARKDOWN }
+internal enum class NoteExportFormat { TEXT, MARKDOWN, PNG }
 
 /** Indented blocks keep private input as literal text, not active Markdown/HTML. */
 internal fun formatNote(payload: VaultPayload, format: NoteExportFormat): String = buildString {
+    require(format != NoteExportFormat.PNG) { "PNG requires ink renderer" }
     fun field(label: String, value: String) {
         if (format == NoteExportFormat.MARKDOWN) {
             append("## ").append(label).append("\n\n")
@@ -39,11 +40,18 @@ internal class VaultNoteExport(
                       open: () -> OutputStream) {
         val record = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
         if (record.identity.revision != expected) throw VaultConflict()
-        require(record.identity.kind != VaultKind.INK) { "Ink export requires its own format" }
+        require((record.identity.kind == VaultKind.INK) == (format == NoteExportFormat.PNG)) {
+            "Export format does not match saved note kind"
+        }
         // Formatting and blocking provider IO must not execute on the owner UI thread.
         withContext(io) {
-            val bytes = formatNote(record.payload, format).toByteArray(Charsets.UTF_8)
-            writeBytes(token, bytes, open)
+            val bytes = if (format == NoteExportFormat.PNG) InkPng.encode(InkCodec.decode(record.payload.details))
+            else formatNote(record.payload, format).toByteArray(Charsets.UTF_8)
+            try {
+                val fresh = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
+                if (fresh.identity.revision != expected) throw VaultConflict()
+                writeBytes(token, bytes, open)
+            } finally { bytes.fill(0) }
         }
         session.requireCurrent(token)
     }

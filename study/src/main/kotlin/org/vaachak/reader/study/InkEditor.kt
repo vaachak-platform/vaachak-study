@@ -41,7 +41,8 @@ import org.vaachak.study.core.vault.NoteDraft
 internal fun PrivateInkEditor(model: NotesUiModel, state: NoteEditorState) {
     Column(Modifier.fillMaxSize().padding(16.dp).testTag("private-note-editor"),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Handwritten note", style = MaterialTheme.typography.titleLarge)
+        Text(if (state.draft.ink?.pdf == null) "Handwritten note" else "PDF page markup",
+            style = MaterialTheme.typography.titleLarge)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             if (StudyLayout.wide(maxWidth.value, LocalDensity.current.fontScale)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -82,7 +83,7 @@ private fun InkMetadata(model: NotesUiModel, state: NoteEditorState) {
             Modifier.fillMaxWidth().testTag("notes-title"), label = { Text("Title (required)") }, singleLine = true)
         OutlinedTextField(draft.body, { model.draft(NoteDraft(draft.title, it.take(NOTE_BODY_LIMIT), ink = page)) },
             Modifier.fillMaxWidth().testTag("notes-body"), label = { Text("Optional typed caption") }, maxLines = 3)
-        if (state.original == null && page.strokes.isEmpty()) {
+        if (state.original == null && page.strokes.isEmpty() && page.pdf == null) {
             NoteButton("Text note", "ink-to-text") { model.chooseText() }
         }
     }
@@ -113,12 +114,15 @@ private fun InkWorkspace(model: NotesUiModel, state: NoteEditorState) {
     val availability = InkHistoryAvailability(history.canUndo, history.canRedo)
     InkToolbar(options, availability, { options = it }, { model.guarded { model.inkPage(history.undo()) } },
         { model.guarded { model.inkPage(history.redo()) } })
-    NoteButton(if (page.paper == InkPaper.RULED) "Paper: Ruled" else "Paper: Blank", "ink-paper") {
-        commit(page.withPaper(if (page.paper == InkPaper.RULED) InkPaper.BLANK else InkPaper.RULED))
+    if (page.pdf == null) {
+        NoteButton(if (page.paper == InkPaper.RULED) "Paper: Ruled" else "Paper: Blank", "ink-paper") {
+            commit(page.withPaper(if (page.paper == InkPaper.RULED) InkPaper.BLANK else InkPaper.RULED))
+        }
     }
     if (limit) Text("Ink limit reached. This gesture was cancelled; saved ink is unchanged.")
     Text("${page.pointCount}/${InkLimits.MAX_POINTS} points · ${page.strokes.size}/${InkLimits.MAX_STROKES} strokes")
-    InkSurface(page, options, true, commit, { limit = true })
+    if (page.pdf == null) InkSurface(page, options, true, InkCanvasCallbacks(commit) { limit = true })
+    else InkMarkupSurface(model, state, options, commit) { limit = true }
 }
 
 private data class InkHistoryAvailability(val canUndo: Boolean, val canRedo: Boolean)
@@ -169,16 +173,19 @@ private fun InkChoice(label: String, tag: String, selected: Boolean, action: () 
 }
 
 @Composable
-internal fun SavedInkPreview(page: InkPage) {
+internal fun SavedInkPreview(model: NotesUiModel, state: NoteEditorState) {
+    val page = requireNotNull(state.draft.ink)
     Text("Handwritten note · ${page.strokes.size} strokes")
-    InkSurface(page, remember { InkOptions() }, false, { false }, {})
+    val options = remember { InkOptions() }
+    if (page.pdf == null) InkSurface(page, options, false, InkCanvasCallbacks({ false }, {}))
+    else InkMarkupSurface(model, state, options, { false }, {})
 }
 
 @Composable
-private fun InkSurface(page: InkPage, options: InkOptions, editable: Boolean,
-                       commit: (InkPage) -> Boolean, limit: () -> Unit) {
+internal fun InkSurface(page: InkPage, options: InkOptions, editable: Boolean,
+                        callbacks: InkCanvasCallbacks, raster: org.vaachak.study.core.PdfPageRaster? = null) {
     val colors = MaterialTheme.colorScheme.surface.toArgb() to MaterialTheme.colorScheme.onSurface.toArgb()
     AndroidView(factory = { InkCanvasView(it) },
         modifier = Modifier.fillMaxWidth().height(420.dp).testTag("ink-canvas"),
-        update = { it.configure(page, options, colors, editable, InkCanvasCallbacks(commit, limit)) })
+        update = { it.configure(page, options, InkAppearance(colors, raster), editable, callbacks) })
 }

@@ -1,0 +1,43 @@
+{
+  "apk_sha256": "81c399d30e07784c65e47be4c56d596790472b76b87a003b016919ef5cce88f9",
+  "approval": "OWNER_APPROVED",
+  "head": "6cb0c716c17f9006ce83c21def89dab0c96f1218",
+  "host_archive_sha256": "a603f2cb23940d1076fe1bf3ebd9b8d204eca6a3d8b8085787a549e0f00c389d",
+  "images": {
+    "eink/epub-corpus-candle-second.png": {
+      "comparison": {
+        "changed_pixels": 100,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 52,
+        "status": "FAIL"
+      },
+      "previous_sha256": "4c2dd7881375d55cdb3a7e85c86301d2b0be4540af8f7bbd8d7d1eca70592dd2",
+      "sha256": "7c9cbe9540bcc1456bce4a5469cc742b2ecef7222af44e4440b7154b8e52cc7b"
+    },
+    "eink/epub-corpus-candle.png": {
+      "comparison": {
+        "changed_pixels": 5060,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 52,
+        "status": "FAIL"
+      },
+      "previous_sha256": "63a0b488f1b228db1a078ab36968463bb696bd5357d4b9229e3edb11a49c841d",
+      "sha256": "88a9b7064758d87cf02f9b3811fa8e4e9c92794f246b770699f3bacff29117f2"
+    },
+    "phone/epub-corpus-candle-second.png": {
+      "comparison": {
+        "changed_pixels": 152,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 7,
+        "status": "FAIL"
+      },
+      "previous_sha256": "bfe3e6f53aaae253469a1e4513879c0ff09fda043994496491a9af417c14edcc",
+      "sha256": "974c48ee112664d801ad960af64781cdd27964f42547a094c5b9571ea0b82be2"
+    }
+  },
+  "native_archive_sha256": "8b9b91b0c9882508d5ccbda14e483c6a142bcc25d2f025dd3a0c76b82acb94de",
+  "owner_statement": "I accept all three S03.3-A-R2 visual differences. Provide the consolidated S03.3-B FINAL implementation deliverable, incorporating visual reconciliation and all remaining S03.3 functionality.",
+  "previous_manifest_sha256": "5fa2a02188b9719518b87acfd9107b086f500cd5d12b7a61880a7bc895a79315",
+  "scope": "ARCHIVED_R2_VISUAL_RECONCILIATION_ONLY",
+  "tree": "7294655f27d4ebed8cbbfd1b81609ab82b2f0257"
+}

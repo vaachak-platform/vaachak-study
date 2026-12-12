@@ -50,17 +50,29 @@ class InkStroke(val tool: InkTool, val width: InkWidth, points: List<InkPoint>) 
     override fun toString() = "InkStroke(redacted)"
 }
 
-class InkPage(val paper: InkPaper = InkPaper.RULED, strokes: List<InkStroke> = emptyList()) {
+class InkPage(val paper: InkPaper = InkPaper.RULED, strokes: List<InkStroke> = emptyList(),
+              val pdf: InkPdfGeometry? = null) {
     init {
         require(strokes.size <= InkLimits.MAX_STROKES && strokes.sumOf { it.points.size } <= InkLimits.MAX_POINTS) {
             "Ink page capacity reached"
         }
     }
+    init {
+        if (pdf != null) {
+            require(paper == InkPaper.BLANK && strokes.all { stroke -> stroke.points.all(pdf::contains) }) {
+                "Ink outside PDF page"
+            }
+        }
+    }
     val strokes: List<InkStroke> = Collections.unmodifiableList(ArrayList(strokes))
     val pointCount = this.strokes.sumOf { it.points.size }
-    fun append(stroke: InkStroke) = InkPage(paper, strokes + stroke)
-    fun withPaper(value: InkPaper) = InkPage(value, strokes)
-    override fun equals(other: Any?) = other is InkPage && paper == other.paper && strokes == other.strokes
-    override fun hashCode() = 31 * paper.hashCode() + strokes.hashCode()
+    fun append(stroke: InkStroke) = withStrokes(strokes + stroke)
+    internal fun withStrokes(value: List<InkStroke>) = InkPage(paper, value, pdf)
+    fun withPaper(value: InkPaper) = InkPage(value, strokes, pdf)
+    override fun equals(other: Any?): Boolean {
+        if (other !is InkPage) return false
+        return paper == other.paper && strokes == other.strokes && pdf == other.pdf
+    }
+    override fun hashCode() = 31 * (31 * paper.hashCode() + strokes.hashCode()) + (pdf?.hashCode() ?: 0)
     override fun toString() = "InkPage(redacted)"
 }

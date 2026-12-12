@@ -6,6 +6,8 @@ import java.util.Base64
 /** Stored only inside the authenticated encrypted details field; fixed wire values, no ordinal persistence. */
 internal object InkCodec {
     private const val PREFIX = "ink:v1:"
+    private const val PDF_PREFIX = "ink:v2:"
+    private const val GEOMETRY_BYTES = 2 * Int.SIZE_BYTES
     private const val CODE_ONE = 1
     private const val CODE_TWO = 2
     private const val CODE_THREE = 3
@@ -14,16 +16,20 @@ internal object InkCodec {
     private const val HEADER = 3
     private const val STROKE = 4
     private const val POINT = 12
-    private const val MAX_RAW = HEADER + STROKE * InkLimits.MAX_STROKES + POINT * InkLimits.MAX_POINTS
+    private const val MAX_RAW = HEADER + GEOMETRY_BYTES + STROKE * InkLimits.MAX_STROKES + POINT * InkLimits.MAX_POINTS
     private const val MAX_ENCODED = BASE64_OUTPUT * ((MAX_RAW + BASE64_GROUP - 1) / BASE64_GROUP)
 
     fun encode(page: InkPage): String {
-        val bytes = ByteBuffer.allocate(HEADER + page.strokes.size * STROKE + page.pointCount * POINT)
+        val geometry = page.pdf
+        val header = HEADER + if (geometry == null) 0 else GEOMETRY_BYTES
+        val bytes = ByteBuffer.allocate(header + page.strokes.size * STROKE + page.pointCount * POINT)
         try {
             bytes.put(if (page.paper == InkPaper.BLANK) CODE_ONE.toByte() else CODE_TWO.toByte())
             bytes.putShort(page.strokes.size.toShort())
+            geometry?.let { bytes.putInt(it.sourceWidth).putInt(it.sourceHeight) }
             page.strokes.forEach { writeStroke(bytes, it) }
-            return PREFIX + Base64.getEncoder().encodeToString(bytes.array())
+            val prefix = if (geometry == null) PREFIX else PDF_PREFIX
+            return prefix + Base64.getEncoder().encodeToString(bytes.array())
         } finally { bytes.array().fill(0) }
     }
 
@@ -41,13 +47,14 @@ internal object InkCodec {
 
     fun decode(value: String): InkPage {
         val sizeRange = (PREFIX.length + BASE64_OUTPUT)..(PREFIX.length + MAX_ENCODED)
-        require(value.startsWith(PREFIX) && value.length in sizeRange) {
+        val prefix = if (value.startsWith(PDF_PREFIX)) PDF_PREFIX else PREFIX
+        require(value.startsWith(prefix) && value.length in sizeRange) {
             "Invalid ink encoding"
         }
-        val bytes = Base64.getDecoder().decode(value.substring(PREFIX.length))
+        val bytes = Base64.getDecoder().decode(value.substring(prefix.length))
         try {
             require(bytes.size in HEADER..MAX_RAW) { "Invalid ink payload size" }
-            require(PREFIX + Base64.getEncoder().encodeToString(bytes) == value) { "Noncanonical ink encoding" }
+            require(prefix + Base64.getEncoder().encodeToString(bytes) == value) { "Noncanonical ink encoding" }
             val buffer = ByteBuffer.wrap(bytes)
             val paper = when (buffer.get().toInt()) {
                 CODE_ONE -> InkPaper.BLANK
@@ -56,6 +63,7 @@ internal object InkCodec {
             }
             val count = buffer.short.toInt()
             require(count in 0..InkLimits.MAX_STROKES) { "Invalid ink stroke count" }
+            val geometry = if (prefix == PDF_PREFIX) readGeometry(buffer) else null
             val strokes = ArrayList<InkStroke>(count)
             var points = 0
             repeat(count) {
@@ -64,8 +72,13 @@ internal object InkCodec {
                 strokes.add(stroke)
             }
             require(!buffer.hasRemaining()) { "Trailing ink data" }
-            return InkPage(paper, strokes)
+            return InkPage(paper, strokes, geometry)
         } finally { bytes.fill(0) }
+    }
+
+    private fun readGeometry(buffer: ByteBuffer): InkPdfGeometry {
+        require(buffer.remaining() >= GEOMETRY_BYTES) { "Truncated PDF geometry" }
+        return InkPdfGeometry(buffer.int, buffer.int)
     }
 
     private fun readStroke(buffer: ByteBuffer, remainingPoints: Int): InkStroke {

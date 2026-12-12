@@ -17,7 +17,7 @@ import org.vaachak.study.core.vault.NoteDraft
 internal fun SavedNoteDetail(model: NotesUiModel, state: NoteEditorState, route: NotesRoute?, export: NotesExportUi) {
     Text(state.draft.title, style = MaterialTheme.typography.titleLarge)
     Text(state.draft.body)
-    state.draft.ink?.let { SavedInkPreview(it) }
+    state.draft.ink?.let { SavedInkPreview(model, state) }
     if (state.draft.excerpt.isNotEmpty()) {
         Text("Excerpt", style = MaterialTheme.typography.titleMedium)
         Text(state.draft.excerpt)
@@ -48,10 +48,8 @@ private fun NoteSavedActions(model: NotesUiModel, state: NoteEditorState, route:
     if (state.linked && route != null) {
         NoteButton("Open original source", "notes-source") { model.openSource(route.openSource) }
     }
-    if (state.draft.ink == null) {
-        NoteButton("Export saved note", "notes-export", action = export::formats)
-        export.Consent()
-    } else Text("Ink PNG export is not available in this implementation slice.")
+    NoteButton("Export saved note", "notes-export", action = export::formats)
+    export.Consent(state.draft.ink != null)
     Text("Manage saved note", style = MaterialTheme.typography.titleMedium)
     NoteButton("Delete note", "notes-delete-note") { model.ask(NotesConfirmation.DELETE_NOTE) }
 }

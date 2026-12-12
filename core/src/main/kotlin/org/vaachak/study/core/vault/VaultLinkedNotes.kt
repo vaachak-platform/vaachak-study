@@ -66,6 +66,11 @@ internal class VaultLinkedNotes(
                                      anchor: ReaderSourceAnchor): UUID {
         session.requireCurrent(token)
         require(anchor.edition.profileId == token.profile.toString()) { "Source profile mismatch" }
+        text.ink?.pdf?.let { geometry ->
+            require(anchor is ReaderSourceAnchor.Pdf) { "PDF markup requires PDF source" }
+            val raster = markupRaster(token, anchor)
+            require(geometry == InkPdfGeometry(raster.sourceWidth, raster.sourceHeight)) { "PDF geometry changed" }
+        }
         return repository.createNote(token, notebook, text.payload(anchor),
             UUID.fromString(anchor.edition.documentId), text.kind)
     }
@@ -84,6 +89,24 @@ internal class VaultLinkedNotes(
         val anchor = note.sourceAnchor()
         return if (anchor == null) NoteSourceResolution.Standalone else resolveAnchor(token, anchor)
     }
+
+    suspend fun markupRaster(token: VaultSessionToken, anchor: ReaderSourceAnchor.Pdf):
+        org.vaachak.study.core.PdfPageRaster {
+        require(anchor.edition.profileId == token.profile.toString()) { "Source profile mismatch" }
+        requireCurrentProfile(token)
+        val edition = anchor.edition
+        val document = db.library().find(edition.profileId, edition.documentId)
+            ?.takeUnless { it.pendingRemoval || it.sha256 != edition.sha256 || it.format != "PDF" }
+            ?: throw VaultReferenceUnavailable()
+        val raster = library.openPdf(document.profileId, document.id).use { reader ->
+            reader.render(reader.resolve(anchor), MARKUP_EDGE, MARKUP_EDGE)
+        }
+        InkPdfGeometry(raster.sourceWidth, raster.sourceHeight)
+        requireCurrentProfile(token)
+        return raster
+    }
+
+    private companion object { const val MARKUP_EDGE = 1600 }
 
     private suspend fun resolveAnchor(token: VaultSessionToken, anchor: ReaderSourceAnchor): NoteSourceResolution {
         val edition = anchor.edition

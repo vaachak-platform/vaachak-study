@@ -2,6 +2,7 @@ package org.vaachak.reader.study
 
 import org.vaachak.study.core.vault.InkLimits
 import org.vaachak.study.core.vault.InkPoint
+import org.vaachak.study.core.vault.InkPdfGeometry
 
 /** Fit a fixed paper rectangle; pan only inside the zoomed extent. */
 internal const val FALLBACK_PRESSURE = 0.5f
@@ -13,6 +14,7 @@ internal class InkViewport {
         private set
     var top = 0f
         private set
+    var pdf: InkPdfGeometry? = null
     private var width = 0f
     private var height = 0f
 
@@ -35,9 +37,11 @@ internal class InkViewport {
         if (scale <= 0f || !x.isFinite() || !y.isFinite()) return null
         val px = (x - left) / scale
         val py = (y - top) / scale
-        val inside = px in 0f..InkLimits.WIDTH && py in 0f..InkLimits.HEIGHT
+        val xRange = (pdf?.left ?: 0f)..(pdf?.right ?: InkLimits.WIDTH)
+        val yRange = (pdf?.top ?: 0f)..(pdf?.bottom ?: InkLimits.HEIGHT)
+        val inside = px in xRange && py in yRange
         return if (!clamp && !inside) null else InkPoint(
-            px.coerceIn(0f, InkLimits.WIDTH), py.coerceIn(0f, InkLimits.HEIGHT),
+            px.coerceIn(xRange), py.coerceIn(yRange),
             if (pressure.isFinite()) pressure.coerceIn(0f, 1f) else FALLBACK_PRESSURE,
         )
     }

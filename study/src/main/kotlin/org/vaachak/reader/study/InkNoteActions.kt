@@ -20,7 +20,9 @@ internal fun NotesUiModel.chooseInk() = guarded {
 internal fun NotesUiModel.chooseText() = guarded {
     val state = editor ?: return@guarded
     val draft = state.draft
-    if (state.original == null && state.editing && draft.ink?.strokes?.isEmpty() == true) {
+    val ink = draft.ink ?: return@guarded
+    val emptyHandwriting = ink.strokes.isEmpty() && ink.pdf == null
+    if (state.original == null && state.editing && emptyHandwriting) {
         editor = state.withDraft(NoteDraft(draft.title, draft.body))
     }
 }

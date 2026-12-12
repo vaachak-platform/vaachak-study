@@ -9,7 +9,7 @@ object InkEraserGeometry {
         val sweep = Sweep(from, to, size.radius.toDouble())
         val result = page.strokes.flatMap { clip(it, sweep) }
         // The page constructor rejects overflow atomically, preserving the pre-gesture page.
-        return if (result == page.strokes) page else InkPage(page.paper, result)
+        return if (result == page.strokes) page else page.withStrokes(result)
     }
 
     private fun clip(stroke: InkStroke, sweep: Sweep): List<InkStroke> {

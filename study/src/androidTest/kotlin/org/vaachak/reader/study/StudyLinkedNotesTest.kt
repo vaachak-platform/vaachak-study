@@ -83,6 +83,69 @@ class StudyLinkedNotesTest {
         }
     }
 
+    @Test fun protectedPdfMarkupAndSourceReturn() = withNotesProfile(rule) {
+        val ui = NotesExercise(rule)
+        withDocument("s02/text.pdf") { document ->
+            openLibraryDocument(ui, document, "pdf-open")
+            ui.awaitTag("pdf-raster")
+            ui.awaitText("Saved page 1")
+            ui.click("pdf-create-note", scroll = false)
+            createInkLinked(ui, "notes-linked-markup", "Synthetic PDF markup")
+            ui.awaitTag("ink-pdf-ready")
+            InkTestInput(rule).gesture(ui, false)
+            ui.awaitText("2/6000 points · 1/256 strokes")
+            ui.click("ink-tool-eraser")
+            InkTestInput(rule).gesture(ui, true)
+            ui.awaitText("4/6000 points · 2/256 strokes")
+            ui.click("notes-save-note", scroll = false)
+            ui.awaitTag("pdf-reader")
+            ui.awaitText("Saved page 1")
+            ui.click("pdf-back", scroll = false)
+            ui.openNotes()
+            ui.clickText("Synthetic notebook")
+            ui.clickText("Synthetic PDF markup · Handwritten")
+            ui.awaitTag("ink-pdf-ready")
+            ui.awaitText("Handwritten note · 2 strokes")
+            ui.click("notes-source")
+            ui.awaitTag("pdf-reader")
+            ui.awaitText("Saved page 1")
+            ui.click("pdf-back", scroll = false)
+        }
+    }
+
+    @Test fun epubLinkedHandwritingReturnsToChapter() = withNotesProfile(rule) {
+        val ui = NotesExercise(rule)
+        withDocument("s024d/long.epub") { document ->
+            openLibraryDocument(ui, document, "epub-open")
+            ui.awaitText("Reading position saved · approximate")
+            ui.click("epub-next", scroll = false)
+            ui.awaitText("Chapter 2 of 2")
+            ui.awaitText("Reading position saved · approximate")
+            ui.click("epub-create-note", scroll = false)
+            createInkLinked(ui, "notes-linked-ink", "Synthetic EPUB ink")
+            InkTestInput(rule).gesture(ui, false)
+            ui.awaitText("2/6000 points · 1/256 strokes")
+            ui.click("notes-save-note", scroll = false)
+            ui.awaitTag("epub-reader")
+            ui.awaitText("Chapter 2 of 2")
+            ui.click("epub-back", scroll = false)
+        }
+    }
+
+    private fun createInkLinked(ui: NotesExercise, type: String, title: String) {
+        ui.awaitTag("notes-enter")
+        ui.click("notes-enter")
+        ui.click(type)
+        ui.type("notes-title", title)
+        ui.click("notes-new-notebook")
+        ui.type("notes-notebook-title", "Synthetic notebook")
+        ui.click("notes-save-notebook")
+        ui.awaitText("Notebook: Synthetic notebook")
+        ui.click("ink-details")
+        ui.click("ink-finger")
+        ui.assertProtected()
+    }
+
     private fun createLinked(ui: NotesExercise) {
         ui.awaitTag("notes-enter")
         ui.click("notes-enter")

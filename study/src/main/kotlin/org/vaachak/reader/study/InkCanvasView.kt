@@ -2,6 +2,8 @@ package org.vaachak.reader.study
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Bitmap
+import org.vaachak.study.core.PdfPageRaster
 import android.graphics.Paint
 import android.os.Build
 import android.view.MotionEvent
@@ -12,6 +14,8 @@ import org.vaachak.study.core.vault.InkPoint
 private const val NO_POINTER = -1
 
 /** Group the private editor callbacks without increasing the view configuration arity. */
+internal class InkAppearance(val colors: Pair<Int, Int>, val raster: PdfPageRaster? = null)
+
 internal class InkCanvasCallbacks(val commit: (InkPage) -> Boolean, val limit: () -> Unit)
 
 /** A private transient view. No state saving, bitmap cache, files or input logging. */
@@ -23,6 +27,7 @@ internal class InkCanvasView(context: Context) : View(context) {
         style = Paint.Style.STROKE
         strokeWidth = 2f
     }
+    private val pageImage = InkPageImage()
     private var paperColor = 0
     private var inkColor = 0
 
@@ -32,11 +37,12 @@ internal class InkCanvasView(context: Context) : View(context) {
         contentDescription = "Handwriting canvas"
     }
 
-    fun configure(page: InkPage, config: InkOptions, colors: Pair<Int, Int>, edit: Boolean,
+    fun configure(page: InkPage, config: InkOptions, appearance: InkAppearance, edit: Boolean,
                   callbacks: InkCanvasCallbacks) {
         input.configure(page, config, edit, callbacks)
-        paperColor = colors.first
-        inkColor = colors.second
+        pageImage.update(appearance.raster)
+        paperColor = appearance.colors.first
+        inkColor = appearance.colors.second
         invalidate()
     }
 
@@ -53,9 +59,9 @@ internal class InkCanvasView(context: Context) : View(context) {
         canvas.save()
         canvas.translate(viewport.left, viewport.top)
         canvas.scale(viewport.scale, viewport.scale)
-        painter.draw(canvas, input.page, paperColor, inkColor)
+        painter.draw(canvas, input.page, inkColor, pageImage.bitmap)
         input.eraserPoint?.let {
-            indicator.color = inkColor
+            indicator.color = if (pageImage.bitmap != null) android.graphics.Color.BLACK else inkColor
             canvas.drawCircle(it.x, it.y, input.options.eraser.radius, indicator)
         }
         canvas.restore()
@@ -67,11 +73,12 @@ internal class InkCanvasView(context: Context) : View(context) {
 
     override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
         super.onWindowFocusChanged(hasWindowFocus)
-        if (!hasWindowFocus) input.clearPrivateView()
+        if (!hasWindowFocus) { input.clearPrivateView(); pageImage.clear() }
     }
 
     override fun onDetachedFromWindow() {
         input.clearPrivateView()
+        pageImage.clear()
         super.onDetachedFromWindow()
     }
 }
@@ -97,6 +104,7 @@ private class InkCanvasInput(private val view: View, private val viewport: InkVi
         if (committed != page || options !== config || editable != edit) cancelGesture()
         if (options.zoom != config.zoom) viewport.resize(view.width, view.height, config.zoom)
         committed = page
+        viewport.pdf = page.pdf
         options = config
         editable = edit
         onCommit = callbacks.commit
@@ -115,7 +123,7 @@ private class InkCanvasInput(private val view: View, private val viewport: InkVi
                 cancelGesture()
                 onLimit()
             }
-            view.invalidate()
+            view.postInvalidateOnAnimation()
         }
         return true
     }
@@ -191,9 +199,26 @@ private class InkCanvasInput(private val view: View, private val viewport: InkVi
     fun clearPrivateView() {
         cancelGesture()
         committed = InkPage()
+        editable = false
         onCommit = { false }
         onLimit = {}
     }
+}
+
+/** Keep raster ownership local to the protected view; never recycle an image still queued for drawing. */
+private class InkPageImage {
+    private var source: PdfPageRaster? = null
+    var bitmap: Bitmap? = null
+        private set
+
+    fun update(raster: PdfPageRaster?) {
+        if (source !== raster) {
+            source = raster
+            bitmap = raster?.toBitmap()
+        }
+    }
+
+    fun clear() { source = null; bitmap = null }
 }
 
 private fun cancelledBySystem(event: MotionEvent) = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
