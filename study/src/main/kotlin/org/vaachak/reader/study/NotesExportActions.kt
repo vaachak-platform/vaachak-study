@@ -11,7 +11,7 @@ internal fun NotesUiModel.exportTicket(type: NotesExportType): NoteExportTicket?
         val id = profile
         val state = editor
         val note = state?.original
-        val canExport = !dirty && state?.editing == false && state.draft.ink == null
+        val canExport = !dirty && state?.editing == false
         val matchingFormat = (note?.draft?.ink != null) == (type == NotesExportType.PNG)
         val allowed = canExport && matchingFormat
         if (id != null && note != null && allowed) {
