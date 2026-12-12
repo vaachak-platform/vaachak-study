@@ -29,9 +29,11 @@ internal fun NotebookContents(model: NotesUiModel) {
     NoteButton("Rename notebook", "notes-rename-notebook") { model.editNotebook(item) }
     NoteButton("Delete empty notebook", "notes-delete-notebook") { model.ask(NotesConfirmation.DELETE_NOTEBOOK) }
     NoteButton("New note", "notes-new-note") { model.startNote(null) }
+    NoteButton("New handwritten note", "notes-new-ink") { model.startInkNote() }
     if (model.notes.items.isEmpty()) Text("No notes on this page")
     model.notes.items.forEach { note ->
-        NoteButton(note.title, "notes-note-${note.id}") { model.openNote(note.id) }
+        NoteButton(if (note.handwritten) "${note.title} · Handwritten" else note.title,
+            "notes-note-${note.id}") { model.openNote(note.id) }
     }
     NotesPaging(model.notes.next, { model.browseNotes(item.id) }, { model.browseNotes(item.id, it) })
 }

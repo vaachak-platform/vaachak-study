@@ -22,6 +22,7 @@ suspend fun NotesSession.write(ticket: NoteExportTicket, open: () -> OutputStrea
     val format = when (ticket.type) {
         NotesExportType.TEXT -> NoteExportFormat.TEXT
         NotesExportType.MARKDOWN -> NoteExportFormat.MARKDOWN
+        NotesExportType.PNG -> NoteExportFormat.PNG
     }
     export.write(token, ticket.id, ticket.revision, format, open)
 }

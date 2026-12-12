@@ -10,6 +10,7 @@ sys.dont_write_bytecode = True
 from design_contract import APPROVED_V1_SHA256, SCREENS
 import s032_goldens
 import ux02_goldens
+import s033_goldens
 
 ROOT = Path(__file__).resolve().parents[2]
 HISTORICAL_SHA256 = 'b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb29361083387'
@@ -95,7 +96,8 @@ def verify(root=ROOT):
             'library_closure': verify_library_closure(root),
             's032_notes': s032_goldens.verify(root, PROFILES, APPROVED_V1_SHA256),
             'ux02_r3': ux02_goldens.verify(root, PROFILES, APPROVED_V1_SHA256, ALL_SCREENS,
-                                             READER_SCREENS, EPUB_SCREENS)}
+                                             READER_SCREENS, EPUB_SCREENS),
+            's033_r2': s033_goldens.verify(root)}
 
 
 def verify_reader(root=ROOT):
@@ -268,7 +270,7 @@ def reader_reference_path(root, profile, screen):
 
 
 def epub_reference_path(root, profile, screen):
-    return ux02_goldens.reference(root, profile, screen + '.png')
+    return s033_goldens.reference(root, profile, screen + '.png') or ux02_goldens.reference(root, profile, screen + '.png')
 
 
 def require_pillow():
@@ -401,7 +403,7 @@ def compare_epub(root, evidence, profile):
     root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
     size, _, bars = PROFILES[profile]
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': EPUB_SHA256,
-              'ux02_overlay_sha256': ux02_goldens.MANIFEST_SHA256, 'ignored_system_bar_rows': list(bars), 'scope': 'S02.4 EPUB references', 'screens': {}}
+              'ux02_overlay_sha256': ux02_goldens.MANIFEST_SHA256, 'ignored_system_bar_rows': list(bars), 'scope': 'S02.4 EPUB references with S03.3 R2 overlay', 's033_overlay_sha256': s033_goldens.MANIFEST_SHA256, 'screens': {}}
     diff_dir = evidence / 'epub-visual-diffs'
     report_path = evidence / 'epub-visual-comparison.json'
     if diff_dir.exists() or diff_dir.is_symlink() or report_path.exists() or report_path.is_symlink():

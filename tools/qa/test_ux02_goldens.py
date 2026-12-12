@@ -18,7 +18,8 @@ class UX02Tests(unittest.TestCase):
                                                (g.EPUB_SCREENS, g.epub_reference_path, '')):
                 for s in screens:
                     name = prefix + s + '.png'
-                    self.assertEqual(resolve(ROOT, p, s), ROOT / g.ux02_goldens.FOLDER / p / name)
+                    override = g.s033_goldens.reference(ROOT, p, name)
+                    self.assertEqual(resolve(ROOT, p, s), override or ROOT / g.ux02_goldens.FOLDER / p / name)
                     self.assertIn(f'{p}/{name}', data['images'])
 
     def test_tamper_and_extra_file(self):

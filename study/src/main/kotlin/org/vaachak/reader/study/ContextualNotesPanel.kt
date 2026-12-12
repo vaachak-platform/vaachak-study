@@ -97,7 +97,18 @@ private fun LinkedNoteBody(model: NotesUiModel, route: LinkedNoteContext) {
         confirmation != null -> NotesConfirm(model, confirmation, route::cancel)
         editor != null -> {
             LinkedNotebookChooser(model)
-            NoteDraftFields(editor.draft, model::draft)
+            if (editor.draft.ink != null) {
+                InkEditorFields(model, editor)
+                NoteButton("Lock notes", "notes-lock") { model.close() }
+            } else {
+                NoteButton("Handwritten note", "notes-linked-ink", editor.draft.excerpt.isEmpty()) { model.chooseInk() }
+                if (route.anchor is ReaderSourceAnchor.Pdf) {
+                    NoteButton("PDF page markup", "notes-linked-markup", editor.draft.excerpt.isEmpty()) {
+                        model.chooseMarkup()
+                    }
+                }
+                NoteDraftFields(editor.draft, model::draft)
+            }
             Text("Linked reader position (not exact text selection).")
             Text("Save before leaving. Locking or backgrounding discards unsaved changes.")
         }

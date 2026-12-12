@@ -126,6 +126,11 @@ internal class VaultRepository(
             // Content edits preserve the original source edition even after document deletion.
             require(previous.payload.sourceSha256 == payload.sourceSha256) { "Source edition cannot change" }
             require(previous.payload.locator == payload.locator) { "Source locator cannot change" }
+            if (previous.identity.kind == VaultKind.INK) {
+                require(InkCodec.decode(previous.payload.details).pdf == InkCodec.decode(payload.details).pdf) {
+                    "PDF geometry cannot change"
+                }
+            }
             val identity = nextRevision(previous.identity, expected)
             val encrypted = encrypt(key, identity, payload)
             checkUpdated(rows.updateNote(profile, id.toString(), expected, identity.revision, encrypted))
@@ -240,6 +245,13 @@ private fun recordUuid(value: String): UUID = canonicalUuid(value).also {
 }
 
 private fun validatePayload(identity: VaultIdentity, payload: VaultPayload) {
+    if (identity.kind == VaultKind.INK) {
+        require(payload.title.isNotBlank() && payload.excerpt.isEmpty()) { "Invalid ink note metadata" }
+        val ink = InkCodec.decode(payload.details)
+        if (ink.pdf != null) {
+            require(identity.source != null && payload.locator.startsWith("pdf:v1:")) { "PDF markup requires source" }
+        }
+    }
     if (identity.kind == VaultKind.NOTEBOOK) {
         require(payload.body.isEmpty() && payload.excerpt.isEmpty() && payload.details.isEmpty()) {
             "Invalid notebook payload"

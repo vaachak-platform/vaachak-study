@@ -11,9 +11,11 @@ import org.vaachak.study.core.ReaderSourceAnchor
 import org.vaachak.study.core.StudyDatabase
 
 /** No generated string representation of private note content. */
-internal class NoteText(val title: String, val body: String, val excerpt: String = "") {
+internal class NoteText(val title: String, val body: String, val excerpt: String = "", val ink: InkPage? = null) {
+    val kind get() = if (ink == null) VaultKind.NOTE else VaultKind.INK
     fun payload(anchor: ReaderSourceAnchor? = null) = VaultPayload(title, body, excerpt,
-        anchor?.let(VaultNoteAnchors::encode).orEmpty(), anchor?.edition?.sha256.orEmpty())
+        anchor?.let(VaultNoteAnchors::encode).orEmpty(), anchor?.edition?.sha256.orEmpty(),
+        ink?.let(InkCodec::encode).orEmpty())
 }
 
 internal sealed interface NoteSourceResolution {
@@ -64,15 +66,22 @@ internal class VaultLinkedNotes(
                                      anchor: ReaderSourceAnchor): UUID {
         session.requireCurrent(token)
         require(anchor.edition.profileId == token.profile.toString()) { "Source profile mismatch" }
-        return repository.createNote(token, notebook, text.payload(anchor), UUID.fromString(anchor.edition.documentId))
+        text.ink?.pdf?.let { geometry ->
+            require(anchor is ReaderSourceAnchor.Pdf) { "PDF markup requires PDF source" }
+            val raster = markupRaster(token, anchor)
+            require(geometry == InkPdfGeometry(raster.sourceWidth, raster.sourceHeight)) { "PDF geometry changed" }
+        }
+        return repository.createNote(token, notebook, text.payload(anchor),
+            UUID.fromString(anchor.edition.documentId), text.kind)
     }
 
     suspend fun edit(token: VaultSessionToken, id: UUID, expected: Long, text: NoteText): Long {
         val old = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
         if (old.identity.revision != expected) throw VaultConflict()
+        require((old.identity.kind == VaultKind.INK) == (text.ink != null)) { "Note kind cannot change" }
         val previous = old.payload
         return repository.updateNote(token, id, expected, VaultPayload(text.title, text.body, text.excerpt,
-            previous.locator, previous.sourceSha256, previous.details))
+            previous.locator, previous.sourceSha256, text.ink?.let(InkCodec::encode) ?: previous.details))
     }
 
     suspend fun resolve(token: VaultSessionToken, id: UUID): NoteSourceResolution {
@@ -80,6 +89,24 @@ internal class VaultLinkedNotes(
         val anchor = note.sourceAnchor()
         return if (anchor == null) NoteSourceResolution.Standalone else resolveAnchor(token, anchor)
     }
+
+    suspend fun markupRaster(token: VaultSessionToken, anchor: ReaderSourceAnchor.Pdf):
+        org.vaachak.study.core.PdfPageRaster {
+        require(anchor.edition.profileId == token.profile.toString()) { "Source profile mismatch" }
+        requireCurrentProfile(token)
+        val edition = anchor.edition
+        val document = db.library().find(edition.profileId, edition.documentId)
+            ?.takeUnless { it.pendingRemoval || it.sha256 != edition.sha256 || it.format != "PDF" }
+            ?: throw VaultReferenceUnavailable()
+        val raster = library.openPdf(document.profileId, document.id).use { reader ->
+            reader.render(reader.resolve(anchor), MARKUP_EDGE, MARKUP_EDGE)
+        }
+        InkPdfGeometry(raster.sourceWidth, raster.sourceHeight)
+        requireCurrentProfile(token)
+        return raster
+    }
+
+    private companion object { const val MARKUP_EDGE = 1600 }
 
     private suspend fun resolveAnchor(token: VaultSessionToken, anchor: ReaderSourceAnchor): NoteSourceResolution {
         val edition = anchor.edition

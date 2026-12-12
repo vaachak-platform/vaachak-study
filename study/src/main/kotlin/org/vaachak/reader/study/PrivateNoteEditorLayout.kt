@@ -16,6 +16,10 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun PrivateNoteEditorLayout(model: NotesUiModel, state: NoteEditorState) {
+    if (state.draft.ink != null) {
+        PrivateInkEditor(model, state)
+        return
+    }
     Column(Modifier.fillMaxSize().padding(16.dp).testTag("private-note-editor"),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(if (state.original == null) "New note" else "Edit note", style = MaterialTheme.typography.titleLarge)

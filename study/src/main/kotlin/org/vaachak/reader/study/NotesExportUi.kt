@@ -25,12 +25,15 @@ internal class NotesExportUi(private val profile: String, private val model: Not
     private var notice by mutableStateOf<String?>(null)
     private var text: ManagedActivityResultLauncher<String, Uri?>? = null
     private var markdown: ManagedActivityResultLauncher<String, Uri?>? = null
+    private var png: ManagedActivityResultLauncher<String, Uri?>? = null
     val pending get() = ticket != null && (choosing || uri != null)
 
     fun launchers(text: ManagedActivityResultLauncher<String, Uri?>,
-                  markdown: ManagedActivityResultLauncher<String, Uri?>) {
+                  markdown: ManagedActivityResultLauncher<String, Uri?>,
+                  png: ManagedActivityResultLauncher<String, Uri?>) {
         this.text = text
         this.markdown = markdown
+        this.png = png
     }
 
     fun formats() {
@@ -72,6 +75,7 @@ internal class NotesExportUi(private val profile: String, private val model: Not
             when (value.type) {
                 NotesExportType.TEXT -> checkNotNull(text).launch("Vaachak-note.txt")
                 NotesExportType.MARKDOWN -> checkNotNull(markdown).launch("Vaachak-note.md")
+                NotesExportType.PNG -> checkNotNull(png).launch("Vaachak-ink.png")
             }
         } catch (_: Exception) {
             reset()
@@ -95,12 +99,17 @@ internal class NotesExportUi(private val profile: String, private val model: Not
     }
 
     @Composable
-    fun Consent() {
+    fun Consent(ink: Boolean = false) {
         if (choosingFormat) {
             notice?.let { Text(it) }
             Text("1 · Choose export format")
-            NoteButton("Plain text (.txt)", "notes-export-text") { request(NotesExportType.TEXT) }
-            NoteButton("Markdown (.md)", "notes-export-markdown") { request(NotesExportType.MARKDOWN) }
+            if (ink) {
+                Text("PNG contains ink only, without source page, paper rules, title or caption.")
+                NoteButton("Ink only (.png)", "notes-export-png") { request(NotesExportType.PNG) }
+            } else {
+                NoteButton("Plain text (.txt)", "notes-export-text") { request(NotesExportType.TEXT) }
+                NoteButton("Markdown (.md)", "notes-export-markdown") { request(NotesExportType.MARKDOWN) }
+            }
             NoteButton("Cancel export", "notes-export-cancel", action = ::reset)
         } else if (ticket != null && !pending) {
             Text("2 · Choose destination")
@@ -135,6 +144,7 @@ internal fun rememberNotesExport(profile: String, model: NotesUiModel, privacy: 
     val result = remember(profile, model, privacy, resolver) { NotesExportUi(profile, model, privacy, resolver) }
     val text = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain"), result::result)
     val md = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/markdown"), result::result)
-    result.launchers(text, md)
+    val png = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png"), result::result)
+    result.launchers(text, md, png)
     return result
 }

@@ -3,6 +3,7 @@ package org.vaachak.reader.study
 import android.graphics.Color
 import android.view.WindowManager
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -144,6 +145,14 @@ internal class NotesExercise(private val rule: NotesRule) {
             val manager = activity.getSystemService(android.view.inputmethod.InputMethodManager::class.java)
             manager.hideSoftInputFromWindow(activity.window.decorView.windowToken, 0)
         }
+        rule.waitUntil(NOTES_UI_TIMEOUT) {
+            rule.runOnIdle {
+                val insets = rule.activity.window.decorView.rootWindowInsets
+                insets != null && !insets.isVisible(android.view.WindowInsets.Type.ime()) &&
+                    insets.getInsets(android.view.WindowInsets.Type.ime()).bottom == 0
+            }
+        }
+        rule.waitForIdle()
     }
 
     fun openNotes() {
@@ -163,6 +172,7 @@ internal class NotesExercise(private val rule: NotesRule) {
         click("notes-new-note")
         type("notes-title", "Synthetic title")
         type("notes-body", "Synthetic body")
+        rule.onNodeWithTag("notes-save-note").assertIsDisplayed().assertIsEnabled()
         click("notes-save-note", scroll = false)
         awaitTag("notes-export")
     }
