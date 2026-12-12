@@ -64,6 +64,9 @@ class StudyLinkedNotesTest {
 
     @Test fun todayResumesSavedPdfPosition() = withNotesProfile(rule) {
         val ui = NotesExercise(rule)
+        // Import through the fixture database before subscribing to Today again.
+        ui.click("nav-library", scroll = false)
+        rule.onNodeWithTag("today-empty-session").assertDoesNotExist()
         withDocument("s02/text.pdf") { document ->
             ui.click("nav-today", scroll = false)
             ui.awaitTag("today-read-${document.id}")
