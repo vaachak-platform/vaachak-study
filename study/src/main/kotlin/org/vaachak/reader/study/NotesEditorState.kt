@@ -15,7 +15,7 @@ internal class NoteEditorState(val original: NoteView?, val draft: NoteDraft, va
     val dirty: Boolean get() {
         val old = original?.draft
         return draft.title != old?.title.orEmpty() || draft.body != old?.body.orEmpty() ||
-            draft.excerpt != old?.excerpt.orEmpty()
+            draft.excerpt != old?.excerpt.orEmpty() || draft.ink != old?.ink
     }
     val linked get() = original?.linked == true || anchor != null
     fun withDraft(value: NoteDraft) = NoteEditorState(original, value, anchor, editing)

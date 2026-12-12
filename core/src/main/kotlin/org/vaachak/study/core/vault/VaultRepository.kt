@@ -240,6 +240,10 @@ private fun recordUuid(value: String): UUID = canonicalUuid(value).also {
 }
 
 private fun validatePayload(identity: VaultIdentity, payload: VaultPayload) {
+    if (identity.kind == VaultKind.INK) {
+        require(payload.title.isNotBlank() && payload.excerpt.isEmpty()) { "Invalid ink note metadata" }
+        InkCodec.decode(payload.details)
+    }
     if (identity.kind == VaultKind.NOTEBOOK) {
         require(payload.body.isEmpty() && payload.excerpt.isEmpty() && payload.details.isEmpty()) {
             "Invalid notebook payload"

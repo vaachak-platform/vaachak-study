@@ -39,6 +39,7 @@ internal class VaultNoteExport(
                       open: () -> OutputStream) {
         val record = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
         if (record.identity.revision != expected) throw VaultConflict()
+        require(record.identity.kind != VaultKind.INK) { "Ink export requires its own format" }
         // Formatting and blocking provider IO must not execute on the owner UI thread.
         withContext(io) {
             val bytes = formatNote(record.payload, format).toByteArray(Charsets.UTF_8)

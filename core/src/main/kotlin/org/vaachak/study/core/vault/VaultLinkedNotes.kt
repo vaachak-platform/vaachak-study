@@ -11,9 +11,11 @@ import org.vaachak.study.core.ReaderSourceAnchor
 import org.vaachak.study.core.StudyDatabase
 
 /** No generated string representation of private note content. */
-internal class NoteText(val title: String, val body: String, val excerpt: String = "") {
+internal class NoteText(val title: String, val body: String, val excerpt: String = "", val ink: InkPage? = null) {
+    val kind get() = if (ink == null) VaultKind.NOTE else VaultKind.INK
     fun payload(anchor: ReaderSourceAnchor? = null) = VaultPayload(title, body, excerpt,
-        anchor?.let(VaultNoteAnchors::encode).orEmpty(), anchor?.edition?.sha256.orEmpty())
+        anchor?.let(VaultNoteAnchors::encode).orEmpty(), anchor?.edition?.sha256.orEmpty(),
+        ink?.let(InkCodec::encode).orEmpty())
 }
 
 internal sealed interface NoteSourceResolution {
@@ -64,15 +66,17 @@ internal class VaultLinkedNotes(
                                      anchor: ReaderSourceAnchor): UUID {
         session.requireCurrent(token)
         require(anchor.edition.profileId == token.profile.toString()) { "Source profile mismatch" }
-        return repository.createNote(token, notebook, text.payload(anchor), UUID.fromString(anchor.edition.documentId))
+        return repository.createNote(token, notebook, text.payload(anchor),
+            UUID.fromString(anchor.edition.documentId), text.kind)
     }
 
     suspend fun edit(token: VaultSessionToken, id: UUID, expected: Long, text: NoteText): Long {
         val old = repository.readNote(token, id) ?: throw VaultReferenceUnavailable()
         if (old.identity.revision != expected) throw VaultConflict()
+        require((old.identity.kind == VaultKind.INK) == (text.ink != null)) { "Note kind cannot change" }
         val previous = old.payload
         return repository.updateNote(token, id, expected, VaultPayload(text.title, text.body, text.excerpt,
-            previous.locator, previous.sourceSha256, previous.details))
+            previous.locator, previous.sourceSha256, text.ink?.let(InkCodec::encode) ?: previous.details))
     }
 
     suspend fun resolve(token: VaultSessionToken, id: UUID): NoteSourceResolution {

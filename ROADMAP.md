@@ -48,4 +48,12 @@ Merged PR #24 (`312d05c`): merged-manifest security gate and protected destructi
 
 ## S03.1-FINAL — Clean secure baseline (candidate)
 
-The owner has discontinued support for pre-release development schemas v1–v6. Room v7 is the first supported schema; explicit development reset only, no destructive fallback. See [secure baseline](docs/security/S03_1_SECURE_BASELINE.md). No implementation acceptance claimed until integrated evidence is reviewed. S03.3 basic offline stylus support is required before S06, with physical BOOX Note Air 2 Plus acceptance; detailed ink design deferred.
+The owner has discontinued support for pre-release development schemas v1–v6. Room v7 is the first supported schema; explicit development reset only, no destructive fallback. See [secure baseline](docs/security/S03_1_SECURE_BASELINE.md). No implementation acceptance claimed until integrated evidence is reviewed. S03.3 basic offline stylus support is required before S06.
+
+## S03.2 and UX02 — merged
+
+PR #32 merged at `e575e6d7d5f3acf007a5db4c2af25cff7e98f6f4`; exact approved tree retained, 117 JVM, 255 native executions, 100 QA-tooling tests and 86 archived visual comparisons passed; PR 8/8 and main 6/6 hosted checks passed. Manual acceptance and signed release remain separate.
+
+## S03.3 — offline ink (A candidate)
+
+[Approved precision-eraser design](docs/design/s033-ink/DESIGN.md); [candidate scope and qualification](docs/testing/S03_3_A_CANDIDATE.md). S03.3-A provides standalone and reader-linked handwriting; B covers fixed-page PDF markup, PNG export, physical optimization and final acceptance. Targets: Samsung Galaxy S25 Ultra, BOOX Leaf C and BOOX Note Air2 Plus. S04 and S05 remain prerequisites for S06 production release. No S03.3 acceptance is claimed until actual evidence passes.

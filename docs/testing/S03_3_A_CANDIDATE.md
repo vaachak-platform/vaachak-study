@@ -1,0 +1,16 @@
+# S03.3-A — secure offline handwriting candidate
+
+Baseline: PR #32 merged main `e575e6d7d5f3acf007a5db4c2af25cff7e98f6f4`, tree `110a63fc1cb536bf73b7e77c66a1c92827f9ba05`.
+
+This is a candidate, not evidence of passing Android tests. Standalone notes and edition-linked blank/ruled handwriting for PDF/EPUB use the existing protected Notes workflow. Pen and highlighter, three widths, independent three-size precision eraser, pan at 2x, undo/redo, title/caption and explicit save. Finger input is opt-in. No handwritten content in the ordinary reader, no screenshot captures of protected real data. Fixed-page PDF overlay, ink-only PNG export and physical optimization are deferred to S03.3-B; unavailable export is explicitly labeled and backend text/Markdown export rejects ink kind. No OCR, multipage notebooks (one bounded page per note), sync or AI.
+
+## Storage contract
+
+Room v7 schema unchanged. Existing `vault_notes` routing kind wire 7 denotes ink. Existing AES-GCM authenticates profile, record, kind, revision, notebook and source. Existing encrypted UTF-8 details stores `ink:v1:` followed by canonical base64 of a big-endian bounded binary page. Paper 1/2, stroke count unsigned-in-practice positive bounded short, tool 1/2, width 1/2/3, point count bounded short, IEEE-754 float x/y/pressure. Canonical page 1000×1400, x and y bounded, pressure finite 0–1; at most 256 strokes / 6000 points and 20 in-memory undo revisions. Max details ~95.1 KiB (97.4 kB), below 128 KiB. Original text records retain all existing field semantics and wire kinds. No DB migration or new schema file; same schema does not imply old binaries understand ink, so downgrade after creating ink is unsupported. Source edition/locator and kind cannot change on update; stale revisions rejected. Missing/deleted source does not delete private ink. No plaintext files, persistent cache or export. Runtime memory is GC-managed; no forensic memory erasure claim. Storage overflow rejects whole gesture; no silent truncation. Session/lifecycle is existing authority for publication and revocation.
+
+## Acceptance
+
+- Host: all existing checks plus new codec, geometry, gesture/viewport tests. Verify exact candidate, Room v7, application and test APK hashes. Full QA-tooling discovery retained.
+- Native: complete E Ink and phone regression; three API security runs plus existing screen-mode test. New tests cover ciphertext canaries, revision/kind rejection, profile isolation, source deletion, text compatibility, export guard, synthetic drawing/erasing/save/reopen and background revocation. Actual Android test results remain pending.
+- Strict historical comparison uses the existing UX02 approved overlay; intentional differences require review, no threshold or golden changes. Do not capture private ink screenshots; browser mockups are the design reference, not native goldens.
+- B: exact fixed-page transform, physical S Pen/BOOX input, partial eraser and pressure usability, latency, palm rejection, overlay defense, recording/Recents, export provider behavior, accessibility and native visual/functional acceptance. Samsung Galaxy S25 Ultra, BOOX Leaf C (finger only), BOOX Note Air2 Plus. Titan 2 excluded. No production release until S03.3, S04, S05 and S06 exit criteria.
