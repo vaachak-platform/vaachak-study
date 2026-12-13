@@ -9,6 +9,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -39,8 +40,15 @@ class StudyLearningSourceTest {
             try {
                 createLinkedQuestion(ui, document.id)
                 val model = rule.runOnIdle { ViewModelProvider(rule.activity)[StudyViewModel::class.java].learningUi }
-                val entry = rule.runOnIdle { checkNotNull(model.data).questions.single() }
-                assertTrue((entry.content as QuestionDraft).source != null)
+                rule.waitUntil(NOTES_UI_TIMEOUT) { rule.runOnIdle { !model.busy } }
+                val entry = rule.runOnIdle {
+                    check(model.message == null) { "Linked question save did not succeed" }
+                    checkNotNull(model.data).questions.single()
+                }
+                val question = entry.content as QuestionDraft
+                assertEquals("Linked synthetic prompt", question.prompt)
+                assertTrue(question.source != null)
+                ui.awaitTag("learning-question-${entry.id}")
                 // Remove only our synthetic original; the frozen question remains available.
                 runBlocking { library.remove(document.profileId, document.id) }
                 removed = true
@@ -58,7 +66,8 @@ class StudyLearningSourceTest {
         ui.click("document-${documentId}", scroll = false)
         ui.click("pdf-open")
         ui.awaitTag("pdf-raster")
-        ui.click("pdf-create-card", scroll = false)
+        ui.awaitText("Saved page 1")
+        ui.click("pdf-create-card")
         ui.awaitTag("learning-enter")
         ui.click("learning-enter")
         ui.click("learning-linked-question")
@@ -69,6 +78,8 @@ class StudyLearningSourceTest {
         ui.click("learning-key-0")
         ui.type("learning-explain", "Source explanation")
         ui.click("learning-save-question")
+        // The prompt is already present in the editor. Wait for the saved bank, not editor text.
+        ui.awaitTag("learning-new-question")
         ui.awaitText("Linked synthetic prompt")
     }
 
