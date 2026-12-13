@@ -57,5 +57,5 @@ jobs:
           build-mode: manual
       - run: ./gradlew :study:assembleDebug --no-daemon --no-configuration-cache --console=plain --stacktrace --no-build-cache --rerun-tasks
         if: steps.scope.outputs.full == 'true'
-      - uses: github/codeql-action/analyze@0d579ffd059c29b07949a3cce3983f0780820c98
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
         if: steps.scope.outputs.full == 'true'
