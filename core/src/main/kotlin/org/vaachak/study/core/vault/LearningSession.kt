@@ -57,7 +57,8 @@ open class LearningCollections internal constructor(internal val repository: Lea
 }
 
 class LearningSession internal constructor(repository: LearningRepository, linked: VaultLinkedNotes,
-    token: VaultSessionToken, clock: () -> Long = System::currentTimeMillis) :
+    token: VaultSessionToken, clock: () -> Long = System::currentTimeMillis,
+    internal val examClock: ExamClock = ExamClock { ExamMoment(0, 0, -1) }) :
     LearningCollections(repository, linked, token, clock) {
     suspend fun importCards(deck: UUID, drafts: List<CardDraft>): LearningSnapshot {
         require(drafts.size in 1..LearningLimits.MAX_BATCH && drafts.all { it.source == null })
@@ -93,6 +94,7 @@ class LearningSession internal constructor(repository: LearningRepository, linke
 
     suspend fun practiceSource(round: PracticeRound, position: Int): NotesSource {
         require(round.token === token)
+        snapshot() // An active examination blocks earlier practice source access.
         return resolve(sourceOf(round.questions[position].content))
     }
 

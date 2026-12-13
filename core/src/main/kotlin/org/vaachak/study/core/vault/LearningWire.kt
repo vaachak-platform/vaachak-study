@@ -16,6 +16,7 @@ internal object LearningWire {
     private const val PRACTICE = 5
 
     fun encode(content: LearningContent): ByteArray {
+        if (content is ExamHeader || content is ExamItem) return ExamWire.encode(content)
         val buffer = ByteBuffer.allocate(LearningLimits.MAX_RECORD_BYTES)
         try {
             buffer.putInt(VERSION)
@@ -26,6 +27,7 @@ internal object LearningWire {
                 is QuestionDraft -> { buffer.putInt(QUESTION); writer.question(content) }
                 is LearningReview -> { buffer.putInt(REVIEW); writer.review(content) }
                 is PracticeItem -> { buffer.putInt(PRACTICE); writer.practice(content) }
+                is ExamHeader, is ExamItem -> error("Examination dispatch failed")
             }
             return buffer.array().copyOf(buffer.position())
         } finally { buffer.array().fill(0) }
@@ -36,12 +38,13 @@ internal object LearningWire {
         val buffer = ByteBuffer.wrap(bytes)
         require(buffer.int == VERSION)
         val reader = LearningReader(buffer)
-        val value = when (buffer.int) {
+        val value = when (val type = buffer.int) {
             DECK -> LearningDeck(LearningRules.text(reader.text(), LearningLimits.NAME))
             CARD -> reader.card()
             QUESTION -> reader.question()
             REVIEW -> reader.review()
             PRACTICE -> reader.practice()
+            ExamWire.HEADER, ExamWire.ITEM -> ExamWire.decode(type, buffer)
             else -> throw IllegalArgumentException("Unknown learning record")
         }
         require(!buffer.hasRemaining()) { "Trailing learning payload" }

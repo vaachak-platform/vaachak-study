@@ -1,8 +1,10 @@
 package org.vaachak.reader.study
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,6 +17,7 @@ import org.vaachak.study.core.DisplayMode
 import org.vaachak.study.core.Profile
 import org.vaachak.study.core.ProfileRepository
 import org.vaachak.study.core.StudyPreferences
+import org.vaachak.study.core.vault.AndroidExamClock
 import org.vaachak.study.core.vault.VaultLifecycle
 import org.vaachak.study.core.vault.ProtectedNotesFactory
 import javax.inject.Inject
@@ -25,10 +28,11 @@ class StudyViewModel @Inject constructor(
     private val preferences: StudyPreferences,
     libraryRepository: org.vaachak.study.core.LibraryRepository,
     notesFactory: ProtectedNotesFactory,
+    @ApplicationContext context: Context,
 ) : ViewModel() {
     internal val vaultLifecycle = VaultLifecycle()
     internal val notesUi = NotesUiModel(notesFactory.create(vaultLifecycle))
-    internal val learningUi = LearningUiModel(notesFactory.createLearning(vaultLifecycle))
+    internal val learningUi = LearningUiModel(notesFactory.createLearning(vaultLifecycle, AndroidExamClock(context)))
     internal val library = LibraryActions(libraryRepository, viewModelScope)
     private val mutableError = MutableStateFlow(false)
     val error = mutableError.asStateFlow()

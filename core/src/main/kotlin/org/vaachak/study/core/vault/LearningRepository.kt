@@ -12,16 +12,26 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
     private val learning = db.learning()
 
     suspend fun snapshot(token: VaultSessionToken): LearningSnapshot = transaction(token) {
-        LearningSnapshot(load(token.profile))
+        LearningSnapshot(load(token.profile)).also { require(it.activeExam() == null) }
     }
 
     suspend fun mutate(token: VaultSessionToken, action: LearningLedger.() -> Unit): LearningSnapshot =
         transaction(token) {
             val original = load(token.profile)
+            require(LearningSnapshot(original).activeExam() == null) { "Examination in progress" }
             val ledger = LearningLedger(original)
             ledger.action()
             val result = ledger.snapshot
             store(token.profile, original, result.entries)
+            result
+        }
+
+    suspend fun exam(token: VaultSessionToken, action: ExamLedger.() -> ExamWorkspace): ExamWorkspace =
+        transaction(token) {
+            val original = load(token.profile)
+            val ledger = ExamLedger(original)
+            val result = ledger.action()
+            store(token.profile, original, ledger.snapshot.entries)
             result
         }
 
@@ -49,6 +59,7 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
 
     private fun validateCollection(entries: List<LearningEntry>) {
         val snapshot = LearningSnapshot(entries)
+        validateExams(snapshot)
         val decks = snapshot.decks.map { it.id }.toSet()
         require(snapshot.cards.all { (it.content as LearningCard).deck in decks })
         snapshot.attempts.values.forEach { group ->
@@ -67,12 +78,17 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
         if (changed.isEmpty()) return
         val key = registry.initialize(RegistryTransaction(keys), profile)
         changed.forEach { write(profile, key, it, previous[it.id]) }
-        require(learning.bytes(id) <= LearningLimits.MAX_TOTAL_BYTES) { "Learning storage capacity reached" }
+        val active = LearningSnapshot(after).activeExam()
+        val reserve = if (active == null) 0L else after.mapNotNull { it.content as? ExamItem }
+            .filter { it.exam == active.id }.sumOf {
+                (LearningLimits.MAX_OPTIONS - it.selected.size).toLong() * Int.SIZE_BYTES
+            }
+        require(learning.bytes(id) + reserve <= LearningLimits.MAX_TOTAL_BYTES) { "Learning storage capacity reached" }
     }
 
     private fun write(profile: UUID, key: SecretKey, entry: LearningEntry, old: LearningEntry?) {
         val source = sourceOf(entry.content)
-        if (old == null && entry.content !is PracticeItem && source != null) {
+        if (old == null && entry.content !is PracticeItem && entry.content !is ExamItem && source != null) {
             require(source.edition.profileId == profile.toString())
             if (rows.sourceHash(profile.toString(), source.edition.documentId) != source.edition.sha256) {
                 throw VaultReferenceUnavailable()
@@ -98,5 +114,6 @@ internal fun sourceOf(content: LearningContent): ReaderSourceAnchor? = when (con
     is LearningCard -> content.draft.source
     is QuestionDraft -> content.source
     is PracticeItem -> content.question.source
+    is ExamItem -> content.question.source
     else -> null
 }

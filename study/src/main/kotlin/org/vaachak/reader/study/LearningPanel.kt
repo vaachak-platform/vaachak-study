@@ -66,7 +66,7 @@ internal fun LearningPanel(profile: String, model: LearningUiModel) {
         if (!model.opened) {
             OutlinedCard(Modifier.fillMaxWidth().testTag("empty-practice")) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Private flashcards and practice")
+                    Text("Private flashcards, practice and examinations")
                     Text("Learning content, schedules, answer keys and history are encrypted on this device.")
                     if (handoff != null) {
                         Text("File selected. Reopen private learning to preview; nothing has been imported.")
@@ -76,7 +76,7 @@ internal fun LearningPanel(profile: String, model: LearningUiModel) {
                         val selected = handoff
                         model.enter(profile, route?.anchor) {
                             route?.consume?.invoke()
-                            if (selected != null) {
+                            if (selected != null && model.exam == null && model.submittedExam == null) {
                                 model.task({ readImport(resolver, selected) }) { model.showPreview(it) }
                             }
                             handoff = null

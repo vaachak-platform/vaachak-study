@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import org.vaachak.study.core.vault.LearningEntry
+import org.vaachak.study.core.vault.startExam
 import org.vaachak.study.core.vault.LearningSnapshot
 import org.vaachak.study.core.vault.PracticeRound
 import java.util.UUID
@@ -25,6 +26,11 @@ private class LearningNavigation {
 
 @Composable
 internal fun LearningPrivate(model: LearningUiModel, pick: (UUID?) -> Unit) {
+    val active = model.exam
+    if (active != null) {
+        ExamActive(active)
+        return
+    }
     val data = model.data
     if (data == null) {
         Text(if (model.busy) "Loading learning data…" else "Learning data unavailable.")
@@ -32,6 +38,14 @@ internal fun LearningPrivate(model: LearningUiModel, pick: (UUID?) -> Unit) {
         return
     }
     val nav = remember { LearningNavigation() }
+    val result = model.submittedExam
+    if (result != null) {
+        ExamResult(data, result) { round ->
+            model.viewExamResult(null)
+            startPractice(model, nav, round)
+        }
+        return
+    }
     val preview = model.preview
     if (preview != null) {
         LearningImportPreview(model, preview)
@@ -104,7 +118,7 @@ private fun LearningHub(model: LearningUiModel, data: LearningSnapshot, nav: Lea
     LearningButton("Question bank", "learning-bank") { nav.screen = LearningScreen.BANK }
     PracticeSetup(data) { topic, count -> model.task({ practice(topic, count) }) { startPractice(model, nav, it) } }
     LearningButton("History and mistakes", "learning-history") { nav.screen = LearningScreen.HISTORY }
-    Text("Timed examinations will be available after S04-B qualification.")
+    ExamSetup(data) { topic, rules -> model.examTask { startExam(topic, rules) } }
     LearningButton("Lock private learning", "learning-lock", action = model::close)
 }
 

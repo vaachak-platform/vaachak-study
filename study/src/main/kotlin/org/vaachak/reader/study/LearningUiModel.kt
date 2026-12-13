@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.vaachak.study.core.ReaderSourceAnchor
 import org.vaachak.study.core.vault.CardDraft
+import org.vaachak.study.core.vault.examWorkspace
 import org.vaachak.study.core.vault.LearningSession
 import org.vaachak.study.core.vault.LearningSnapshot
 import org.vaachak.study.core.vault.NotesFailure
@@ -17,30 +18,26 @@ internal sealed interface LearningPreview {
     class Questions(val drafts: List<QuestionDraft>) : LearningPreview
 }
 
-internal class LearningUiModel(private val access: ProtectedLearning) {
-    var data by mutableStateOf<LearningSnapshot?>(null)
-        private set
+internal class LearningUiModel(private val access: ProtectedLearning) : LearningWorkspaceState() {
     var opened by mutableStateOf(false)
         private set
     var busy by mutableStateOf(false)
         private set
     var message by mutableStateOf<String?>(null)
         private set
-    var focused by mutableStateOf(false)
-        private set
-    var anchor by mutableStateOf<ReaderSourceAnchor?>(null)
-        private set
-    var preview by mutableStateOf<LearningPreview?>(null)
-        private set
 
     fun enter(profile: String, source: ReaderSourceAnchor?, ready: () -> Unit = {}) {
         if (!access.open(profile, ::clear)) return
         opened = true
         anchor = source
-        task({ snapshot() }) { data = it; ready() }
+        task({ examWorkspace() }) { result ->
+            publishExam(result)
+            ready()
+        }
     }
 
     fun close() = access.close()
+
     fun guarded(action: () -> Unit) { access.guarded(action) }
     fun focus(value: Boolean) = guarded { focused = value }
     fun consumeAnchor() = guarded { anchor = null }
@@ -66,12 +63,9 @@ internal class LearningUiModel(private val access: ProtectedLearning) {
     }
 
     private fun clear() {
-        data = null
+        clearWorkspace()
         opened = false
         busy = false
         message = null
-        focused = false
-        anchor = null
-        preview = null
     }
 }

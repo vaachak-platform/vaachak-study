@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import org.vaachak.study.core.vault.CardRating
+import org.vaachak.study.core.vault.ExamItem
 import org.vaachak.study.core.vault.LearningCard
 import org.vaachak.study.core.vault.LearningEntry
 import org.vaachak.study.core.vault.LearningScheduler
@@ -73,5 +74,6 @@ internal fun hasLearningSource(entry: LearningEntry): Boolean = when (val conten
     is LearningCard -> content.draft.source != null
     is QuestionDraft -> content.source != null
     is PracticeItem -> content.question.source != null
+    is ExamItem -> content.question.source != null
     else -> false
 }

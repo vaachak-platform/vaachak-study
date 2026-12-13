@@ -20,7 +20,7 @@ internal open class LearningMutations(initial: List<LearningEntry>) {
         return entry
     }
 
-    private fun replace(old: LearningEntry, content: LearningContent) {
+    protected fun replace(old: LearningEntry, content: LearningContent) {
         records[old.id] = LearningEntry(old.id, Math.addExact(old.revision, 1), content)
     }
 

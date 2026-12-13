@@ -12,7 +12,8 @@ import org.vaachak.study.core.StudyDatabase
 class ProtectedNotesFactory(private val db: StudyDatabase, private val library: LibraryRepository,
                             private val io: CoroutineDispatcher) {
     fun create(lifecycle: VaultLifecycle) = ProtectedNotes(db, lifecycle, library, io)
-    fun createLearning(lifecycle: VaultLifecycle) = ProtectedLearning(db, lifecycle, library, io)
+    fun createLearning(lifecycle: VaultLifecycle, clock: ExamClock) =
+        ProtectedLearning(db, lifecycle, library, io, clock)
 }
 
 /** One owner-thread UI bridge; the token and raw repository never cross the module boundary. */

@@ -10,7 +10,7 @@ import org.vaachak.study.core.StudyDatabase
 
 /** Uses the same single-owner lifecycle as Notes. Opening either revokes the other. */
 class ProtectedLearning(db: StudyDatabase, private val lifecycle: VaultLifecycle,
-                        library: LibraryRepository, io: CoroutineDispatcher) {
+                        library: LibraryRepository, io: CoroutineDispatcher, private val examClock: ExamClock) {
     private val repository = LearningRepository(db, lifecycle.session, io)
     private val linked = VaultLinkedNotes(db, lifecycle.session, VaultRepository(db, lifecycle.session, io), library)
     private var current: VaultLease? = null
@@ -33,7 +33,7 @@ class ProtectedLearning(db: StudyDatabase, private val lifecycle: VaultLifecycle
         if (!guarded {}) return
         lease.scope.launch {
             try {
-                val result = LearningSession(repository, linked, lease.token).action()
+                val result = LearningSession(repository, linked, lease.token, examClock = examClock).action()
                 lifecycle.publish(lease) { publish(result) }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: VaultSessionExpired) { if (current === lease) close() }

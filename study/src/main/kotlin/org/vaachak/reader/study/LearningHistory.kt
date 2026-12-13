@@ -31,6 +31,7 @@ internal fun LearningHistory(model: LearningUiModel, data: LearningSnapshot, sta
             val correct = rows.count { (it.content as PracticeItem).correct }
             LearningButton("Practice · $correct / ${rows.size}", "learning-attempt-$id") { selected = id }
         }
+    ExamHistory(data) { model.viewExamResult(it) }
     Text("Recent card ratings")
     data.reviews.sortedByDescending { (it.content as LearningReview).at }.take(RECENT_RATING_LIMIT).forEach { entry ->
         val review = entry.content as LearningReview
