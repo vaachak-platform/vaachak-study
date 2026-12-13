@@ -32,6 +32,9 @@ internal fun PdfActionStrip(controller: PdfReaderController, state: ReaderState,
         ReaderButton("Search", "pdf-search-direct", session != null) { tools(PdfTool.SEARCH) }
         ReaderButton("More tools", "pdf-study-tools", session != null) { tools(PdfTool.BOOKMARKS) }
         ReaderButton("Display", "pdf-display", action = display)
+        if (session != null) ReaderCardAction("pdf-create-card", state.frame?.page == state.target) {
+            session.anchor(state.target)
+        }
     }
 }
 

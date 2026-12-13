@@ -1,10 +1,7 @@
 package org.vaachak.study.core.vault
 
-import java.security.GeneralSecurityException
 import java.util.UUID
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.launch
 import org.vaachak.study.core.LibraryRepository
 import org.vaachak.study.core.StudyDatabase
 
@@ -12,6 +9,8 @@ import org.vaachak.study.core.StudyDatabase
 class ProtectedNotesFactory(private val db: StudyDatabase, private val library: LibraryRepository,
                             private val io: CoroutineDispatcher) {
     fun create(lifecycle: VaultLifecycle) = ProtectedNotes(db, lifecycle, library, io)
+    fun createLearning(lifecycle: VaultLifecycle, clock: ExamClock) =
+        ProtectedLearning(db, lifecycle, library, io, clock)
 }
 
 /** One owner-thread UI bridge; the token and raw repository never cross the module boundary. */
@@ -46,23 +45,8 @@ class ProtectedNotes(db: StudyDatabase, private val lifecycle: VaultLifecycle,
         val lease = current ?: return
         if (!guarded {}) return
         val access = NotesSession(repository, linked, search, export, lease.token)
-        lease.scope.launch {
-            try {
-                val result = access.action()
-                lifecycle.publish(lease) { publish(result) }
-            } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: VaultSessionExpired) {
-                expire(lease)
-            } catch (failure: IllegalStateException) {
-                reportFailure(lease, failed, NotesFailure.of(failure))
-            } catch (failure: IllegalArgumentException) {
-                reportFailure(lease, failed, NotesFailure.of(failure))
-            } catch (failure: GeneralSecurityException) {
-                reportFailure(lease, failed, NotesFailure.of(failure))
-            } catch (_: Exception) {
-                reportFailure(lease, failed, NotesFailure.FAILED)
-            }
-        }
+        lifecycle.runProtected(lease, { access.action() }, publish,
+            { reportFailure(lease, failed, it) }, { expire(lease) })
     }
 
     private fun expire(lease: VaultLease) {

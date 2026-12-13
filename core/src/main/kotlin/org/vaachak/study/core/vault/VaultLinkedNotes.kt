@@ -108,7 +108,8 @@ internal class VaultLinkedNotes(
 
     private companion object { const val MARKUP_EDGE = 1600 }
 
-    private suspend fun resolveAnchor(token: VaultSessionToken, anchor: ReaderSourceAnchor): NoteSourceResolution {
+    internal suspend fun resolveAnchor(token: VaultSessionToken, anchor: ReaderSourceAnchor): NoteSourceResolution {
+        require(anchor.edition.profileId == token.profile.toString()) { "Source profile mismatch" }
         val edition = anchor.edition
         val document = db.library().find(edition.profileId, edition.documentId)
         requireCurrentProfile(token)

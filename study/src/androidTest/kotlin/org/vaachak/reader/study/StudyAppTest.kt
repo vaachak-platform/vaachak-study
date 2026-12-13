@@ -148,6 +148,7 @@ private class StudyAppExercise(private val rule: StudyRule) {
                 when (label) {
                     "library" -> rule.onNodeWithText("No documents yet").assertIsDisplayed()
                     "notes" -> rule.onNodeWithTag("notes-enter").assertIsDisplayed()
+                    "practice" -> rule.onNodeWithTag("learning-enter").assertIsDisplayed()
                     else -> rule.onNodeWithText("Not available in the S01 foundation build.").assertIsDisplayed()
                 }
             }

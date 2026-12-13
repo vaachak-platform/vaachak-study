@@ -13,9 +13,9 @@ class UX02Tests(unittest.TestCase):
         data = g.verify(ROOT)['ux02_r3']
         self.assertEqual(len(data['images']), 86)
         for p in g.PROFILES:
-            for screens, resolve, prefix in ((g.ALL_SCREENS, g.reference_path, ''),
-                                               (g.READER_SCREENS, g.reader_reference_path, 'reader-'),
-                                               (g.EPUB_SCREENS, g.epub_reference_path, '')):
+            for screens, resolve, prefix in ((g.ALL_SCREENS, g.pre_s04_reference_path, ''),
+                                               (g.READER_SCREENS, g.pre_s04_reader_reference_path, 'reader-'),
+                                               (g.EPUB_SCREENS, g.pre_s04_epub_reference_path, '')):
                 for s in screens:
                     name = prefix + s + '.png'
                     override = g.s033_goldens.reference(ROOT, p, name)

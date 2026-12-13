@@ -36,24 +36,26 @@ fun StudyApp(model: StudyViewModel, window: Window? = null) {
     var category by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
     val routing = remember(model, window) { StudyNotesRouting(model.notesUi, window) }
     val active = profiles.singleOrNull { it.active }?.id
+    val learning = remember(model) { LearningRouting(model.learningUi) }
     val select: (Destination) -> Unit = { next ->
-        if (routing.select(destination, next)) {
+        if (learning.canSelect(destination, next) && routing.select(destination, next)) {
+            learning.selected(destination, next)
             if (destination != Destination.SETTINGS && next == Destination.SETTINGS) previous = destination
             destination = next
             category = null
         }
     }
-    LaunchedEffect(active) { routing.profileChanged(active) }
+    LaunchedEffect(active) { routing.profileChanged(active); learning.profileChanged(active) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(routing, lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) routing.interruptPending()
+            if (event == Lifecycle.Event.ON_PAUSE) { routing.interruptPending(); learning.interrupt() }
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
     LaunchedEffect(destination) {
-        if (destination != Destination.NOTES) {
+        if (destination != Destination.NOTES && destination != Destination.PRACTICE) {
             withFrameNanos { }
             withFrameNanos { }
             routing.privacy?.release()
@@ -61,7 +63,7 @@ fun StudyApp(model: StudyViewModel, window: Window? = null) {
     }
     val route = routing.route(active, select)
     CompositionLocalProvider(LocalNotesRoute provides route, LocalNotesPrivacy provides routing.privacy,
-        LocalStudyNavigation provides select) {
+        LocalStudyNavigation provides select, LocalLearningRoute provides learning.route(active, select)) {
         StudyTheme(display) {
             StudyShell(model, ShellRoute(destination, previous, category, profiles.singleOrNull { it.active }?.name),
                 select) { category = it }
@@ -82,7 +84,8 @@ private fun StudyShell(model: StudyViewModel, state: ShellRoute, select: (Destin
                 if (state.destination == Destination.SETTINGS && state.category != null && !wide) setCategory(null)
                 else select(if (state.destination == Destination.SETTINGS) state.previous else Destination.TODAY)
             }
-            val chrome = state.destination != Destination.NOTES || !privateEditorVisible(model)
+            val chrome = (state.destination != Destination.NOTES || !privateEditorVisible(model)) &&
+                (state.destination != Destination.PRACTICE || !model.learningUi.focused)
             Column {
                 if (chrome) StudyHeader(state.profileName,
                     onSettings = { select(Destination.SETTINGS) }, onProfile = {

@@ -79,7 +79,7 @@ internal class VaultRepository(
 
     suspend fun createNote(token: VaultSessionToken, notebook: UUID, payload: VaultPayload,
                            source: UUID? = null, kind: VaultKind = VaultKind.NOTE): UUID = transaction(token) {
-        require(kind != VaultKind.NOTEBOOK) { "Invalid note kind" }
+        require(kind != VaultKind.NOTEBOOK && kind != VaultKind.LEARNING) { "Invalid note kind" }
         val profile = token.profile.toString()
         val key = existingKey(token.profile)
         val parent = rows.notebook(profile, notebook.toString()) ?: throw VaultReferenceUnavailable()
@@ -178,7 +178,7 @@ internal class VaultRepository(
     }
 }
 
-private class RegistryTransaction(private val dao: VaultRegistryDao) : VaultRegistryTransaction {
+internal class RegistryTransaction(private val dao: VaultRegistryDao) : VaultRegistryTransaction {
     override fun registration(profile: UUID): VaultRegistration? = dao.registration(profile.toString())?.let {
         VaultRegistration(it.epoch, it.proof)
     }
@@ -195,7 +195,9 @@ private fun VaultNotebookRow.identity() = VaultIdentity(
 )
 
 private fun VaultNoteRow.identity(): VaultIdentity {
-    val type = VaultKind.entries.singleOrNull { it.wire.toInt() == kind && it != VaultKind.NOTEBOOK }
+    val type = VaultKind.entries.singleOrNull {
+        it.wire.toInt() == kind && it != VaultKind.NOTEBOOK && it != VaultKind.LEARNING
+    }
     requireNotNull(type) { "Unknown note kind" }
     return VaultIdentity(canonicalUuid(profileId), recordUuid(id), type, epoch, revision,
         recordUuid(notebookId), sourceId?.let(::canonicalUuid))

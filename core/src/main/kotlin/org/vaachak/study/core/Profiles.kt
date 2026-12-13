@@ -2,6 +2,7 @@ package org.vaachak.study.core
 
 import android.content.Context
 import androidx.room.Dao
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Entity
 import androidx.room.Insert
@@ -14,6 +15,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 import org.vaachak.study.core.vault.VaultKeyRow
+import org.vaachak.study.core.vault.LearningRow
+import org.vaachak.study.core.vault.LearningDao
 import org.vaachak.study.core.vault.VaultNotebookRow
 import org.vaachak.study.core.vault.VaultNoteRow
 import org.vaachak.study.core.vault.VaultRecordDao
@@ -100,13 +103,14 @@ abstract class ProfileDao : ProfileRowQueries() {
     }
 }
 
-private const val SECURE_SCHEMA_VERSION = 7
+private const val SECURE_SCHEMA_VERSION = 8
 
 @Database(
     entities = [ProfileRow::class, DocumentRow::class, EpubBookmarkRow::class, PdfBookmarkRow::class,
         WorkspaceRow::class, WorkspaceMember::class, VaultKeyRow::class, VaultNotebookRow::class,
-        VaultNoteRow::class],
+        VaultNoteRow::class, LearningRow::class],
     version = SECURE_SCHEMA_VERSION,
+    autoMigrations = [AutoMigration(from = 7, to = 8)],
     exportSchema = true,
 )
 abstract class StudyDatabase : RoomDatabase() {
@@ -117,6 +121,7 @@ abstract class StudyDatabase : RoomDatabase() {
     abstract fun workspaces(): WorkspaceDao
     abstract fun vaultRegistry(): VaultRegistryDao
     abstract fun vaultRecords(): VaultRecordDao
+    abstract fun learning(): LearningDao
 
     companion object {
         // Pre-release v1–v6 are deliberately unsupported. No destructive fallback.

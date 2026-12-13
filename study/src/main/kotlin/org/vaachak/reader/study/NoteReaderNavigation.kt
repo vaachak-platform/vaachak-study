@@ -29,6 +29,20 @@ import org.vaachak.study.core.ReaderSourceAnchor
 @Composable
 internal fun ReaderNoteAction(tag: String, enabled: Boolean, anchor: suspend () -> ReaderSourceAnchor) {
     val route = LocalNotesRoute.current ?: return
+    ReaderAnchorAction(tag, enabled, anchor, ReaderAnchorText.NOTE) { route.fromReader(it) }
+}
+
+internal enum class ReaderAnchorText(val label: String, val failure: String) {
+    NOTE("Add note", "Reader position unavailable. No note was created."),
+    CARD("Add card", "Reader position unavailable. No learning record was created."),
+}
+
+/** Shared acquisition UI; each call retains independent state and its own destination callback. */
+@Composable
+internal fun ReaderAnchorAction(
+    tag: String, enabled: Boolean, anchor: suspend () -> ReaderSourceAnchor,
+    text: ReaderAnchorText, onAnchor: (ReaderSourceAnchor) -> Unit,
+) {
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
@@ -36,13 +50,13 @@ internal fun ReaderNoteAction(tag: String, enabled: Boolean, anchor: suspend () 
         busy = true
         failed = false
         scope.launch {
-            try { route.fromReader(anchor()) }
+            try { onAnchor(anchor()) }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { failed = true }
             finally { busy = false }
         }
-    }) { Text("Add note") }
-    if (failed) Text("Reader position unavailable. No note was created.")
+    }) { Text(text.label) }
+    if (failed) Text(text.failure)
 }
 
 /** Exact edition must still be present. A fresh reader revalidates the anchor on entry. */

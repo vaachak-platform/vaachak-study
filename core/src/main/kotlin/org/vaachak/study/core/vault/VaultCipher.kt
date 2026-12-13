@@ -14,11 +14,13 @@ private const val WIRE_UNDERLINE: Byte = 4
 private const val WIRE_RESEARCH: Byte = 5
 private const val WIRE_TECHNICAL: Byte = 6
 private const val WIRE_INK: Byte = 7
+private const val WIRE_LEARNING: Byte = 8
 
 /** Wire codes are immutable; do not serialize enum ordinals. */
 internal enum class VaultKind(val wire: Byte) {
     NOTEBOOK(WIRE_NOTEBOOK), NOTE(WIRE_NOTE), HIGHLIGHT(WIRE_HIGHLIGHT),
     UNDERLINE(WIRE_UNDERLINE), RESEARCH(WIRE_RESEARCH), TECHNICAL(WIRE_TECHNICAL), INK(WIRE_INK),
+    LEARNING(WIRE_LEARNING),
 }
 
 /** Every cleartext routing field is authenticated. Source edition belongs in encrypted payload. */

@@ -27,6 +27,9 @@ internal fun EpubActionStrip(model: EpubReaderController, choose: (EpubPanel) ->
         }
         EpubButton("Search", "epub-search") { choose(EpubPanel.SEARCH) }
         EpubMoreTools(choose)
+        ReaderCardAction("epub-create-card", model.ready && !model.busy) {
+            model.session.source.anchor(checkNotNull(model.bookmarkTarget))
+        }
     }
 }
 

@@ -134,6 +134,7 @@ internal fun LibraryDetails(profile: Profile, document: LibraryDocument, busy: B
         }
         Text("Source edition", style = MaterialTheme.typography.titleMedium)
         Text("Links are bound to this original edition, not its filename.")
+        if (open != null) Text("Open the reader and choose Add card to link learning content to this edition.")
         Text("File information", style = MaterialTheme.typography.titleMedium)
         DocumentFacts(profile, document)
         Text("Manage document", style = MaterialTheme.typography.titleMedium)
