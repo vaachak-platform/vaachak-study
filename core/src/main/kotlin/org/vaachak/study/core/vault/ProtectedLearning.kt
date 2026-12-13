@@ -1,10 +1,7 @@
 package org.vaachak.study.core.vault
 
-import java.security.GeneralSecurityException
 import java.util.UUID
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.launch
 import org.vaachak.study.core.LibraryRepository
 import org.vaachak.study.core.StudyDatabase
 
@@ -31,17 +28,13 @@ class ProtectedLearning(db: StudyDatabase, private val lifecycle: VaultLifecycle
     fun <T> run(action: suspend LearningSession.() -> T, publish: (T) -> Unit, failed: (NotesFailure) -> Unit) {
         val lease = current ?: return
         if (!guarded {}) return
-        lease.scope.launch {
-            try {
-                val result = LearningSession(repository, linked, lease.token, examClock = examClock).action()
-                lifecycle.publish(lease) { publish(result) }
-            } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: VaultSessionExpired) { if (current === lease) close() }
-            catch (failure: IllegalStateException) { reportFailure(lease, failed, NotesFailure.of(failure)) }
-            catch (failure: IllegalArgumentException) { reportFailure(lease, failed, NotesFailure.of(failure)) }
-            catch (failure: GeneralSecurityException) { reportFailure(lease, failed, NotesFailure.of(failure)) }
-            catch (_: Exception) { reportFailure(lease, failed, NotesFailure.FAILED) }
-        }
+        lifecycle.runProtected(lease,
+            { LearningSession(repository, linked, lease.token, examClock = examClock).action() },
+            publish, { reportFailure(lease, failed, it) }, { expire(lease) })
+    }
+
+    private fun expire(lease: VaultLease) {
+        if (current === lease) close()
     }
 
     private fun reportFailure(lease: VaultLease, failed: (NotesFailure) -> Unit, failure: NotesFailure) {

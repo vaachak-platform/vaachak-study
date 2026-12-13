@@ -27,12 +27,13 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import org.vaachak.study.core.vault.LearningImport
 import org.vaachak.study.core.vault.LearningSession
 import org.vaachak.study.core.vault.validateCards
 import org.vaachak.study.core.vault.validateQuestions
+import java.io.InputStream
 import java.util.UUID
 
 internal val LocalLearningRoute = staticCompositionLocalOf<LearningRoute?> { null }
@@ -77,7 +78,7 @@ internal fun LearningPanel(profile: String, model: LearningUiModel) {
                         model.enter(profile, route?.anchor) {
                             route?.consume?.invoke()
                             if (selected != null && model.exam == null && model.submittedExam == null) {
-                                model.task({ readImport(resolver, selected) }) { model.showPreview(it) }
+                                model.previewImport(resolver, selected)
                             }
                             handoff = null
                         }
@@ -105,17 +106,20 @@ internal fun LearningBack(cancel: () -> Unit) {
     BackHandler { if (!model.busy) model.guarded(cancel) }
 }
 
-private suspend fun LearningSession.readImport(resolver: ContentResolver, handoff: LearningHandoff): LearningPreview {
-    val deck = handoff.target.deck
+private fun LearningUiModel.previewImport(resolver: ContentResolver, selected: LearningHandoff) {
+    task({ readImport(selected.target.deck, importDispatcher) {
+        checkNotNull(resolver.openInputStream(selected.uri))
+    } }, ::showPreview)
+}
+
+/** Decode only inside the authorized operation, then validate before publishing the preview. */
+internal suspend fun LearningSession.readImport(deck: UUID?, io: CoroutineDispatcher,
+                                                open: () -> InputStream): LearningPreview {
     return if (deck == null) {
-        val drafts = withContext(Dispatchers.IO) {
-            checkNotNull(resolver.openInputStream(handoff.uri)).use(LearningImport::questions)
-        }
+        val drafts = withContext(io) { open().use(LearningImport::questions) }
         LearningPreview.Questions(validateQuestions(drafts))
     } else {
-        val drafts = withContext(Dispatchers.IO) {
-            checkNotNull(resolver.openInputStream(handoff.uri)).use(LearningImport::cards)
-        }
+        val drafts = withContext(io) { open().use(LearningImport::cards) }
         LearningPreview.Cards(deck, validateCards(deck, drafts))
     }
 }

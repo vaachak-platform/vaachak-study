@@ -16,8 +16,6 @@ import org.vaachak.study.core.vault.LearningDeck
 import org.vaachak.study.core.vault.LearningEntry
 import org.vaachak.study.core.vault.LearningLimits
 import org.vaachak.study.core.vault.LearningSnapshot
-import org.vaachak.study.core.vault.QuestionDraft
-import org.vaachak.study.core.vault.QuestionType
 import java.util.UUID
 
 @Composable
@@ -61,7 +59,7 @@ internal fun CardEditor(data: LearningSnapshot, deck: UUID, entry: LearningEntry
         }
         Text(if (reset) "Saving will reset the schedule; prior ratings remain."
             else "Saving preserves due date and history.")
-        if (entry != null && source != null) LearningSource(entry, "Discard changes and open original source")
+        if (source != null) LearningSource(entry, "Discard changes and open original source")
     }
     LearningButton("Save card", "learning-save-card", front.isNotBlank() && answer.isNotBlank()) {
         model.save({ card(selected, CardDraft(front, answer, source), entry, reset) }, back)

@@ -12,6 +12,9 @@ import org.vaachak.study.core.vault.LearningSnapshot
 import org.vaachak.study.core.vault.PracticeRound
 import java.util.UUID
 
+private const val BACK_TO_PRACTICE = "Back to Practice"
+private const val HUB_TAG = "learning-hub"
+
 private enum class LearningScreen {
     HUB, DECKS, CARDS, BANK, HISTORY, REVIEW, PRACTICE, EDIT_DECK, EDIT_CARD, EDIT_QUESTION
 }
@@ -62,7 +65,7 @@ private fun LearningBrowse(model: LearningUiModel, data: LearningSnapshot, nav: 
         LearningScreen.HISTORY -> LearningHistory(model, data) { round -> startPractice(model, nav, round) }
         else -> LearningFocused(model, data, nav)
     }
-    if (nav.screen == LearningScreen.HISTORY) LearningButton("Back to Practice", "learning-hub") {
+    if (nav.screen == LearningScreen.HISTORY) LearningButton(BACK_TO_PRACTICE, HUB_TAG) {
         nav.screen = LearningScreen.HUB
     }
 }
@@ -142,7 +145,7 @@ private fun LearningDecks(model: LearningUiModel, data: LearningSnapshot, nav: L
             (it.content as org.vaachak.study.core.vault.LearningCard).deck == entry.id
         })
     }
-    LearningButton("Back to Practice", "learning-hub") { nav.screen = LearningScreen.HUB }
+    LearningButton(BACK_TO_PRACTICE, HUB_TAG) { nav.screen = LearningScreen.HUB }
 }
 
 @Composable
@@ -177,5 +180,5 @@ private fun LearningBank(model: LearningUiModel, data: LearningSnapshot, nav: Le
         }
         LearningDelete(entry, "Delete question")
     }
-    LearningButton("Back to Practice", "learning-hub") { nav.screen = LearningScreen.HUB }
+    LearningButton(BACK_TO_PRACTICE, HUB_TAG) { nav.screen = LearningScreen.HUB }
 }

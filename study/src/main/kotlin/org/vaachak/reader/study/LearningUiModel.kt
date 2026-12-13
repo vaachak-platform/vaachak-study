@@ -1,5 +1,6 @@
 package org.vaachak.reader.study
 
+import kotlinx.coroutines.CoroutineDispatcher
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -18,7 +19,8 @@ internal sealed interface LearningPreview {
     class Questions(val drafts: List<QuestionDraft>) : LearningPreview
 }
 
-internal class LearningUiModel(private val access: ProtectedLearning) : LearningWorkspaceState() {
+internal class LearningUiModel(private val access: ProtectedLearning,
+                               val importDispatcher: CoroutineDispatcher) : LearningWorkspaceState() {
     var opened by mutableStateOf(false)
         private set
     var busy by mutableStateOf(false)
