@@ -1,0 +1,599 @@
+{
+  "approval": "OWNER_APPROVED",
+  "host_archive_sha256": "b915822a52e29ec3b0b7b5da0b689a2fc152bfefa8db8b7015e0a672d14b5a86",
+  "images": {
+    "eink/epub-bookmarks.png": {
+      "id": "V22",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-bookmarks.png",
+      "previous_sha256": "f40e44d16580b084abe98d0480f6d36c12a715115d406a9428118f6f7098c975",
+      "reason": "I approve all",
+      "sha256": "09bfbe3cb26c64e9dcb4cd08af9822522a4903ccc7ff667ce749217906b71ffa"
+    },
+    "eink/epub-contents.png": {
+      "id": "V21",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-contents.png",
+      "previous_sha256": "aeac91fc1d41935e27472d1105842bd5866fdf4b833f0c57642e225afa2a4766",
+      "reason": "I approve all",
+      "sha256": "9df9b334c957f2704795eac09e45a2da48d0e41d7ebd3877a900507724e34b95"
+    },
+    "eink/epub-corpus-candle-second.png": {
+      "id": "V15",
+      "metrics": {
+        "changed_pixels": 14662,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-s033-r2/eink/epub-corpus-candle-second.png",
+      "previous_sha256": "7c9cbe9540bcc1456bce4a5469cc742b2ecef7222af44e4440b7154b8e52cc7b",
+      "reason": "I approve all",
+      "sha256": "8f59ac3f8706b1dd66b712d89e4bd3670e981e866e61aff1ff117eb5f14ae585"
+    },
+    "eink/epub-corpus-candle.png": {
+      "id": "V14",
+      "metrics": {
+        "changed_pixels": 1359125,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-s033-r2/eink/epub-corpus-candle.png",
+      "previous_sha256": "88a9b7064758d87cf02f9b3811fa8e4e9c92794f246b770699f3bacff29117f2",
+      "reason": "I approve all",
+      "sha256": "7ca30c5f6a649b124b13fafa177ace3abb2fb60845909cdb11b3f0832c832509"
+    },
+    "eink/epub-corpus-geometry-second.png": {
+      "id": "V19",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-corpus-geometry-second.png",
+      "previous_sha256": "6fd1040d4f4fd40b7bd842a0aa3a06485e99f40b16a791edf2c63d4660f91503",
+      "reason": "I approve all",
+      "sha256": "d817c7bc8be92ab035d7e45c65a75ad5326b2d48b677a44a92b6951a426c662c"
+    },
+    "eink/epub-corpus-geometry.png": {
+      "id": "V18",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-corpus-geometry.png",
+      "previous_sha256": "a3ae7fc68177bbc502e562861a7413ca342640a932a025fd97f4d0f1c028e17c",
+      "reason": "I approve all",
+      "sha256": "763d032afe0503bddb45820dcc545ec5de46891ca5bdecd095050be90edd4a01"
+    },
+    "eink/epub-corpus-science-second.png": {
+      "id": "V17",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-corpus-science-second.png",
+      "previous_sha256": "0135bae86ca22226d6297c2ca0695abb40736dcea9e1dd2c8ea52644fe6c308b",
+      "reason": "I approve all",
+      "sha256": "5b962e0d3cc2d645e9f37c72abc15152e0fe5506a67bece028c0ce7089631dfd"
+    },
+    "eink/epub-corpus-science.png": {
+      "id": "V16",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-corpus-science.png",
+      "previous_sha256": "3d1c9b1265dbfeaf5992c74f352aae2facb15bb28c4555f9215505d1223d05c2",
+      "reason": "I approve all",
+      "sha256": "8346fe07ec75f1aac05f92b50d0f98444ce280c63075a3d2a73a1218bba68a8c"
+    },
+    "eink/epub-display.png": {
+      "id": "V24",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-display.png",
+      "previous_sha256": "95457edc44eb8e055cd902e00fd0ee99bb8c6acb6394c5a033afbc41973dabbb",
+      "reason": "I approve all",
+      "sha256": "a8fa33be6ff8c817a083740f9df937657854b9579b3e258f50190febdc376467"
+    },
+    "eink/epub-reader.png": {
+      "id": "V20",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-reader.png",
+      "previous_sha256": "d5b50af603e680bf14f63933e3401697555aa061ff80cc9763398a486abaa2e4",
+      "reason": "I approve all",
+      "sha256": "74b3f4343351ce377d360afb37cfd9370993ab8232f07911a6a4bcba5fe3a010"
+    },
+    "eink/epub-resume.png": {
+      "id": "V25",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-resume.png",
+      "previous_sha256": "83188f335105ed9d4cf34af1ffe6a11c3f9721cf027bcb84c18f5c5f780fdb5a",
+      "reason": "I approve all",
+      "sha256": "1a40cde8655f97aeb82d663ce402d82bb462d707f595f7ff056b2d6958321c2d"
+    },
+    "eink/epub-search.png": {
+      "id": "V23",
+      "metrics": {
+        "changed_pixels": 14562,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/epub-search.png",
+      "previous_sha256": "6ab8fa36f4f3b649425e067309fc18b1d8bc02fa6708a4376e7c3a23f0fce1fa",
+      "reason": "I approve all",
+      "sha256": "a3ada2a6c69235f95b57ef5a9d9906a557dafc09214585e1f3b7705a620ce092"
+    },
+    "eink/library-details-eink.png": {
+      "id": "V07",
+      "metrics": {
+        "changed_pixels": 59522,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/library-details-eink.png",
+      "previous_sha256": "a53838e405ee8f6d22a3d168793badd0d6272fcb40baace21f338308a6e62b93",
+      "reason": "I approve all",
+      "sha256": "1c233ec04190ba14922418a93570957d6f5573378a5e3102c53fe112b00e86ca"
+    },
+    "eink/practice-dark.png": {
+      "id": "V04",
+      "metrics": {
+        "changed_pixels": 87923,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 233,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/practice-dark.png",
+      "previous_sha256": "9a110ac69010d1c177439f90b446633291075bbd06f31f4df022d934b85a2d59",
+      "reason": "I approve all",
+      "sha256": "2a61335bf342147d8a5f047380d2b3b1364e2f16aab3576d923f124cb06c4de0"
+    },
+    "eink/practice-eink.png": {
+      "id": "V06",
+      "metrics": {
+        "changed_pixels": 46724,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/practice-eink.png",
+      "previous_sha256": "2a7601d44c2d767fa5a808ebb94894c1b812ca04648ee10fed9589ea9c4f6710",
+      "reason": "I approve all",
+      "sha256": "95b10f52aa2ea6fd491aa2f9e74619c713adc5322eea98f24a62fa8f383eeea8"
+    },
+    "eink/practice-light.png": {
+      "id": "V02",
+      "metrics": {
+        "changed_pixels": 87897,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/practice-light.png",
+      "previous_sha256": "673604f56d450575c535db4b927fb10bfac6ec7e78d10813fed12831186994c7",
+      "reason": "I approve all",
+      "sha256": "cec321d422495f7622094d9952f491d4d11bc024e9451a64105e1d0aa630db34"
+    },
+    "eink/reader-dark.png": {
+      "id": "V13",
+      "metrics": {
+        "changed_pixels": 61178,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 233,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/reader-dark.png",
+      "previous_sha256": "eb5a36184e79db1c57b8e6d4e8c3975641373e734f2c55ab6a69d53d301ef361",
+      "reason": "I approve all",
+      "sha256": "fdc089eff730d2ea913d7a935b2781d8ff45bdd173aa38f89bbaa364dfdcf3e9"
+    },
+    "eink/reader-details.png": {
+      "id": "V08",
+      "metrics": {
+        "changed_pixels": 58509,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/reader-details.png",
+      "previous_sha256": "545788c9ee493baffca85447d282a6a380a8b5b475f4ff050cba4485139d3703",
+      "reason": "I approve all",
+      "sha256": "46570b127768c058557ff61de37f47e522ef4ba8aa225c9ff3df2f373750eb5b"
+    },
+    "eink/reader-eink.png": {
+      "id": "V09",
+      "metrics": {
+        "changed_pixels": 63231,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/reader-eink.png",
+      "previous_sha256": "11e152e85fb061459ac307f171dd18e3ec7d56346749d77ee36c61f4754f74c1",
+      "reason": "I approve all",
+      "sha256": "27d0870fff09cec4f05c58de832b93bb7ad58ddd6789861e5002edd49c8a2da1"
+    },
+    "eink/reader-jump.png": {
+      "id": "V11",
+      "metrics": {
+        "changed_pixels": 32857,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 102,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/reader-jump.png",
+      "previous_sha256": "d5bb99f0df2c006dcdc023e5d54b17fc45d25115100c5a5a6e9975e3d6d0a323",
+      "reason": "I approve all",
+      "sha256": "d2323d9fadc67ed29782c1e08eb14dd76f5a126db9d8a66c5866cba7405f95a1"
+    },
+    "eink/reader-light.png": {
+      "id": "V12",
+      "metrics": {
+        "changed_pixels": 59687,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/reader-light.png",
+      "previous_sha256": "249cc86b43056590af48c9bf23358bb0b1aab339b7a65e21f7a20eb4cdb6b33e",
+      "reason": "I approve all",
+      "sha256": "c349754786904d6a94b30e46c40f466b6004a31b0077bcf7b03201c9926582c1"
+    },
+    "eink/reader-zoom.png": {
+      "id": "V10",
+      "metrics": {
+        "changed_pixels": 53973,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/reader-zoom.png",
+      "previous_sha256": "b00223302918b8430f1d9223ee1b55950959e0d5bdc9ae977cfb7ed620b85e4a",
+      "reason": "I approve all",
+      "sha256": "7101bb4a315701728581cd6d79d59934c4100f87ba0c2f9edd91bb4aab5d7c77"
+    },
+    "eink/today-dark.png": {
+      "id": "V03",
+      "metrics": {
+        "changed_pixels": 27086,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 233,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/today-dark.png",
+      "previous_sha256": "c08fa1c86195adb5bbd305bbb20871fc4697c24ad1dacb775b24ccefdf5d416d",
+      "reason": "I approve all",
+      "sha256": "cff08c1f35b188d4c897f0cbcfcb9517a1af174154f1e7651ab6a3e0647c5945"
+    },
+    "eink/today-eink.png": {
+      "id": "V05",
+      "metrics": {
+        "changed_pixels": 27091,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/today-eink.png",
+      "previous_sha256": "f352fc0af413805290a733c5725a6c88c0abce397d643ce284aaf2b1843eb7b3",
+      "reason": "I approve all",
+      "sha256": "6f26abf80f544b8b2b4a080ed883cdd38a648c1951917d66509977ed8746cfb0"
+    },
+    "eink/today-light.png": {
+      "id": "V01",
+      "metrics": {
+        "changed_pixels": 27086,
+        "compared_pixels": 2510352,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/eink/today-light.png",
+      "previous_sha256": "464b92c30eb338ad4d829f84c6af81733dd1373cd35b91cb890bd592909b7e7a",
+      "reason": "I approve all",
+      "sha256": "ef8515fe0229645948bd9b140f668696c15be670af3ac26ccab28c459d69f54f"
+    },
+    "phone/epub-bookmarks.png": {
+      "id": "V42",
+      "metrics": {
+        "changed_pixels": 19417,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 170,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-bookmarks.png",
+      "previous_sha256": "35bab45ac95806c4a889a7745b362ab3f0448d77c979082539586f5d8286e2a1",
+      "reason": "I approve all",
+      "sha256": "d6d304ef068b97a9ae2f772ccd54a0dd414d7d2a99899302fc36d40f53796064"
+    },
+    "phone/epub-contents.png": {
+      "id": "V41",
+      "metrics": {
+        "changed_pixels": 19417,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 170,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-contents.png",
+      "previous_sha256": "fb1942d1268a349eaa3494ccb60e496500ee0ddd5d725577c9a7837c5801bcf5",
+      "reason": "I approve all",
+      "sha256": "537280c1c3ae12a9976148a8602d61def1e70154e2ecd35526f62d9c78422537"
+    },
+    "phone/epub-corpus-candle-second.png": {
+      "id": "V35",
+      "metrics": {
+        "changed_pixels": 19425,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-s033-r2/phone/epub-corpus-candle-second.png",
+      "previous_sha256": "974c48ee112664d801ad960af64781cdd27964f42547a094c5b9571ea0b82be2",
+      "reason": "I approve all",
+      "sha256": "314c1acaac8a94a787f88e4be9ed8d134801ae485092c472187570e583c13e90"
+    },
+    "phone/epub-corpus-candle.png": {
+      "id": "V34",
+      "metrics": {
+        "changed_pixels": 19425,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-corpus-candle.png",
+      "previous_sha256": "5f143c7e651e29905a095ab1190d0ccdc8d0ee61ffd4b913789c47e27e2ddab2",
+      "reason": "I approve all",
+      "sha256": "847bd7b072c8e7483c4fc32028c9841561054613bae75cfef351b7dc5c69178c"
+    },
+    "phone/epub-corpus-geometry-second.png": {
+      "id": "V39",
+      "metrics": {
+        "changed_pixels": 19425,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-corpus-geometry-second.png",
+      "previous_sha256": "21e5304f0de8a62400352c4e46a1b4ec5ceee9d941254625496ebcb57846afe2",
+      "reason": "I approve all",
+      "sha256": "b348edd418c81b79aa4967d2abce8d2e60216e9f6c2a5fe2b3720cf0c8155f20"
+    },
+    "phone/epub-corpus-geometry.png": {
+      "id": "V38",
+      "metrics": {
+        "changed_pixels": 19425,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-corpus-geometry.png",
+      "previous_sha256": "aee1c9125917caeabf033a330739e3fa2db2b7069e5f4e6d9c899ca669e05579",
+      "reason": "I approve all",
+      "sha256": "9cc6e821b34bdd889415907aa02b54fe62de236193f18cafd5ef83afe843c13f"
+    },
+    "phone/epub-corpus-science-second.png": {
+      "id": "V37",
+      "metrics": {
+        "changed_pixels": 19425,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-corpus-science-second.png",
+      "previous_sha256": "e3a8abacd9a6297476e99ccb46b8385bff63c8a3a77a69416c8a67511104a533",
+      "reason": "I approve all",
+      "sha256": "eb1e2d68a63854dd16d73bd5f8f7de4856c6f9051aeb6dc51dbd7eed6b216383"
+    },
+    "phone/epub-corpus-science.png": {
+      "id": "V36",
+      "metrics": {
+        "changed_pixels": 19425,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-corpus-science.png",
+      "previous_sha256": "e2cd45e9094fe3d9fe0237599792a9404b83001b62e3bcc01b9be2e8585af72a",
+      "reason": "I approve all",
+      "sha256": "cdc01f1013a9c25a1e68ce0e625b8ed01fabf437bfa0d0567c3232c3fd7a62c2"
+    },
+    "phone/epub-display.png": {
+      "id": "V44",
+      "metrics": {
+        "changed_pixels": 19417,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 170,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-display.png",
+      "previous_sha256": "6947d23bd94b6a02e84bce8c6eba5a98bd1db319ba6b7be593dc1e3eb5950625",
+      "reason": "I approve all",
+      "sha256": "748035dff6da0291e18ad54f375268e46ee0c4c9e2ca99c017f49b2281371c56"
+    },
+    "phone/epub-reader.png": {
+      "id": "V40",
+      "metrics": {
+        "changed_pixels": 19425,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-reader.png",
+      "previous_sha256": "30cb5c3b1ca651567964598a59c7cd9d774e8581520cafc4c8c77daa0f257456",
+      "reason": "I approve all",
+      "sha256": "5b1cc3ce7b552abc7556c66f51301e283867bec097d2673f35973f40876066a4"
+    },
+    "phone/epub-resume.png": {
+      "id": "V45",
+      "metrics": {
+        "changed_pixels": 19425,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-resume.png",
+      "previous_sha256": "ba5f314cfb29f389ad17bf95e238a24413e0b5ac88f6717daf3954b5aaa18e3a",
+      "reason": "I approve all",
+      "sha256": "fe685fcf6a8b41e0289ee4ae900d80647296f61787f631e45cd7fdd3a982dd5c"
+    },
+    "phone/epub-search.png": {
+      "id": "V43",
+      "metrics": {
+        "changed_pixels": 19417,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 170,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/epub-search.png",
+      "previous_sha256": "ad40b5599858cee4f0e167690e4e0222099e567b3ac7dd4da7df3d7bd3a299e7",
+      "reason": "I approve all",
+      "sha256": "30526eda11dbdd3da0833d5dbd36deeb219d3df0c34acf0c767afe751a778628"
+    },
+    "phone/library-details-eink.png": {
+      "id": "V32",
+      "metrics": {
+        "changed_pixels": 53393,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/library-details-eink.png",
+      "previous_sha256": "597f3db89d386d8fe75272ae2ffb49271802a0d9612d3a779a2c6ab7a02a4e7b",
+      "reason": "I approve all",
+      "sha256": "b0940e38a1bf04867d2437d02d8014ba79a6eac8bf1c919b1425c991c72000dc"
+    },
+    "phone/practice-dark.png": {
+      "id": "V29",
+      "metrics": {
+        "changed_pixels": 198399,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 233,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/practice-dark.png",
+      "previous_sha256": "20e6194f509da1742f8ba2ea9b36d1bf7474598e4a8ff2a9a338094e67d6b329",
+      "reason": "I approve all",
+      "sha256": "5da0e32dca1931853e0961fd85333acc316970d7a0c982c9690c66b4d66dd6c4"
+    },
+    "phone/practice-eink.png": {
+      "id": "V31",
+      "metrics": {
+        "changed_pixels": 86601,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/practice-eink.png",
+      "previous_sha256": "42d1faf259e103b2d58f3bae06ee50b8f9a565205a010e0de8a7ab49c424b31a",
+      "reason": "I approve all",
+      "sha256": "f7dc71c047b0ab2e548a5833fa605470bde87cc64dbd218fe179a8de2d41cb72"
+    },
+    "phone/practice-light.png": {
+      "id": "V27",
+      "metrics": {
+        "changed_pixels": 197492,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/practice-light.png",
+      "previous_sha256": "f61aadb139c881666416fa83948ce22e8a4eaa970ae67f59fd3918c1c8311658",
+      "reason": "I approve all",
+      "sha256": "785dfc44305f11a34235e9d0727b8fcde5f419cc019d8e9e979b5b8537d24aa0"
+    },
+    "phone/reader-details.png": {
+      "id": "V33",
+      "metrics": {
+        "changed_pixels": 51669,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/reader-details.png",
+      "previous_sha256": "a3ecc968dd189abc517eb74c82e13ae6482843a6373ac51a9b43bff9dc14ea44",
+      "reason": "I approve all",
+      "sha256": "bb236ad5bf8d3de832c13798881ce152aaed5e4d7d2f971e7acef8cc78c8b697"
+    },
+    "phone/today-dark.png": {
+      "id": "V28",
+      "metrics": {
+        "changed_pixels": 33421,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 233,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/today-dark.png",
+      "previous_sha256": "598a701b1595bf68ee543b2217719f7d51e8d23323a4d50c1583caa5ed4c9755",
+      "reason": "I approve all",
+      "sha256": "e5ed71cf4b1872dd93a4a353c38a8822b8f8e1271841a23ae3e06659d6353ab3"
+    },
+    "phone/today-eink.png": {
+      "id": "V30",
+      "metrics": {
+        "changed_pixels": 34080,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 255,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/today-eink.png",
+      "previous_sha256": "c23874741deaa7d9b462edae202bb070e0c5bc52053cabc29767ed95d73674e1",
+      "reason": "I approve all",
+      "sha256": "abd759b7e120b6d3b390f148096185d1b01c326e71f581def56fdb2b371ffb52"
+    },
+    "phone/today-light.png": {
+      "id": "V26",
+      "metrics": {
+        "changed_pixels": 33079,
+        "compared_pixels": 2444040,
+        "max_channel_delta": 250,
+        "status": "FAIL"
+      },
+      "previous_path": "docs/design/native-ux02-r3/phone/today-light.png",
+      "previous_sha256": "0bddbc7f2732bbdcdb75f0665ad0539194dd844d75b7cd17bcd3549f458725e3",
+      "reason": "I approve all",
+      "sha256": "76bb85f0c258f1d5033ec5558da5a08e7ea6fef084074867d965f424c3747817"
+    }
+  },
+  "native_archive_sha256": "16f7be36caec672f84f3f6dea024069eeee485b27a78483c864699d6955ed58b",
+  "owner": "Repository owner (ChatGPT review)",
+  "previous_s033_manifest_sha256": "df6c9479316b6e4213e67ae376ba073182eca89b92a532551266b73459c6b3ca",
+  "previous_ux02_manifest_sha256": "5fa2a02188b9719518b87acfd9107b086f500cd5d12b7a61880a7bc895a79315",
+  "qualification": "ARCHIVED_EXACT_REPLAY_ONLY",
+  "qualified_head": "aaa0b02e12f8c749fa9e85cf340e12adae15bba3",
+  "qualified_tree": "e8dac334ef98f289207c3a2b8a8aae36599c6e8d",
+  "reviewed_at": "2026-12-13T09:49:26-05:00"
+}

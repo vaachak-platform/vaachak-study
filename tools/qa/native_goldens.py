@@ -11,6 +11,7 @@ from design_contract import APPROVED_V1_SHA256, SCREENS
 import s032_goldens
 import ux02_goldens
 import s033_goldens
+import s04_goldens
 
 ROOT = Path(__file__).resolve().parents[2]
 HISTORICAL_SHA256 = 'b5963e7082cfd047151aeb8e4174065ed71e47740bbdfa8f1bbeb29361083387'
@@ -97,7 +98,8 @@ def verify(root=ROOT):
             's032_notes': s032_goldens.verify(root, PROFILES, APPROVED_V1_SHA256),
             'ux02_r3': ux02_goldens.verify(root, PROFILES, APPROVED_V1_SHA256, ALL_SCREENS,
                                              READER_SCREENS, EPUB_SCREENS),
-            's033_r2': s033_goldens.verify(root)}
+            's033_r2': s033_goldens.verify(root),
+            's04': s04_goldens.verify(root)}
 
 
 def verify_reader(root=ROOT):
@@ -261,15 +263,15 @@ def historical_reference_path(root, profile, screen):
     return Path(root) / 'docs/design' / folder / profile / (screen + '.png')
 
 
-def reference_path(root, profile, screen):
+def pre_s04_reference_path(root, profile, screen):
     return ux02_goldens.reference(root, profile, screen + '.png')
 
 
-def reader_reference_path(root, profile, screen):
+def pre_s04_reader_reference_path(root, profile, screen):
     return ux02_goldens.reference(root, profile, f'reader-{screen}.png')
 
 
-def epub_reference_path(root, profile, screen):
+def pre_s04_epub_reference_path(root, profile, screen):
     return s033_goldens.reference(root, profile, screen + '.png') or ux02_goldens.reference(root, profile, screen + '.png')
 
 
@@ -327,6 +329,7 @@ def compare(root, evidence, profile, baseline=None, *, include_library=True):
     root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
     size, _, bars = PROFILES[profile]
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': APPROVED_SHA256,
+              's04_overlay_sha256': s04_goldens.MANIFEST_SHA256,
               'ux02_overlay_sha256': ux02_goldens.MANIFEST_SHA256, 'ignored_system_bar_rows': list(bars),
               'scope': 'S02 library and shell' if include_library else 'shell only',
               'epub_overlay_sha256': EPUB_SHA256,
@@ -362,7 +365,8 @@ def compare_reader(root, evidence, profile, baseline=None):
     root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
     size, _, bars = PROFILES[profile]
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': READER_SHA256,
-              'library_baseline_sha256': APPROVED_SHA256, 'ux02_overlay_sha256': ux02_goldens.MANIFEST_SHA256, 'ignored_system_bar_rows': list(bars),
+              'library_baseline_sha256': APPROVED_SHA256, 's04_overlay_sha256': s04_goldens.MANIFEST_SHA256,
+              'ux02_overlay_sha256': ux02_goldens.MANIFEST_SHA256, 'ignored_system_bar_rows': list(bars),
               'scope': 'S02.3 reader with S02.5 E Ink overlay',
               'integrated_reader_overlay_sha256': INTEGRATED_SHA256,
               'library_closure_overlay_sha256': LIBRARY_CLOSURE_SHA256,
@@ -403,6 +407,7 @@ def compare_epub(root, evidence, profile):
     root, evidence = Path(root).resolve(), Path(evidence).resolve(strict=True)
     size, _, bars = PROFILES[profile]
     report = {'status': 'FAIL', 'profile': profile, 'baseline_sha256': EPUB_SHA256,
+              's04_overlay_sha256': s04_goldens.MANIFEST_SHA256,
               'ux02_overlay_sha256': ux02_goldens.MANIFEST_SHA256, 'ignored_system_bar_rows': list(bars), 'scope': 'S02.4 EPUB references with S03.3 R2 overlay', 's033_overlay_sha256': s033_goldens.MANIFEST_SHA256, 'screens': {}}
     diff_dir = evidence / 'epub-visual-diffs'
     report_path = evidence / 'epub-visual-comparison.json'
@@ -459,6 +464,19 @@ def main():
         print(f"{reader['status']}: {args.evidence / 'reader-visual-comparison.json'}")
         if result['status'] != 'PASS' or reader['status'] != 'PASS':
             sys.exit(1)
+
+
+
+def reference_path(root, profile, screen):
+    return s04_goldens.reference(root, profile, screen + '.png') or pre_s04_reference_path(root, profile, screen)
+
+
+def reader_reference_path(root, profile, screen):
+    return s04_goldens.reference(root, profile, f'reader-{screen}.png') or pre_s04_reader_reference_path(root, profile, screen)
+
+
+def epub_reference_path(root, profile, screen):
+    return s04_goldens.reference(root, profile, screen + '.png') or pre_s04_epub_reference_path(root, profile, screen)
 
 
 if __name__ == '__main__':

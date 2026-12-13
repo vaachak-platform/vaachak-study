@@ -16,7 +16,7 @@ class S033Tests(unittest.TestCase):
             for screen in g.EPUB_SCREENS:
                 name = f'{profile}/{screen}.png'
                 expected = g.s033_goldens.FOLDER if name in data['images'] else g.ux02_goldens.FOLDER
-                self.assertEqual(g.epub_reference_path(ROOT, profile, screen), ROOT / expected / name)
+                self.assertEqual(g.pre_s04_epub_reference_path(ROOT, profile, screen), ROOT / expected / name)
 
     def test_tamper_and_extra_file(self):
         with tempfile.TemporaryDirectory() as temp:
