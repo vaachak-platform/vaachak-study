@@ -1,19 +1,9 @@
 package org.vaachak.reader.study
 
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
 import org.vaachak.study.core.ReaderSourceAnchor
 
 internal class LearningRoute(val anchor: ReaderSourceAnchor?, val consume: () -> Unit,
@@ -48,18 +38,5 @@ internal class LearningRouting(private val model: LearningUiModel) {
 @Composable
 internal fun ReaderCardAction(tag: String, enabled: Boolean, anchor: suspend () -> ReaderSourceAnchor) {
     val route = LocalLearningRoute.current ?: return
-    val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf(false) }
-    var failed by remember { mutableStateOf(false) }
-    Button(enabled = enabled && !busy, modifier = Modifier.heightIn(min = 48.dp).testTag(tag), onClick = {
-        busy = true
-        failed = false
-        scope.launch {
-            try { route.fromReader(anchor()) }
-            catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { failed = true }
-            finally { busy = false }
-        }
-    }) { Text("Add card") }
-    if (failed) Text("Reader position unavailable. No learning record was created.")
+    ReaderAnchorAction(tag, enabled, anchor, ReaderAnchorText.CARD) { route.fromReader(it) }
 }
