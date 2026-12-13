@@ -36,7 +36,9 @@ class LearningBoundaryTest {
             LearningImport.cards(byteArrayOf(0xc3.toByte(), 0x28).inputStream())
         }
         assertThrows(IllegalArgumentException::class.java) { cards("""[{"front":"F\u0000","back":"B"}]""") }
-        assertThrows(IllegalArgumentException::class.java) { cards("""[{"front":"F","back":"${"é".repeat(2050)}"}]""") }
+        assertThrows(IllegalArgumentException::class.java) {
+            cards("""[{"front":"F","back":"${"é".repeat(2050)}"}]""")
+        }
     }
 
     @Test fun questionImportChecksTypesShapeAndEveryKey() {
@@ -51,7 +53,8 @@ class LearningBoundaryTest {
             jsonQuestion("single", "[\"A\",\"B\"]", "[999999999999999]"),
             jsonQuestion("single", "[\"A\",\"B\"]", "[-1]"),
             single.replace("\"options\":[\"A\",\"B\"]", "\"options\":0"),
-            single.replace("\"topic\":\"T\",", ""), single.replace("\"explain\":\"E\"", "\"explain\":\"E\",\"extra\":0"),
+            single.replace("\"topic\":\"T\",", ""),
+            single.replace("\"explain\":\"E\"", "\"explain\":\"E\",\"extra\":0"),
             single.dropLast(1) + "," + single.drop(1))
         invalid.forEach { assertThrows(IllegalArgumentException::class.java) { questions(it) } }
     }
@@ -88,7 +91,9 @@ class LearningBoundaryTest {
         ledger.card(second.id, CardDraft("Front", "Other"), 10)
         val card = ledger.snapshot.cards.single { (it.content as LearningCard).deck == first.id }
         assertEquals(listOf(card.id), ledger.snapshot.due(10, first.id).map { it.id })
-        assertThrows(IllegalArgumentException::class.java) { ledger.card(second.id, CardDraft("Front", "Back"), 10, card) }
+        assertThrows(IllegalArgumentException::class.java) {
+            ledger.card(second.id, CardDraft("Front", "Back"), 10, card)
+        }
         ledger.card(second.id, CardDraft("Moved", "Back"), 11, card)
         assertTrue(ledger.snapshot.due(11, first.id).isEmpty())
         ledger.delete(first.id, 2)
@@ -126,7 +131,9 @@ class LearningBoundaryTest {
         val id = UUID.randomUUID()
         assertThrows(IllegalArgumentException::class.java) { ledger.finish(id, emptyList(), emptyList(), 0) }
         assertThrows(IllegalArgumentException::class.java) { ledger.finish(id, listOf(q), emptyList(), 0) }
-        assertThrows(IllegalArgumentException::class.java) { ledger.finish(id, listOf(q, q), listOf(setOf(0), setOf(0)), 0) }
+        assertThrows(IllegalArgumentException::class.java) {
+            ledger.finish(id, listOf(q, q), listOf(setOf(0), setOf(0)), 0)
+        }
         assertThrows(IllegalArgumentException::class.java) { ledger.finish(id, listOf(q), listOf(emptySet()), 0) }
         assertThrows(VaultReferenceUnavailable::class.java) {
             ledger.finish(id, ledger.snapshot.decks, listOf(setOf(0)), 0)
@@ -141,7 +148,9 @@ class LearningBoundaryTest {
             assertThrows(IllegalArgumentException::class.java) { LearningWire.decode(bad) }
         }
         assertThrows(IllegalArgumentException::class.java) { LearningWire.decode(byteArrayOf()) }
-        assertThrows(IllegalArgumentException::class.java) { LearningWire.decode(ByteArray(LearningLimits.MAX_RECORD_BYTES + 1)) }
+        assertThrows(IllegalArgumentException::class.java) {
+            LearningWire.decode(ByteArray(LearningLimits.MAX_RECORD_BYTES + 1))
+        }
         val id = UUID.randomUUID()
         val card = LearningWire.encode(LearningCard(id, CardDraft("Q", "A"), CardSchedule(0)))
         val zero = card.copyOf().also { ByteBuffer.wrap(it).putLong(8, 0).putLong(16, 0) }
@@ -160,7 +169,9 @@ class LearningBoundaryTest {
         val invalid = listOf(PracticeItem(id, -1, 1, entry, setOf(0), 0),
             PracticeItem(id, 0, 0, entry, setOf(0), 0), PracticeItem(id, 0, 1, entry, emptySet(), 0),
             PracticeItem(id, 0, 1, entry, setOf(0), -1))
-        invalid.forEach { assertThrows(IllegalArgumentException::class.java) { LearningWire.decode(LearningWire.encode(it)) } }
+        invalid.forEach {
+            assertThrows(IllegalArgumentException::class.java) { LearningWire.decode(LearningWire.encode(it)) }
+        }
         val saved = PracticeItem(id, 0, 1, entry, setOf(1), 0)
         assertFalse((LearningWire.decode(LearningWire.encode(saved)) as PracticeItem).correct)
     }

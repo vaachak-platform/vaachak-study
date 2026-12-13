@@ -83,6 +83,18 @@ class StudyLearningManagementTest {
     @Test fun multiAnswerEditorAndHistoryDiscardAndDeletion() = withNotesProfile(rule) {
         val x = ManagementExercise(rule)
         x.open()
+        val questionId = editMultiAnswerQuestion(x)
+        exercisePracticeHistory(x)
+        x.click("learning-hub")
+        x.click("learning-bank")
+        x.click("learning-delete-$questionId")
+        x.click("learning-confirm-delete-$questionId")
+        x.idle()
+        assertEquals(1, x.data().questions.size)
+        x.closeFromHub()
+    }
+
+    private fun editMultiAnswerQuestion(x: ManagementExercise): UUID {
         x.click("learning-bank")
         x.click("learning-new-question")
         x.ui.type("learning-topic", "Topic")
@@ -111,6 +123,10 @@ class StudyLearningManagementTest {
         x.click("learning-save-question")
         x.seed { question(QuestionDraft("Topic", QuestionType.MULTIPLE, "Second objective",
             QuestionChoices(listOf("A", "B", "C"), setOf(0, 2)), "Second explanation")) }
+        return q.id
+    }
+
+    private fun exercisePracticeHistory(x: ManagementExercise) {
         x.click("learning-hub")
         x.click("learning-practice-setup")
         x.click("learning-topic-0")
@@ -146,13 +162,6 @@ class StudyLearningManagementTest {
         x.click("learning-confirm-attempt")
         x.ui.awaitText("No completed practice yet.")
         assertTrue(x.data().attempts.isEmpty())
-        x.click("learning-hub")
-        x.click("learning-bank")
-        x.click("learning-delete-${q.id}")
-        x.click("learning-confirm-delete-${q.id}")
-        x.idle()
-        assertEquals(1, x.data().questions.size)
-        x.closeFromHub()
     }
 
     @Test fun validatedImportsCancelCommitAndRejectDuplicate() = withNotesProfile(rule) {
@@ -161,7 +170,8 @@ class StudyLearningManagementTest {
         x.seed { deck("Imported") }
         val deck = x.data().decks.single().id
         val cards = """[{"front":"Import front","back":"Import answer"}]"""
-        val questions = """[{"topic":"T","type":"boolean","prompt":"Import question","options":["True","False"],"correct":[1],"explain":"E"}]"""
+        val questions = """[{"topic":"T","type":"boolean","prompt":"Import question","options":["True","False"],""" +
+            """"correct":[1],"explain":"E"}]"""
         x.preview(deck, cards)
         x.ui.awaitText("Review import · no records written yet")
         assertTrue(x.data().cards.isEmpty())

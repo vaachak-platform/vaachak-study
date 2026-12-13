@@ -87,7 +87,8 @@ class LearningCollectionsNativeTest {
             assertTrue(deleted.snapshot.examItems(header.id).isEmpty())
             assertEquals(1, deleted.snapshot.attempts.size)
             val next = (access.startExam(null, ExamRules(1, 2, 0)) as ExamWorkspace.Active).view
-            val answered = (access.examAction(next.id, next.revision, ExamAction.Select(setOf(0))) as ExamWorkspace.Active).view
+            val answered = (access.examAction(next.id, next.revision,
+                ExamAction.Select(setOf(0))) as ExamWorkspace.Active).view
             access.examAction(answered.id, answered.revision, ExamAction.Submit)
             rejects<IllegalArgumentException> { access.retryExam(next.id) }
         }
@@ -107,10 +108,16 @@ class LearningCollectionsNativeTest {
                 val q = access.question(question("Linked", source = anchor)).questions.single()
                 val round = access.practice("Topic", 1)
                 assertTrue(access.practiceSource(round, 0) is NotesSource.Available)
-                rejects<IllegalArgumentException> { access.importCards(deck.id, listOf(CardDraft("Linked", "A", anchor))) }
-                rejects<IllegalArgumentException> { access.validateCards(deck.id, listOf(CardDraft("Linked", "A", anchor))) }
+                rejects<IllegalArgumentException> {
+                    access.importCards(deck.id, listOf(CardDraft("Linked", "A", anchor)))
+                }
+                rejects<IllegalArgumentException> {
+                    access.validateCards(deck.id, listOf(CardDraft("Linked", "A", anchor)))
+                }
                 rejects<IllegalArgumentException> { access.importQuestions(listOf(question("Other", source = anchor))) }
-                rejects<IllegalArgumentException> { access.validateQuestions(listOf(question("Other", source = anchor))) }
+                rejects<IllegalArgumentException> {
+                    access.validateQuestions(listOf(question("Other", source = anchor)))
+                }
                 rejects<IllegalArgumentException> { access.question(question("Altered"), q) }
                 library.remove(doc.profileId, doc.id)
                 assertEquals(NotesSource.Missing, access.practiceSource(round, 0))

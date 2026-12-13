@@ -136,7 +136,8 @@ class ProtectedLearningNativeTest {
     private fun library(fixture: VaultFixture) = LibraryRepository(fixture.db,
         ApplicationProvider.getApplicationContext<Context>(), Dispatchers.IO)
     private fun bridge(fixture: VaultFixture, lifecycle: VaultLifecycle) =
-        ProtectedLearning(fixture.db, lifecycle, library(fixture), Dispatchers.IO, ExamClock { ExamMoment(100, 100, 1) })
+        ProtectedLearning(fixture.db, lifecycle, library(fixture), Dispatchers.IO,
+            ExamClock { ExamMoment(100, 100, 1) })
     private suspend fun <T> success(access: ProtectedLearning, action: suspend LearningSession.() -> T): T {
         val result = CompletableDeferred<T>()
         access.run(action, { result.complete(it) }, { result.completeExceptionally(IllegalStateException(it.name)) })
@@ -144,7 +145,8 @@ class ProtectedLearningNativeTest {
     }
     private suspend fun failure(access: ProtectedLearning, action: suspend LearningSession.() -> Unit): NotesFailure {
         val result = CompletableDeferred<NotesFailure>()
-        access.run(action, { result.completeExceptionally(IllegalStateException("Unexpected success")) }, { result.complete(it) })
+        access.run(action, { result.completeExceptionally(IllegalStateException("Unexpected success")) },
+            { result.complete(it) })
         return withTimeout(TIMEOUT_MS) { result.await() }
     }
     private companion object { const val TIMEOUT_MS = 30_000L }
