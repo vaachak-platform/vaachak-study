@@ -88,7 +88,8 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
 
     private fun write(profile: UUID, key: SecretKey, entry: LearningEntry, old: LearningEntry?) {
         val source = sourceOf(entry.content)
-        if (old == null && entry.content !is PracticeItem && entry.content !is ExamItem && source != null) {
+        val newSourceRecord = old == null && entry.content !is PracticeItem && entry.content !is ExamItem
+        if (newSourceRecord && source != null) {
             require(source.edition.profileId == profile.toString())
             if (rows.sourceHash(profile.toString(), source.edition.documentId) != source.edition.sha256) {
                 throw VaultReferenceUnavailable()

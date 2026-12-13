@@ -28,9 +28,12 @@ internal class ExamLedger(initial: List<LearningEntry>) : LearningMutations(init
         val entry = snapshot.activeExam() ?: return ExamWorkspace.Ready(snapshot)
         val header = entry.content as ExamHeader
         val end = header.timing.end(header.rules, now)
-        if (end != ExamEnd.ACTIVE) return finish(entry, header, end)
-        replace(entry, ExamHeader(header.rules, ExamTiming(header.timing.start, now), header.position))
-        return view(records.getValue(entry.id))
+        return if (end != ExamEnd.ACTIVE) {
+            finish(entry, header, end)
+        } else {
+            replace(entry, ExamHeader(header.rules, ExamTiming(header.timing.start, now), header.position))
+            view(records.getValue(entry.id))
+        }
     }
 
     fun start(topic: String?, rules: ExamRules, now: ExamMoment): ExamWorkspace {
@@ -46,20 +49,27 @@ internal class ExamLedger(initial: List<LearningEntry>) : LearningMutations(init
     }
 
     fun apply(id: UUID, revision: Long, action: ExamAction, now: ExamMoment): ExamWorkspace {
-        val entry = records[id] ?: throw VaultReferenceUnavailable()
-        val header = entry.content as? ExamHeader ?: throw VaultReferenceUnavailable()
+        val entry = records[id]?.takeIf { it.content is ExamHeader } ?: throw VaultReferenceUnavailable()
+        val header = entry.content as ExamHeader
         val active = snapshot.activeExam()
         require(active == null || active.id == id) { "Another examination is active" }
         if (!header.active()) return ExamWorkspace.Ready(snapshot, id)
         val end = header.timing.end(header.rules, now)
-        if (end != ExamEnd.ACTIVE) return finish(entry, header, end)
-        if (entry.revision != revision) throw VaultConflict()
-        if (action == ExamAction.Submit) return finish(entry, header, ExamEnd.SUBMITTED)
+        return when {
+            end != ExamEnd.ACTIVE -> finish(entry, header, end)
+            entry.revision != revision -> throw VaultConflict()
+            action == ExamAction.Submit -> finish(entry, header, ExamEnd.SUBMITTED)
+            else -> updateActive(entry, header, action, now)
+        }
+    }
+
+    private fun updateActive(entry: LearningEntry, header: ExamHeader, action: ExamAction,
+                             now: ExamMoment): ExamWorkspace {
         val position = if (action is ExamAction.Navigate) action.position else header.position
         require(position in 0 until header.rules.count)
         applyItem(entry.id, header.position, action)
         replace(entry, ExamHeader(header.rules, ExamTiming(header.timing.start, now), position))
-        return view(records.getValue(id))
+        return view(records.getValue(entry.id))
     }
 
     private fun applyItem(id: UUID, position: Int, action: ExamAction) {

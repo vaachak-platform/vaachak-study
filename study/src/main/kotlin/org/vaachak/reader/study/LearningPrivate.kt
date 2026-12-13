@@ -39,18 +39,20 @@ internal fun LearningPrivate(model: LearningUiModel, pick: (UUID?) -> Unit) {
     }
     val nav = remember { LearningNavigation() }
     val result = model.submittedExam
-    if (result != null) {
-        ExamResult(data, result) { round ->
+    val preview = model.preview
+    when {
+        result != null -> ExamResult(data, result) { round ->
             model.viewExamResult(null)
             startPractice(model, nav, round)
         }
-        return
+        preview != null -> LearningImportPreview(model, preview)
+        else -> LearningBrowse(model, data, nav, pick)
     }
-    val preview = model.preview
-    if (preview != null) {
-        LearningImportPreview(model, preview)
-        return
-    }
+}
+
+@Composable
+private fun LearningBrowse(model: LearningUiModel, data: LearningSnapshot, nav: LearningNavigation,
+                           pick: (UUID?) -> Unit) {
     if (model.busy) Text("Working…")
     when (nav.screen) {
         LearningScreen.HUB -> LearningHub(model, data, nav)
