@@ -122,6 +122,29 @@ def validate_schema(root, allow_unbuilt=False):
     if actual != expected:
         raise ValueError('Unexpected v7 columns or plaintext affinity: ' + str(actual))
     print('PASS: v7 schema column classification (nine tables)')
+    current = folder / '8.json'
+    if not current.is_file() or current.is_symlink():
+        raise ValueError('Room-generated v8 schema required')
+    db8 = json.loads(current.read_text())['database']
+    if db8['version'] != 8 or not db8.get('identityHash') or db8['identityHash'] == db['identityHash']:
+        raise ValueError('Unexpected v8 identity')
+    old_entities = {entity['tableName']: entity for entity in db['entities']}
+    entities = {entity['tableName']: entity for entity in db8['entities']}
+    new = entities.pop('vault_learning', None)
+    if entities != old_entities or new is None:
+        raise ValueError('v8 must preserve all v7 entities and add only vault_learning')
+    fields = {f['columnName']: (f['affinity'], f['notNull']) for f in new['fields']}
+    if fields != {'profileId': ('TEXT', True), 'id': ('TEXT', True), 'epoch': ('INTEGER', True),
+                  'revision': ('INTEGER', True), 'envelope': ('BLOB', True)}:
+        raise ValueError('Unexpected learning columns or plaintext affinity')
+    if new['primaryKey'] != {'autoGenerate': False, 'columnNames': ['profileId', 'id']}:
+        raise ValueError('Unexpected learning primary key')
+    if new.get('foreignKeys') != [{'table': 'profiles', 'onDelete': 'RESTRICT', 'onUpdate': 'NO ACTION',
+                                  'columns': ['profileId'], 'referencedColumns': ['id']}]:
+        raise ValueError('Unexpected learning foreign key')
+    if new.get('indices'):
+        raise ValueError('Unexpected learning indices')
+    print('PASS: v8 additive ciphertext-only learning schema (ten tables)')
 
 
 def check(root, allow_unbuilt=False):

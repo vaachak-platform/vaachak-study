@@ -45,6 +45,7 @@ internal fun StudyContent(
                     LibraryOrLinkedSource(active, wide, model.library)
                 }
                 destination == Destination.NOTES -> key(active.id) { NotesPanel(active.id, model.notesUi) }
+                destination == Destination.PRACTICE -> key(active.id) { LearningPanel(active.id, model.learningUi) }
                 else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ScreenTitle(destination)
@@ -79,7 +80,6 @@ internal fun GoalCard(active: Profile, busy: Boolean, onSave: (String, String) -
 private fun PlannedContent(destination: Destination) {
     val (title, explanation) = when (destination) {
         Destination.TUTOR -> "No lessons yet" to "Offline curriculum and guided lessons are planned for S05."
-        Destination.PRACTICE -> "No reviews yet" to "Flashcards and tests are planned for S04."
         else -> error("Unsupported destination")
     }
     OutlinedCard(Modifier.fillMaxWidth().testTag("empty-${destination.name.lowercase()}")) {

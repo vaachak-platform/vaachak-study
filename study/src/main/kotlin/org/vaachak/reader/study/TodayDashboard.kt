@@ -40,7 +40,8 @@ internal fun TodayDashboard(profile: Profile, busy: Boolean, wide: Boolean, mode
     val select = LocalStudyNavigation.current
     NoteButton("Open Library", "today-library") { select(Destination.LIBRARY) }
     NoteButton("Open private notes", "today-notes") { select(Destination.NOTES) }
-    Text("No scheduled activities yet. Study plans and due reviews will appear when available.")
+    NoteButton("Open private learning", "today-learning") { select(Destination.PRACTICE) }
+    Text("Open private learning to see due reviews. Study plans arrive in S05.")
 }
 
 private sealed interface TodayRecords {

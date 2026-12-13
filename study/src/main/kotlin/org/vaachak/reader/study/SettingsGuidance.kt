@@ -12,7 +12,10 @@ internal fun SettingsGuidance(category: SettingsCategory) {
             NoteButton("Open Library", "settings-open-library") { select(Destination.LIBRARY) }
         }
         SettingsCategory.READING -> Text("Open Display in a reader for fit, zoom or EPUB typography.")
-        SettingsCategory.LEARNING -> Text("Cards, practice and offline lessons are planned for S04 and S05.")
+        SettingsCategory.LEARNING -> {
+            Text("Cards, practice and offline lessons: cards and practice are in Practice; offline lessons arrive in S05.")
+            NoteButton("Open Practice", "settings-open-practice") { select(Destination.PRACTICE) }
+        }
         SettingsCategory.AI -> Text("AI providers are not available in this offline build. Planned for S07.")
         SettingsCategory.SYNC -> Text("Encrypted sync and backup are not available. Planned for S08.")
         else -> Unit

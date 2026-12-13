@@ -1,6 +1,37 @@
 {
   "baseline_head": "480af70289a3154f67dc30af16f640bd0073cfea",
   "exceptions": {
+    "core/src/androidTest/kotlin/org/vaachak/study/core/vault/LearningMigrationTest.kt": {
+      "kind": "test-only",
+      "reason": "Fixed synthetic v7 fixture reconstruction for additive Room migration; no user SQL or runtime exception.",
+      "sha256": "b0403bf5f74cba8dabb052a19667727d31adc21cf00497d5034b0c9def91f9a6",
+      "hits": [
+        [
+          4,
+          "SQLiteDatabase"
+        ],
+        [
+          61,
+          "SQLiteDatabase"
+        ],
+        [
+          61,
+          "openDatabase"
+        ],
+        [
+          61,
+          "SQLiteDatabase"
+        ],
+        [
+          62,
+          "execSQL"
+        ],
+        [
+          63,
+          "execSQL"
+        ]
+      ]
+    },
     "core/src/main/kotlin/org/vaachak/study/core/LibraryRepository.kt": {
       "hits": [
         [

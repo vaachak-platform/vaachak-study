@@ -28,6 +28,7 @@ class StudyViewModel @Inject constructor(
 ) : ViewModel() {
     internal val vaultLifecycle = VaultLifecycle()
     internal val notesUi = NotesUiModel(notesFactory.create(vaultLifecycle))
+    internal val learningUi = LearningUiModel(notesFactory.createLearning(vaultLifecycle))
     internal val library = LibraryActions(libraryRepository, viewModelScope)
     private val mutableError = MutableStateFlow(false)
     val error = mutableError.asStateFlow()

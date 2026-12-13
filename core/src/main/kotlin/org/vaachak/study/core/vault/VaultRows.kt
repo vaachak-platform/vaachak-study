@@ -59,7 +59,8 @@ interface VaultRegistryDao {
     fun insert(row: VaultKeyRow)
 
     @Query("SELECT EXISTS(SELECT 1 FROM vault_notebooks WHERE profileId = :profile UNION ALL " +
-        "SELECT 1 FROM vault_notes WHERE profileId = :profile)")
+        "SELECT 1 FROM vault_notes WHERE profileId = :profile UNION ALL " +
+        "SELECT 1 FROM vault_learning WHERE profileId = :profile)")
     fun hasRecords(profile: String): Boolean
 }
 
