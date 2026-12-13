@@ -37,6 +37,8 @@ object LearningScheduler {
     private const val AGAIN = 600_000L
     private const val HARD_NUMERATOR = 6
     private const val HARD_DENOMINATOR = 5
+    private const val GOOD_MULTIPLIER = 2
+    private const val EASY_MULTIPLIER = 3
     private const val GOOD_MIN = 3
     private const val EASY_MIN = 7
 
@@ -46,8 +48,8 @@ object LearningScheduler {
         val days = when (rating) {
             CardRating.AGAIN -> 0
             CardRating.HARD -> maxOf(1, (HARD_NUMERATOR * p + HARD_DENOMINATOR - 1) / HARD_DENOMINATOR)
-            CardRating.GOOD -> maxOf(GOOD_MIN, 2 * p)
-            CardRating.EASY -> maxOf(EASY_MIN, 3 * p)
+            CardRating.GOOD -> maxOf(GOOD_MIN, GOOD_MULTIPLIER * p)
+            CardRating.EASY -> maxOf(EASY_MIN, EASY_MULTIPLIER * p)
         }.coerceAtMost(MAX_DAYS)
         return CardSchedule(Math.addExact(now, if (days == 0) AGAIN else days * DAY), days, now)
     }
@@ -57,13 +59,17 @@ sealed interface LearningContent
 class LearningDeck(val name: String) : LearningContent
 class CardDraft(val front: String, val back: String, val source: ReaderSourceAnchor? = null)
 class LearningCard(val deck: UUID, val draft: CardDraft, val schedule: CardSchedule) : LearningContent
-class QuestionDraft(
-    val topic: String, val type: QuestionType, val prompt: String,
-    options: List<String>, correct: Set<Int>, val explain: String,
-    val source: ReaderSourceAnchor? = null,
-) : LearningContent {
+class QuestionChoices(options: List<String>, correct: Set<Int>) {
     val options = options.toList()
     val correct = correct.toSet()
+}
+class QuestionDraft(
+    val topic: String, val type: QuestionType, val prompt: String,
+    choices: QuestionChoices, val explain: String,
+    val source: ReaderSourceAnchor? = null,
+) : LearningContent {
+    val options = choices.options.toList()
+    val correct = choices.correct.toSet()
 }
 class LearningReview(val card: UUID, val cardRevision: Long, val rating: CardRating, val at: Long,
                      val before: CardSchedule, val after: CardSchedule) : LearningContent
@@ -118,7 +124,7 @@ internal object LearningRules {
             QuestionType.TRUE_FALSE -> require(options == listOf("True", "False") && draft.correct.size == 1)
         }
         return QuestionDraft(text(draft.topic, LearningLimits.NAME), draft.type,
-            text(draft.prompt, LearningLimits.TEXT), options, draft.correct,
+            text(draft.prompt, LearningLimits.TEXT), QuestionChoices(options, draft.correct),
             text(draft.explain, LearningLimits.TEXT), draft.source)
     }
 

@@ -82,7 +82,8 @@ class LearningEngineTest {
         val original = ledger.snapshot.questions.single()
         val id = UUID.randomUUID()
         ledger.finish(id, listOf(original), listOf(setOf(0)), 10)
-        ledger.question(QuestionDraft("Topic", QuestionType.SINGLE, "New", listOf("X", "Y"), setOf(1), "Why"), original)
+        ledger.question(QuestionDraft("Topic", QuestionType.SINGLE, "New",
+            QuestionChoices(listOf("X", "Y"), setOf(1)), "Why"), original)
         val result = ledger.snapshot.attempts.getValue(id).single().content as PracticeItem
         assertFalse(result.correct)
         assertEquals(question.prompt, result.question.prompt)
@@ -97,14 +98,16 @@ class LearningEngineTest {
     @Test fun objectiveValidationRejectsMalformedKeys() {
         assertThrows(IllegalArgumentException::class.java) { LearningRules.selection(multi(), setOf(9)) }
         assertThrows(IllegalArgumentException::class.java) {
-            LearningRules.question(QuestionDraft("T", QuestionType.SINGLE, "Q", listOf("A", "a"), setOf(0), "E"))
+            LearningRules.question(QuestionDraft("T", QuestionType.SINGLE, "Q",
+                QuestionChoices(listOf("A", "a"), setOf(0)), "E"))
         }
         assertThrows(IllegalArgumentException::class.java) {
             LearningRules.question(QuestionDraft("T", QuestionType.TRUE_FALSE, "Q",
-                listOf("False", "True"), setOf(0), "E"))
+                QuestionChoices(listOf("False", "True"), setOf(0)), "E"))
         }
         assertThrows(IllegalArgumentException::class.java) {
-            LearningRules.question(QuestionDraft("T", QuestionType.SINGLE, "Q", listOf("A", "B"), setOf(0, 1), "E"))
+            LearningRules.question(QuestionDraft("T", QuestionType.SINGLE, "Q",
+                QuestionChoices(listOf("A", "B"), setOf(0, 1)), "E"))
         }
     }
 
@@ -150,6 +153,6 @@ class LearningEngineTest {
         }
     }
 
-    private fun multi() = QuestionDraft("Topic", QuestionType.MULTIPLE, "Prompt", listOf("A", "B", "C"),
-        setOf(0, 2), "Explanation")
+    private fun multi() = QuestionDraft("Topic", QuestionType.MULTIPLE, "Prompt",
+        QuestionChoices(listOf("A", "B", "C"), setOf(0, 2)), "Explanation")
 }

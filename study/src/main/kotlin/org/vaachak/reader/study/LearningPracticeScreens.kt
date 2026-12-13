@@ -26,7 +26,8 @@ internal fun PracticeSetup(data: LearningSnapshot, start: (String?, Int) -> Unit
     topics.forEachIndexed { index, name ->
         LearningButton((if (topic == name) "Selected: " else "") + name, "learning-topic-$index") { topic = name }
     }
-    LearningField("Question count (1–100)", "learning-practice-count", requested, 3) { requested = it }
+    LearningField("Question count (1–100)", "learning-practice-count", requested,
+        LearningLimits.MAX_BATCH.toString().length) { requested = it }
     val available = data.questions.count { topic == null || (it.content as QuestionDraft).topic == topic }
     val count = requested.toIntOrNull()?.takeIf { it in 1..LearningLimits.MAX_BATCH }
     val actual = minOf(count ?: 0, available)

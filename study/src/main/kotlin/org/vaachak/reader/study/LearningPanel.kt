@@ -29,15 +29,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.vaachak.study.core.ReaderSourceAnchor
 import org.vaachak.study.core.vault.LearningImport
 import org.vaachak.study.core.vault.LearningSession
 import org.vaachak.study.core.vault.validateCards
 import org.vaachak.study.core.vault.validateQuestions
 import java.util.UUID
 
-internal class LearningRoute(val anchor: ReaderSourceAnchor?, val consume: () -> Unit,
-                             val fromReader: (ReaderSourceAnchor) -> Unit)
 internal val LocalLearningRoute = staticCompositionLocalOf<LearningRoute?> { null }
 internal val LocalLearningModel = staticCompositionLocalOf<LearningUiModel?> { null }
 

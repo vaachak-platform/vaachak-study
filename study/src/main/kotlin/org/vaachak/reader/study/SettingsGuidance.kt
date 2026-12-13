@@ -13,7 +13,8 @@ internal fun SettingsGuidance(category: SettingsCategory) {
         }
         SettingsCategory.READING -> Text("Open Display in a reader for fit, zoom or EPUB typography.")
         SettingsCategory.LEARNING -> {
-            Text("Cards, practice and offline lessons: cards and practice are in Practice; offline lessons arrive in S05.")
+            Text("Cards, practice and offline lessons: cards and practice are in Practice; " +
+                "offline lessons arrive in S05.")
             NoteButton("Open Practice", "settings-open-practice") { select(Destination.PRACTICE) }
         }
         SettingsCategory.AI -> Text("AI providers are not available in this offline build. Planned for S07.")

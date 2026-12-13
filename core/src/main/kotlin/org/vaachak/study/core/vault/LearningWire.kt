@@ -123,8 +123,8 @@ private class LearningReader(private val buffer: ByteBuffer) {
         val prompt = text()
         val count = buffer.int
         require(count in LearningLimits.MIN_OPTIONS..LearningLimits.MAX_OPTIONS)
-        return LearningRules.question(QuestionDraft(topic, type, prompt, List(count) { text() },
-            indices(), text(), source()))
+        val choices = QuestionChoices(List(count) { text() }, indices())
+        return LearningRules.question(QuestionDraft(topic, type, prompt, choices, text(), source()))
     }
     fun review(): LearningReview {
         val card = uuid()

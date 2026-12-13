@@ -58,11 +58,12 @@ class LearningNativeTest {
     @Test fun attemptSnapshotAndIdempotentSubmission() = runBlocking {
         VaultFixture().use { f ->
             val access = access(f, f.initialize())
-            val draft = QuestionDraft("Topic", QuestionType.MULTIPLE, "Question", listOf("A", "B", "C"),
-                setOf(0, 2), "Synthetic explanation")
+            val draft = QuestionDraft("Topic", QuestionType.MULTIPLE, "Question",
+                QuestionChoices(listOf("A", "B", "C"), setOf(0, 2)), "Synthetic explanation")
             val question = access.question(draft).questions.single()
             val round = access.practice(null, 1)
-            access.question(QuestionDraft("Topic", QuestionType.SINGLE, "Edited", listOf("A", "B"), setOf(1), "E"),
+            access.question(QuestionDraft("Topic", QuestionType.SINGLE, "Edited",
+                QuestionChoices(listOf("A", "B"), setOf(1)), "E"),
                 question)
             val result = access.finish(round, listOf(setOf(0))).attempts
                 .getValue(round.id).single().content as PracticeItem

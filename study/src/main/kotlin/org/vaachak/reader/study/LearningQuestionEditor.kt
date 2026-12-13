@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import org.vaachak.study.core.vault.LearningEntry
 import org.vaachak.study.core.vault.LearningLimits
+import org.vaachak.study.core.vault.QuestionChoices
 import org.vaachak.study.core.vault.QuestionDraft
 import org.vaachak.study.core.vault.QuestionType
 
@@ -52,7 +53,8 @@ internal fun QuestionEditor(entry: LearningEntry?, back: () -> Unit) {
     if (source != null) Text("Linked reader position · original edition only")
     if (entry != null && source != null) LearningSource(entry, "Discard changes and open original source")
     LearningButton("Save question", "learning-save-question", form.correct.isNotEmpty()) {
-        val draft = QuestionDraft(form.topic, form.type, form.prompt, form.options, form.correct, form.explain, source)
+        val draft = QuestionDraft(form.topic, form.type, form.prompt,
+            QuestionChoices(form.options, form.correct), form.explain, source)
         model.save({ question(draft, entry) }, back)
     }
     LearningDiscard(back)

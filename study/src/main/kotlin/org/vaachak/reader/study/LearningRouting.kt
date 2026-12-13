@@ -16,6 +16,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.vaachak.study.core.ReaderSourceAnchor
 
+internal class LearningRoute(val anchor: ReaderSourceAnchor?, val consume: () -> Unit,
+                             val fromReader: (ReaderSourceAnchor) -> Unit)
+
 /** Only an admitted edition/position survives the reader-to-practice navigation. */
 internal class LearningRouting(private val model: LearningUiModel) {
     private var pending by mutableStateOf<ReaderSourceAnchor?>(null)

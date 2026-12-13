@@ -13,6 +13,8 @@ import org.vaachak.study.core.vault.PracticeItem
 import org.vaachak.study.core.vault.PracticeRound
 import java.util.UUID
 
+private const val RECENT_RATING_LIMIT = 20
+
 @Composable
 internal fun LearningHistory(model: LearningUiModel, data: LearningSnapshot, start: (PracticeRound) -> Unit) {
     var selected by remember { mutableStateOf<UUID?>(null) }
@@ -30,7 +32,7 @@ internal fun LearningHistory(model: LearningUiModel, data: LearningSnapshot, sta
             LearningButton("Practice · $correct / ${rows.size}", "learning-attempt-$id") { selected = id }
         }
     Text("Recent card ratings")
-    data.reviews.sortedByDescending { (it.content as LearningReview).at }.take(20).forEach { entry ->
+    data.reviews.sortedByDescending { (it.content as LearningReview).at }.take(RECENT_RATING_LIMIT).forEach { entry ->
         val review = entry.content as LearningReview
         Text("${review.rating.name} · next interval ${review.after.days} day(s) · revision ${review.cardRevision}")
     }

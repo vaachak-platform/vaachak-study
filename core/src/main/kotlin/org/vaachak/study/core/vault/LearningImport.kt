@@ -30,7 +30,7 @@ object LearningImport {
         val correct = record.array("correct").map { requireNotNull(it as? Int) }
         require(correct.toSet().size == correct.size)
         return LearningRules.question(QuestionDraft(record.string("topic"), type, record.string("prompt"),
-            options, correct.toSet(), record.string("explain")))
+            QuestionChoices(options, correct.toSet()), record.string("explain")))
     }
 
     private fun records(stream: InputStream): List<Map<String, Any>> {
