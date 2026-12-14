@@ -55,7 +55,7 @@ fun StudyApp(model: StudyViewModel, window: Window? = null) {
         onDispose { lifecycle.removeObserver(observer) }
     }
     LaunchedEffect(destination) {
-        if (destination != Destination.NOTES && destination != Destination.PRACTICE) {
+        if (destination != Destination.NOTES && !destination.isLearningDestination()) {
             withFrameNanos { }
             withFrameNanos { }
             routing.privacy?.release()
@@ -63,7 +63,7 @@ fun StudyApp(model: StudyViewModel, window: Window? = null) {
     }
     val route = routing.route(active, select)
     CompositionLocalProvider(LocalNotesRoute provides route, LocalNotesPrivacy provides routing.privacy,
-        LocalStudyNavigation provides select, LocalLearningRoute provides learning.route(active, select)) {
+        LocalStudyNavigation provides select, LocalLearningRoute provides learning.route(active, destination, select)) {
         StudyTheme(display) {
             StudyShell(model, ShellRoute(destination, previous, category, profiles.singleOrNull { it.active }?.name),
                 select) { category = it }
@@ -85,7 +85,7 @@ private fun StudyShell(model: StudyViewModel, state: ShellRoute, select: (Destin
                 else select(if (state.destination == Destination.SETTINGS) state.previous else Destination.TODAY)
             }
             val chrome = (state.destination != Destination.NOTES || !privateEditorVisible(model)) &&
-                (state.destination != Destination.PRACTICE || !model.learningUi.focused)
+                (!state.destination.isLearningDestination() || !model.learningUi.focused)
             Column {
                 if (chrome) StudyHeader(state.profileName,
                     onSettings = { select(Destination.SETTINGS) }, onProfile = {

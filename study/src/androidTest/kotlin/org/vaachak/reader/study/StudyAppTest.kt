@@ -25,7 +25,13 @@ class StudyAppTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     @Test fun profileGoalThemeAndNavigation() {
-        StudyAppExercise(rule).run()
+        val exercise = StudyAppExercise(rule)
+        val held = InstrumentationRegistry.getArguments().getString("vaachakQaHeldFrame")
+        when (held) {
+            null -> exercise.run()
+            "V14" -> exercise.runHeldPdfJump()
+            else -> error("Unexpected held-frame argument for PDF workflow")
+        }
     }
 
     @Test fun libraryManagementAndMetadata() {
@@ -149,7 +155,7 @@ private class StudyAppExercise(private val rule: StudyRule) {
                     "library" -> rule.onNodeWithText("No documents yet").assertIsDisplayed()
                     "notes" -> rule.onNodeWithTag("notes-enter").assertIsDisplayed()
                     "practice" -> rule.onNodeWithTag("learning-enter").assertIsDisplayed()
-                    else -> rule.onNodeWithText("Not available in the S01 foundation build.").assertIsDisplayed()
+                    else -> rule.onNodeWithTag("tutor-enter").assertIsDisplayed()
                 }
             }
             capture("$label-$theme", theme != "dark")
@@ -174,14 +180,11 @@ private class StudyAppExercise(private val rule: StudyRule) {
         hideKeyboard()
         click("Save goal")
         awaitText("Saved goal: Review chapter one")
-        if (layout.wide()) {
-            // The approved wide E Ink frame shows a saved, unfocused editor.
-            // Navigate away to dispose the focused field rather than only hiding the IME.
-            nav("library")
-            nav("today")
-            awaitText("Saved goal: Review chapter one")
-            rule.onNodeWithTag("goal").assertIsNotFocused()
-        }
+        // Re-enter Today after goal editing on either layout to reset its scroll state.
+        nav("library")
+        nav("today")
+        awaitText("Saved goal: Review chapter one")
+        rule.onNodeWithTag("goal").assertIsNotFocused()
         captureTheme("eink")
         nav("profile")
         click("Switch to Default")
@@ -199,6 +202,17 @@ private class StudyAppExercise(private val rule: StudyRule) {
         awaitText("E Ink (selected)")
         QaFrames.recordDesignChecks()
         captureLibraryCandidate()
+    }
+
+    // Explicit focused QA mode only; normal native regression still runs run().
+    fun runHeldPdfJump() {
+        QaFrames.recordIdentity()
+        awaitText("Save goal")
+        newProfile()
+        category("appearance")
+        click("E Ink")
+        awaitText("E Ink (selected)")
+        captureLibraryCandidate(heldOnly = true)
     }
 
     fun runLibraryManagement() {
@@ -221,19 +235,19 @@ private class StudyAppExercise(private val rule: StudyRule) {
         if (previous != "E Ink") chooseTheme(previous)
     }
 
-    private fun exercisePdf(id: String) {
+    private fun exercisePdf(id: String, heldOnly: Boolean = false) {
         rule.onNodeWithTag("filter-pdf").performClick()
         rule.onNodeWithTag("library-sort").performClick()
         rule.onNodeWithTag("document-$id").assertIsDisplayed().performClick()
         awaitText("Document details")
-        PdfReaderEvidence.capture("reader-details")
+        if (!heldOnly) PdfReaderEvidence.capture("reader-details")
         rule.onNodeWithTag("pdf-open").performScrollTo().performClick()
         awaitText("Page 1 of 12")
         awaitRaster()
         awaitText("Saved page 1")
         assertPdfGeometry()
-        PdfReaderEvidence.capture("reader-eink")
-        exerciseReaderTools()
+        if (!heldOnly) PdfReaderEvidence.capture("reader-eink")
+        exerciseReaderTools(heldOnly)
         rule.onNodeWithTag("pdf-prev").assertIsNotEnabled()
         rule.onNodeWithTag("pdf-next").performClick()
         awaitText("Page 2 of 12")
@@ -260,7 +274,7 @@ private class StudyAppExercise(private val rule: StudyRule) {
         awaitText("2 documents")
         rule.onNodeWithTag("filter-pdf").assertIsSelected()
         awaitText("Title A–Z")
-        captureReaderThemes(id)
+        if (!heldOnly) captureReaderThemes(id)
     }
 
     private fun assertPdfGeometry() {
@@ -291,16 +305,16 @@ private class StudyAppExercise(private val rule: StudyRule) {
         awaitRaster()
     }
 
-    private fun exerciseReaderTools() {
+    private fun exerciseReaderTools(heldOnly: Boolean) {
         rule.onNodeWithTag("pdf-display").performScrollTo().performClick()
         rule.onNodeWithTag("pdf-fit-width").performScrollTo().performClick()
         rule.onNodeWithTag("pdf-zoom-in").performScrollTo().performClick()
         rule.onNodeWithTag("pdf-display-close").performClick()
         awaitRaster()
-        PdfReaderEvidence.capture("reader-zoom")
+        if (!heldOnly) PdfReaderEvidence.capture("reader-zoom")
         rule.onNodeWithTag("pdf-focus").assertIsDisplayed().performClick()
         rule.onNodeWithTag("pdf-tools").assertIsDisplayed()
-        PdfReaderEvidence.capture("reader-focus")
+        if (!heldOnly) PdfReaderEvidence.capture("reader-focus")
         rule.onNodeWithTag("pdf-tools").performClick()
         rule.onNodeWithTag("pdf-display").performScrollTo().performClick()
         rule.onNodeWithTag("pdf-zoom-out").performScrollTo().performClick()
@@ -331,20 +345,29 @@ private class StudyAppExercise(private val rule: StudyRule) {
         rule.waitForIdle()
     }
 
-    private fun captureLibraryCandidate() {
+    private fun prepareLibraryCandidate(local: Boolean, heldOnly: Boolean) {
+        if (heldOnly) {
+            nav("library")
+            awaitText("3 documents")
+            return
+        }
+        listOf("Light" to "light", "Dark" to "dark", "E Ink" to "eink").forEach { (label, theme) ->
+            chooseTheme(label)
+            nav("library")
+            awaitText("3 documents")
+            if (local) capture("library-populated-$theme", theme != "dark")
+        }
+    }
+
+    private fun captureLibraryCandidate(heldOnly: Boolean = false) {
         LibraryNativeFixture().use { fixture ->
             val documents = fixture.seed()
             val local = InstrumentationRegistry.getArguments().getString("vaachakQaRunId") != null
-            listOf("Light" to "light", "Dark" to "dark", "E Ink" to "eink").forEach { (label, theme) ->
-                chooseTheme(label)
-                nav("library")
-                awaitText("3 documents")
-                if (local) capture("library-populated-$theme", theme != "dark")
-            }
+            prepareLibraryCandidate(local, heldOnly)
             val first = documents.last()
             rule.onNodeWithTag("document-${first.id}").assertIsDisplayed().performClick()
             awaitText("Document details")
-            if (local) capture("library-details-eink", true)
+            if (local && !heldOnly) capture("library-details-eink", true)
             rule.onNodeWithTag("library-remove").performScrollTo().performClick()
             awaitText("Remove document?")
             rule.onNodeWithText("Cancel").performClick()
@@ -352,7 +375,7 @@ private class StudyAppExercise(private val rule: StudyRule) {
             rule.onNodeWithTag("library-remove").performScrollTo().performClick()
             rule.onNodeWithText("Remove", substring = false).performClick()
             awaitText("2 documents")
-            exercisePdf(documents.first().id)
+            exercisePdf(documents.first().id, heldOnly)
             nav("today")
         }
     }

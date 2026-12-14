@@ -12,7 +12,8 @@ import org.readium.r2.shared.publication.services.search.search
 import org.readium.r2.shared.util.getOrElse
 
 internal data class HybridChapter(val href: String, val label: String, val location: EpubLocation)
-internal data class HybridContents(val chapter: Int, val label: String, val fragment: String?, val depth: Int)
+internal data class HybridContents(val chapter: Int, val label: String, val fragment: String?, val depth: Int,
+    val authoredLabel: Boolean = false)
 internal data class HybridHit(val chapter: Int, val locator: Locator)
 
 internal const val EPUB_OPEN_TIMEOUT_MS = 30_000L

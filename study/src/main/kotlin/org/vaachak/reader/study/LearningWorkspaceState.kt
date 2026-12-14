@@ -9,6 +9,7 @@ import org.vaachak.study.core.vault.ExamView
 import org.vaachak.study.core.vault.ExamWorkspace
 import org.vaachak.study.core.vault.LearningSession
 import org.vaachak.study.core.vault.LearningSnapshot
+import org.vaachak.study.core.vault.TutorWorkspace
 
 /** Values are memory-only and cleared by the same protected lease revocation as existing learning data. */
 internal open class LearningWorkspaceState {
@@ -25,7 +26,19 @@ internal open class LearningWorkspaceState {
     var preview by mutableStateOf<LearningPreview?>(null)
         protected set
 
+    var tutor by mutableStateOf<TutorWorkspace?>(null)
+        private set
+
+    fun publishTutor(result: TutorWorkspace) {
+        check(exam == null && submittedExam == null)
+        tutor = result
+        data = null; preview = null
+        focused = result !is TutorWorkspace.Browse
+        if (focused) anchor = null
+    }
+
     fun publishExam(result: ExamWorkspace) {
+        tutor = null
         when (result) {
             is ExamWorkspace.Active -> {
                 data = null; preview = null; anchor = null; submittedExam = null
@@ -41,7 +54,7 @@ internal open class LearningWorkspaceState {
     fun setExamResult(id: UUID?) { submittedExam = id; focused = id != null }
 
     protected fun clearWorkspace() {
-        data = null; exam = null; submittedExam = null
+        data = null; exam = null; submittedExam = null; tutor = null
         focused = false; anchor = null; preview = null
     }
 }

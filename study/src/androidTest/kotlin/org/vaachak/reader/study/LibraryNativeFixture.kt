@@ -22,10 +22,11 @@ internal class LibraryNativeFixture : AutoCloseable {
     private val profile = runBlocking { db.profiles().observe().first().single { it.active } }
     private val entries = mutableListOf<LibraryDocument>()
 
-    fun seed(files: List<String> = listOf("text.pdf", "paper.pdf", "book.epub")): List<LibraryDocument> = runBlocking {
+    fun seed(files: List<String> = listOf("text.pdf", "paper.pdf", "book.epub"),
+        assetFolder: String = "s02"): List<LibraryDocument> = runBlocking {
         for (file in files) {
             val imported = repository.importStream(profile.id, file) {
-                registry.context.assets.open("s02/$file")
+                registry.context.assets.open("$assetFolder/$file")
             } as ImportResult.Added
             entries.add(imported.document)
         }

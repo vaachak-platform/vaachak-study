@@ -362,5 +362,61 @@ class MeasurementTests(unittest.TestCase):
                 self.perf.parse_frames(raw)
 
 
+class S05OverlayTests(unittest.TestCase):
+    def test_s05_all_routes(self):
+        data = golden.verify(ROOT)['s05']
+        self.assertEqual(len(data['images']), 27)
+        self.assertEqual(len(data['held']), 0)
+        self.assertEqual(len(data['retained']), 1)
+        seen = set()
+        for profile in golden.PROFILES:
+            for screens, current, previous, prefix in (
+                (golden.ALL_SCREENS, golden.reference_path, golden.pre_s05_reference_path, ''),
+                (golden.READER_SCREENS, golden.reader_reference_path, golden.pre_s05_reader_reference_path, 'reader-'),
+                (golden.EPUB_SCREENS, golden.epub_reference_path, golden.pre_s05_epub_reference_path, ''),
+            ):
+                for screen in screens:
+                    name = f'{profile}/{prefix}{screen}.png'
+                    old = previous(ROOT, profile, screen)
+                    item = data['images'].get(name)
+                    expected = ROOT / golden.s05_goldens.FOLDER / name if item else old
+                    self.assertEqual(current(ROOT, profile, screen), expected)
+                    if item:
+                        seen.add(name)
+                        self.assertEqual(old, ROOT / item['previous_path'])
+                    for held in data['retained']:
+                        if name == held['profile'] + '/' + held['screen']:
+                            self.assertEqual(old, ROOT / held['reference'])
+        self.assertEqual(seen, set(data['images']))
+
+    def test_s05_tamper_and_extra_rejected(self):
+        data = golden.s05_goldens.verify(ROOT)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            for rel in (golden.s05_goldens.FOLDER, Path('docs/design/native-s04'),
+                        Path('docs/design/native-ux02-r3')):
+                shutil.copytree(ROOT / rel, root / rel)
+            for row in data['retained']:
+                rel = Path(row['reference'])
+                if not (root / rel).exists():
+                    (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(ROOT / rel, root / rel)
+            golden.s05_goldens.verify(root)
+            folder = root / golden.s05_goldens.FOLDER
+            target = folder / sorted(data['images'])[0]
+            raw = target.read_bytes()
+            target.write_bytes(raw + b'changed')
+            with self.assertRaises(ValueError):
+                golden.s05_goldens.verify(root)
+            target.write_bytes(raw)
+            (folder / 'extra.png').touch()
+            with self.assertRaises(ValueError):
+                golden.s05_goldens.verify(root)
+            (folder / 'extra.png').unlink()
+            (folder / 'manifest.json').write_text('{}')
+            with self.assertRaises(ValueError):
+                golden.s05_goldens.verify(root)
+
+
 if __name__ == '__main__':
     unittest.main()

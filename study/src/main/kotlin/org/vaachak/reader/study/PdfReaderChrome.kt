@@ -35,6 +35,9 @@ internal fun PdfActionStrip(controller: PdfReaderController, state: ReaderState,
         if (session != null) ReaderCardAction("pdf-create-card", state.frame?.page == state.target) {
             session.anchor(state.target)
         }
+        if (session != null) ReaderTutorAction("pdf-link-tutor", state.frame?.page == state.target) {
+            session.anchor(state.target)
+        }
     }
 }
 

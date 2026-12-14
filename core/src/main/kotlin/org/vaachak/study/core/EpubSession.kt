@@ -25,6 +25,7 @@ class EpubSession internal constructor(
     private var cached: Pair<HybridAppearance, PassiveResourceRouter>? = null
     val chapters = book.chapters.map { it.label }
     val contents = book.contents.map { EpubContents(it.label, EpubTarget(it.chapter, it.fragment), it.depth) }
+    val authoredContents = contents.filterIndexed { index, _ -> book.contents[index].authoredLabel }
     val title = book.title
     val source = SourceAccess()
 

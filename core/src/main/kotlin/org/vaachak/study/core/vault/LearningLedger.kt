@@ -91,21 +91,28 @@ internal open class LearningMutations(initial: List<LearningEntry>) {
 }
 
 internal class LearningLedger(initial: List<LearningEntry>) : LearningMutations(initial) {
-    fun finish(attempt: UUID, questions: List<LearningEntry>, answers: List<Set<Int>>, now: Long) {
+    fun finish(attempt: UUID, questions: List<LearningEntry>, answers: List<Set<Int>>, now: Long,
+               independent: Boolean = false) {
         require(questions.size in 1..LearningLimits.MAX_BATCH && answers.size == questions.size)
         require(questions.map { it.id }.distinct().size == questions.size)
         require(attempt !in snapshot.attempts) { "Attempt already recorded" }
-        require(records.size + questions.size <= LearningLimits.MAX_RECORDS) { "Learning capacity reached" }
+        val witnessCount = if (independent) 1 else 0
+        require(records.size + questions.size + witnessCount <= LearningLimits.MAX_RECORDS) {
+            "Learning capacity reached"
+        }
         questions.forEachIndexed { index, entry ->
             val question = entry.content as? QuestionDraft ?: throw VaultReferenceUnavailable()
             LearningRules.selection(question, answers[index])
             require(answers[index].isNotEmpty()) { "Incomplete practice" }
             add(PracticeItem(attempt, index, questions.size, entry, answers[index], now))
         }
+        if (independent) add(TutorPracticeWitness(attempt))
     }
 
     fun deleteAttempt(id: UUID) {
         val items = snapshot.attempts[id] ?: throw VaultReferenceUnavailable()
         items.forEach { records.remove(it.id) }
+        records.values.filter { (it.content as? TutorPracticeWitness)?.attempt == id }
+            .forEach { records.remove(it.id) }
     }
 }
