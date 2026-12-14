@@ -4,6 +4,9 @@ import android.graphics.Color
 import android.view.WindowManager
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -86,7 +89,8 @@ class StudyNotesTest {
         ui.click("notes-enter")
         ui.clickText("Synthetic notebook")
         ui.clickText("Synthetic title")
-        rule.onNodeWithText("Synthetic body", substring = false).assertIsDisplayed()
+        ui.awaitText("Synthetic body")
+        rule.onNodeWithText("Synthetic body", substring = false).performScrollTo().assertIsDisplayed()
         ui.click("notes-lock")
         ui.click("nav-today", scroll = false)
         ui.awaitUnprotected()
@@ -126,15 +130,19 @@ internal class NotesExercise(private val rule: NotesRule) {
     }
 
     fun click(tag: String, scroll: Boolean = true) {
-        awaitTag(tag)
+        rule.waitUntil("Unique enabled tagged control", NOTES_UI_TIMEOUT) {
+            rule.onAllNodes(hasTestTag(tag) and isEnabled()).fetchSemanticsNodes().size == 1
+        }
         val node = rule.onNodeWithTag(tag)
         if (scroll) node.performScrollTo()
-        node.performClick()
+        node.assertIsEnabled().performClick()
     }
 
     fun clickText(text: String) {
-        awaitText(text)
-        rule.onNodeWithText(text).performScrollTo().performClick()
+        rule.waitUntil("Unique enabled text control", NOTES_UI_TIMEOUT) {
+            rule.onAllNodes(hasText(text) and isEnabled()).fetchSemanticsNodes().size == 1
+        }
+        rule.onNodeWithText(text).performScrollTo().assertIsEnabled().performClick()
     }
 
     fun type(tag: String, text: String) {
