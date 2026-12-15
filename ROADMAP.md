@@ -57,3 +57,14 @@ PR #32 merged at `e575e6d7d5f3acf007a5db4c2af25cff7e98f6f4`; exact approved tree
 ## S03.3 — offline ink (B final candidate)
 
 [Approved precision-eraser design](docs/design/s033-ink/DESIGN.md); [candidate scope and qualification](docs/testing/S03_3_A_CANDIDATE.md). S03.3-A R2 passed 130 JVM, 100 QA and 274 native executions; three EPUB visual differences were owner-approved. B candidate adds fixed-page PDF markup and ink-only PNG export, with physical and hosted qualification pending. See [final candidate and physical matrix](docs/testing/S03_3_B_FINAL.md). Targets: Samsung Galaxy S25 Ultra, BOOX Leaf C and BOOX Note Air2 Plus. S04 and S05 remain prerequisites for S06 production release. No S03.3 acceptance is claimed until actual evidence passes.
+
+## Current engineering status — superseding earlier candidate snapshots
+
+- S03.1 encrypted persistence merged in [PR #28](https://github.com/vaachak-platform/vaachak-study/pull/28); S03.2/UX02 merged in [PR #32](https://github.com/vaachak-platform/vaachak-study/pull/32).
+- S03.3 offline handwriting and PDF markup merged in [PR #34](https://github.com/vaachak-platform/vaachak-study/pull/34) (`364797f`). Its PR records 134 JVM, 102 Python QA and 293 native passing tests, 83/86 exact visual comparisons and three owner-approved differences. Physical-device testing is not claimed.
+- S04 encrypted flashcards, practice and examinations merged in [PR #35](https://github.com/vaachak-platform/vaachak-study/pull/35) (`fa9b0fb`). Its PR records 155 JVM, 102 Python QA, 353 native executions, including five genuine APK upgrade tests, and the v7-to-v8 schema upgrade evidence. Earlier design/qualification snapshots are historical.
+- S05 offline Tutor and planner merged in [PR #42](https://github.com/vaachak-platform/vaachak-study/pull/42), implementation candidate `3790dd9`. See the [qualification record](docs/testing/S05_FINAL_QUALIFICATION.md) for the exact accepted scope, security dispositions and residuals. No claim of full release certification follows from merge.
+
+### Next milestone — S06
+
+Reconcile the outstanding A01–A06 obligations and agreed deferrals; qualify integrated security, accessibility, migrations, physical phone/E Ink/stylus behavior, release signing and the exact production artifact. Owner decisions may adjust scheduling but do not turn untested scenarios into passes. S07 connected AI remains a separately approved design and implementation.
