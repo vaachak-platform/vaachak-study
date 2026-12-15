@@ -17,3 +17,14 @@ See [ADR](docs/adr/0001-platform-direction.md) and [threat model](docs/security/
 ## S03 approved private-note storage design
 
 [Encryption-at-rest architecture](docs/security/S03_ENCRYPTION_ARCHITECTURE.md) is the owner-approved decision record (2026-12-09) for new encrypted note content, key/session policy, profile routing, source anchors, search and export. The initial note key policy does not require a device PIN or unlocked-device-required key; foreground/profile checks are application policy, not cryptographic authentication. Implementation and acceptance evidence remain required; existing Room v5 and documents are unchanged.
+
+## Implemented S05 boundary — offline Tutor and planning
+
+S05 extends the existing `:core` encrypted learning domain and `:study` Compose presentation. It introduces no new module, provider service, network workflow or Room schema change relative to the S04 baseline. Tutor uses the existing authorized learning session and revision-scoped records rather than a separate permission authority.
+
+- `TutorGraph` and Tutor ledger/session operations validate curriculum relationships and revisioned references; source linking uses the existing admitted reader edition/locator boundary.
+- Structured lessons and diagnostic sessions persist authored/frozen content and progress; deterministic scoring reuses the existing learning model. Evidence distinguishes objective coverage, self-rated card recall and independent understanding, and does not equate completion with mastery.
+- `TutorPlannerEngine` produces a bounded preview from an immutable revision inventory, local date/zone, eligible targets, preferences and outstanding tasks. The UI explicitly accepts a plan. Progress derives from matching committed events or explicit reading disposition; unavailable/stale targets remain blocked rather than silently remapped. Estimated minutes are not measured study time.
+- `TutorPanel`, `TutorHub` and planner screens use the existing learning admission, lifecycle, private-window and publication boundary. Today exposes a neutral entry; connected Tutor and cloud synchronization remain future work.
+
+See [S05 design decisions](docs/design/s05/DESIGN.md), [owner approval](docs/design/s05/OWNER_APPROVAL.md) and [final qualification](docs/testing/S05_FINAL_QUALIFICATION.md). The approved proposal is not itself proof that every D01–D12 behavior was implemented or tested.

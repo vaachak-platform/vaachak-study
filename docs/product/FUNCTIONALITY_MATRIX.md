@@ -24,12 +24,29 @@ P0 = production baseline; P1 = differentiators; P2 = later feasibility. Grouped 
 | EPUB contents, chapter navigation, bookmarks, search, resume | Merged S02.4; qualified corpus only |
 | PDF page bookmarks, API 35+ isolated text search/extraction | Merged S02.5; E Ink evidence |
 | Edition-bound PDF page / approximate EPUB locator anchors | Merged S02.5 |
-| Workspace CRUD, multi-membership and filtering | S02.6 candidate; pending qualification |
-| Editable title and author | S02.6 candidate; pending qualification |
-| Exact missing-copy relink (PDF/EPUB) | S02.6 candidate; no overwrite or changed-edition mapping |
-| Exact extracted PDF text range API | S02.6 candidate; no annotation persistence or raster selection |
+| Workspace CRUD, multi-membership and filtering | Merged S02.6; E Ink acceptance, wider scope remains separate |
+| Editable title and author | Merged S02.6; E Ink acceptance, wider scope remains separate |
+| Exact missing-copy relink (PDF/EPUB) | Merged S02.6; no overwrite or changed-edition mapping |
+| Exact extracted PDF text range API | Merged S02.6 range API; no raster selection claim from that delivery |
 | Exact EPUB ranges and selection handoff | Planned S03 |
 | Embedded PDF outlines, standalone tags, continuous PDF mode, full crop, OCR | Unimplemented / proposed residual scope; owner disposition required |
 | Broad hardware, API 30, accessibility and release | Not certified; S06 qualification |
 
 Evidence and explicit residual scope: [S02.6 acceptance](../testing/S02_LIBRARY_CLOSURE_QA.md). The grouped P0 requirements above are not weakened or automatically marked complete.
+
+## S03–S05 implemented scope (engineering merge status)
+
+| Capability | Status / boundary |
+|---|---|
+| Secure Notes and source-linked annotations | PR #32 merged; do not infer completion of every A04 requirement |
+| Offline handwriting and fixed-page PDF markup | PR #34 merged; EPUB-linked handwriting and ink-only PNG export; physical-device testing not claimed |
+| Encrypted cards, reviews and question bank | PR #35 merged; deterministic scheduling, bounded local JSON import, objective questions |
+| Practice and persistent timed examinations | PR #35 merged; exact-set scoring, saved selections/flags, attempt history and missed-question retry |
+| Curriculum, prerequisites and preferences | PR #42 merged; manual and supported TOC authoring, explicit source links, no automatic AI curriculum |
+| Authored lessons and diagnostics | PR #42 merged; structured material, shared question revisions, persisted progress; no automatic grading of open-ended answers |
+| Evidence and planning | PR #42 merged; separate coverage/recall/understanding, bounded previews, accepted plans, progress and history; no mastery or pass prediction |
+| Today and private workspace | PR #42 merged; neutral entry before protected admission; no private due counts on public Today |
+| Connected AI, sync, advanced research and voice | Planned S07–S10; no certification from offline Tutor |
+| Full release / hardware / installed-app compatibility | Separate qualification; see [S05 final record](../testing/S05_FINAL_QUALIFICATION.md) and S06 roadmap |
+
+See the [Tutor guide](S05_TUTOR_USER_GUIDE.md). Existing requirements and explicitly deferred work remain in scope unless separately approved.

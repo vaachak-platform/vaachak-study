@@ -16,3 +16,7 @@ P1: OCR, PDF column/reflow where validated, Markdown/HTML, stylus, linked notes,
 
 ## Product rules
 Reading -> understanding -> organizing -> recall -> practice -> improvement. Reading completion is not mastery. Show actual assessment evidence and uncertainty; no pass guarantees. AI optional and drafts reviewable; never fabricate source references. User owns study data and can export it. Separate profiles and explicit context consent. Support multilingual content, accessibility and non-color indicators. See matrix and Tutor specification for detail.
+
+## Implementation status cross-reference
+
+The requirements above remain the product contract, not an automatic list of implemented or certified features. S03 secure notes/offline ink, S04 encrypted practice/examinations and S05 offline Tutor/planning have merged. See the [functionality matrix](FUNCTIONALITY_MATRIX.md), [offline Tutor user guide](S05_TUTOR_USER_GUIDE.md) and [S05 qualification](../testing/S05_FINAL_QUALIFICATION.md) for actual scope and residuals. Connected AI, broad portable interoperability, advanced research and full release/device qualification remain separate deliverables.

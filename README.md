@@ -11,9 +11,9 @@
 
 Offline-first academic reading, research and personalized learning for Android phones, tablets and E Ink readers. Part of the Vaachak platform alongside [Leisure Vaachak](https://github.com/vaachak-platform/vaachak-mobile).
 
-**Status (December 9, 2026):** S02.6 merged in [PR #23](https://github.com/vaachak-platform/vaachak-study/pull/23) (`4bc6a41`); S02.SEC merged in [PR #24](https://github.com/vaachak-platform/vaachak-study/pull/24) (`312d05c`). Final CI passed 5/5; new-code coverage 96.30%, duplication 0.0%; full R2 E Ink regression and focused R3 phone/E Ink qualification accepted with unchanged application APK. Tapjacking note #2 remains tracked. S03.0 encryption architecture approved by the owner on 2026-12-09 (no mandatory Android lock or PIN for notes); implementation and A04 qualification pending. Not a signed release or full S02 certification.
+**Status — S05 implementation merged:** Offline Tutor and Learning Planner ([PR #42](https://github.com/vaachak-platform/vaachak-study/pull/42)) follows the merged secure notes, offline ink and S04 practice/examination foundation. Final implementation candidate `3790dd9`: official new-code coverage 80.92%, duplication 0.0%, eight hosted PR checks passed, five maintainability findings accepted. Post-merge main CI passed all six workflows; official main coverage 83.4%, duplication 0.0%. See the [final S05 qualification record](docs/testing/S05_FINAL_QUALIFICATION.md) for security disposition and the limits of carried-forward evidence. S06 integrated release preparation is next; this is not a signed production release.
 
-Read PDF and EPUB textbooks, papers and technical manuals; organize source-linked notes; learn with structured lessons and optional AI Tutor; practice with question banks and spaced repetition; track evidence of understanding. Core workflows must not require cloud accounts or AI subscriptions.
+Read PDF and EPUB textbooks, papers and technical manuals; organize source-linked notes; learn with manually authored offline Tutor lessons, diagnostics and a deterministic study planner; practice with question banks and spaced repetition; track evidence of understanding. Core workflows do not require cloud accounts or AI subscriptions. Connected AI Tutor remains planned for S07 and is not part of S05.
 
 - Production application ID: `org.vaachak.reader.study`; debug: `org.vaachak.reader.study.debug`.
 - Proposed minimum: Android 11 (API 30), subject to reader compatibility validation.
@@ -33,11 +33,20 @@ License decision: MIT proposed to match the platform direction; owner confirmati
 | S02.5 | Merged, PR #22 | [E Ink PDF tools and anchors](docs/testing/S02_INTEGRATED_READER_QA.md); phone S02.5 not qualified |
 | S02.6 | Merged, PR #23; E Ink accepted | [Workspaces, metadata, relink and range API](docs/testing/S02_LIBRARY_CLOSURE_QA.md) |
 | S02.SEC | Merged, PR #24; residual risks tracked | [Manifest, confirmation and privacy policy](docs/security/S02_SECURITY_HARDENING.md) |
-| S03 | S03.0 architecture approved; S03.1 pending | [Encryption design](docs/security/S03_ENCRYPTION_ARCHITECTURE.md); source-linked notes, research and export planned |
-| S04–S10 | Planned | Practice, Tutor, release, AI, sync and advanced workflows |
+| S03 | Secure persistence, Notes and offline ink merged | [PR #28](https://github.com/vaachak-platform/vaachak-study/pull/28), [PR #32](https://github.com/vaachak-platform/vaachak-study/pull/32), [PR #34](https://github.com/vaachak-platform/vaachak-study/pull/34); physical/stylus and full A04 scope remain separate |
+| S04 | Merged, [PR #35](https://github.com/vaachak-platform/vaachak-study/pull/35) | Encrypted cards, question bank, deterministic review, offline practice and persistent examinations |
+| S05 | Merged, [PR #42](https://github.com/vaachak-platform/vaachak-study/pull/42) | Private offline curriculum, lessons, diagnostics, evidence and planning; [qualification](docs/testing/S05_FINAL_QUALIFICATION.md) |
+| S06 | Next | Integrated hardening, accessibility, migration and physical-device/release qualification |
+| S07–S10 | Planned | Connected AI Tutor, sync, research, voice and advanced workflows |
 
 See the [roadmap](ROADMAP.md), [feature-status matrix](docs/product/FUNCTIONALITY_MATRIX.md) and [acceptance matrix](docs/testing/ACCEPTANCE_MATRIX.md). Full S02/A03, production release, physical hardware, and unsupported reader features are not certified. Engineering merge status and acceptance scope are distinct. Update these records from actual PR and test evidence, not planned targets.
 
 ## Approved design
 
 [UI/UX V1 — owner-approved design](docs/design/README.md) · [Screen-to-deliverable matrix](docs/design/SCREEN_MATRIX.md) · [Local emulator QA](docs/testing/LOCAL_EMULATOR_QA.md). Download the preserved prototype and open it locally; native Android acceptance requires actual test evidence.
+
+## Offline Tutor and Learning Planner
+
+Open **Tutor → Open private Tutor** or **Today → Open private study plan**. Build a subject curriculum from manual topics or supported document contents, connect existing Practice questions/cards, author lessons, review independent assessment evidence, and explicitly accept a budgeted study plan. Reading and lesson completion are not mastery scores. All these workflows operate locally; there is no connected AI generation in S05.
+
+See the [step-by-step Tutor guide](docs/product/S05_TUTOR_USER_GUIDE.md), [approved S05 design](docs/design/s05/OWNER_APPROVAL.md), and [visual reconciliation](docs/testing/S05_A_VISUAL_RECONCILIATION.md). Historical approved reference images remain unchanged.

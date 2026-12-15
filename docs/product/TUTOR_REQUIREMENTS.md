@@ -18,3 +18,7 @@ LearnerProfile, Curriculum, Topic, TopicPrerequisite, LearningObjective, Lesson,
 Minimize authorized context; no automatic sharing of learning history or documents; local profile isolation, cancellation on lock/profile/offline transition, optional encrypted sync only. No execution of model-generated commands. E Ink static/paginated lessons, batched AI updates, non-color cues, static equations, configurable low-refresh timers, TTS with installed voices, focus mode. Voice permissions and cloud transfer separately disclosed.
 
 Acceptance: user creates curriculum, completes diagnostics, resumes offline lessons, practices with shared question bank, sees traceable recommendation; AI later passes citation, injection, consent, offline, isolation and draft validation tests.
+
+## S05 implementation cross-reference
+
+[Owner-approved D01–D12](../design/s05/OWNER_APPROVAL.md) establishes the design, not release certification. [PR #42](https://github.com/vaachak-platform/vaachak-study/pull/42) implements the offline foundation using the existing encrypted learning domain. The [user guide](S05_TUTOR_USER_GUIDE.md) describes the current UI and [qualification record](../testing/S05_FINAL_QUALIFICATION.md) identifies the verified candidate and remaining limitations. Where the proposed design and implemented behavior differ, retain the original design and record the explicit disposition; do not silently reinterpret a requirement as passed. Connected Tutor modes remain future work.
