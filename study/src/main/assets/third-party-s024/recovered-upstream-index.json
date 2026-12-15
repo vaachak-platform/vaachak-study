@@ -1,0 +1,3496 @@
+{
+  "embedded_class_counts": [
+    {
+      "class_count": 49,
+      "coordinate": "androidx.emoji2:emoji2:1.4.0",
+      "sha256": "433febd3434a45667176c76a64f3f205ca6335a6b544c5b5d57f25a38a375242"
+    },
+    {
+      "class_count": 523,
+      "coordinate": "androidx.datastore:datastore-preferences-external-protobuf:1.2.0",
+      "sha256": "4f09ba7fca2a073a5c5527a9b637582b93e262c2b6a89977c584d28cea838ebc"
+    },
+    {
+      "class_count": 1,
+      "coordinate": "com.google.guava:listenablefuture:1.0",
+      "sha256": "e4ad7607e5c0477c6f890ef26a49cb8d1bb4dffb650bab4502afee64644e3069"
+    },
+    {
+      "class_count": 1459,
+      "coordinate": "com.android.tools:desugar_jdk_libs:2.1.5",
+      "sha256": "d8044befae095781b9a80bf1faa92edc30382d75d437476784c1bf991598a976"
+    }
+  ],
+  "recovered_poms": [
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-common-java8:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "afaa5d85193a6b108a25f6fa8a8ae3e7b2b0b2b2b7cf53597f72bcb4f5942718",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-java8/2.10.0/lifecycle-common-java8-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "ca062b9abb0298b0d40ae10c2d1ca06d4129f5f60efdc5e8c44c6c2b3375d15b",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-jvm/2.10.0/lifecycle-common-jvm-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-common:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "1004f4df05118b13c2a909846badc66646ed277944706a604e4dd8284d53548b",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common/2.10.0/lifecycle-common-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "d982082c3279eeb9c187d9897665ca9a90d3443f35dadc689261f4b27c72d9ac",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core-ktx/2.10.0/lifecycle-livedata-core-ktx-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "4bed5e91cd2a7c01558320b6a176dbb867fca3c4c697db948e203be45f910d64",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core/2.10.0/lifecycle-livedata-core-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-livedata:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "b6b93686c55a1ca8ec20e7d84a5fe341267e5dac6e390fb1cca398383111eb08",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata/2.10.0/lifecycle-livedata-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-process:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "a2c3062320873f9ac29ded1d9ca4a2415529c2e4568d53b5f2b813ec52adc664",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-process/2.10.0/lifecycle-process-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-android:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "e97ee01daf6f4dccb900bdb7672baab5ad3c7c25c45491fdccf5eba33b6eafff",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-android/2.10.0/lifecycle-runtime-android-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "807830efa27130649286b0061c972ad9dc0b1a61d1bfc2d71a2e8ddf71f62bc5",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose-android/2.10.0/lifecycle-runtime-compose-android-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "0f790ce151911010d537cd20452675017ff25fdff1fb5cdf499bf3a05ad42caa",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/2.10.0/lifecycle-runtime-compose-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "5c1a269dd0f0ace87f22832883b898bd7b4252d6a87f04c17347d83e3128660e",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx-android/2.10.0/lifecycle-runtime-ktx-android-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "060ad1753381e7af9d7a5b89829f394ef6fd47f77e31ba4c812462bc37bda618",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx/2.10.0/lifecycle-runtime-ktx-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "4a8b5eec54d5ecdf099ea53b2e4e9f24db2967ea5d393097b6a6c549ed69308d",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime/2.10.0/lifecycle-runtime-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-android:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "0aa171a50f50a85c90687ad82dcd37f31afdd1bfd2463c215d1322960e51e228",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-android/2.10.0/lifecycle-viewmodel-android-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "e139dbb1a00ce08aaed86557aa968eec7151d6d4b304c324e2e572275aacd908",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-ktx/2.10.0/lifecycle-viewmodel-ktx-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "5fcd429ba57e1dde1b438534e53c23d6274d234e33c748963f6faa9f81933c87",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.10.0/lifecycle-viewmodel-savedstate-android-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "59656ffcae1e0e147043b0d6d89966a5f96752f05291ebfa028406ed94444dd1",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate/2.10.0/lifecycle-viewmodel-savedstate-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel:2.10.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "1d860aff0ca598d48e8e83da3f4e6769078498574a18d3b889ec2b8c4090b198",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel/2.10.0/lifecycle-viewmodel-2.10.0.pom"
+    },
+    {
+      "coordinate": "androidx.savedstate:savedstate-android:1.4.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "b44b215b4cce24ca64b5faa58ff463f4b91abc02af95ba405ade488828f4f779",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0.pom"
+    },
+    {
+      "coordinate": "androidx.savedstate:savedstate-compose-android:1.4.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "de19831dabb84a4d0e120e86dceb08cf62c08606b5d99e91a8f8e6b4a4658883",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-compose-android/1.4.0/savedstate-compose-android-1.4.0.pom"
+    },
+    {
+      "coordinate": "androidx.savedstate:savedstate-compose:1.4.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "b15f47b42585442c9b6a9d416afc30782c69dbf9a5760a2c37175f0024f0d17e",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-compose/1.4.0/savedstate-compose-1.4.0.pom"
+    },
+    {
+      "coordinate": "androidx.savedstate:savedstate-ktx:1.4.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "b085af7cc4bb297ed0f25ca85d3629613ab253c0b532684c6cf77c2aee7471c5",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0.pom"
+    },
+    {
+      "coordinate": "androidx.savedstate:savedstate:1.4.0",
+      "license": "The Apache Software License, Version 2.0",
+      "sha256": "d2b68a2d0cc76f23cebc6d4ea9bbf2d63fb536ffd94e05514ad9da6c5f530492",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate/1.4.0/savedstate-1.4.0.pom"
+    }
+  ],
+  "recovery_sha256": "0f172a263dce4b93431d4f065833c01f33d1c6f316cec6962fcc8be56bb09db0",
+  "reference_epubs": [
+    {
+      "path": "study/src/androidTest/assets/s024d/pg14474.epub",
+      "sha256": "9f4ae6b16673aeae71d38a68f4007dbc7cf6cdb32b95b23134adf425e2e16c67",
+      "terms_entries": [
+        {
+          "entry": "OEBPS/5539722020808025092_14474-0-0.txt.xhtml",
+          "full_license_heading": false,
+          "section_1": false,
+          "section_5": false,
+          "sha256": "3948cf3a766f375d42cdbadb63fc0294a400c49d34bb342eae46de5040e3e049"
+        },
+        {
+          "entry": "OEBPS/5539722020808025092_14474-0-2.txt.xhtml",
+          "full_license_heading": true,
+          "section_1": true,
+          "section_5": true,
+          "sha256": "7c6fa0693bfaab37f2e0a324b531b189ca52e348791829564ead48fb3be48dc5"
+        }
+      ]
+    },
+    {
+      "path": "study/src/androidTest/assets/s024d/pg25509.epub",
+      "sha256": "2288492be3b3a6cf2e1174db1af3268f72b9c8a0e4e82f771e69e1fdd7d358a9",
+      "terms_entries": [
+        {
+          "entry": "OEBPS/183192572693919434_25509-h-0.htm.xhtml",
+          "full_license_heading": false,
+          "section_1": false,
+          "section_5": false,
+          "sha256": "7bbe3a43ba83eddfd0771d9d25acc485ce31e058b9733d3895deecee179dd19c"
+        },
+        {
+          "entry": "OEBPS/183192572693919434_25509-h-5.htm.xhtml",
+          "full_license_heading": true,
+          "section_1": true,
+          "section_5": true,
+          "sha256": "b251882ebbebb50a5ffb823a97b5e4ccc24253745909fba860014ad9ec95929a"
+        }
+      ]
+    },
+    {
+      "path": "study/src/androidTest/assets/s024d/pg52091.epub",
+      "sha256": "f4576595e7bba1c38a53d5f12261b9bdaeefe393335d35d91e6696f651c4986b",
+      "terms_entries": [
+        {
+          "entry": "OEBPS/4045530530131028548_52091-h-0.htm.xhtml",
+          "full_license_heading": false,
+          "section_1": false,
+          "section_5": false,
+          "sha256": "ecbb292bb60203caee209080fa1b3e8756059361072d09eaa20b707f2a6a1c1f"
+        },
+        {
+          "entry": "OEBPS/4045530530131028548_52091-h-10.htm.xhtml",
+          "full_license_heading": true,
+          "section_1": true,
+          "section_5": true,
+          "sha256": "db20b16a87a204900b2f7fe5803d21c9f16cde320c480bc599c19a74e9f41adc"
+        }
+      ]
+    }
+  ],
+  "source_candidate_sha256": "cf0b48cb046b6517ed8e2a816c125116a907e13e48e341882ba6f4016a155d9f",
+  "source_results": [
+    {
+      "bytes": 5684,
+      "coordinate": "androidx.arch.core:core-common:2.2.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/arch/core/internal/FastSafeIterableMap.java",
+            "androidx/arch/core/internal/SafeIterableMap.java",
+            "androidx/arch/core/util/Function.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "563d430880d847890029234386ef03adb95403c34f3c9dec3a7002e2f4007ae4",
+      "source_files_with_headers": 3,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 4715,
+      "coordinate": "androidx.arch.core:core-runtime:2.2.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/arch/core/executor/ArchTaskExecutor.java",
+            "androidx/arch/core/executor/DefaultTaskExecutor.java",
+            "androidx/arch/core/executor/TaskExecutor.java"
+          ],
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "4adaab3a8ab711634d566d2e239e199af8b5ac92c1de85540dc34c7040754e96",
+      "source_files_with_headers": 3,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 3715,
+      "coordinate": "androidx.autofill:autofill:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/autofill/HintConstants.java"
+          ],
+          "sha256": "0fb76639cf65ffb51bcc4bdf5c15623ef6cd1c4ae400c99fcf32187123bbc35c"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "05d18219a30b897f96b2eed2480329ce48da34cfba6416ecfde1289674a1f35f",
+      "source_files_with_headers": 1,
+      "status": "downloaded",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/autofill/autofill/1.0.0/autofill-1.0.0-sources.jar"
+    },
+    {
+      "bytes": 288386,
+      "coordinate": "androidx.collection:collection-jvm:1.5.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "jvmMain/androidx/collection/ArraySet.jvm.kt",
+            "jvmMain/androidx/collection/CollectionPlatformUtils.jvm.kt",
+            "jvmMain/androidx/collection/SparseArrayCompat.jvm.kt",
+            "jvmMain/androidx/collection/internal/Lock.jvm.kt",
+            "jvmMain/androidx/collection/internal/LruHashMap.jvm.kt",
+            "jvmMain/androidx/collection/ArraySetJvmUtil.java",
+            "commonMain/androidx/collection/CircularArray.kt",
+            "commonMain/androidx/collection/CircularIntArray.kt",
+            "commonMain/androidx/collection/CollectionPlatformUtils.kt",
+            "commonMain/androidx/collection/LruCache.kt",
+            "commonMain/androidx/collection/SparseArray.kt",
+            "commonMain/androidx/collection/SparseArrayCompat.kt",
+            "commonMain/androidx/collection/internal/ContainerHelpers.kt",
+            "commonMain/androidx/collection/internal/Lock.kt",
+            "commonMain/androidx/collection/internal/LockExt.kt",
+            "commonMain/androidx/collection/internal/LruHashMap.kt"
+          ],
+          "sha256": "098ca21a7be9224c03b2c4966bbec5c1b3c7511f391545373c2b450fae6541e4"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/collection/IndexBasedArrayIterator.kt"
+          ],
+          "sha256": "575ee5739171b0a546eb044c10ef188f605a1e8c975a728a6072f61ed2658e94"
+        },
+        {
+          "entries": [
+            "jvmMain/androidx/collection/ArrayMap.jvm.kt"
+          ],
+          "sha256": "7147d3f75b51ca20ce6e3f5095c0b4ec0193de2804e8daac15749a8ed424f415"
+        },
+        {
+          "entries": [
+            "jvmMain/androidx/collection/LongSparseArray.jvm.kt",
+            "jvmMain/androidx/collection/ArrayMap.java",
+            "commonMain/androidx/collection/ArraySet.kt",
+            "commonMain/androidx/collection/LongSparseArray.kt",
+            "commonMain/androidx/collection/SimpleArrayMap.kt"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/collection/DoubleSet.kt",
+            "commonMain/androidx/collection/SieveCache.kt",
+            "commonMain/androidx/collection/internal/RuntimeHelpers.kt"
+          ],
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5"
+        },
+        {
+          "entries": [
+            "jvmMain/androidx/collection/package-info.java"
+          ],
+          "sha256": "f522a5228a4efd49ff1fba81fa2fba84dd5864ae3a85ed3af016abb700aa49f9"
+        },
+        {
+          "entries": [
+            "jvmMain/androidx/collection/internal/PackingHelpers.jvm.kt",
+            "commonMain/androidx/collection/DoubleList.kt",
+            "commonMain/androidx/collection/FloatFloatMap.kt",
+            "commonMain/androidx/collection/FloatFloatPair.kt",
+            "commonMain/androidx/collection/FloatIntMap.kt",
+            "commonMain/androidx/collection/FloatList.kt",
+            "commonMain/androidx/collection/FloatLongMap.kt",
+            "commonMain/androidx/collection/FloatObjectMap.kt",
+            "commonMain/androidx/collection/FloatSet.kt",
+            "commonMain/androidx/collection/IntFloatMap.kt",
+            "commonMain/androidx/collection/IntIntMap.kt",
+            "commonMain/androidx/collection/IntIntPair.kt",
+            "commonMain/androidx/collection/IntList.kt",
+            "commonMain/androidx/collection/IntLongMap.kt",
+            "commonMain/androidx/collection/IntObjectMap.kt",
+            "commonMain/androidx/collection/IntSet.kt",
+            "commonMain/androidx/collection/LongFloatMap.kt",
+            "commonMain/androidx/collection/LongIntMap.kt",
+            "commonMain/androidx/collection/LongList.kt",
+            "commonMain/androidx/collection/LongLongMap.kt",
+            "commonMain/androidx/collection/LongLongPair.kt",
+            "commonMain/androidx/collection/LongObjectMap.kt",
+            "commonMain/androidx/collection/LongSet.kt",
+            "commonMain/androidx/collection/ObjectFloatMap.kt",
+            "commonMain/androidx/collection/ObjectIntMap.kt",
+            "commonMain/androidx/collection/ObjectList.kt",
+            "commonMain/androidx/collection/ObjectLongMap.kt",
+            "commonMain/androidx/collection/OrderedScatterSet.kt",
+            "commonMain/androidx/collection/PackingUtils.kt",
+            "commonMain/androidx/collection/ScatterMap.kt",
+            "commonMain/androidx/collection/ScatterSet.kt",
+            "commonMain/androidx/collection/internal/PackingHelpers.kt"
+          ],
+          "sha256": "ffbf3b8a42860b5eaa8228cca1c1f328305ad749737bef00ef43520d8f5e48b7"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/collection/collection/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "bcc6197ec5fb349e86ae3ba6c94b164d3a9ac5a03d9f9c235d7c4eb24e5878b3",
+      "source_files_with_headers": 59,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 19716,
+      "coordinate": "androidx.concurrent:concurrent-futures:1.1.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/concurrent/futures/AbstractResolvableFuture.java",
+            "androidx/concurrent/futures/CallbackToFutureAdapter.java",
+            "androidx/concurrent/futures/DirectExecutor.java",
+            "androidx/concurrent/futures/ResolvableFuture.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "cc06fb6045a6c066f50e237a3c2126bc88c16d358a57b3612ba633c9f530b0a0",
+      "source_files_with_headers": 4,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 73838,
+      "coordinate": "androidx.core:core-ktx:1.16.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/core/os/OutcomeReceiver.kt",
+            "androidx/core/util/AndroidXConsumer.kt",
+            "androidx/core/util/PlatformConsumer.kt",
+            "androidx/core/util/Runnable.kt"
+          ],
+          "sha256": "098ca21a7be9224c03b2c4966bbec5c1b3c7511f391545373c2b450fae6541e4"
+        },
+        {
+          "entries": [
+            "androidx/core/content/Context.kt",
+            "androidx/core/content/SharedPreferences.kt",
+            "androidx/core/graphics/Bitmap.kt",
+            "androidx/core/graphics/Canvas.kt",
+            "androidx/core/graphics/Color.kt",
+            "androidx/core/graphics/Point.kt",
+            "androidx/core/graphics/Rect.kt",
+            "androidx/core/graphics/Region.kt",
+            "androidx/core/graphics/Shader.kt",
+            "androidx/core/net/Uri.kt",
+            "androidx/core/os/Handler.kt",
+            "androidx/core/os/Trace.kt",
+            "androidx/core/text/SpannableStringBuilder.kt",
+            "androidx/core/util/LongSparseArray.kt",
+            "androidx/core/util/Pair.kt",
+            "androidx/core/util/SparseArray.kt",
+            "androidx/core/util/SparseBooleanArray.kt",
+            "androidx/core/util/SparseIntArray.kt",
+            "androidx/core/util/SparseLongArray.kt"
+          ],
+          "sha256": "7147d3f75b51ca20ce6e3f5095c0b4ec0193de2804e8daac15749a8ed424f415"
+        },
+        {
+          "entries": [
+            "androidx/core/animation/Animator.kt",
+            "androidx/core/transition/Transition.kt",
+            "androidx/core/util/AtomicFile.kt",
+            "androidx/core/util/Half.kt",
+            "androidx/core/view/View.kt",
+            "androidx/core/view/ViewGroup.kt"
+          ],
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6"
+        },
+        {
+          "entries": [
+            "androidx/core/text/Locale.kt"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        },
+        {
+          "entries": [
+            "androidx/core/util/LruCache.kt"
+          ],
+          "sha256": "9d0f46e29c70c3c5e1bf9827a8b6f89dd4633da52ce437ab334a833487c84e14"
+        },
+        {
+          "entries": [
+            "androidx/core/content/ContentValues.kt",
+            "androidx/core/content/res/TypedArray.kt",
+            "androidx/core/database/Cursor.kt",
+            "androidx/core/database/sqlite/SQLiteDatabase.kt",
+            "androidx/core/graphics/ImageDecoder.kt",
+            "androidx/core/graphics/Matrix.kt",
+            "androidx/core/graphics/Path.kt",
+            "androidx/core/graphics/Picture.kt",
+            "androidx/core/graphics/PorterDuff.kt",
+            "androidx/core/graphics/drawable/BitmapDrawable.kt",
+            "androidx/core/graphics/drawable/ColorDrawable.kt",
+            "androidx/core/graphics/drawable/Drawable.kt",
+            "androidx/core/graphics/drawable/Icon.kt",
+            "androidx/core/location/Location.kt",
+            "androidx/core/os/Bundle.kt",
+            "androidx/core/os/PersistableBundle.kt",
+            "androidx/core/text/CharSequence.kt",
+            "androidx/core/text/Html.kt",
+            "androidx/core/text/SpannableString.kt",
+            "androidx/core/text/SpannedString.kt",
+            "androidx/core/text/String.kt",
+            "androidx/core/util/Range.kt",
+            "androidx/core/util/Size.kt",
+            "androidx/core/view/Menu.kt",
+            "androidx/core/widget/TextView.kt"
+          ],
+          "sha256": "dc12336bbf298546ef57c053e433668b61d9e2d5bf142d29b0f017a37a0eb151"
+        },
+        {
+          "entries": [
+            "androidx/core/graphics/Paint.kt"
+          ],
+          "sha256": "f522a5228a4efd49ff1fba81fa2fba84dd5864ae3a85ed3af016abb700aa49f9"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/core/core-ktx/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "1aadd1028ab3bad23c90cfed674d660e0743056db16076d7d35a99f9827c4d42",
+      "source_files_with_headers": 57,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 6342,
+      "coordinate": "androidx.core:core-viewtree:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/core/viewtree/ViewTree.kt"
+          ],
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/core/core-viewtree/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "7026f2086f667720c43d4ca6bc58ab016d122ae0a404ca94e5fef6a7090e0984",
+      "source_files_with_headers": 1,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 6272,
+      "coordinate": "androidx.core:core:1.16.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/core/os/ProfilingSamples.kt"
+          ],
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/core/core-samples/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "7b42513b7a33535365c4606d46e5dd9c0c747ed704bcdc39ae1db665c3d00b8d",
+      "source_files_with_headers": 1,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 2651,
+      "coordinate": "androidx.customview:customview-poolingcontainer:1.0.0",
+      "copyright_headers": [],
+      "notice_entries": [],
+      "sha256": "0715571baa86e8f7683fcc1d59fe2881c5e8603af9ff212c82423ae098d34c62",
+      "source_files_with_headers": 0,
+      "status": "downloaded",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0-sources.jar"
+    },
+    {
+      "bytes": 29305,
+      "coordinate": "androidx.customview:customview:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/customview/view/AbsSavedState.java",
+            "androidx/customview/widget/ViewDragHelper.java",
+            "androidx/customview/widget/ExploreByTouchHelper.java",
+            "androidx/customview/widget/FocusStrategy.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "87c910a3c3c5d1e4881ebcc7a8f7fced04fdad6ff1f8e5ff7f100adf62df1787",
+      "source_files_with_headers": 4,
+      "status": "downloaded",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/customview/customview/1.0.0/customview-1.0.0-sources.jar"
+    },
+    {
+      "bytes": 1697,
+      "coordinate": "androidx.datastore:datastore-preferences-external-protobuf:1.2.0",
+      "copyright_headers": [],
+      "notice_entries": [
+        {
+          "bytes": 1434,
+          "entry": "META-INF/androidx/datastore/datastore-preferences-external-protobuf/LICENSE.txt",
+          "sha256": "a01b712fbb30f80b86851468b6fa58e80eab68f69f325e88bbc7ddf47cf1b063"
+        }
+      ],
+      "sha256": "c4f5c4b4ea4e5e07aa310349c7914f0c214885def7296c2ad28e81200683be26",
+      "source_files_with_headers": 0,
+      "status": "downloaded",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.2.0/datastore-preferences-external-protobuf-1.2.0-sources.jar"
+    },
+    {
+      "bytes": 10935,
+      "coordinate": "androidx.documentfile:documentfile:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/documentfile/provider/DocumentsContractApi19.java",
+            "androidx/documentfile/provider/DocumentFile.java",
+            "androidx/documentfile/provider/SingleDocumentFile.java",
+            "androidx/documentfile/provider/TreeDocumentFile.java",
+            "androidx/documentfile/provider/RawDocumentFile.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "79c2424477565d0500b47c8288fb8e6dd9c8306984e8dbd38d576f013873b410",
+      "source_files_with_headers": 5,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 23166,
+      "coordinate": "androidx.dynamicanimation:dynamicanimation:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/dynamicanimation/animation/FloatValueHolder.java",
+            "androidx/dynamicanimation/animation/SpringAnimation.java",
+            "androidx/dynamicanimation/animation/FloatPropertyCompat.java",
+            "androidx/dynamicanimation/animation/SpringForce.java",
+            "androidx/dynamicanimation/animation/AnimationHandler.java",
+            "androidx/dynamicanimation/animation/Force.java",
+            "androidx/dynamicanimation/animation/DynamicAnimation.java",
+            "androidx/dynamicanimation/animation/FlingAnimation.java"
+          ],
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "7ddbf0b830e295b8013a41c2c6771416118bcc8d61328a881daae657c1429196",
+      "source_files_with_headers": 8,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 57705,
+      "coordinate": "androidx.emoji2:emoji2:1.4.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/emoji2/text/DefaultGlyphChecker.java",
+            "androidx/emoji2/text/UnprecomputeTextOnModificationSpannable.java"
+          ],
+          "sha256": "098ca21a7be9224c03b2c4966bbec5c1b3c7511f391545373c2b450fae6541e4"
+        },
+        {
+          "entries": [
+            "androidx/emoji2/text/ConcurrencyHelpers.java",
+            "androidx/emoji2/text/DefaultEmojiCompatConfig.java",
+            "androidx/emoji2/text/EmojiCompat.java",
+            "androidx/emoji2/text/EmojiCompatInitializer.java",
+            "androidx/emoji2/text/EmojiDefaults.java",
+            "androidx/emoji2/text/EmojiExclusions.java",
+            "androidx/emoji2/text/EmojiProcessor.java",
+            "androidx/emoji2/text/EmojiSpan.java",
+            "androidx/emoji2/text/FontRequestEmojiCompatConfig.java",
+            "androidx/emoji2/text/MetadataListReader.java",
+            "androidx/emoji2/text/MetadataRepo.java",
+            "androidx/emoji2/text/SpannableBuilder.java",
+            "androidx/emoji2/text/TypefaceEmojiRasterizer.java",
+            "androidx/emoji2/text/TypefaceEmojiSpan.java"
+          ],
+          "sha256": "b698582c54bfdc53aace53dba7612f36ddbb0259cfddd6168604e1e0e56212ee"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "5db44eec9cee653ba403f0e88a02ce41ab6301a0b7dd7cb35fc32f9747f2228b",
+      "source_files_with_headers": 16,
+      "status": "downloaded",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0-sources.jar"
+    },
+    {
+      "bytes": 190050,
+      "coordinate": "androidx.fragment:fragment:1.5.1",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/fragment/app/DefaultSpecialEffectsController.java",
+            "androidx/fragment/app/FragmentAnim.java",
+            "androidx/fragment/app/FragmentContainerView.kt",
+            "androidx/fragment/app/FragmentLayoutInflaterFactory.java",
+            "androidx/fragment/app/FragmentLifecycleCallbacksDispatcher.java",
+            "androidx/fragment/app/FragmentManagerImpl.java",
+            "androidx/fragment/app/FragmentStateManager.java",
+            "androidx/fragment/app/FragmentStore.java",
+            "androidx/fragment/app/LogWriter.java",
+            "androidx/fragment/app/SpecialEffectsController.java",
+            "androidx/fragment/app/SpecialEffectsControllerFactory.java"
+          ],
+          "sha256": "0fb76639cf65ffb51bcc4bdf5c15623ef6cd1c4ae400c99fcf32187123bbc35c"
+        },
+        {
+          "entries": [
+            "androidx/fragment/app/FragmentOnAttachListener.java",
+            "androidx/fragment/app/FragmentResultListener.java",
+            "androidx/fragment/app/FragmentResultOwner.java"
+          ],
+          "sha256": "575ee5739171b0a546eb044c10ef188f605a1e8c975a728a6072f61ed2658e94"
+        },
+        {
+          "entries": [
+            "androidx/fragment/app/BackStackRecord.java",
+            "androidx/fragment/app/BackStackRecordState.java",
+            "androidx/fragment/app/DialogFragment.java",
+            "androidx/fragment/app/Fragment.java",
+            "androidx/fragment/app/FragmentActivity.java",
+            "androidx/fragment/app/FragmentContainer.java",
+            "androidx/fragment/app/FragmentController.java",
+            "androidx/fragment/app/FragmentFactory.java",
+            "androidx/fragment/app/FragmentHostCallback.java",
+            "androidx/fragment/app/FragmentManager.java",
+            "androidx/fragment/app/FragmentManagerNonConfig.java",
+            "androidx/fragment/app/FragmentManagerState.java",
+            "androidx/fragment/app/FragmentManagerViewModel.java",
+            "androidx/fragment/app/FragmentPagerAdapter.java",
+            "androidx/fragment/app/FragmentState.java",
+            "androidx/fragment/app/FragmentStatePagerAdapter.java",
+            "androidx/fragment/app/FragmentTabHost.java",
+            "androidx/fragment/app/FragmentTransaction.java",
+            "androidx/fragment/app/FragmentTransition.java",
+            "androidx/fragment/app/FragmentTransitionCompat21.java",
+            "androidx/fragment/app/FragmentTransitionImpl.java",
+            "androidx/fragment/app/FragmentViewLifecycleOwner.java",
+            "androidx/fragment/app/ListFragment.java",
+            "androidx/fragment/app/SuperNotCalledException.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        },
+        {
+          "entries": [
+            "androidx/fragment/app/BackStackState.java",
+            "androidx/fragment/app/strictmode/FragmentReuseViolation.kt",
+            "androidx/fragment/app/strictmode/FragmentStrictMode.kt",
+            "androidx/fragment/app/strictmode/FragmentTagUsageViolation.kt",
+            "androidx/fragment/app/strictmode/GetRetainInstanceUsageViolation.kt",
+            "androidx/fragment/app/strictmode/GetTargetFragmentRequestCodeUsageViolation.kt",
+            "androidx/fragment/app/strictmode/GetTargetFragmentUsageViolation.kt",
+            "androidx/fragment/app/strictmode/RetainInstanceUsageViolation.kt",
+            "androidx/fragment/app/strictmode/SetRetainInstanceUsageViolation.kt",
+            "androidx/fragment/app/strictmode/SetTargetFragmentUsageViolation.kt",
+            "androidx/fragment/app/strictmode/SetUserVisibleHintViolation.kt",
+            "androidx/fragment/app/strictmode/TargetFragmentUsageViolation.kt",
+            "androidx/fragment/app/strictmode/Violation.kt",
+            "androidx/fragment/app/strictmode/WrongFragmentContainerViolation.kt"
+          ],
+          "sha256": "b698582c54bfdc53aace53dba7612f36ddbb0259cfddd6168604e1e0e56212ee"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "316473b62392d2153f9c16da952ff89024d489556daa9d49a63dc437e3a9fec5",
+      "source_files_with_headers": 52,
+      "status": "downloaded",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/fragment/fragment/1.5.1/fragment-1.5.1-sources.jar"
+    },
+    {
+      "bytes": 9908,
+      "coordinate": "androidx.graphics:graphics-path:1.0.1",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/graphics/path/ConicConverter.kt",
+            "androidx/graphics/path/PathIteratorImpl.kt",
+            "androidx/graphics/path/PathSegment.kt"
+          ],
+          "sha256": "098ca21a7be9224c03b2c4966bbec5c1b3c7511f391545373c2b450fae6541e4"
+        },
+        {
+          "entries": [
+            "androidx/graphics/path/PathIterator.kt"
+          ],
+          "sha256": "6c40ee3deaf15a78289380c60cd7d2d451884bf82d3da178d33b89ae50aacd59"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "9f1b5995b9577a8876525c3411ebb2a49f9ef0e875f6aec3059e807596dc6ca6",
+      "source_files_with_headers": 4,
+      "status": "downloaded",
+      "url": "https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1-sources.jar"
+    },
+    {
+      "bytes": 6655,
+      "coordinate": "androidx.interpolator:interpolator:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/interpolator/view/animation/FastOutLinearInInterpolator.java",
+            "androidx/interpolator/view/animation/LookupTableInterpolator.java",
+            "androidx/interpolator/view/animation/FastOutSlowInInterpolator.java",
+            "androidx/interpolator/view/animation/LinearOutSlowInInterpolator.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "fa13ada71fe7bd9461f622f418e7c16a18e85da7708fb505c75229a9b8830345",
+      "source_files_with_headers": 4,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 3201,
+      "coordinate": "androidx.legacy:legacy-support-core-utils:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/legacy/content/WakefulBroadcastReceiver.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "dff5a95a7a706957b16edbf5b36c619fc869742bdf18845520d0cf71748c8070",
+      "source_files_with_headers": 1,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 32181,
+      "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.10.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "jvmMain/androidx/lifecycle/DispatchQueue.jvm.kt",
+            "jvmMain/androidx/lifecycle/LifecycleController.jvm.kt",
+            "jvmMain/androidx/lifecycle/PausingDispatcher.jvm.kt"
+          ],
+          "sha256": "0fb76639cf65ffb51bcc4bdf5c15623ef6cd1c4ae400c99fcf32187123bbc35c"
+        },
+        {
+          "entries": [
+            "jvmMain/androidx/lifecycle/CompositeGeneratedAdaptersObserver.jvm.kt",
+            "jvmMain/androidx/lifecycle/GeneratedAdapter.jvm.kt",
+            "jvmMain/androidx/lifecycle/Lifecycle.jvm.kt",
+            "jvmMain/androidx/lifecycle/Lifecycling.jvm.kt",
+            "jvmMain/androidx/lifecycle/MethodCallsLogger.jvm.kt",
+            "jvmMain/androidx/lifecycle/SingleGeneratedAdapterObserver.jvm.kt",
+            "jvmMain/androidx/lifecycle/ClassesInfoCache.java",
+            "jvmMain/androidx/lifecycle/GenericLifecycleObserver.java",
+            "jvmMain/androidx/lifecycle/OnLifecycleEvent.java",
+            "jvmMain/androidx/lifecycle/ReflectiveGenericLifecycleObserver.java",
+            "commonMain/androidx/lifecycle/DefaultLifecycleObserver.kt",
+            "commonMain/androidx/lifecycle/DefaultLifecycleObserverAdapter.kt",
+            "commonMain/androidx/lifecycle/Lifecycle.kt",
+            "commonMain/androidx/lifecycle/LifecycleObserver.kt",
+            "commonMain/androidx/lifecycle/LifecycleOwner.kt",
+            "commonMain/androidx/lifecycle/Lifecycling.kt"
+          ],
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/LifecycleEventObserver.kt"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "7f3dd285e49950c7b4e8b493ce397ba08d672455577143509d5218f314b3dc62",
+      "source_files_with_headers": 20,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 4472,
+      "coordinate": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0",
+      "copyright_headers": [],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "20e0447343b348bc66275a8601ee4fc95bd83624620155e6ac7b2f80fe0aeafd",
+      "source_files_with_headers": 0,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 12361,
+      "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.10.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/lifecycle/LiveData.java",
+            "androidx/lifecycle/MutableLiveData.java",
+            "androidx/lifecycle/Observer.kt"
+          ],
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6"
+        },
+        {
+          "entries": [
+            "androidx/lifecycle/LiveData.kt"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "2a7e7f5ac6c3716d214cbeb2b6459c3d9de74e4fa169f99c198210626c701cba",
+      "source_files_with_headers": 4,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 9775,
+      "coordinate": "androidx.lifecycle:lifecycle-process:2.10.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/lifecycle/EmptyActivityLifecycleCallbacks.kt",
+            "androidx/lifecycle/LifecycleDispatcher.kt",
+            "androidx/lifecycle/ProcessLifecycleOwner.kt"
+          ],
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6"
+        },
+        {
+          "entries": [
+            "androidx/lifecycle/ProcessLifecycleInitializer.kt"
+          ],
+          "sha256": "b698582c54bfdc53aace53dba7612f36ddbb0259cfddd6168604e1e0e56212ee"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "c6b0698468374c6f26b817726d85f32ff8b3a4068d7872a9fe88bf85ed856aa4",
+      "source_files_with_headers": 4,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 23154,
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-android:2.10.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/View.android.kt",
+            "androidMain/androidx/lifecycle/ViewTreeLifecycleOwner.android.kt"
+          ],
+          "sha256": "0fb76639cf65ffb51bcc4bdf5c15623ef6cd1c4ae400c99fcf32187123bbc35c"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/WithLifecycleState.kt"
+          ],
+          "sha256": "575ee5739171b0a546eb044c10ef188f605a1e8c975a728a6072f61ed2658e94"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/ReportFragment.android.kt",
+            "androidMain/androidx/lifecycle/LifecycleRegistryOwner.java",
+            "jvmMain/androidx/lifecycle/LifecycleRegistry.jvm.kt"
+          ],
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/LifecycleRegistry.android.kt"
+          ],
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/FlowExt.kt",
+            "commonMain/androidx/lifecycle/RepeatOnLifecycle.kt"
+          ],
+          "sha256": "b698582c54bfdc53aace53dba7612f36ddbb0259cfddd6168604e1e0e56212ee"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/LifecycleRegistry.kt"
+          ],
+          "sha256": "c2845d4ef93c794ef47fd460a599aef8ed029edf0e550918180cc320cddadad9"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "d231316b84e92d179c4fc2bce85b560fe00f32b36bd4b5bde901a6ded60ca7b5",
+      "source_files_with_headers": 10,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 17665,
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/compose/FlowExt.kt"
+          ],
+          "sha256": "098ca21a7be9224c03b2c4966bbec5c1b3c7511f391545373c2b450fae6541e4"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/compose/LocalLifecycleOwner.android.kt",
+            "commonMain/androidx/lifecycle/compose/DropUnlessLifecycle.kt",
+            "commonMain/androidx/lifecycle/compose/LocalLifecycleOwner.kt"
+          ],
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/compose/RememberLifecycleOwner.kt"
+          ],
+          "sha256": "f5021ffa3612486880f2e3307e1560862dd6e6dd8b2cb7bd9d0df85e8f6c6961"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/compose/LifecycleEffect.kt",
+            "commonMain/androidx/lifecycle/compose/LifecycleExt.kt"
+          ],
+          "sha256": "ffbf3b8a42860b5eaa8228cca1c1f328305ad749737bef00ef43520d8f5e48b7"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "37d2116e5b1c76292cf2406293d5e5210c6cf100be0020c0034a4f58e7e881dd",
+      "source_files_with_headers": 7,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 4448,
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0",
+      "copyright_headers": [],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "c5df5b7bfa9c6d61ef14047bd9de207db688188c0d5d7b5f5c4ad6613806b1fc",
+      "source_files_with_headers": 0,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 43144,
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-android:2.10.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/ViewModel.kt",
+            "commonMain/androidx/lifecycle/ViewModelProvider.kt"
+          ],
+          "sha256": "0a482956cdefef7b857c207289fcf91b92f4c4003e79fdd0d6e5021d6ec60305"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/HasDefaultViewModelProviderFactory.android.kt"
+          ],
+          "sha256": "0fb76639cf65ffb51bcc4bdf5c15623ef6cd1c4ae400c99fcf32187123bbc35c"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/ViewTreeViewModelStoreOwner.android.kt"
+          ],
+          "sha256": "575ee5739171b0a546eb044c10ef188f605a1e8c975a728a6072f61ed2658e94"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/AndroidViewModel.android.kt",
+            "commonMain/androidx/lifecycle/ViewModelStore.kt",
+            "commonMain/androidx/lifecycle/ViewModelStoreOwner.kt"
+          ],
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/ViewModelProvider.android.kt",
+            "androidMain/androidx/lifecycle/viewmodel/InitializerViewModelFactory.android.kt",
+            "androidMain/androidx/lifecycle/viewmodel/internal/ViewModelProviderImpl.android.kt",
+            "jvmMain/androidx/lifecycle/viewmodel/internal/DefaultViewModelProviderFactory.jvm.kt",
+            "jvmMain/androidx/lifecycle/viewmodel/internal/JvmViewModelProviders.kt",
+            "jvmMain/androidx/lifecycle/viewmodel/internal/SynchronizedObject.jvm.kt",
+            "commonMain/androidx/lifecycle/ViewModelLazy.kt",
+            "commonMain/androidx/lifecycle/ViewModelProviderGet.kt",
+            "commonMain/androidx/lifecycle/viewmodel/InitializerViewModelFactory.kt",
+            "commonMain/androidx/lifecycle/viewmodel/internal/CloseableCoroutineScope.kt",
+            "commonMain/androidx/lifecycle/viewmodel/internal/DefaultViewModelProviderFactory.kt",
+            "commonMain/androidx/lifecycle/viewmodel/internal/SynchronizedObject.kt",
+            "commonMain/androidx/lifecycle/viewmodel/internal/ViewModelImpl.kt",
+            "commonMain/androidx/lifecycle/viewmodel/internal/ViewModelProviderImpl.kt",
+            "commonMain/androidx/lifecycle/viewmodel/internal/ViewModelProviders.kt"
+          ],
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/viewmodel/CreationExtras.kt"
+          ],
+          "sha256": "b698582c54bfdc53aace53dba7612f36ddbb0259cfddd6168604e1e0e56212ee"
+        },
+        {
+          "entries": [
+            "jvmMain/androidx/lifecycle/ViewModel.jvm.kt"
+          ],
+          "sha256": "c2845d4ef93c794ef47fd460a599aef8ed029edf0e550918180cc320cddadad9"
+        },
+        {
+          "entries": [
+            "jvmMain/androidx/lifecycle/viewmodel/internal/CanonicalName.jvm.kt",
+            "commonMain/androidx/lifecycle/viewmodel/internal/CanonicalName.kt"
+          ],
+          "sha256": "f5021ffa3612486880f2e3307e1560862dd6e6dd8b2cb7bd9d0df85e8f6c6961"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/ViewTreeViewModel.android.kt"
+          ],
+          "sha256": "ffbf3b8a42860b5eaa8228cca1c1f328305ad749737bef00ef43520d8f5e48b7"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "7a544326f5a98a7091e33a4d0b78ab54db56feb1bfdac88382423200d4ada3c9",
+      "source_files_with_headers": 27,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 4456,
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0",
+      "copyright_headers": [],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "f15c9fbd9ade832f04d2deed9cdc1732697e63b8c34ffae0ada712197abcc6ec",
+      "source_files_with_headers": 0,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 31301,
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "commonMain/androidx/lifecycle/SavedStateHandleController.kt"
+          ],
+          "sha256": "0fb76639cf65ffb51bcc4bdf5c15623ef6cd1c4ae400c99fcf32187123bbc35c"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/AbstractSavedStateViewModelFactory.android.kt",
+            "androidMain/androidx/lifecycle/SavedStateHandle.android.kt",
+            "androidMain/androidx/lifecycle/SavedStateViewModelFactory.android.kt"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/internal/SavedStateHandleImpl.android.kt",
+            "commonMain/androidx/lifecycle/SavedStateHandle.kt",
+            "commonMain/androidx/lifecycle/SavedStateViewModelFactory.kt",
+            "commonMain/androidx/lifecycle/internal/SavedStateHandleImpl.kt",
+            "commonMain/androidx/lifecycle/serialization/SavedStateHandleDelegate.kt"
+          ],
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5"
+        },
+        {
+          "entries": [
+            "androidMain/androidx/lifecycle/LegacySavedStateHandleController.android.kt",
+            "commonMain/androidx/lifecycle/SavedStateHandleSupport.kt"
+          ],
+          "sha256": "b698582c54bfdc53aace53dba7612f36ddbb0259cfddd6168604e1e0e56212ee"
+        },
+        {
+          "entries": [
+            "jvmMain/androidx/lifecycle/internal/CanonicalName.jvm.kt",
+            "commonMain/androidx/lifecycle/internal/CanonicalName.kt"
+          ],
+          "sha256": "f5021ffa3612486880f2e3307e1560862dd6e6dd8b2cb7bd9d0df85e8f6c6961"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "87ceec2affc9837225454b3db5abc4f3ed71db354edaccae12648823e88e6e29",
+      "source_files_with_headers": 13,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 25417,
+      "coordinate": "androidx.loader:loader:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/loader/content/Loader.java",
+            "androidx/loader/content/CursorLoader.java",
+            "androidx/loader/content/AsyncTaskLoader.java",
+            "androidx/loader/content/ModernAsyncTask.java",
+            "androidx/loader/app/LoaderManagerImpl.java",
+            "androidx/loader/app/LoaderManager.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "efcbafaac8fc06bd5b162b57ac1e146d11919b79dea2202339470c931cecdc67",
+      "source_files_with_headers": 6,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 4073,
+      "coordinate": "androidx.localbroadcastmanager:localbroadcastmanager:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/localbroadcastmanager/content/LocalBroadcastManager.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "952b8567a76d6484aa96f9712b9dc90f21b83a73e2496daf243e2e1adfb65dd4",
+      "source_files_with_headers": 1,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 7099,
+      "coordinate": "androidx.print:print:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/print/PrintHelper.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "659b6e2047484dbae409b9b49c19f9ebd9540bb7ef3610438e2c2b15064fc217",
+      "source_files_with_headers": 1,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 44238,
+      "coordinate": "androidx.profileinstaller:profileinstaller:1.4.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/profileinstaller/BenchmarkOperation.java",
+            "androidx/profileinstaller/ProfileVerifier.java"
+          ],
+          "sha256": "098ca21a7be9224c03b2c4966bbec5c1b3c7511f391545373c2b450fae6541e4"
+        },
+        {
+          "entries": [
+            "androidx/profileinstaller/package-info.java"
+          ],
+          "sha256": "883fc7ae513b62f8c406fe00a6dda4a281a059fc674b554c6e24ee0e36347193"
+        },
+        {
+          "entries": [
+            "androidx/profileinstaller/DeviceProfileWriter.java",
+            "androidx/profileinstaller/DexProfileData.java",
+            "androidx/profileinstaller/Encoding.java",
+            "androidx/profileinstaller/FileSectionType.java",
+            "androidx/profileinstaller/ProfileInstallReceiver.java",
+            "androidx/profileinstaller/ProfileInstaller.java",
+            "androidx/profileinstaller/ProfileInstallerInitializer.java",
+            "androidx/profileinstaller/ProfileTranscoder.java",
+            "androidx/profileinstaller/ProfileVersion.java",
+            "androidx/profileinstaller/WritableFileSection.java"
+          ],
+          "sha256": "b698582c54bfdc53aace53dba7612f36ddbb0259cfddd6168604e1e0e56212ee"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/profileinstaller/profileinstaller/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "7b8637080b47188656fd54dab66e9270334242d277d2a8e3c46691c3afa152a0",
+      "source_files_with_headers": 13,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 7330,
+      "coordinate": "androidx.savedstate:savedstate-android:1.4.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/savedstate/SavedStateCodecSamples.kt",
+            "androidx/savedstate/serialization/SavedStateRegistryOwnerDelegatesSamples.kt"
+          ],
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/savedstate/savedstate-samples/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "55d183dec7a7b59cfc754f1fde95262298a33ae1abc9a2554d7640ee1360ee1e",
+      "source_files_with_headers": 2,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 12207,
+      "coordinate": "androidx.savedstate:savedstate-compose-android:1.4.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidMain/androidx/savedstate/compose/LocalSavedStateRegistryOwner.android.kt",
+            "commonMain/androidx/savedstate/compose/LocalSavedStateRegistryOwner.kt"
+          ],
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5"
+        },
+        {
+          "entries": [
+            "commonMain/androidx/savedstate/compose/serialization/serializers/MutableStateSerializer.kt",
+            "commonMain/androidx/savedstate/compose/serialization/serializers/SnapshotStateListSerializer.kt",
+            "commonMain/androidx/savedstate/compose/serialization/serializers/SnapshotStateMapSerializer.kt"
+          ],
+          "sha256": "f5021ffa3612486880f2e3307e1560862dd6e6dd8b2cb7bd9d0df85e8f6c6961"
+        }
+      ],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "02ad6a9ac91857a3bbf67399f03b9e27d91b73152e4f24d02933525f3ae4e4dc",
+      "source_files_with_headers": 5,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 4426,
+      "coordinate": "androidx.savedstate:savedstate-ktx:1.4.0",
+      "copyright_headers": [],
+      "notice_entries": [
+        {
+          "bytes": 10175,
+          "entry": "META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt",
+          "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+        }
+      ],
+      "sha256": "b1e8d78600a68fb3c0029793146ac07ea0335819f813554e85c568caa35cb5e4",
+      "source_files_with_headers": 0,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 6839,
+      "coordinate": "androidx.startup:startup-runtime:1.1.1",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/startup/AppInitializer.java",
+            "androidx/startup/InitializationProvider.java",
+            "androidx/startup/Initializer.java",
+            "androidx/startup/StartupException.java",
+            "androidx/startup/StartupLogger.java"
+          ],
+          "sha256": "575ee5739171b0a546eb044c10ef188f605a1e8c975a728a6072f61ed2658e94"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "53e03bc065b26b2227b5fdca6776cbfa0d1a69afb8f3c1e96c1743fa54320196",
+      "source_files_with_headers": 5,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 6669,
+      "coordinate": "androidx.tracing:tracing:1.2.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/tracing/Trace.java",
+            "androidx/tracing/TraceApi18Impl.java",
+            "androidx/tracing/TraceApi29Impl.java"
+          ],
+          "sha256": "575ee5739171b0a546eb044c10ef188f605a1e8c975a728a6072f61ed2658e94"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "3daf3a210e213f1675e6ea9ae2a9c0b9c837b42805835b65d999eca58fbddc90",
+      "source_files_with_headers": 3,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 21164,
+      "coordinate": "androidx.versionedparcelable:versionedparcelable:1.1.1",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/versionedparcelable/CustomVersionedParcelable.java",
+            "androidx/versionedparcelable/NonParcelField.java",
+            "androidx/versionedparcelable/ParcelField.java",
+            "androidx/versionedparcelable/ParcelImpl.java",
+            "androidx/versionedparcelable/ParcelUtils.java",
+            "androidx/versionedparcelable/VersionedParcel.java",
+            "androidx/versionedparcelable/VersionedParcelParcel.java",
+            "androidx/versionedparcelable/VersionedParcelStream.java",
+            "androidx/versionedparcelable/VersionedParcelable.java",
+            "androidx/versionedparcelable/VersionedParcelize.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "135016af471acf4cd9583d36ceb779710c6b46812ccaaef7c526d5d60eae6b0b",
+      "source_files_with_headers": 10,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 38376,
+      "coordinate": "androidx.viewpager:viewpager:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "androidx/viewpager/widget/PagerTitleStrip.java",
+            "androidx/viewpager/widget/PagerTabStrip.java",
+            "androidx/viewpager/widget/ViewPager.java",
+            "androidx/viewpager/widget/PagerAdapter.java"
+          ],
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "d4f9a044ab8c23392b12a3f2930d5fd6b5982421a746f2f2a812e9619431fbfd",
+      "source_files_with_headers": 4,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 18102,
+      "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+      "copyright_headers": [
+        {
+          "entries": [
+            "javax/annotation/concurrent/GuardedBy.java",
+            "javax/annotation/concurrent/Immutable.java",
+            "javax/annotation/concurrent/NotThreadSafe.java",
+            "javax/annotation/concurrent/ThreadSafe.java"
+          ],
+          "sha256": "126a1126efb3c2ec7abe38fbb520ca6459525ac353bf0b259d78d759cc75b58e"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "1c9e85e272d0708c6a591dc74828c71603053b48cc75ae83cce56912a2aa063b",
+      "source_files_with_headers": 4,
+      "status": "cached_prior_match"
+    },
+    {
+      "coordinate": "com.google.dagger:dagger-lint-aar:2.57.2",
+      "error": "HTTP Error 404: Not Found",
+      "status": "unavailable",
+      "url": "https://repo.maven.apache.org/maven2/com/google/dagger/dagger-lint-aar/2.57.2/dagger-lint-aar-2.57.2-sources.jar"
+    },
+    {
+      "bytes": 62982,
+      "coordinate": "com.google.dagger:dagger:2.57.2",
+      "copyright_headers": [
+        {
+          "entries": [
+            "dagger/internal/Provider.java",
+            "dagger/internal/Providers.java"
+          ],
+          "sha256": "0eb6fa0a2d9c2a94021a8cab19deb056327a3021d73d4f76e97a5ede8155ca76"
+        },
+        {
+          "entries": [
+            "dagger/Provides.java"
+          ],
+          "sha256": "37eddc9787715497ef0c7e1be67beeede79caa8c17f233fb38dec85cd70d9e93"
+        },
+        {
+          "entries": [
+            "dagger/internal/MapBuilder.java",
+            "dagger/internal/SetBuilder.java"
+          ],
+          "sha256": "40f173cd027c686d47513066b85c2d4ede5d9413be40926bcd1df6111f592b10"
+        },
+        {
+          "entries": [
+            "dagger/Binds.java",
+            "dagger/BindsInstance.java",
+            "dagger/BindsOptionalOf.java",
+            "dagger/Reusable.java",
+            "dagger/assisted/package-info.java",
+            "dagger/internal/DoubleCheck.java",
+            "dagger/internal/GwtIncompatible.java",
+            "dagger/internal/Preconditions.java",
+            "dagger/internal/ProviderOfLazy.java",
+            "dagger/multibindings/ElementsIntoSet.java",
+            "dagger/multibindings/IntoMap.java",
+            "dagger/multibindings/IntoSet.java",
+            "dagger/multibindings/package-info.java"
+          ],
+          "sha256": "500c93603d341dcb338da63b725950102894693c071bf216c102e6281231f7eb"
+        },
+        {
+          "entries": [
+            "dagger/internal/DaggerGenerated.java"
+          ],
+          "sha256": "51728edbc17b4580d576906dcfbeeb57ab1792dcf991198f148ba5ac9fff16bb"
+        },
+        {
+          "entries": [
+            "dagger/internal/IdentifierNameString.java",
+            "dagger/internal/KeepFieldType.java",
+            "dagger/internal/LazyClassKeyMap.java",
+            "dagger/internal/package-info.java",
+            "dagger/multibindings/LazyClassKey.java"
+          ],
+          "sha256": "6713509925f90ee9ac33942dbaa8f1e9bc472c9093912477cc4b4c3bf4cd62a1"
+        },
+        {
+          "entries": [
+            "dagger/Component.java",
+            "dagger/MapKey.java",
+            "dagger/internal/AbstractMapFactory.java",
+            "dagger/internal/DaggerCollections.java",
+            "dagger/internal/DelegateFactory.java",
+            "dagger/internal/Factory.java",
+            "dagger/internal/InstanceFactory.java",
+            "dagger/internal/MapFactory.java",
+            "dagger/internal/MapProviderFactory.java",
+            "dagger/internal/MembersInjectors.java",
+            "dagger/internal/SetFactory.java",
+            "dagger/internal/SingleCheck.java"
+          ],
+          "sha256": "69b3d458f9e04d62953bb6ee5def599b3d671a429e685946a534c54a6e623ee2"
+        },
+        {
+          "entries": [
+            "dagger/Subcomponent.java",
+            "dagger/internal/Beta.java",
+            "dagger/multibindings/ClassKey.java",
+            "dagger/multibindings/IntKey.java",
+            "dagger/multibindings/LongKey.java",
+            "dagger/multibindings/Multibinds.java",
+            "dagger/multibindings/StringKey.java",
+            "dagger/package-info.java"
+          ],
+          "sha256": "9a4234c4611c6b2ee59e0cda627b42c7bf99662f62fc17d8523b879968c6efe0"
+        },
+        {
+          "entries": [
+            "dagger/Lazy.java",
+            "dagger/MembersInjector.java",
+            "dagger/Module.java"
+          ],
+          "sha256": "d53572755f7377368c5ad25a1e36bff4b3c7be33655496244e23b4ffa9e89d03"
+        },
+        {
+          "entries": [
+            "dagger/assisted/Assisted.java",
+            "dagger/assisted/AssistedFactory.java",
+            "dagger/assisted/AssistedInject.java"
+          ],
+          "sha256": "e13368c3aa81ac01c47788ee79f989ef7f3f3abefda9b3f59f6fd85fce3cc02b"
+        },
+        {
+          "entries": [
+            "dagger/internal/QualifierMetadata.java",
+            "dagger/internal/ScopeMetadata.java"
+          ],
+          "sha256": "ef15c20c27f7341cb5cd22d9fa9d9c7ced6de8a331ec526eaf1c6822ddbfac5d"
+        },
+        {
+          "entries": [
+            "dagger/internal/ComponentDefinitionType.java",
+            "dagger/internal/InjectedFieldSignature.java"
+          ],
+          "sha256": "fd965436775a84f08bda58b8380d5e018eedf30e86d649dfda4ff062b19ac826"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "530cbd879dcc23de3ae39d7b9c733c5499914aa77a41fab1c55d97209c283836",
+      "source_files_with_headers": 54,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/com/google/dagger/dagger/2.57.2/dagger-2.57.2-sources.jar"
+    },
+    {
+      "bytes": 110140,
+      "coordinate": "com.google.dagger:hilt-android:2.57.2",
+      "copyright_headers": [
+        {
+          "entries": [
+            "dagger/hilt/android/UnstableApi.java",
+            "dagger/hilt/android/internal/OnReceiveBytecodeInjectionMarker.java",
+            "dagger/hilt/android/internal/lifecycle/HiltViewModelAssistedMap.java",
+            "dagger/hilt/android/internal/managers/ActivitySavedStateHandleModule.java",
+            "dagger/hilt/android/internal/managers/SavedStateHandleHolder.java",
+            "dagger/hilt/android/lifecycle/ActivityRetainedSavedState.java",
+            "dagger/hilt/android/lifecycle/HiltViewModelExtensions.kt"
+          ],
+          "sha256": "0eb6fa0a2d9c2a94021a8cab19deb056327a3021d73d4f76e97a5ede8155ca76"
+        },
+        {
+          "entries": [
+            "dagger/hilt/android/EarlyEntryPoint.java",
+            "dagger/hilt/android/EarlyEntryPoints.java",
+            "dagger/hilt/android/EntryPointAccessors.kt",
+            "dagger/hilt/android/flags/FragmentGetContextFix.java",
+            "dagger/hilt/android/internal/Contexts.java",
+            "dagger/hilt/android/internal/earlyentrypoint/AggregatedEarlyEntryPoint.java",
+            "dagger/hilt/android/internal/legacy/AggregatedElementProxy.java",
+            "dagger/hilt/android/migration/CustomInject.java",
+            "dagger/hilt/android/migration/CustomInjection.java",
+            "dagger/hilt/internal/TestSingletonComponentManager.java",
+            "dagger/hilt/internal/aggregatedroot/AggregatedRoot.java",
+            "dagger/hilt/internal/componenttreedeps/ComponentTreeDeps.java",
+            "dagger/hilt/internal/processedrootsentinel/ProcessedRootSentinel.java"
+          ],
+          "sha256": "51728edbc17b4580d576906dcfbeeb57ab1792dcf991198f148ba5ac9fff16bb"
+        },
+        {
+          "entries": [
+            "dagger/hilt/android/ActivityRetainedLifecycle.java",
+            "dagger/hilt/android/HiltAndroidApp.java",
+            "dagger/hilt/android/WithFragmentBindings.java",
+            "dagger/hilt/android/components/ActivityRetainedComponent.java",
+            "dagger/hilt/android/components/ViewModelComponent.java",
+            "dagger/hilt/android/components/package-info.java",
+            "dagger/hilt/android/internal/ThreadUtil.java",
+            "dagger/hilt/android/internal/builders/ActivityRetainedComponentBuilder.java",
+            "dagger/hilt/android/internal/builders/ViewModelComponentBuilder.java",
+            "dagger/hilt/android/internal/lifecycle/DefaultViewModelFactories.java",
+            "dagger/hilt/android/internal/lifecycle/HiltViewModelFactory.java",
+            "dagger/hilt/android/internal/lifecycle/HiltViewModelMap.java",
+            "dagger/hilt/android/internal/managers/ActivityRetainedComponentManager.java",
+            "dagger/hilt/android/internal/migration/HasCustomInject.java",
+            "dagger/hilt/android/internal/migration/InjectedByHilt.java",
+            "dagger/hilt/android/internal/modules/ActivityModule.java",
+            "dagger/hilt/android/lifecycle/HiltViewModel.java",
+            "dagger/hilt/android/migration/OptionalInject.java",
+            "dagger/hilt/android/migration/OptionalInjectCheck.java",
+            "dagger/hilt/android/migration/package-info.java",
+            "dagger/hilt/android/package-info.java",
+            "dagger/hilt/android/qualifiers/ActivityContext.java",
+            "dagger/hilt/android/qualifiers/ApplicationContext.java",
+            "dagger/hilt/android/qualifiers/package-info.java",
+            "dagger/hilt/android/scopes/ActivityRetainedScoped.java",
+            "dagger/hilt/android/scopes/ActivityScoped.java",
+            "dagger/hilt/android/scopes/FragmentScoped.java",
+            "dagger/hilt/android/scopes/ServiceScoped.java",
+            "dagger/hilt/android/scopes/ViewModelScoped.java",
+            "dagger/hilt/android/scopes/ViewScoped.java",
+            "dagger/hilt/android/scopes/package-info.java"
+          ],
+          "sha256": "e13368c3aa81ac01c47788ee79f989ef7f3f3abefda9b3f59f6fd85fce3cc02b"
+        },
+        {
+          "entries": [
+            "dagger/hilt/android/ViewModelLifecycle.java",
+            "dagger/hilt/android/internal/lifecycle/RetainedLifecycleImpl.java",
+            "dagger/hilt/android/lifecycle/RetainedLifecycle.java",
+            "dagger/hilt/android/lifecycle/package-info.java"
+          ],
+          "sha256": "ef15c20c27f7341cb5cd22d9fa9d9c7ced6de8a331ec526eaf1c6822ddbfac5d"
+        },
+        {
+          "entries": [
+            "dagger/hilt/android/AndroidEntryPoint.java",
+            "dagger/hilt/android/components/ActivityComponent.java",
+            "dagger/hilt/android/components/FragmentComponent.java",
+            "dagger/hilt/android/components/ServiceComponent.java",
+            "dagger/hilt/android/components/ViewComponent.java",
+            "dagger/hilt/android/components/ViewWithFragmentComponent.java",
+            "dagger/hilt/android/internal/builders/ActivityComponentBuilder.java",
+            "dagger/hilt/android/internal/builders/FragmentComponentBuilder.java",
+            "dagger/hilt/android/internal/builders/ServiceComponentBuilder.java",
+            "dagger/hilt/android/internal/builders/ViewComponentBuilder.java",
+            "dagger/hilt/android/internal/builders/ViewWithFragmentComponentBuilder.java",
+            "dagger/hilt/android/internal/managers/ActivityComponentManager.java",
+            "dagger/hilt/android/internal/managers/ApplicationComponentManager.java",
+            "dagger/hilt/android/internal/managers/BroadcastReceiverComponentManager.java",
+            "dagger/hilt/android/internal/managers/ComponentSupplier.java",
+            "dagger/hilt/android/internal/managers/FragmentComponentManager.java",
+            "dagger/hilt/android/internal/managers/ServiceComponentManager.java",
+            "dagger/hilt/android/internal/managers/ViewComponentManager.java",
+            "dagger/hilt/android/internal/modules/ApplicationContextModule.java",
+            "dagger/hilt/internal/ComponentEntryPoint.java",
+            "dagger/hilt/internal/GeneratedEntryPoint.java"
+          ],
+          "sha256": "fd965436775a84f08bda58b8380d5e018eedf30e86d649dfda4ff062b19ac826"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "cf5032193be527e1ab8034681ea8ddd5d895377e3d47ecf2e36066cb0e90845f",
+      "source_files_with_headers": 76,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/com/google/dagger/hilt-android/2.57.2/hilt-android-2.57.2-sources.jar"
+    },
+    {
+      "bytes": 25859,
+      "coordinate": "com.google.dagger:hilt-core:2.57.2",
+      "copyright_headers": [
+        {
+          "entries": [
+            "dagger/hilt/internal/TestSingletonComponent.java"
+          ],
+          "sha256": "51728edbc17b4580d576906dcfbeeb57ab1792dcf991198f148ba5ac9fff16bb"
+        },
+        {
+          "entries": [
+            "dagger/hilt/codegen/OriginatingElement.java",
+            "dagger/hilt/codegen/package-info.java",
+            "dagger/hilt/components/SingletonComponent.java",
+            "dagger/hilt/components/package-info.java",
+            "dagger/hilt/internal/GeneratedComponentManagerHolder.java",
+            "dagger/hilt/internal/Preconditions.java",
+            "dagger/hilt/internal/UnsafeCasts.java",
+            "dagger/hilt/internal/aliasof/AliasOfPropagatedData.java",
+            "dagger/hilt/migration/AliasOf.java",
+            "dagger/hilt/migration/DisableInstallInCheck.java",
+            "dagger/hilt/migration/package-info.java",
+            "dagger/hilt/package-info.java"
+          ],
+          "sha256": "e13368c3aa81ac01c47788ee79f989ef7f3f3abefda9b3f59f6fd85fce3cc02b"
+        },
+        {
+          "entries": [
+            "dagger/hilt/DefineComponent.java",
+            "dagger/hilt/EntryPoint.java",
+            "dagger/hilt/EntryPoints.java",
+            "dagger/hilt/GeneratesRootInput.java",
+            "dagger/hilt/InstallIn.java",
+            "dagger/hilt/internal/GeneratedComponent.java",
+            "dagger/hilt/internal/GeneratedComponentManager.java",
+            "dagger/hilt/internal/definecomponent/DefineComponentClasses.java",
+            "dagger/hilt/internal/definecomponent/DefineComponentNoParent.java",
+            "dagger/hilt/internal/generatesrootinput/GeneratesRootInputPropagatedData.java",
+            "dagger/hilt/processor/internal/aggregateddeps/AggregatedDeps.java"
+          ],
+          "sha256": "fd965436775a84f08bda58b8380d5e018eedf30e86d649dfda4ff062b19ac826"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "ef52122c4d22a7fa69119a9448fe4f1a2ad19436b7cea4099365a4cc9b459068",
+      "source_files_with_headers": 24,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/com/google/dagger/hilt-core/2.57.2/hilt-core-2.57.2-sources.jar"
+    },
+    {
+      "bytes": 4021,
+      "coordinate": "com.google.guava:listenablefuture:1.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "com/google/common/util/concurrent/ListenableFuture.java"
+          ],
+          "sha256": "3401916a213ab1d1518c336719bf249bdf4d6554f681f0f8653dc576550c00f8"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "3d1bd8d4a39b293612a40e547ec51d9ce34fa638d7adeae83871cdbe2923b161",
+      "source_files_with_headers": 1,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 3949,
+      "coordinate": "com.jakewharton.timber:timber:5.0.1",
+      "copyright_headers": [],
+      "notice_entries": [],
+      "sha256": "c07b803962af17d51f301dee6500af849b15c2643265c2879269d4e1baaa6ca3",
+      "source_files_with_headers": 0,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/com/jakewharton/timber/timber/5.0.1/timber-5.0.1-sources.jar"
+    },
+    {
+      "bytes": 24847,
+      "coordinate": "com.mcxiaoke.koi:core:0.5.5",
+      "copyright_headers": [],
+      "notice_entries": [],
+      "sha256": "bc1eb5179e118367bcfaeae8f1a991c4c9d1a5c6708106d60a4654d12138c0b3",
+      "source_files_with_headers": 0,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/com/mcxiaoke/koi/core/0.5.5/core-0.5.5-sources.jar"
+    },
+    {
+      "bytes": 179241,
+      "coordinate": "com.squareup.okio:okio-jvm:3.9.1",
+      "copyright_headers": [
+        {
+          "entries": [
+            "jvmMain/okio/FileSystem.kt",
+            "jvmMain/okio/JvmFileHandle.kt",
+            "jvmMain/okio/internal/ResourceFileSystem.kt",
+            "zlibMain/okio/internal/FixedLengthSource.kt",
+            "commonMain/okio/FileHandle.kt",
+            "commonMain/okio/internal/FileSystem.kt"
+          ],
+          "sha256": "163d51764ccdcb8749c914f8f7d20c9a193ad8efc97b57e33babacedfdb15a58"
+        },
+        {
+          "entries": [
+            "commonMain/okio/internal/RealBufferedSink.kt",
+            "commonMain/okio/internal/RealBufferedSource.kt",
+            "commonMain/okio/internal/SegmentedByteString.kt"
+          ],
+          "sha256": "2ce5c9740464608b7259d784cf98c93bd7440ee08ade32735b099053c76f1fc5"
+        },
+        {
+          "entries": [
+            "jvmMain/okio/JvmSystemFileSystem.kt",
+            "jvmMain/okio/NioSystemFileSystem.kt",
+            "jvmMain/okio/Path.kt",
+            "commonMain/okio/ExperimentalFileSystem.kt",
+            "commonMain/okio/FileMetadata.kt",
+            "commonMain/okio/FileSystem.kt",
+            "commonMain/okio/ForwardingFileSystem.kt",
+            "commonMain/okio/HashingSink.kt",
+            "commonMain/okio/HashingSource.kt",
+            "commonMain/okio/Path.kt",
+            "commonMain/okio/internal/Path.kt"
+          ],
+          "sha256": "2fc744d4fe68fc302503c938aa6d8481ff6466f8490d3ee2823977e20d68a2b5"
+        },
+        {
+          "entries": [
+            "zlibMain/okio/ZipFileSystem.kt",
+            "zlibMain/okio/internal/ZipEntry.kt",
+            "zlibMain/okio/internal/ZipFiles.kt"
+          ],
+          "sha256": "32235a65b50f13cb98f1f60098ffa1141e8b61987165952f97300476b44d2b2e"
+        },
+        {
+          "entries": [
+            "jvmMain/okio/DeprecatedUpgrade.kt",
+            "jvmMain/okio/Throttler.kt",
+            "commonMain/okio/PeekSource.kt"
+          ],
+          "sha256": "425dc2c8bb43d0f14c1299ded8ff74c5a75cb52aa8df763049c70086c925a009"
+        },
+        {
+          "entries": [
+            "jvmMain/okio/NioFileSystemFileHandle.kt",
+            "jvmMain/okio/NioFileSystemWrappingFileSystem.kt"
+          ],
+          "sha256": "5c410b9c40c7aff46fc39115292eb304fb1d1150794d9c82e6955791bd1e1aa9"
+        },
+        {
+          "entries": [
+            "commonMain/okio/Base64.kt"
+          ],
+          "sha256": "6860b687cdee19b777f075dfe66a0234d9da6f8a362da8e1d05db124a919d2e1"
+        },
+        {
+          "entries": [
+            "zlibMain/okio/Deflater.kt",
+            "zlibMain/okio/DeflaterSink.kt",
+            "zlibMain/okio/Inflater.kt",
+            "zlibMain/okio/InflaterSource.kt",
+            "zlibMain/okio/internal/CRC32.kt"
+          ],
+          "sha256": "6a31c63ce55eb9a3e0c769dc9844113f33d40bf7ac5394346b2f77a9493e8843"
+        },
+        {
+          "entries": [
+            "commonMain/okio/ByteString.kt",
+            "commonMain/okio/CommonPlatform.kt",
+            "commonMain/okio/Util.kt",
+            "commonMain/okio/internal/ByteString.kt"
+          ],
+          "sha256": "78177b29efec4ee82336cbb78d813a1e1fba0c95b4a779faa0a18048c7667892"
+        },
+        {
+          "entries": [
+            "commonMain/okio/Utf8.kt"
+          ],
+          "sha256": "83d1b0a8e4c763c237e333542ff2ca70192132f42faf0b15471c2d5dfdf5f3f2"
+        },
+        {
+          "entries": [
+            "jvmMain/okio/CipherSink.kt",
+            "jvmMain/okio/CipherSource.kt"
+          ],
+          "sha256": "9001703dd4c0d381a1be226a5eac6571c20d694300138eb84866390a86515c97"
+        },
+        {
+          "entries": [
+            "jvmMain/okio/ForwardingTimeout.kt",
+            "jvmMain/okio/SegmentedByteString.kt",
+            "commonMain/okio/SegmentedByteString.kt"
+          ],
+          "sha256": "9d73d5cde39a006f0b9425113d2f272c33e0c11effa09f781b5f53a72834de5c"
+        },
+        {
+          "entries": [
+            "jvmMain/okio/HashingSink.kt",
+            "jvmMain/okio/HashingSource.kt",
+            "jvmMain/okio/Pipe.kt",
+            "commonMain/okio/Options.kt"
+          ],
+          "sha256": "a2b74db9a7a4f4077a1c9587c6abed34e2d3b0da93fd95135c679724cbb18dd0"
+        },
+        {
+          "entries": [
+            "jvmMain/okio/ByteString.kt"
+          ],
+          "sha256": "b17cebe899ccc1d50114edf52a37d695178ad44790699eb3b879f28f8f6fc006"
+        },
+        {
+          "entries": [
+            "commonMain/okio/Buffer.kt",
+            "commonMain/okio/BufferedSink.kt",
+            "commonMain/okio/BufferedSource.kt",
+            "commonMain/okio/Okio.kt",
+            "commonMain/okio/RealBufferedSink.kt",
+            "commonMain/okio/RealBufferedSource.kt",
+            "commonMain/okio/Sink.kt",
+            "commonMain/okio/Source.kt",
+            "commonMain/okio/Timeout.kt",
+            "commonMain/okio/internal/Buffer.kt"
+          ],
+          "sha256": "d9116315e47d6ab8d11d31e76059e35211945a38f9f15c821735bf9cbc4937cb"
+        },
+        {
+          "entries": [
+            "commonMain/okio/TypedOptions.kt",
+            "commonMain/okio/internal/BufferedSource.kt"
+          ],
+          "sha256": "df3dabe237fb501ffae441fd1f2c368f8aa3c34ee4c41ef2caa4f549e37a7ac5"
+        },
+        {
+          "entries": [
+            "jvmMain/okio/AsyncTimeout.kt",
+            "jvmMain/okio/Buffer.kt",
+            "jvmMain/okio/BufferedSink.kt",
+            "jvmMain/okio/BufferedSource.kt",
+            "jvmMain/okio/DeflaterSink.kt",
+            "jvmMain/okio/ForwardingSink.kt",
+            "jvmMain/okio/ForwardingSource.kt",
+            "jvmMain/okio/InflaterSource.kt",
+            "jvmMain/okio/JvmOkio.kt",
+            "jvmMain/okio/RealBufferedSink.kt",
+            "jvmMain/okio/RealBufferedSource.kt",
+            "jvmMain/okio/SegmentPool.kt",
+            "jvmMain/okio/Sink.kt",
+            "jvmMain/okio/Timeout.kt",
+            "zlibMain/okio/GzipSink.kt",
+            "zlibMain/okio/GzipSource.kt",
+            "zlibMain/okio/ZlibOkio.kt",
+            "commonMain/okio/ForwardingSource.kt",
+            "commonMain/okio/Segment.kt",
+            "commonMain/okio/SegmentPool.kt"
+          ],
+          "sha256": "f3ae9775e6e6cc64fc1de9906ab6d108a9586f493b841d00d8eb9a2dcdf63dd3"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "6fe4b3204ad884cdaf52be1e87933dba3a6f7deb135cc44e1181b7f49a3d5414",
+      "source_files_with_headers": 81,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.9.1/okio-jvm-3.9.1-sources.jar"
+    },
+    {
+      "bytes": 10928,
+      "coordinate": "javax.inject:javax.inject:1",
+      "copyright_headers": [
+        {
+          "entries": [
+            "javax/inject/Inject.java",
+            "javax/inject/Named.java",
+            "javax/inject/package-info.java",
+            "javax/inject/Provider.java",
+            "javax/inject/Qualifier.java",
+            "javax/inject/Scope.java",
+            "javax/inject/Singleton.java"
+          ],
+          "sha256": "4c2ca4f32accf793cb748ed69b4cfb4d95e61c442b11a61c3d7e8b71790b3194"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "c4b87ee2911c139c3daf498a781967f1eb2e75bc1a8529a2e7b328a15d0e433e",
+      "source_files_with_headers": 7,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 7200,
+      "coordinate": "org.jetbrains.kotlin:kotlin-android-extensions-runtime:2.1.21",
+      "copyright_headers": [
+        {
+          "entries": [
+            "kotlinx/android/extensions/CacheImplementation.kt",
+            "kotlinx/android/extensions/ContainerOptions.kt",
+            "kotlinx/android/extensions/LayoutContainer.kt",
+            "kotlinx/android/parcel/IgnoredOnParcel.kt",
+            "kotlinx/android/parcel/Parceler.kt",
+            "kotlinx/android/parcel/Parcelize.kt",
+            "kotlinx/android/parcel/RawValue.kt",
+            "kotlinx/android/parcel/TypeParceler.kt",
+            "kotlinx/android/parcel/WriteWith.kt"
+          ],
+          "sha256": "bf07db813d204a4f09e1738e9d2c4755ca6c6e00dcf8fe6df35166d6d12e02da"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "418ea1adaaaf4537d180cc25e0b1c0d02a54fa3a38f88bd7625eb2307aa447dd",
+      "source_files_with_headers": 9,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-android-extensions-runtime/2.1.21/kotlin-android-extensions-runtime-2.1.21-sources.jar"
+    },
+    {
+      "bytes": 6891,
+      "coordinate": "org.jetbrains.kotlin:kotlin-parcelize-runtime:2.1.21",
+      "copyright_headers": [
+        {
+          "entries": [
+            "kotlinx/parcelize/parcelableCreator.kt"
+          ],
+          "sha256": "b78b570c391fe81f8eb5d8c9097adbc76ed6260accdde523e6b4a5572afde0b2"
+        },
+        {
+          "entries": [
+            "kotlinx/parcelize/IgnoredOnParcel.kt",
+            "kotlinx/parcelize/Parceler.kt",
+            "kotlinx/parcelize/Parcelize.kt",
+            "kotlinx/parcelize/RawValue.kt",
+            "kotlinx/parcelize/TypeParceler.kt",
+            "kotlinx/parcelize/WriteWith.kt"
+          ],
+          "sha256": "bf07db813d204a4f09e1738e9d2c4755ca6c6e00dcf8fe6df35166d6d12e02da"
+        },
+        {
+          "entries": [
+            "kotlinx/parcelize/DataClass.kt",
+            "kotlinx/parcelize/DirectInitializerMarker.kt",
+            "kotlinx/parcelize/Experimental.kt"
+          ],
+          "sha256": "e2047ed7177b71a0e09d4bfbd8f812a2d1567a36d8c5778d8d31ddda9a440dda"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "e36e2dc99f143bfc20e2d3896c2c1b974674aacd2874aeec4ee1b89f0d43145f",
+      "source_files_with_headers": 10,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-parcelize-runtime/2.1.21/kotlin-parcelize-runtime-2.1.21-sources.jar"
+    },
+    {
+      "bytes": 736145,
+      "coordinate": "org.jetbrains.kotlin:kotlin-reflect:2.1.21",
+      "copyright_headers": [
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/container/PlatformSpecificExtension.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ScopesHolderForClass.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/ModuleAwareClassDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/checker/KotlinTypeRefiner.kt"
+          ],
+          "sha256": "1f1c6453f983ec3ef7d4695cc1830646237c3ac0716e8af70f215f9b51b334b1"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/builtins/DefaultBuiltIns.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/functions/BuiltInFictitiousFunctionClassFactory.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/functions/FunctionClassScope.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/functions/FunctionInvokeDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/CallableDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/CallableMemberDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ClassOrPackageFragmentDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ConstUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DeclarationDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DeclarationDescriptorNonRoot.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DeclarationDescriptorVisitor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DeclarationDescriptorWithSource.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DeclarationDescriptorWithVisibility.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DescriptorVisibility.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/MemberDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ModuleDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/Named.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/PackageFragmentDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/PackageFragmentProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/PackageFragmentProviderImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/PackageViewDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ParameterDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/PropertyAccessorDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/PropertyDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/PropertyGetterDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/PropertySetterDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ReceiverParameterDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ScriptDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/SimpleFunctionDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/SupertypeLoopChecker.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/TypeParameterDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ValueParameterDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/VariableAccessorDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/VariableDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/VariableDescriptorWithAccessors.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/typeParameterUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/AnnotatedImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/AnnotationArgumentVisitor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/AnnotationDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/AnnotationDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/AnnotationWithTarget.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/KotlinRetention.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/annotationUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/AbstractLazyTypeParameterDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/AbstractReceiverParameterDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/ClassDescriptorBase.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/CompositePackageFragmentProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/DeclarationDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/DeclarationDescriptorNonRootImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/DeclarationDescriptorVisitorEmptyBodies.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/LazyClassReceiverParameterDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/LazyPackageViewDescriptorImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/ModuleDescriptorImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/PackageFragmentDescriptorImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/PropertyAccessorDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/PropertyGetterDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/PropertySetterDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/ReceiverParameterDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/SimpleFunctionDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/SubpackagesScope.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/TypeParameterDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/ValueParameterDescriptorImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/VariableDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/VariableDescriptorWithInitializerImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/components/ReflectAnnotationSource.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/components/RuntimeErrorReporter.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaElement.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaModifierListOwner.kt",
+            "kotlin/reflect/jvm/internal/impl/incremental/utils.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/FieldOverridabilityCondition.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/JavaDescriptorVisibilities.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/JavaIncompatibilityRulesOverridabilityCondition.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/specialBuiltinMembers.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/components/DescriptorResolverUtils.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/components/JavaAnnotationMapper.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/components/JavaResolverCache.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/components/SignaturePropagator.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/descriptors/JavaCallableMemberDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/descriptors/JavaClassDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/descriptors/JavaMethodDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/descriptors/JavaPropertyDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/descriptors/util.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/LazyJavaAnnotations.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/LazyJavaPackageFragmentProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/ModuleClassResolver.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/resolvers.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/DeclaredMemberIndex.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/JavaDescriptorUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/LazyJavaPackageFragment.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/LazyJavaStaticScope.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/sources/JavaSourceElementFactory.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/DeserializedDescriptorResolver.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/JavaClassDataFinder.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/KotlinJvmBinaryPackageSourceElement.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/header/ReadKotlinClassHeaderAnnotationVisitor.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/DescriptorFactory.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/ExternalOverridabilityCondition.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/MemberComparator.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/VisibilityUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/overridingUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/constants/ConstantValueFactory.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/constants/constantValues.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/jvm/JavaDescriptorResolver.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/AbstractScopeAdapter.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/ChainedMemberScope.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/InnerClassesScopeWrapper.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/LazyScopeAdapter.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/MemberScope.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/MemberScopeImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/ResolutionScope.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/StaticScopeForKotlinEnum.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/SubstitutingScope.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/AbstractReceiverValue.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/CastImplicitClassReceiver.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/ExtensionReceiver.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/ImplicitClassReceiver.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/ImplicitReceiver.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/Receiver.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/ReceiverValue.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/TransientReceiver.java",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/AnnotationAndConstantLoader.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/AnnotationAndConstantLoaderImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/ClassDeserializer.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/DeserializedClassDataFinder.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/DeserializedPackageFragment.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/ErrorReporter.java",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/LocalClassifierTypeSettings.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/descriptors/DeserializedAnnotations.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/descriptors/DeserializedMemberScope.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/descriptors/DeserializedPackageMemberScope.kt",
+            "kotlin/reflect/jvm/internal/impl/storage/LockBasedStorageManager.java",
+            "kotlin/reflect/jvm/internal/impl/storage/NoLock.java",
+            "kotlin/reflect/jvm/internal/impl/storage/ObservableStorageManager.kt",
+            "kotlin/reflect/jvm/internal/impl/storage/StorageManager.kt",
+            "kotlin/reflect/jvm/internal/impl/storage/storage.kt",
+            "kotlin/reflect/jvm/internal/impl/types/ClassTypeConstructorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/types/CompositionTypeSubstitution.kt",
+            "kotlin/reflect/jvm/internal/impl/types/DescriptorSubstitutor.java",
+            "kotlin/reflect/jvm/internal/impl/types/DisjointKeysUnionTypeSubstitution.kt",
+            "kotlin/reflect/jvm/internal/impl/types/StarProjectionImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeConstructor.java",
+            "kotlin/reflect/jvm/internal/impl/types/TypeProjection.java",
+            "kotlin/reflect/jvm/internal/impl/types/TypeProjectionImpl.java",
+            "kotlin/reflect/jvm/internal/impl/types/checker/TypeCheckerProcedureCallbacksImpl.java",
+            "kotlin/reflect/jvm/internal/impl/types/checker/TypeCheckingProcedureCallbacks.java",
+            "kotlin/reflect/jvm/internal/impl/util/ModuleVisibilityHelper.kt",
+            "kotlin/reflect/jvm/internal/impl/util/scopeUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/SmartSet.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/WrappedValues.java",
+            "kotlin/reflect/jvm/internal/impl/utils/capitalizeDecapitalize.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/collections.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/coreLib.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/exceptionUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/strings.kt",
+            "kotlin/reflect/jvm/KCallablesJvm.kt",
+            "kotlin/reflect/jvm/KClassesJvm.kt",
+            "kotlin/reflect/jvm/ReflectJvmMapping.kt",
+            "kotlin/reflect/jvm/reflectLambda.kt",
+            "kotlin/reflect/jvm/internal/EmptyContainerForLocal.kt",
+            "kotlin/reflect/jvm/internal/FunctionWithAllInvokes.kt",
+            "kotlin/reflect/jvm/internal/KClassImpl.kt",
+            "kotlin/reflect/jvm/internal/KDeclarationContainerImpl.kt",
+            "kotlin/reflect/jvm/internal/KFunctionImpl.kt",
+            "kotlin/reflect/jvm/internal/KPackageImpl.kt",
+            "kotlin/reflect/jvm/internal/KParameterImpl.kt",
+            "kotlin/reflect/jvm/internal/KProperty0Impl.kt",
+            "kotlin/reflect/jvm/internal/KProperty1Impl.kt",
+            "kotlin/reflect/jvm/internal/KProperty2Impl.kt",
+            "kotlin/reflect/jvm/internal/KTypeImpl.kt",
+            "kotlin/reflect/jvm/internal/ReflectProperties.java",
+            "kotlin/reflect/jvm/internal/ReflectionObjectRenderer.kt",
+            "kotlin/reflect/jvm/internal/RuntimeTypeMapper.kt",
+            "kotlin/reflect/jvm/internal/moduleByClassLoader.kt",
+            "kotlin/reflect/jvm/internal/util.kt"
+          ],
+          "sha256": "3af858fc83088f11647ba3e0aa03e03edd30b3d6f3c4e7342764a5b739dceefe"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/FunctionDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/components/PackagePartScopeCache.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/descriptors/JavaForKotlinOverridePropertyDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/descriptors/PossiblyExternalAnnotationDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/JvmPackagePartProviderBase.kt",
+            "kotlin/reflect/jvm/internal/impl/platform/PlatformSpecificDiagnosticComponents.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/constants/IntegerLiteralTypeConstructor.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/constants/PrimitiveTypeUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/sam/SamConversionResolver.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/sam/SamConversionResolverImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/sam/SamWithReceiverResolver.kt",
+            "kotlin/reflect/jvm/internal/impl/storage/SingleThreadValue.java",
+            "kotlin/reflect/jvm/internal/impl/types/TypeAliasExpander.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeAliasExpansion.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeAliasExpansionReportStrategy.kt",
+            "kotlin/reflect/jvm/internal/impl/types/checker/ClassicTypeSystemContext.kt",
+            "kotlin/reflect/full/KAnnotatedElements.kt"
+          ],
+          "sha256": "417bd21c84f6b6cf6fe0845135eab4f26e5db4be62bc9dcaf346e8e6f957f3df"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaField.kt"
+          ],
+          "sha256": "770531c84110a142e123d120aafe818adfdba72579b5775206fea384b7d809cb"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/descriptors/ClassDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DeclarationDescriptorWithNavigationSubstitute.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DescriptorWithDeprecation.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/NotFoundClasses.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/ClassDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/EnumEntrySyntheticClassDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/LazySubstitutingClassDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/MutableClassDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/DescriptorsJvmAbiUtil.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/LazyJavaClassDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/SyntheticJavaClassDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/renderer/DescriptorRenderer.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/inlineClassesUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/descriptors/DeserializedClassDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeUtils.java"
+          ],
+          "sha256": "87854e767aa4d09f2f6a18c923508eabe032ab3cb5050422a09f49b6c5b0faf8"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/descriptors/ClassConstructorDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ClassifierDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ClassifierDescriptorWithTypeParameters.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/TypeAliasDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ValueDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/Annotations.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/AnnotationsImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/AbstractClassDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/AbstractTypeAliasDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/AbstractTypeParameterDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/EmptyPackageFragmentDesciptor.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/ErasedOverridabilityCondition.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/components/JavaPropertyInitializerEvaluator.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/context.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/JvmPackageScope.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/LazyJavaAnnotationDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/LazyJavaTypeParameterDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/types/JavaTypeResolver.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/types/RawType.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/typeEnhancement/typeEnhancement.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/DeserializationComponentsForJava.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/JavaFlexibleTypeDeserializer.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/methodSignatureBuildingUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/renderer/ClassifierNamePolicy.kt",
+            "kotlin/reflect/jvm/internal/impl/renderer/DescriptorRendererOptionsImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/DescriptorEquivalenceForOverrides.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/OverridingStrategy.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/calls/inference/CapturedTypeConstructor.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/constants/CompileTimeConstant.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/constants/IntegerValueTypeConstructor.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/GivenFunctionsMemberScope.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/TypeIntersectionScope.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/SuperCallReceiverValue.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/AbstractDeserializedPackageFragmentProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/AnnotationDeserializer.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/FlexibleTypeDeserializer.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/MetadataPackageFragmentProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/context.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/descriptors/DeserializedTypeParameterDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/AbstractClassTypeConstructor.java",
+            "kotlin/reflect/jvm/internal/impl/types/AbstractTypeConstructor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/CapturedTypeApproximation.kt",
+            "kotlin/reflect/jvm/internal/impl/types/FunctionPlaceholders.kt",
+            "kotlin/reflect/jvm/internal/impl/types/IntersectionTypeConstructor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/RawType.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeCapabilities.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeProjectionBase.java",
+            "kotlin/reflect/jvm/internal/impl/types/TypeSubstitution.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeSubstitutor.java",
+            "kotlin/reflect/jvm/internal/impl/types/dynamicTypes.kt",
+            "kotlin/reflect/jvm/internal/impl/types/flexibleTypes.kt",
+            "kotlin/reflect/jvm/internal/impl/types/checker/ClassicTypeCheckerState.kt",
+            "kotlin/reflect/jvm/internal/impl/types/checker/KotlinTypeChecker.java",
+            "kotlin/reflect/jvm/internal/impl/types/checker/KotlinTypeCheckerImpl.java",
+            "kotlin/reflect/jvm/internal/impl/types/checker/TypeCheckingProcedure.java",
+            "kotlin/reflect/jvm/internal/impl/types/checker/utils.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/DFS.java",
+            "kotlin/reflect/jvm/internal/impl/utils/SmartList.java",
+            "kotlin/reflect/jvm/internal/impl/utils/functions.kt",
+            "kotlin/reflect/full/KClasses.kt",
+            "kotlin/reflect/full/KClassifiers.kt",
+            "kotlin/reflect/full/KTypes.kt",
+            "kotlin/reflect/full/exceptions.kt",
+            "kotlin/reflect/jvm/KTypesJvm.kt",
+            "kotlin/reflect/jvm/internal/KClassifierImpl.kt",
+            "kotlin/reflect/jvm/internal/KTypeParameterImpl.kt",
+            "kotlin/reflect/jvm/internal/KotlinReflectionInternalError.kt"
+          ],
+          "sha256": "92fe2dd0e41b0844d2f9b5050342ed5188ca445a95dd8166650278a2d10ecf67"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/SuppressJdk6SignatureCheck.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ValidateableDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/mpp/MppJavaImplicitActualizatorMarker.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/StdlibClassFinder.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/annotations/Utils.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/AbstractAnnotationLoader.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/EnumEntriesDeserializationSupport.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/MemoryOptimizedCollectionUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/SmartPrinter.kt",
+            "kotlin/reflect/jvm/internal/calls/ValueClassAwareCaller.kt"
+          ],
+          "sha256": "97dce00ca628c83039b628553ae8f8b4ee886f13b2c2fbbd6e223ff80b2f64a5"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/builtins/CompanionObjectMappingUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/functions/FunctionClassKind.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/jvm/JavaToKotlinClassMapper.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ContractProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DeserializedDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/EffectiveVisibilityUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/synthetic/SyntheticMemberDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/ClassicBuiltinSpecialProperties.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/descriptorBasedTypeSignatureMapping.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/AdditionalClassPartsProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/ResolutionAnchorProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/SealedClassInheritorsProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/annotationsForResolveUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/sam/SamConstructorDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/sam/SamConversionOracle.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/sam/SamTypeAliasConstructorDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/sam/samConstructorUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/ContextClassReceiver.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/synthetic/FunInterfaceConstructorsSyntheticScope.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/ProtoEnumFlagsUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/storage/locks.kt",
+            "kotlin/reflect/jvm/internal/impl/util/CancellationChecker.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/CallOnceFunction.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/addToStdlib.kt",
+            "org/jetbrains/annotations/Nls.java",
+            "kotlin/reflect/jvm/internal/KTypeParameterOwnerImpl.kt"
+          ],
+          "sha256": "b435f6f0d1197e2dbfdc63891b518b09b5149047df84ffa9439831f5638e88de"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/PackageViewDescriptorFactory.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaRecordComponent.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/AbstractBinaryClassAnnotationAndConstantLoader.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/BinaryClassAnnotationAndConstantLoaderImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/OverridingUtilTypeSystemContext.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/jvm/SyntheticJavaPartsProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/receivers/ContextReceiver.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/DynamicTypeDeserializerId.kt",
+            "kotlin/reflect/jvm/internal/impl/types/AnnotationsTypeAttribute.kt",
+            "kotlin/reflect/jvm/internal/impl/types/ClassifierBasedTypeConstructor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/KotlinTypeRefinerImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeAttributeTranslator.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeAttributes.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeParameterUpperBoundEraser.kt",
+            "kotlin/reflect/jvm/internal/impl/types/checker/KotlinTypePreparator.kt",
+            "kotlin/reflect/jvm/internal/impl/types/extensions/TypeAttributeTranslators.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/PerformanceCounter.kt",
+            "kotlin/reflect/jvm/internal/typeOfImpl.kt"
+          ],
+          "sha256": "b78b570c391fe81f8eb5d8c9097adbc76ed6260accdde523e6b4a5572afde0b2"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/builtins/BuiltInsLoader.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/BuiltInsPackageFragment.kt",
+            "kotlin/reflect/jvm/internal/impl/container/DefaultImplementation.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ConstructorDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/DescriptorVisibilities.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/InvalidModuleException.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/ModalityUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/Substitutable.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/findClassInModule.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/annotations/BuiltInAnnotationDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/deserialization/AdditionalClassPartsProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/deserialization/ClassDescriptorFactory.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/deserialization/PlatformDependentDeclarationFilter.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/ClassConstructorDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/DescriptorDerivedFromTypeAlias.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/PropertyDescriptorImpl.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/TypeAliasConstructorDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/components/ReflectJavaClassFinder.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/components/ReflectKotlinClass.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/components/ReflectKotlinClassFinder.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/components/RuntimeModuleData.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/components/RuntimeSourceElementFactory.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaAnnotation.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaAnnotationArguments.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaAnnotationOwner.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaArrayType.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaClass.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaClassifierType.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaConstructor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaMember.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaMethod.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaPackage.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaPrimitiveType.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaType.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaTypeParameter.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaValueParameter.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/ReflectJavaWildcardType.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/runtime/structure/reflectClassUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/AnnotationTypeQualifierResolver.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/JavaClassesTracker.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/utils.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/descriptors/JavaClassConstructorDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/LazyJavaClassMemberScope.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/LazyJavaPackageScope.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/LazyJavaScope.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/descriptors/LazyJavaStaticClassScope.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/typeEnhancement/signatureEnhancement.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/OverridingUtil.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/scopes/SyntheticScopes.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/ContractDeserializer.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/DeserializedPackageFragmentImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/types/KotlinType.kt",
+            "kotlin/reflect/jvm/internal/impl/types/KotlinTypeFactory.kt",
+            "kotlin/reflect/jvm/internal/impl/types/SpecialTypes.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeWithEnhancement.kt",
+            "kotlin/reflect/jvm/internal/impl/types/checker/IntersectionType.kt",
+            "kotlin/reflect/jvm/internal/impl/types/checker/NewCapturedType.kt",
+            "kotlin/reflect/jvm/internal/impl/types/checker/NewKotlinTypeChecker.kt",
+            "kotlin/reflect/jvm/internal/impl/util/modifierChecks.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/numbers.kt",
+            "kotlin/reflect/full/KProperties.kt"
+          ],
+          "sha256": "bf07db813d204a4f09e1738e9d2c4755ca6c6e00dcf8fe6df35166d6d12e02da"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/load/java/components/TypeUsage.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/types/JavaTypeAttributes.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/types/JavaTypeFlexibility.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/types/RawProjectionComputer.kt",
+            "kotlin/reflect/jvm/internal/impl/load/java/lazy/types/RawSubstitution.kt",
+            "kotlin/reflect/jvm/internal/impl/renderer/DescriptorRendererImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/types/ErasureProjectionComputer.kt",
+            "kotlin/reflect/jvm/internal/impl/types/ErasureTypeAttributes.kt",
+            "kotlin/reflect/jvm/internal/impl/types/ErrorUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeParameterErasureOptions.kt",
+            "kotlin/reflect/jvm/internal/impl/types/TypeUsage.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorClassDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorEntity.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorModuleDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorPropertyDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorScope.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorScopeKind.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorType.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorTypeConstructor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorTypeKind.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/LazyWrappedTypeComputationException.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ThrowingScope.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/IDEAPluginsCompatibilityAPI.kt",
+            "kotlin/reflect/jvm/internal/CacheByClass.kt",
+            "kotlin/reflect/jvm/internal/ReflectionFactoryImpl.java",
+            "kotlin/reflect/jvm/internal/SuppressJdk6SignatureCheck.kt",
+            "kotlin/reflect/jvm/internal/caches.kt"
+          ],
+          "sha256": "d29b406a88c0419f5816e7aef86703075ff16587d06678f732f61e02b2465dd5"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/types/TypeUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/CollectionUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/IndentingPrinter.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/Printer.kt",
+            "kotlin/reflect/jvm/internal/impl/utils/formattingHelpers.kt"
+          ],
+          "sha256": "e2047ed7177b71a0e09d4bfbd8f812a2d1567a36d8c5778d8d31ddda9a440dda"
+        },
+        {
+          "entries": [
+            "kotlin/reflect/jvm/internal/impl/builtins/FunctionInterfacePackageFragment.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/KotlinBuiltIns.java",
+            "kotlin/reflect/jvm/internal/impl/builtins/PlatformSpecificCastChecker.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/PlatformToKotlinClassMapper.java",
+            "kotlin/reflect/jvm/internal/impl/builtins/ReflectionTypes.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/UnsignedType.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/functionTypes.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/suspendFunctionTypes.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/functions/FunctionClassDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/functions/FunctionInterfaceFactory.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/jvm/CloneableClassScope.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/jvm/JvmBuiltInClassDescriptorFactory.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/jvm/JvmBuiltIns.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/jvm/JvmBuiltInsCustomizer.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/jvm/JvmBuiltInsPackageFragmentProvider.kt",
+            "kotlin/reflect/jvm/internal/impl/builtins/jvm/mappingUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/FieldDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/FunctionDescriptor.java",
+            "kotlin/reflect/jvm/internal/impl/descriptors/SyntheticPropertyDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/descriptorUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/descriptors/impl/FieldDescriptorImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/ModuleMappingUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/load/kotlin/methodSignatureMapping.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/DescriptorUtils.java",
+            "kotlin/reflect/jvm/internal/impl/resolve/DescriptorUtils.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/deprecation/DescriptorBasedDeprecationInfo.kt",
+            "kotlin/reflect/jvm/internal/impl/resolve/jvm/inlineClassManglingRules.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/DeserializationConfiguration.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/MemberDeserializer.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/TypeDeserializer.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/suspendFunctionTypeUtil.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/builtins/BuiltInsLoaderImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/builtins/BuiltInsPackageFragmentImpl.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/builtins/BuiltInsResourceLoader.kt",
+            "kotlin/reflect/jvm/internal/impl/serialization/deserialization/descriptors/DeserializedMemberDescriptor.kt",
+            "kotlin/reflect/jvm/internal/impl/types/StubTypes.kt",
+            "kotlin/reflect/jvm/internal/impl/types/error/ErrorFunctionDescriptor.kt",
+            "kotlin/reflect/full/KCallables.kt",
+            "kotlin/reflect/jvm/internal/KCallableImpl.kt",
+            "kotlin/reflect/jvm/internal/KPropertyImpl.kt",
+            "kotlin/reflect/jvm/internal/Util.java",
+            "kotlin/reflect/jvm/internal/calls/AnnotationConstructorCaller.kt",
+            "kotlin/reflect/jvm/internal/calls/Caller.kt",
+            "kotlin/reflect/jvm/internal/calls/CallerImpl.kt",
+            "kotlin/reflect/jvm/internal/calls/InternalUnderlyingValOfInlineClass.kt",
+            "kotlin/reflect/jvm/internal/calls/ThrowingCaller.kt"
+          ],
+          "sha256": "f50ca6aa79045374440f42aa6233e36d1215bceb0fcf93b09f34e2561563365f"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "39ec728e9f2169c9beaaa66d58ec593b21e489a3fb39d36fb736bcda771e0adb",
+      "source_files_with_headers": 472,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.1.21/kotlin-reflect-2.1.21-sources.jar"
+    },
+    {
+      "bytes": 727777,
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.3.10",
+      "copyright_headers": [
+        {
+          "entries": [
+            "jvmMain/kotlin/reflect/KDeclarationContainer.kt",
+            "jvmMain/kotlin/reflect/KParameter.kt"
+          ],
+          "sha256": "3af858fc83088f11647ba3e0aa03e03edd30b3d6f3c4e7342764a5b739dceefe"
+        },
+        {
+          "entries": [
+            "commonMain/kotlin/collections/UArraySorting.kt",
+            "commonMain/kotlin/ranges/Range.kt",
+            "commonMain/kotlin/reflect/KClasses.kt",
+            "commonMain/kotlin/reflect/KClassifier.kt",
+            "commonMain/kotlin/reflect/KTypeParameter.kt",
+            "commonMain/kotlin/reflect/KVariance.kt",
+            "commonMain/kotlin/reflect/typeOf.kt",
+            "commonMain/kotlin/text/Appendable.kt",
+            "commonMain/kotlin/text/CharacterCodingException.kt",
+            "commonMain/kotlin/time/ExperimentalTime.kt",
+            "commonMain/kotlin/util/Numbers.kt",
+            "jvmMain/kotlin/reflect/KAnnotatedElement.kt",
+            "jvmMain/kotlin/reflect/KClass.kt",
+            "jvmMain/kotlin/reflect/KClassesImpl.kt",
+            "jvmMain/kotlin/reflect/KProperty.kt",
+            "jvmMain/kotlin/reflect/KType.kt",
+            "jvmMain/kotlin/reflect/TypesJVM.kt",
+            "jvmMain/kotlin/jvm/internal/KTypeBase.kt",
+            "jvmMain/kotlin/jvm/internal/TypeReference.kt"
+          ],
+          "sha256": "417bd21c84f6b6cf6fe0845135eab4f26e5db4be62bc9dcaf346e8e6f957f3df"
+        },
+        {
+          "entries": [
+            "commonMain/generated/_Arrays.kt",
+            "commonMain/generated/_Collections.kt",
+            "commonMain/generated/_Comparisons.kt",
+            "commonMain/generated/_Maps.kt",
+            "commonMain/generated/_Ranges.kt",
+            "commonMain/generated/_Sequences.kt",
+            "commonMain/generated/_Sets.kt",
+            "commonMain/generated/_Strings.kt",
+            "commonMain/generated/_UArrays.kt",
+            "commonMain/generated/_UCollections.kt",
+            "commonMain/generated/_UComparisons.kt",
+            "commonMain/generated/_URanges.kt",
+            "commonMain/generated/_USequences.kt",
+            "commonMain/kotlin/collections/CollectionsH.kt",
+            "commonMain/kotlin/annotations/ReturnValue.kt",
+            "commonMain/kotlin/collections/ArrayDeque.kt",
+            "commonMain/kotlin/concurrent/atomics/AtomicArrays.common.kt",
+            "commonMain/kotlin/concurrent/atomics/Atomics.common.kt",
+            "commonMain/kotlin/contextParameters/ContextOf.kt",
+            "commonMain/kotlin/contextParameters/ExperimentalContextParameters.kt",
+            "commonMain/kotlin/experimental/ExpectRefinement.kt",
+            "commonMain/kotlin/internal/serializationUtil.kt",
+            "commonMain/kotlin/time/Clocks.kt",
+            "commonMain/kotlin/time/Duration.kt",
+            "commonMain/kotlin/time/DurationUnit.kt",
+            "jvmMain/generated/_ArraysJvm.kt",
+            "jvmMain/generated/_CollectionsJvm.kt",
+            "jvmMain/generated/_ComparisonsJvm.kt",
+            "jvmMain/generated/_MapsJvm.kt",
+            "jvmMain/generated/_SequencesJvm.kt",
+            "jvmMain/generated/_StringsJvm.kt",
+            "jvmMain/generated/_UArraysJvm.kt",
+            "jvmMain/kotlin/coroutines/jvm/internal/GeneratedCodeMarkers.kt",
+            "jvmMain/kotlin/internal/serializationUtil.kt",
+            "jvmMain/kotlin/jvm/internal/BoxingConstructorMarker.kt",
+            "jvmMain/kotlin/AtomicArrays.kt",
+            "jvmMain/kotlin/Atomics.kt"
+          ],
+          "sha256": "8f25d70eb70e58bddb251b3162d34cb524a566eb0f92a07accfd72d4ca41a1d5"
+        },
+        {
+          "entries": [
+            "jvmMain/kotlin/reflect/KVisibility.kt"
+          ],
+          "sha256": "92fe2dd0e41b0844d2f9b5050342ed5188ca445a95dd8166650278a2d10ecf67"
+        },
+        {
+          "entries": [
+            "commonMain/generated/_OneToManyTitlecaseMappings.kt",
+            "commonMain/kotlin/collections/Collections.kt",
+            "commonMain/kotlin/collections/Maps.kt",
+            "commonMain/kotlin/collections/ReversedViews.kt",
+            "commonMain/kotlin/collections/Sets.kt",
+            "commonMain/kotlin/enums/EnumEntries.kt",
+            "commonMain/kotlin/io/encoding/ExperimentalEncodingApi.kt",
+            "commonMain/kotlin/text/HexExtensions.kt",
+            "commonMain/kotlin/text/HexFormat.kt",
+            "commonMain/kotlin/text/Indent.kt",
+            "commonMain/kotlin/text/UHexExtensions.kt",
+            "commonMain/kotlin/uuid/ExperimentalUuidApi.kt",
+            "commonMain/kotlin/UnsignedCommon.kt",
+            "jvmMain/kotlin/collections/CollectionsJVM.kt",
+            "jvmMain/kotlin/collections/MapsJVM.kt",
+            "jvmMain/kotlin/collections/SetsJVM.kt",
+            "jvmMain/kotlin/enums/EnumEntriesJVM.kt",
+            "jvmMain/kotlin/internal/PlatformImplementations.kt",
+            "jvmMain/kotlin/io/encoding/Base64JVM.kt",
+            "jvmMain/kotlin/text/CharCategoryJVM.kt",
+            "jvmMain/kotlin/text/CharDirectionality.kt",
+            "jvmMain/kotlin/util/UnsignedJVM.kt"
+          ],
+          "sha256": "97dce00ca628c83039b628553ae8f8b4ee886f13b2c2fbbd6e223ff80b2f64a5"
+        },
+        {
+          "entries": [
+            "commonMain/kotlin/Comparator.kt",
+            "commonMain/kotlin/ExceptionsH.kt",
+            "commonMain/kotlin/KotlinH.kt",
+            "commonMain/kotlin/collections/AbstractMutableCollection.kt",
+            "commonMain/kotlin/collections/AbstractMutableList.kt",
+            "commonMain/kotlin/collections/AbstractMutableMap.kt",
+            "commonMain/kotlin/collections/AbstractMutableSet.kt",
+            "commonMain/kotlin/annotations/Inference.kt",
+            "commonMain/kotlin/annotations/Throws.kt",
+            "commonMain/kotlin/collections/AbstractCollection.kt",
+            "commonMain/kotlin/collections/AbstractList.kt",
+            "commonMain/kotlin/collections/AbstractMap.kt",
+            "commonMain/kotlin/collections/AbstractSet.kt",
+            "commonMain/kotlin/collections/MapAccessors.kt",
+            "commonMain/kotlin/collections/MutableCollections.kt",
+            "commonMain/kotlin/collections/Sequences.kt",
+            "commonMain/kotlin/coroutines/Continuation.kt",
+            "commonMain/kotlin/coroutines/CoroutineContextImpl.kt",
+            "commonMain/kotlin/coroutines/cancellation/CancellationExceptionH.kt",
+            "commonMain/kotlin/coroutines/intrinsics/Intrinsics.kt",
+            "commonMain/kotlin/properties/Interfaces.kt",
+            "commonMain/kotlin/properties/PropertyReferenceDelegates.kt",
+            "commonMain/kotlin/reflect/KClass.kt",
+            "commonMain/kotlin/reflect/KType.kt",
+            "commonMain/kotlin/reflect/KTypeProjection.kt",
+            "commonMain/kotlin/text/CharCategory.kt",
+            "commonMain/kotlin/text/StringBuilder.kt",
+            "commonMain/kotlin/util/DeepRecursive.kt",
+            "commonMain/kotlin/util/KotlinVersion.kt",
+            "jvmMain/kotlin/collections/AbstractMutableCollection.kt",
+            "jvmMain/kotlin/collections/AbstractMutableList.kt",
+            "jvmMain/kotlin/collections/AbstractMutableMap.kt",
+            "jvmMain/kotlin/collections/AbstractMutableSet.kt",
+            "jvmMain/kotlin/collections/MutableCollectionsJVM.kt",
+            "jvmMain/kotlin/concurrent/Locks.kt",
+            "jvmMain/kotlin/coroutines/cancellation/CancellationException.kt",
+            "jvmMain/kotlin/io/files/Utils.kt",
+            "jvmMain/kotlin/util/BigDecimals.kt",
+            "jvmMain/kotlin/util/Exceptions.kt",
+            "jvmMain/kotlin/Throws.kt",
+            "jvmMain/kotlin/jvm/internal/AdaptedFunctionReference.java",
+            "jvmMain/kotlin/jvm/internal/FunInterfaceConstructorReference.java",
+            "jvmMain/kotlin/jvm/internal/FunctionAdapter.java",
+            "jvmMain/kotlin/jvm/internal/TypeParameterReference.kt",
+            "jvmMain/jdk7/kotlin/internal/jdk7/JDK7PlatformImplementations.kt",
+            "jvmMain/jdk7/kotlin/io/path/ExperimentalPathApi.kt"
+          ],
+          "sha256": "b435f6f0d1197e2dbfdc63891b518b09b5149047df84ffa9439831f5638e88de"
+        },
+        {
+          "entries": [
+            "commonMain/kotlin/JvmAnnotationsH.kt",
+            "commonMain/kotlin/CharCode.kt",
+            "commonMain/kotlin/annotations/NativeAnnotations.kt",
+            "commonMain/kotlin/comparisons/compareTo.kt",
+            "commonMain/kotlin/random/Random.kt",
+            "commonMain/kotlin/random/URandom.kt",
+            "commonMain/kotlin/text/Char.kt",
+            "commonMain/kotlin/text/Strings.kt",
+            "commonMain/kotlin/UMath.kt",
+            "commonMain/kotlin/UNumbers.kt",
+            "commonMain/kotlin/UProgressionUtil.kt",
+            "commonMain/kotlin/UStrings.kt",
+            "jvmMain/kotlin/CharCodeJVM.kt",
+            "jvmMain/kotlin/collections/builders/ListBuilder.kt",
+            "jvmMain/kotlin/collections/builders/MapBuilder.kt",
+            "jvmMain/kotlin/collections/builders/SetBuilder.kt",
+            "jvmMain/kotlin/text/CharJVM.kt",
+            "jvmMain/kotlin/text/StringsJVM.kt",
+            "jvmMain/kotlin/text/regex/Regex.kt",
+            "jvmMain/kotlin/time/DurationJvm.kt",
+            "jvmMain/kotlin/time/DurationUnitJvm.kt",
+            "jvmMain/kotlin/jvm/internal/RepeatableContainer.java",
+            "jvmMain/kotlin/jvm/internal/SerializedIr.kt",
+            "jvmMain/jdk7/kotlin/io/path/PathReadWrite.kt",
+            "jvmMain/jdk7/kotlin/io/path/PathTreeWalk.kt",
+            "jvmMain/jdk7/kotlin/io/path/PathUtils.kt",
+            "jvmMain/jdk8/kotlin/annotations/JvmRepeatable.kt",
+            "jvmMain/jdk8/kotlin/time/DurationConversions.kt"
+          ],
+          "sha256": "b78b570c391fe81f8eb5d8c9097adbc76ed6260accdde523e6b4a5572afde0b2"
+        },
+        {
+          "entries": [
+            "jvmMain/jdk8/kotlin/collections/Collections.kt",
+            "jvmMain/jdk8/kotlin/internal/jdk8/JDK8PlatformImplementations.kt",
+            "jvmMain/jdk8/kotlin/streams/Streams.kt"
+          ],
+          "sha256": "bf07db813d204a4f09e1738e9d2c4755ca6c6e00dcf8fe6df35166d6d12e02da"
+        },
+        {
+          "entries": [
+            "commonMain/kotlin/experimental/ExperimentalNativeApi.kt"
+          ],
+          "sha256": "cd3cfb7e2ada97740fb20d20c0b251754e8cd763b5ef103860ec1e814cfafeea"
+        },
+        {
+          "entries": [
+            "commonMain/kotlin/MathH.kt",
+            "commonMain/kotlin/AutoCloseable.kt",
+            "commonMain/kotlin/annotations/NativeConcurrentAnnotations.kt",
+            "commonMain/kotlin/annotations/OptIn.kt",
+            "commonMain/kotlin/comparisons/Comparisons.kt",
+            "commonMain/kotlin/concurrent/Volatile.kt",
+            "commonMain/kotlin/experimental/ExperimentalObjCName.kt",
+            "commonMain/kotlin/experimental/ExperimentalObjCRefinement.kt",
+            "commonMain/kotlin/io/encoding/Base64.kt",
+            "commonMain/kotlin/time/TimeSource.kt",
+            "commonMain/kotlin/time/longSaturatedMath.kt",
+            "jvmMain/kotlin/concurrent/Volatile.kt",
+            "jvmMain/kotlin/enums/EnumEntriesSerializationProxy.kt",
+            "jvmMain/kotlin/io/encoding/Base64IOStream.kt",
+            "jvmMain/kotlin/text/regex/RegexExtensions.kt",
+            "jvmMain/kotlin/time/MonoTimeSource.kt",
+            "jvmMain/kotlin/util/MathJVM.kt",
+            "jvmMain/kotlin/jvm/JvmClassMapping.kt",
+            "jvmMain/kotlin/jvm/internal/SourceDebugExtension.kt",
+            "jvmMain/jdk7/kotlin/io/path/CopyActionContext.kt",
+            "jvmMain/jdk7/kotlin/io/path/CopyActionResult.kt",
+            "jvmMain/jdk7/kotlin/io/path/FileVisitorBuilder.kt",
+            "jvmMain/jdk7/kotlin/io/path/OnErrorResult.kt",
+            "jvmMain/jdk7/kotlin/io/path/PathRecursiveFunctions.kt",
+            "jvmMain/jdk7/kotlin/io/path/PathWalkOption.kt",
+            "jvmMain/jdk8/kotlin/jvm/optionals/Optionals.kt"
+          ],
+          "sha256": "d29b406a88c0419f5816e7aef86703075ff16587d06678f732f61e02b2465dd5"
+        },
+        {
+          "entries": [
+            "commonMain/kotlin/TextH.kt",
+            "commonMain/kotlin/Annotation.kt",
+            "commonMain/kotlin/Annotations.kt",
+            "commonMain/kotlin/Any.kt",
+            "commonMain/kotlin/Array.kt",
+            "commonMain/kotlin/ArrayIntrinsics.kt",
+            "commonMain/kotlin/Arrays.kt",
+            "commonMain/kotlin/Boolean.kt",
+            "commonMain/kotlin/Char.kt",
+            "commonMain/kotlin/CharSequence.kt",
+            "commonMain/kotlin/Collections.kt",
+            "commonMain/kotlin/Comparable.kt",
+            "commonMain/kotlin/Enum.kt",
+            "commonMain/kotlin/Function.kt",
+            "commonMain/kotlin/Iterator.kt",
+            "commonMain/kotlin/Library.kt",
+            "commonMain/kotlin/Nothing.kt",
+            "commonMain/kotlin/Number.kt",
+            "commonMain/kotlin/Primitives.kt",
+            "commonMain/kotlin/String.kt",
+            "commonMain/kotlin/Throwable.kt",
+            "commonMain/kotlin/Unit.kt",
+            "commonMain/kotlin/annotation/Annotations.kt",
+            "commonMain/kotlin/annotations/ConsistentCopyVisibility.kt",
+            "commonMain/kotlin/collections/PrimitiveIterators.kt",
+            "commonMain/kotlin/concurrent/atomics/ExperimentalAtomicApi.kt",
+            "commonMain/kotlin/contextParameters/Context.kt",
+            "commonMain/kotlin/internal/AnnotationsBuiltin.kt",
+            "commonMain/kotlin/ranges/PrimitiveRanges.kt",
+            "commonMain/kotlin/ranges/ProgressionIterators.kt",
+            "commonMain/kotlin/ranges/Progressions.kt",
+            "commonMain/kotlin/time/Clock.kt",
+            "commonMain/kotlin/time/Instant.kt",
+            "commonMain/kotlin/time/TimeSources.kt",
+            "commonMain/kotlin/time/measureTime.kt",
+            "commonMain/kotlin/util/FloorDivMod.kt",
+            "commonMain/kotlin/util/Suspend.kt",
+            "commonMain/kotlin/uuid/Uuid.kt",
+            "commonMain/kotlin/UByte.kt",
+            "commonMain/kotlin/UByteArray.kt",
+            "commonMain/kotlin/UInt.kt",
+            "commonMain/kotlin/UIntArray.kt",
+            "commonMain/kotlin/UIntRange.kt",
+            "commonMain/kotlin/ULong.kt",
+            "commonMain/kotlin/ULongArray.kt",
+            "commonMain/kotlin/ULongRange.kt",
+            "commonMain/kotlin/UShort.kt",
+            "commonMain/kotlin/UShortArray.kt",
+            "jvmMain/kotlin/ArrayIntrinsics.kt",
+            "jvmMain/kotlin/AutoCloseableJVM.kt",
+            "jvmMain/kotlin/Unit.kt",
+            "jvmMain/kotlin/concurrent/atomics/AtomicArrays.jvm.kt",
+            "jvmMain/kotlin/concurrent/atomics/Atomics.jvm.kt",
+            "jvmMain/kotlin/concurrent/internal/AtomicIntrinsics.kt",
+            "jvmMain/kotlin/coroutines/jvm/internal/Spilling.kt",
+            "jvmMain/kotlin/system/Timing.kt",
+            "jvmMain/kotlin/text/StringNumberConversionsJVM.kt",
+            "jvmMain/kotlin/time/InstantJvm.kt",
+            "jvmMain/kotlin/uuid/UuidJVM.kt",
+            "jvmMain/kotlin/jvm/functions/Functions.kt",
+            "jvmMain/kotlin/jvm/internal/ArrayIterators.kt",
+            "jvmMain/kotlin/Annotation.kt",
+            "jvmMain/kotlin/Any.kt",
+            "jvmMain/kotlin/Array.kt",
+            "jvmMain/kotlin/Arrays.kt",
+            "jvmMain/kotlin/Boolean.kt",
+            "jvmMain/kotlin/Char.kt",
+            "jvmMain/kotlin/CharSequence.kt",
+            "jvmMain/kotlin/Collections.kt",
+            "jvmMain/kotlin/Comparable.kt",
+            "jvmMain/kotlin/Enum.kt",
+            "jvmMain/kotlin/Iterator.kt",
+            "jvmMain/kotlin/Library.kt",
+            "jvmMain/kotlin/Nothing.kt",
+            "jvmMain/kotlin/Number.kt",
+            "jvmMain/kotlin/Primitives.kt",
+            "jvmMain/kotlin/String.kt",
+            "jvmMain/kotlin/Throwable.kt",
+            "jvmMain/jdk8/kotlin/time/InstantConversions.kt"
+          ],
+          "sha256": "e2047ed7177b71a0e09d4bfbd8f812a2d1567a36d8c5778d8d31ddda9a440dda"
+        },
+        {
+          "entries": [
+            "commonMain/kotlin/JsAnnotationsH.kt",
+            "commonMain/kotlin/SequencesH.kt",
+            "commonMain/kotlin/ioH.kt",
+            "commonMain/kotlin/collections/ArrayList.kt",
+            "commonMain/kotlin/collections/HashMap.kt",
+            "commonMain/kotlin/collections/HashSet.kt",
+            "commonMain/kotlin/collections/LinkedHashMap.kt",
+            "commonMain/kotlin/collections/LinkedHashSet.kt",
+            "commonMain/kotlin/annotations/Multiplatform.kt",
+            "commonMain/kotlin/annotations/WasExperimental.kt",
+            "commonMain/kotlin/collections/AbstractIterator.kt",
+            "commonMain/kotlin/collections/Arrays.kt",
+            "commonMain/kotlin/collections/Grouping.kt",
+            "commonMain/kotlin/collections/IndexedValue.kt",
+            "commonMain/kotlin/collections/Iterables.kt",
+            "commonMain/kotlin/collections/Iterators.kt",
+            "commonMain/kotlin/collections/MapWithDefault.kt",
+            "commonMain/kotlin/collections/Sequence.kt",
+            "commonMain/kotlin/collections/SequenceBuilder.kt",
+            "commonMain/kotlin/collections/SlidingWindow.kt",
+            "commonMain/kotlin/contracts/ContractBuilder.kt",
+            "commonMain/kotlin/contracts/Effect.kt",
+            "commonMain/kotlin/coroutines/ContinuationInterceptor.kt",
+            "commonMain/kotlin/coroutines/CoroutineContext.kt",
+            "commonMain/kotlin/coroutines/CoroutinesH.kt",
+            "commonMain/kotlin/coroutines/CoroutinesIntrinsicsH.kt",
+            "commonMain/kotlin/experimental/bitwiseOperations.kt",
+            "commonMain/kotlin/experimental/inferenceMarker.kt",
+            "commonMain/kotlin/internal/Annotations.kt",
+            "commonMain/kotlin/internal/progressionUtil.kt",
+            "commonMain/kotlin/properties/Delegates.kt",
+            "commonMain/kotlin/properties/ObservableProperty.kt",
+            "commonMain/kotlin/random/XorWowRandom.kt",
+            "commonMain/kotlin/ranges/Ranges.kt",
+            "commonMain/kotlin/reflect/KCallable.kt",
+            "commonMain/kotlin/reflect/KFunction.kt",
+            "commonMain/kotlin/reflect/KProperty.kt",
+            "commonMain/kotlin/text/StringNumberConversions.kt",
+            "commonMain/kotlin/text/Typography.kt",
+            "commonMain/kotlin/text/regex/MatchResult.kt",
+            "commonMain/kotlin/text/regex/RegexExtensions.kt",
+            "commonMain/kotlin/util/HashCode.kt",
+            "commonMain/kotlin/util/Lateinit.kt",
+            "commonMain/kotlin/util/Lazy.kt",
+            "commonMain/kotlin/util/Preconditions.kt",
+            "commonMain/kotlin/util/Result.kt",
+            "commonMain/kotlin/util/Standard.kt",
+            "commonMain/kotlin/util/Tuples.kt",
+            "commonMain/kotlin/annotations/Unsigned.kt",
+            "jvmMain/kotlin/collections/ArraysJVM.kt",
+            "jvmMain/kotlin/collections/ArraysUtilJVM.java",
+            "jvmMain/kotlin/collections/GroupingJVM.kt",
+            "jvmMain/kotlin/collections/IteratorsJVM.kt",
+            "jvmMain/kotlin/collections/SequencesJVM.kt",
+            "jvmMain/kotlin/collections/TypeAliases.kt",
+            "jvmMain/kotlin/concurrent/Thread.kt",
+            "jvmMain/kotlin/concurrent/Timer.kt",
+            "jvmMain/kotlin/coroutines/SafeContinuationJvm.kt",
+            "jvmMain/kotlin/coroutines/intrinsics/IntrinsicsJvm.kt",
+            "jvmMain/kotlin/coroutines/jvm/internal/ContinuationImpl.kt",
+            "jvmMain/kotlin/coroutines/jvm/internal/CoroutineStackFrame.kt",
+            "jvmMain/kotlin/coroutines/jvm/internal/DebugMetadata.kt",
+            "jvmMain/kotlin/coroutines/jvm/internal/DebugProbes.kt",
+            "jvmMain/kotlin/coroutines/jvm/internal/RunSuspend.kt",
+            "jvmMain/kotlin/coroutines/jvm/internal/boxing.kt",
+            "jvmMain/kotlin/io/Closeable.kt",
+            "jvmMain/kotlin/io/Console.kt",
+            "jvmMain/kotlin/io/Constants.kt",
+            "jvmMain/kotlin/io/Exceptions.kt",
+            "jvmMain/kotlin/io/FileReadWrite.kt",
+            "jvmMain/kotlin/io/IOStreams.kt",
+            "jvmMain/kotlin/io/ReadWrite.kt",
+            "jvmMain/kotlin/io/Serializable.kt",
+            "jvmMain/kotlin/io/files/FilePathComponents.kt",
+            "jvmMain/kotlin/io/files/FileTreeWalk.kt",
+            "jvmMain/kotlin/jvm/JvmDefault.kt",
+            "jvmMain/kotlin/jvm/internal/unsafe/monitor.kt",
+            "jvmMain/kotlin/random/PlatformRandom.kt",
+            "jvmMain/kotlin/reflect/KCallable.kt",
+            "jvmMain/kotlin/reflect/KFunction.kt",
+            "jvmMain/kotlin/system/Process.kt",
+            "jvmMain/kotlin/text/Charsets.kt",
+            "jvmMain/kotlin/text/StringBuilderJVM.kt",
+            "jvmMain/kotlin/text/regex/RegexExtensionsJVM.kt",
+            "jvmMain/kotlin/util/AssertionsJVM.kt",
+            "jvmMain/kotlin/util/BigIntegers.kt",
+            "jvmMain/kotlin/util/LazyJVM.kt",
+            "jvmMain/kotlin/util/NumbersJVM.kt",
+            "jvmMain/kotlin/util/Synchronized.kt",
+            "jvmMain/kotlin/KotlinNullPointerException.kt",
+            "jvmMain/kotlin/Metadata.kt",
+            "jvmMain/kotlin/NoWhenBranchMatchedException.kt",
+            "jvmMain/kotlin/TypeAliases.kt",
+            "jvmMain/kotlin/TypeCastException.kt",
+            "jvmMain/kotlin/UninitializedPropertyAccessException.kt",
+            "jvmMain/kotlin/jvm/KotlinReflectionNotSupportedError.kt",
+            "jvmMain/kotlin/jvm/PurelyImplements.kt",
+            "jvmMain/kotlin/jvm/annotations/JvmFlagAnnotations.kt",
+            "jvmMain/kotlin/jvm/annotations/JvmPlatformAnnotations.kt",
+            "jvmMain/kotlin/jvm/functions/FunctionN.kt",
+            "jvmMain/kotlin/jvm/internal/ArrayIterator.kt",
+            "jvmMain/kotlin/jvm/internal/CallableReference.java",
+            "jvmMain/kotlin/jvm/internal/ClassBasedDeclarationContainer.kt",
+            "jvmMain/kotlin/jvm/internal/ClassReference.kt",
+            "jvmMain/kotlin/jvm/internal/CollectionToArray.kt",
+            "jvmMain/kotlin/jvm/internal/DefaultConstructorMarker.java",
+            "jvmMain/kotlin/jvm/internal/FunctionBase.kt",
+            "jvmMain/kotlin/jvm/internal/FunctionImpl.java",
+            "jvmMain/kotlin/jvm/internal/FunctionReference.java",
+            "jvmMain/kotlin/jvm/internal/FunctionReferenceImpl.java",
+            "jvmMain/kotlin/jvm/internal/InlineMarker.java",
+            "jvmMain/kotlin/jvm/internal/Intrinsics.java",
+            "jvmMain/kotlin/jvm/internal/Lambda.kt",
+            "jvmMain/kotlin/jvm/internal/MagicApiIntrinsics.java",
+            "jvmMain/kotlin/jvm/internal/MutablePropertyReference.java",
+            "jvmMain/kotlin/jvm/internal/MutablePropertyReference0.java",
+            "jvmMain/kotlin/jvm/internal/MutablePropertyReference0Impl.java",
+            "jvmMain/kotlin/jvm/internal/MutablePropertyReference1.java",
+            "jvmMain/kotlin/jvm/internal/MutablePropertyReference1Impl.java",
+            "jvmMain/kotlin/jvm/internal/MutablePropertyReference2.java",
+            "jvmMain/kotlin/jvm/internal/MutablePropertyReference2Impl.java",
+            "jvmMain/kotlin/jvm/internal/PackageReference.kt",
+            "jvmMain/kotlin/jvm/internal/PrimitiveCompanionObjects.kt",
+            "jvmMain/kotlin/jvm/internal/PrimitiveSpreadBuilders.kt",
+            "jvmMain/kotlin/jvm/internal/PropertyReference.java",
+            "jvmMain/kotlin/jvm/internal/PropertyReference0.java",
+            "jvmMain/kotlin/jvm/internal/PropertyReference0Impl.java",
+            "jvmMain/kotlin/jvm/internal/PropertyReference1.java",
+            "jvmMain/kotlin/jvm/internal/PropertyReference1Impl.java",
+            "jvmMain/kotlin/jvm/internal/PropertyReference2.java",
+            "jvmMain/kotlin/jvm/internal/PropertyReference2Impl.java",
+            "jvmMain/kotlin/jvm/internal/Ref.java",
+            "jvmMain/kotlin/jvm/internal/Reflection.java",
+            "jvmMain/kotlin/jvm/internal/ReflectionFactory.java",
+            "jvmMain/kotlin/jvm/internal/SpreadBuilder.java",
+            "jvmMain/kotlin/jvm/internal/TypeIntrinsics.java",
+            "jvmMain/kotlin/jvm/internal/localVariableReferences.kt",
+            "jvmMain/kotlin/jvm/internal/markers/KMarkers.kt",
+            "jvmMain/kotlin/text/TypeAliases.kt",
+            "jvmMain/kotlin/Coroutines.kt",
+            "jvmMain/jdk8/kotlin/random/jdk8/PlatformThreadLocalRandom.kt"
+          ],
+          "sha256": "f50ca6aa79045374440f42aa6233e36d1215bceb0fcf93b09f34e2561563365f"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "21a3acec677a5483cacd6e956bee49f1f816c0e9ece3b39d188b6fd3720fd306",
+      "source_files_with_headers": 405,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.10/kotlin-stdlib-2.3.10-sources.jar"
+    },
+    {
+      "bytes": 7783,
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2",
+      "copyright_headers": [],
+      "notice_entries": [],
+      "sha256": "e903e0f46b8c5337816f2492ac3f9f543cb21ebf6b80fd0dbfe8cf38d1f3ebcf",
+      "source_files_with_headers": 0,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.10.2/kotlinx-coroutines-android-1.10.2-sources.jar"
+    },
+    {
+      "bytes": 409492,
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2",
+      "copyright_headers": [],
+      "notice_entries": [],
+      "sha256": "cd86e9635cc7ac1b7d9854ed589e3041fb11cc67d2273e7d312278ba5628e2c8",
+      "source_files_with_headers": 0,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.10.2/kotlinx-coroutines-core-jvm-1.10.2-sources.jar"
+    },
+    {
+      "bytes": 143046,
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.7.1",
+      "copyright_headers": [
+        {
+          "entries": [
+            "jvmMain/DayOfWeekJvm.kt",
+            "jvmMain/MonthJvm.kt",
+            "jvmMain/YearMonthJvm.kt",
+            "jvmMain/format/Deprecations.kt",
+            "jvmMain/format/format/MyJvmDefaultWithoutCompatibility.kt",
+            "commonMain/DeprecatedClock.kt",
+            "commonMain/DeprecatedInstant.kt",
+            "commonMain/OverloadMarker.kt",
+            "commonMain/serializers/InstantSerializers.kt"
+          ],
+          "sha256": "05be0b8ca720a2aa9e188ec1e995401a82825084ce68e107fcc8f548e62c3c1c"
+        },
+        {
+          "entries": [
+            "jvmMain/internal/Ser.kt",
+            "commonMain/YearMonth.kt",
+            "commonMain/internal/util.kt"
+          ],
+          "sha256": "1e7a1377aec578e362f6e25aa2ca54e5aef64d978a5875ade426197b393a0bd9"
+        },
+        {
+          "entries": [
+            "commonMain/internal/format/parser/NumberConsumer.kt",
+            "commonMain/internal/format/parser/Parser.kt",
+            "commonMain/internal/format/parser/ParserOperation.kt"
+          ],
+          "sha256": "52a059194a24f20c2a518b31dab9ef7999fc82c5448d6964224369544fd78c44"
+        },
+        {
+          "entries": [
+            "jvmMain/Instant.kt",
+            "jvmMain/LocalDate.kt",
+            "jvmMain/TimeZoneJvm.kt",
+            "commonMain/Clock.kt",
+            "commonMain/DateTimePeriod.kt",
+            "commonMain/DateTimeUnit.kt",
+            "commonMain/DayOfWeek.kt",
+            "commonMain/Exceptions.kt",
+            "commonMain/Instant.kt",
+            "commonMain/Month.kt",
+            "commonMain/TimeZone.kt",
+            "commonMain/internal/math.kt"
+          ],
+          "sha256": "57869bb117a7ce43621bfbfd33f834ffe0b3cef78c283d08074834c05980793a"
+        },
+        {
+          "entries": [
+            "jvmMain/UtcOffsetJvm.kt",
+            "commonMain/UtcOffset.kt",
+            "commonMain/serializers/DateTimePeriodSerializers.kt",
+            "commonMain/serializers/TimeZoneSerializers.kt"
+          ],
+          "sha256": "70c695b56385a5184cda9b93a4005679209ff16b7ef25f03e36690e082502296"
+        },
+        {
+          "entries": [
+            "commonMain/format/DateTimeComponents.kt",
+            "commonMain/format/DateTimeFormat.kt",
+            "commonMain/format/DateTimeFormatBuilder.kt",
+            "commonMain/format/LocalDateFormat.kt",
+            "commonMain/format/LocalDateTimeFormat.kt",
+            "commonMain/format/LocalTimeFormat.kt",
+            "commonMain/format/Unicode.kt",
+            "commonMain/format/UtcOffsetFormat.kt",
+            "commonMain/format/YearMonthFormat.kt",
+            "commonMain/internal/BinaryDataReader.kt",
+            "commonMain/internal/toKotlinCode.kt",
+            "commonMain/internal/format/Builder.kt",
+            "commonMain/internal/format/FieldFormatDirective.kt",
+            "commonMain/internal/format/FieldSpec.kt",
+            "commonMain/internal/format/FormatStructure.kt",
+            "commonMain/internal/format/Predicate.kt"
+          ],
+          "sha256": "ad00001673e2534aa26207ee733f6e68ae923243dc13c8048b5760772296d106"
+        },
+        {
+          "entries": [
+            "commonMain/serializers/DateTimeUnitSerializers.kt",
+            "commonMain/serializers/DayOfWeekSerializers.kt",
+            "commonMain/serializers/LocalDateSerializers.kt",
+            "commonMain/serializers/LocalDateTimeSerializers.kt",
+            "commonMain/serializers/MonthSerializers.kt",
+            "commonMain/serializers/YearMonthSerializers.kt"
+          ],
+          "sha256": "b245dd1162adba77824d10f481638dfcf32375488b1b17694ecf8d16890b41e6"
+        },
+        {
+          "entries": [
+            "commonMain/LocalDateRange.kt",
+            "commonMain/YearMonthRange.kt"
+          ],
+          "sha256": "b52bc22d4bc21a51108c158097353896b66f6390d2e1cf1a21c88edab96b3d75"
+        },
+        {
+          "entries": [
+            "jvmMain/Converters.kt",
+            "jvmMain/LocalDateTimeJvm.kt",
+            "jvmMain/LocalTimeJvm.kt",
+            "jvmMain/internal/mathJvm.kt",
+            "commonMain/LocalDate.kt",
+            "commonMain/LocalDateTime.kt",
+            "commonMain/LocalTime.kt",
+            "commonMain/internal/dateCalculations.kt",
+            "commonMain/internal/format/formatter/Formatter.kt",
+            "commonMain/internal/format/formatter/FormatterOperation.kt",
+            "commonMain/internal/format/parser/ParseResult.kt",
+            "commonMain/serializers/LocalTimeSerializers.kt"
+          ],
+          "sha256": "cbd86fa3eccae13ebfec8291816bd702e78be5731ef1cdc3841d0bf5f4712ed7"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "7252432e626821da49ae6ba9bf6880988ee9e9977ba6fdcd4e225c57cd387f2f",
+      "source_files_with_headers": 67,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.7.1/kotlinx-datetime-jvm-0.7.1-sources.jar"
+    },
+    {
+      "bytes": 108889,
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1",
+      "copyright_headers": [
+        {
+          "entries": [
+            "commonMain/kotlinx/serialization/KSerializer.kt",
+            "commonMain/kotlinx/serialization/SerializationExceptions.kt",
+            "commonMain/kotlinx/serialization/builtins/BuiltinSerializers.kt",
+            "commonMain/kotlinx/serialization/builtins/LongAsStringSerializer.kt",
+            "commonMain/kotlinx/serialization/descriptors/ContextAware.kt",
+            "commonMain/kotlinx/serialization/descriptors/SerialDescriptor.kt",
+            "commonMain/kotlinx/serialization/encoding/AbstractDecoder.kt",
+            "commonMain/kotlinx/serialization/encoding/AbstractEncoder.kt",
+            "commonMain/kotlinx/serialization/encoding/Decoding.kt",
+            "commonMain/kotlinx/serialization/encoding/Encoding.kt",
+            "commonMain/kotlinx/serialization/internal/AbstractPolymorphicSerializer.kt",
+            "commonMain/kotlinx/serialization/internal/CachedNames.kt",
+            "commonMain/kotlinx/serialization/internal/CollectionDescriptors.kt",
+            "commonMain/kotlinx/serialization/internal/CollectionSerializers.kt",
+            "commonMain/kotlinx/serialization/internal/Enums.kt",
+            "commonMain/kotlinx/serialization/internal/InlineClassDescriptor.kt",
+            "commonMain/kotlinx/serialization/internal/NullableSerializer.kt",
+            "commonMain/kotlinx/serialization/internal/PluginHelperInterfaces.kt",
+            "commonMain/kotlinx/serialization/internal/SerializationConstructorMarker.kt",
+            "commonMain/kotlinx/serialization/internal/Tagged.kt",
+            "commonMain/kotlinx/serialization/modules/PolymorphicModuleBuilder.kt"
+          ],
+          "sha256": "77cde899cdf5dad34683a752484b02e04d6c56104b2e26a7f43f6f34f15228f6"
+        },
+        {
+          "entries": [
+            "commonMain/kotlinx/serialization/Annotations.kt",
+            "commonMain/kotlinx/serialization/internal/NamedCompanion.kt",
+            "commonMain/kotlinx/serialization/internal/NothingSerialDescriptor.kt"
+          ],
+          "sha256": "9e6e1b9027c35d9bb5c2af237d0e762c46749290c90d27194141ef4e33696e23"
+        },
+        {
+          "entries": [
+            "commonMain/kotlinx/serialization/internal/PrimitiveArraysSerializers.kt"
+          ],
+          "sha256": "b0e5689c5c7cd7cc5c8cdff2ae2923a2b6604904f89d6c2f18707e0db8f41cd5"
+        },
+        {
+          "entries": [
+            "commonMain/kotlinx/serialization/ApiLevels.kt"
+          ],
+          "sha256": "b729fb117f36827e6d2f9b16f6b1072705fe28042367996dbe9c1960cc43f932"
+        },
+        {
+          "entries": [
+            "jvmMain/kotlinx/serialization/internal/Caching.kt",
+            "jvmMain/kotlinx/serialization/internal/Platform.kt",
+            "jvmMain/kotlinx/serialization/internal/SuppressAnimalSniffer.kt",
+            "commonMain/kotlinx/serialization/SerializersCache.kt",
+            "commonMain/kotlinx/serialization/internal/BuiltInSerializers.kt"
+          ],
+          "sha256": "e75fd0782e9196aec8e9c5415f585af53a1d3b1165c68a2c354b2613bf2f6b30"
+        },
+        {
+          "entries": [
+            "jvmMain/kotlinx/serialization/SerializersJvm.kt",
+            "commonMain/kotlinx/serialization/ContextualSerializer.kt",
+            "commonMain/kotlinx/serialization/PolymorphicSerializer.kt",
+            "commonMain/kotlinx/serialization/SealedSerializer.kt",
+            "commonMain/kotlinx/serialization/SerialFormat.kt",
+            "commonMain/kotlinx/serialization/Serializers.kt",
+            "commonMain/kotlinx/serialization/descriptors/SerialDescriptors.kt",
+            "commonMain/kotlinx/serialization/descriptors/SerialKinds.kt",
+            "commonMain/kotlinx/serialization/internal/ElementMarker.kt",
+            "commonMain/kotlinx/serialization/internal/NoOpEncoder.kt",
+            "commonMain/kotlinx/serialization/internal/ObjectSerializer.kt",
+            "commonMain/kotlinx/serialization/internal/Platform.common.kt",
+            "commonMain/kotlinx/serialization/internal/PluginGeneratedSerialDescriptor.kt",
+            "commonMain/kotlinx/serialization/internal/Primitives.kt",
+            "commonMain/kotlinx/serialization/internal/Tuples.kt",
+            "commonMain/kotlinx/serialization/internal/ValueClasses.kt",
+            "commonMain/kotlinx/serialization/modules/SerializersModule.kt",
+            "commonMain/kotlinx/serialization/modules/SerializersModuleBuilders.kt",
+            "commonMain/kotlinx/serialization/modules/SerializersModuleCollector.kt"
+          ],
+          "sha256": "eccc7bf28d6277ebd27e6256a80e6d820cf4b2b512deab379e54cdde55c148ae"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "d4a7221a0c2ccb47bc736340344b256506cf8a5a49882883f8f56385ae69a1bc",
+      "source_files_with_headers": 50,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.8.1/kotlinx-serialization-core-jvm-1.8.1-sources.jar"
+    },
+    {
+      "bytes": 91001,
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.8.1",
+      "copyright_headers": [
+        {
+          "entries": [
+            "commonMain/kotlinx/serialization/json/JsonContentPolymorphicSerializer.kt",
+            "commonMain/kotlinx/serialization/json/JsonDecoder.kt",
+            "commonMain/kotlinx/serialization/json/JsonElementBuilders.kt",
+            "commonMain/kotlinx/serialization/json/JsonEncoder.kt",
+            "commonMain/kotlinx/serialization/json/JsonTransformingSerializer.kt"
+          ],
+          "sha256": "77cde899cdf5dad34683a752484b02e04d6c56104b2e26a7f43f6f34f15228f6"
+        },
+        {
+          "entries": [
+            "jvmMain/kotlinx/serialization/json/internal/FormatLanguage.kt"
+          ],
+          "sha256": "9e6e1b9027c35d9bb5c2af237d0e762c46749290c90d27194141ef4e33696e23"
+        },
+        {
+          "entries": [
+            "commonMain/kotlinx/serialization/json/internal/StringOps.kt"
+          ],
+          "sha256": "b0e5689c5c7cd7cc5c8cdff2ae2923a2b6604904f89d6c2f18707e0db8f41cd5"
+        },
+        {
+          "entries": [
+            "commonMain/kotlinx/serialization/json/Json.kt",
+            "commonMain/kotlinx/serialization/json/internal/lexer/CommentLexers.kt"
+          ],
+          "sha256": "b729fb117f36827e6d2f9b16f6b1072705fe28042367996dbe9c1960cc43f932"
+        },
+        {
+          "entries": [
+            "jvmMain/kotlinx/serialization/json/internal/ArrayPools.kt",
+            "commonMain/kotlinx/serialization/json/JsonElement.kt",
+            "commonMain/kotlinx/serialization/json/internal/CharArrayPool.common.kt",
+            "commonMain/kotlinx/serialization/json/internal/Composers.kt",
+            "commonMain/kotlinx/serialization/json/internal/StreamingJsonEncoder.kt",
+            "commonMain/kotlinx/serialization/json/internal/SuppressAnimalSniffer.kt",
+            "commonMain/kotlinx/serialization/json/internal/TreeJsonEncoder.kt"
+          ],
+          "sha256": "e75fd0782e9196aec8e9c5415f585af53a1d3b1165c68a2c354b2613bf2f6b30"
+        },
+        {
+          "entries": [
+            "jvmMain/kotlinx/serialization/json/JsonSchemaCache.kt",
+            "jvmMain/kotlinx/serialization/json/JvmStreams.kt",
+            "jvmMain/kotlinx/serialization/json/internal/createMapForCache.kt",
+            "commonMain/kotlinx/serialization/json/JsonAnnotations.kt",
+            "commonMain/kotlinx/serialization/json/JsonElementSerializers.kt",
+            "commonMain/kotlinx/serialization/json/internal/JsonElementMarker.kt",
+            "commonMain/kotlinx/serialization/json/internal/JsonExceptions.kt",
+            "commonMain/kotlinx/serialization/json/internal/JsonIterator.kt",
+            "commonMain/kotlinx/serialization/json/internal/JsonNamesMap.kt",
+            "commonMain/kotlinx/serialization/json/internal/JsonSerializersModuleValidator.kt",
+            "commonMain/kotlinx/serialization/json/internal/JsonTreeReader.kt",
+            "commonMain/kotlinx/serialization/json/internal/Polymorphic.kt",
+            "commonMain/kotlinx/serialization/json/internal/SchemaCache.kt",
+            "commonMain/kotlinx/serialization/json/internal/StreamingJsonDecoder.kt",
+            "commonMain/kotlinx/serialization/json/internal/TreeJsonDecoder.kt",
+            "commonMain/kotlinx/serialization/json/internal/WriteMode.kt",
+            "commonMain/kotlinx/serialization/json/internal/lexer/AbstractJsonLexer.kt",
+            "commonMain/kotlinx/serialization/json/internal/lexer/ReaderJsonLexer.kt",
+            "commonMain/kotlinx/serialization/json/internal/lexer/StringJsonLexer.kt"
+          ],
+          "sha256": "eccc7bf28d6277ebd27e6256a80e6d820cf4b2b512deab379e54cdde55c148ae"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "5c76c02a6bc319d307a73b2bb4e77d1a0d3c1a25b78e559f662e2eb8ed29cdad",
+      "source_files_with_headers": 35,
+      "status": "downloaded",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.8.1/kotlinx-serialization-json-jvm-1.8.1-sources.jar"
+    },
+    {
+      "bytes": 37462,
+      "coordinate": "org.jetbrains:annotations:23.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "META-INF/versions/9/module-info.java"
+          ],
+          "sha256": "8d1c5167d49a0e73f9e9afd77f7e27e2a89e335d00ef66ffe05340cb83289059"
+        },
+        {
+          "entries": [
+            "org/jetbrains/annotations/BlockingExecutor.java",
+            "org/jetbrains/annotations/NonBlockingExecutor.java",
+            "org/jetbrains/annotations/Range.java",
+            "org/jetbrains/annotations/UnknownNullability.java",
+            "org/jetbrains/annotations/Unmodifiable.java",
+            "org/jetbrains/annotations/UnmodifiableView.java",
+            "org/intellij/lang/annotations/Flow.java",
+            "org/intellij/lang/annotations/Identifier.java",
+            "org/intellij/lang/annotations/JdkConstants.java",
+            "org/intellij/lang/annotations/Language.java",
+            "org/intellij/lang/annotations/MagicConstant.java",
+            "org/intellij/lang/annotations/Pattern.java",
+            "org/intellij/lang/annotations/PrintFormat.java",
+            "org/intellij/lang/annotations/RegExp.java",
+            "org/intellij/lang/annotations/Subst.java",
+            "org/jetbrains/annotations/ApiStatus.java",
+            "org/jetbrains/annotations/Async.java",
+            "org/jetbrains/annotations/Blocking.java",
+            "org/jetbrains/annotations/Contract.java",
+            "org/jetbrains/annotations/Debug.java",
+            "org/jetbrains/annotations/MustBeInvokedByOverriders.java",
+            "org/jetbrains/annotations/Nls.java",
+            "org/jetbrains/annotations/NonBlocking.java",
+            "org/jetbrains/annotations/NonNls.java",
+            "org/jetbrains/annotations/NotNull.java",
+            "org/jetbrains/annotations/Nullable.java",
+            "org/jetbrains/annotations/PropertyKey.java",
+            "org/jetbrains/annotations/TestOnly.java",
+            "org/jetbrains/annotations/VisibleForTesting.java"
+          ],
+          "sha256": "ef2ef7bd49d5403b82fdf1d8dab5cae1fe3d8fa8e7394aa3ce3ce85616e2c235"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "ff2309b42f7584520497bb48bc609aca04c9886cf48708f14be83f00423ec144",
+      "source_files_with_headers": 30,
+      "status": "cached_prior_match"
+    },
+    {
+      "bytes": 11996,
+      "coordinate": "org.jspecify:jspecify:1.0.0",
+      "copyright_headers": [
+        {
+          "entries": [
+            "org/jspecify/annotations/NullMarked.java",
+            "org/jspecify/annotations/Nullable.java"
+          ],
+          "sha256": "be83a8129312eda70e3583e5a12f7e2df601a7f435c7501274d46393d2770495"
+        },
+        {
+          "entries": [
+            "org/jspecify/annotations/NonNull.java",
+            "org/jspecify/annotations/NullUnmarked.java",
+            "org/jspecify/annotations/package-info.java"
+          ],
+          "sha256": "db5d10f53c6fd9c12264a7c75e0d5eddca0cff814c3fdde028949098124b4494"
+        }
+      ],
+      "notice_entries": [],
+      "sha256": "adf0898191d55937fb3192ba971826f4f294292c4a960740f3c27310e7b70296",
+      "source_files_with_headers": 5,
+      "status": "cached_prior_match"
+    }
+  ],
+  "status": "PARTIAL_RECOVERED_EVIDENCE"
+}

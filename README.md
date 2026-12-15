@@ -21,7 +21,7 @@ Read PDF and EPUB textbooks, papers and technical manuals; organize source-linke
 
 See [requirements](docs/product/PRODUCT_REQUIREMENTS.md), [Tutor](docs/product/TUTOR_REQUIREMENTS.md), [functionality matrix](docs/product/FUNCTIONALITY_MATRIX.md), [roadmap](ROADMAP.md), [architecture](ARCHITECTURE.md), [security](SECURITY.md), [quality gates](docs/testing/QUALITY_GATES.md) and [contributing](CONTRIBUTING.md).
 
-License decision: MIT proposed to match the platform direction; owner confirmation and an explicit LICENSE file are required before publishing source distributions as MIT-licensed.
+Original Vaachak Study code is licensed under the [MIT License](LICENSE), Copyright (c) 2026 Piyush Daiya. Third-party code, dependencies and test documents retain their respective terms; see [NOTICE](NOTICE), the [dependency review](docs/legal/THIRD_PARTY_LICENSES.md) and the [test asset register](docs/legal/TEST_ASSETS.md). Production distribution remains gated on completion of the attribution and signed-release review.
 
 ## Development progress
 
