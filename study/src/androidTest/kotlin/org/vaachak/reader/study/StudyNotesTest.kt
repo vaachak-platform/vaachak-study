@@ -1,6 +1,5 @@
 package org.vaachak.reader.study
 
-import android.graphics.Color
 import android.view.WindowManager
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -18,7 +17,6 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
 import java.util.UUID
 import org.junit.Rule
 import org.junit.Test
@@ -81,6 +79,7 @@ class StudyNotesTest {
         ui.createNote()
         ui.click("notes-edit-note")
         ui.type("notes-body", "Unsaved synthetic replacement")
+        ui.assertProtected()
         rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         ui.awaitTag("notes-enter")
@@ -91,6 +90,7 @@ class StudyNotesTest {
         ui.clickText("Synthetic title")
         ui.awaitText("Synthetic body")
         rule.onNodeWithText("Synthetic body", substring = false).performScrollTo().assertIsDisplayed()
+        ui.assertProtected()
         ui.click("notes-lock")
         ui.click("nav-today", scroll = false)
         ui.awaitUnprotected()
@@ -217,22 +217,9 @@ internal class NotesExercise(private val rule: NotesRule) {
         awaitText("No notebooks on this page")
     }
 
-    fun assertProtected() {
-        rule.runOnIdle { check(secure()) }
-        val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
-        try {
-            // Secure content must not be visible in the central application viewport.
-            val x = bitmap.width / 2
-            val y = bitmap.height / 2
-            check((x - SAMPLE_RADIUS..x + SAMPLE_RADIUS).all { column ->
-                (y - SAMPLE_RADIUS..y + SAMPLE_RADIUS).all { row -> bitmap.getPixel(column, row) == Color.BLACK }
-            }) { "Protected screenshot was not redacted" }
-        } finally { bitmap.recycle() }
-    }
+    fun assertProtected() = assertProtectedWindowRedacted(rule, "private workspace")
 
     fun awaitUnprotected() = rule.waitUntil(NOTES_UI_TIMEOUT) { rule.runOnIdle { !secure() } }
 
     private fun secure() = rule.activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0
-
-    private companion object { const val SAMPLE_RADIUS = 32 }
 }
