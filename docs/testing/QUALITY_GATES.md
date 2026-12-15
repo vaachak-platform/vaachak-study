@@ -56,3 +56,21 @@ retain the existing E Ink-first/CI-first qualification and release policy.
 ## S05 implementation qualification
 
 For PR #42 candidate `3790dd9`, official new-code coverage was 80.91524728093577%, up from 76.2%; duplication was 0.0% and the reported production inventory contained no test sources. All eight hosted PR checks passed, five maintainability findings were accepted, and Sonar reported zero security hotspots. See [workflow evidence](https://github.com/vaachak-platform/vaachak-study/actions/runs/49438340022) and [S05 final qualification](S05_FINAL_QUALIFICATION.md). Post-merge [main Sonar workflow 49444149163](https://github.com/vaachak-platform/vaachak-study/actions/runs/49444149163) verified 83.4% coverage, 0.0% duplication and zero test sources in the production inventory. R1 added one JVM test source only; no thresholds, scanner controls, schema or visual references were changed. The subsequent Markdown-only update is not a fresh coverage measurement or application qualification.
+
+## S06 release attribution qualification
+
+The consolidated licensing PR adds only the specifically named ordinary license,
+notice, attribution register and packaged attribution files in `LICENSING_FILES`
+in `tools/ci/ci_scope.py`, alongside the README and reviewed CI maintenance.
+These files do not qualify for lightweight documentation-only CI. Run all six
+hosted workflows, including JVM and native JaCoCo preflight, actual SonarCloud
+analysis, the official server quality gate and production inventory checks.
+The existing non-production PR rule applies only with no changed production
+source and no reported new executable or uncovered lines, positive duplication
+or unreviewed hotspots. New-code coverage is NOT_APPLICABLE, not a fabricated
+percentage. Deletion, symlink, executable or unknown attribution paths are not
+approved by this rule. No directory-wide exemption is introduced; production and
+main coverage thresholds and scanner controls are unchanged. This is engineering
+qualification of attribution packaging, not distribution clearance. Verify the
+actual minified and signed APK, applicable notices, fixture exclusion and
+corresponding-source obligations before publication.

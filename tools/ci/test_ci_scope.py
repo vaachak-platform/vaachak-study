@@ -146,5 +146,58 @@ class ScopeTests(unittest.TestCase):
             q.validate_docs(self.root, self.base, self.git('rev-parse', 'HEAD'), entries)
 
 
+    def test_release_attribution_requires_full_but_no_new_code(self):
+        paths = sorted(q.LICENSING_FILES)
+        self.assertEqual(len(paths), 12)
+        for path in paths:
+            self.write(path, 'Synthetic attribution fixture\n')
+        self.write('README.md', '# Licensing\n')
+        entries = self.entries()
+        self.assertFalse(q.docs_only(entries))
+        self.assertEqual(q.nonproduction_changes(self.root, self.base),
+                         sorted(paths + ['README.md']))
+
+    def test_release_attribution_rejects_unknown_files(self):
+        for path in ('docs/legal/unreviewed.md',
+                     'study/src/main/assets/third-party-s024/unreviewed.txt',
+                     'study/src/main/assets/third-party-s024/notices/unreviewed',
+                     'study/src/main/AndroidManifest.xml', 'gradle/libs.versions.toml'):
+            self.assertFalse(q.allowed_nonproduction_path(path))
+        self.write('study/src/main/assets/third-party-s024/unreviewed.txt', 'Unknown\n')
+        self.assertFalse(q.docs_only(self.entries()))
+        with self.assertRaisesRegex(ValueError, 'scope not approved'):
+            q.nonproduction_changes(self.root, self.base)
+
+    def test_release_attribution_rejects_deletion(self):
+        self.write('LICENSE', 'Synthetic\n')
+        self.base = self.commit()
+        (self.root / 'LICENSE').unlink()
+        self.assertFalse(q.docs_only(self.entries()))
+        with self.assertRaisesRegex(ValueError, 'scope not approved'):
+            q.nonproduction_changes(self.root, self.base)
+
+    def test_release_attribution_rejects_symlink(self):
+        (self.root / 'LICENSE').symlink_to('README.md')
+        self.assertFalse(q.docs_only(self.entries()))
+        with self.assertRaisesRegex(ValueError, 'scope not approved'):
+            q.nonproduction_changes(self.root, self.base)
+
+    def test_release_attribution_rejects_executable(self):
+        self.write('LICENSE', 'Synthetic\n')
+        self.git('add', 'LICENSE')
+        self.git('update-index', '--chmod=+x', 'LICENSE')
+        (self.root / 'LICENSE').chmod(0o755)
+        self.assertFalse(q.docs_only(self.entries()))
+        with self.assertRaisesRegex(ValueError, 'scope not approved'):
+            q.nonproduction_changes(self.root, self.base)
+
+    def test_release_attribution_cannot_hide_source_deletion(self):
+        self.write('LICENSE', 'Synthetic\n')
+        (self.root / 'core/src/main/Test.kt').unlink()
+        self.assertFalse(q.docs_only(self.entries()))
+        with self.assertRaisesRegex(ValueError, 'scope not approved'):
+            q.nonproduction_changes(self.root, self.base)
+
+
 if __name__ == '__main__':
     unittest.main()

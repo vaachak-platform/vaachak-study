@@ -1,0 +1,25 @@
+Vaachak Study — third-party attribution register
+
+Copyright (c) 2026 Piyush Daiya — original Vaachak Study code: MIT.
+Third-party material is not relicensed under MIT.
+
+Preserved upstream notices: study/src/main/assets/third-party-s024/
+Readium Shared/Streamer 3.1.2: BSD-3-Clause; exact upstream license retained.
+jsoup 1.24.1: MIT; recovered upstream license retained.
+AndroidX and other Apache-licensed components: retained recovered license/NOTICE bytes;
+component-specific copyright and notice review remains open.
+DataStore external protobuf: BSD-3-Clause; complete copyright notice review open.
+Desugar JDK libraries 2.1.5: GPLv2 with Classpath Exception; pinned upstream license
+included; corresponding-source review and distribution packaging remain open.
+Desugar configuration 2.1.5: BSD-3-Clause; exact recovered R8 license included.
+Project Gutenberg test documents: retain original terms; not licensed under MIT.
+
+This index is partial, not a declaration of distribution readiness. See
+ docs/legal/THIRD_PARTY_LICENSES.md and docs/legal/TEST_ASSETS.md.
+
+F02.3-R1 recovery: exact recovered copyright headers and notice bytes are in
+study/src/main/assets/third-party-s024/recovered-upstream-notices.txt (indexed in recovered-upstream-index.json).
+Additional OpenJDK licensing information and assembly exception are retained.
+The version-matched desugaring source candidate SHA-256 is cf0b48cb046b6517ed8e2a816c125116a907e13e48e341882ba6f4016a155d9f.
+The candidate is not independently established corresponding source. Final APK
+retained-code review and outstanding notice/source obligations remain mandatory.

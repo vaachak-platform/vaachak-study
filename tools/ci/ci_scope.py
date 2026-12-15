@@ -22,6 +22,22 @@ CI_FILES = frozenset({
     # Exact host visual QA paths; still require FULL qualification.
     'tools/qa/requirements-visual.txt', 'tools/qa/native_goldens.py',
 })
+# S06 release attribution: ordinary files only; still require FULL CI.
+LICENSING_FILES = frozenset({
+    'LICENSE',
+    'NOTICE',
+    'docs/legal/RELEASE_RUNTIME_ARTIFACTS.tsv',
+    'docs/legal/TEST_ASSETS.md',
+    'docs/legal/TEST_ASSET_INVENTORY.tsv',
+    'docs/legal/THIRD_PARTY_LICENSES.md',
+    'study/src/main/assets/third-party-s024/desugar-jdk-libs-2.1.5-ADDITIONAL_LICENSE_INFO.txt',
+    'study/src/main/assets/third-party-s024/desugar-jdk-libs-2.1.5-ASSEMBLY_EXCEPTION.txt',
+    'study/src/main/assets/third-party-s024/desugar-jdk-libs-2.1.5-LICENSE.txt',
+    'study/src/main/assets/third-party-s024/notices/68834f116f8ff545f05d14753357b620748156d60ee36b26beab4cb3f317efe4',
+    'study/src/main/assets/third-party-s024/recovered-upstream-index.json',
+    'study/src/main/assets/third-party-s024/recovered-upstream-notices.txt',
+})
+
 MODES = {'A': (':000000', '100644'), 'M': (':100644', '100644'),
          'D': (':100644', '000000')}
 
@@ -45,7 +61,7 @@ def markdown_path(name):
 
 
 def allowed_nonproduction_path(name):
-    return markdown_path(name) or name in CI_FILES
+    return markdown_path(name) or name in CI_FILES or name in LICENSING_FILES
 
 
 def changes(root, base, head):
@@ -86,6 +102,8 @@ def nonproduction_changes(root, base):
     if not entries:
         raise ValueError('No explicit non-production changes to qualify')
     for e in entries:
+        if e[0] in LICENSING_FILES and (not ordinary(e) or e[1] == 'D'):
+            raise ValueError(f'Non-production scope not approved: {e[0]}')
         preserved_executable = (e[0] in CI_FILES and e[1:] == ('M', ':100755', '100755'))
         if not (ordinary(e) or preserved_executable) or not allowed_nonproduction_path(e[0]):
             raise ValueError(f'Non-production scope not approved: {e[0]}')
