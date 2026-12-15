@@ -107,7 +107,7 @@ internal class HybridBookOpener(
             val index = spine.indexOf(href.substringBefore('#'))
             check(index >= 0) { "Contents target outside admitted spine" }
             result += HybridContents(index, link.title ?: "Chapter ${index + 1}",
-                href.substringAfter('#', "").ifEmpty { null }, depth)
+                href.substringAfter('#', "").ifEmpty { null }, depth, !link.title.isNullOrBlank())
             check(result.size <= MAX_CONTENT_LINKS) { "Contents link limit exceeded" }
             link.children.forEach { visit(it, depth + 1) }
         }

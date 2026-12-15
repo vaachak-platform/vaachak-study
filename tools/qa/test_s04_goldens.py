@@ -14,9 +14,9 @@ class S04Tests(unittest.TestCase):
         self.assertEqual(len(data['images']), 45)
         for profile in g.PROFILES:
             for screens, current, previous, prefix in (
-                (g.ALL_SCREENS, g.reference_path, g.pre_s04_reference_path, ''),
-                (g.READER_SCREENS, g.reader_reference_path, g.pre_s04_reader_reference_path, 'reader-'),
-                (g.EPUB_SCREENS, g.epub_reference_path, g.pre_s04_epub_reference_path, ''),
+                (g.ALL_SCREENS, g.pre_s05_reference_path, g.pre_s04_reference_path, ''),
+                (g.READER_SCREENS, g.pre_s05_reader_reference_path, g.pre_s04_reader_reference_path, 'reader-'),
+                (g.EPUB_SCREENS, g.pre_s05_epub_reference_path, g.pre_s04_epub_reference_path, ''),
             ):
                 for screen in screens:
                     name = f'{profile}/{prefix}{screen}.png'

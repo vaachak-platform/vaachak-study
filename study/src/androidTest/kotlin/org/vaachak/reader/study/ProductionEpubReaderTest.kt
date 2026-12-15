@@ -40,6 +40,9 @@ class ProductionEpubReaderTest {
     }
 
     @Test fun referenceCorpusAndReaderControls() {
+        val held = InstrumentationRegistry.getArguments().getString("vaachakQaHeldFrame")
+        check(held == null || held == "V17") { "Unexpected held-frame argument for EPUB workflow" }
+        if (held != null) QaFrames.recordIdentity()
         val registry = InstrumentationRegistry.getInstrumentation()
         val db = StudyDatabase.open(registry.targetContext)
         val repository = LibraryRepository(db, registry.targetContext, Dispatchers.IO)
@@ -59,6 +62,13 @@ class ProductionEpubReaderTest {
                 }
             }
             click("nav-library")
+            if (held == "V17") {
+                open(entries.first())
+                assertEpubGeometry()
+                capture("epub-corpus-candle")
+                exitReader()
+                return
+            }
             entries.take(3).forEachIndexed { i, document ->
                 open(document)
                 capture("epub-corpus-${listOf("candle", "science", "geometry")[i]}")

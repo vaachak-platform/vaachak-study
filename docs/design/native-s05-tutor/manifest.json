@@ -1,0 +1,338 @@
+{
+  "application_sha256": "7cbee428ac0d7ff2e5f183fd811ee229892cd40ec2783b877b855b0b12beb01f",
+  "approval": "OWNER_APPROVED",
+  "approval_date": "2026-12-13",
+  "base_head": "fa9b0fb6629e9704616b656d03a8f0b7ca56ffcf",
+  "final_approval_record": "Explicit --approve-v03-retain-v05-v14-v17 required before repository application; prepared template is not itself an owner decision.",
+  "final_owner_decision": "V03: Accept focused historical match; preserve historical reference. V05, V14, V17: Approve exact original candidates for additive overlay. No quality, security or manual acceptance waiver.",
+  "held": [],
+  "images": {
+    "eink/epub-bookmarks.png": {
+      "changed_pixels": 18092,
+      "id": "V25",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-bookmarks.png",
+      "previous_sha256": "09bfbe3cb26c64e9dcb4cd08af9822522a4903ccc7ff667ce749217906b71ffa",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "8da58337dec8841a12fa6706f25e4e4fd90d003b430846a72bce28c6f1586cdc"
+    },
+    "eink/epub-contents.png": {
+      "changed_pixels": 18092,
+      "id": "V24",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-contents.png",
+      "previous_sha256": "9df9b334c957f2704795eac09e45a2da48d0e41d7ebd3877a900507724e34b95",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "42675d69fcfd1aa2d449e47e8d4c0f27cc6ab8f41a5050531153a7981f536d96"
+    },
+    "eink/epub-corpus-candle-second.png": {
+      "changed_pixels": 18192,
+      "id": "V18",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-corpus-candle-second.png",
+      "previous_sha256": "8f59ac3f8706b1dd66b712d89e4bd3670e981e866e61aff1ff117eb5f14ae585",
+      "rationale": "Adds Link to Tutor; also 100 changed pixels outside standard toolbar rectangle at far-right scrollbar region. Existing chapter text visually unchanged; minor scrollbar-state variation disclosed for owner review.",
+      "sha256": "8d0500c1f2f2ceb0e99915f1adf78692b6f2061f9171be51cf8120307ff5c479"
+    },
+    "eink/epub-corpus-candle.png": {
+      "changed_pixels": 1362655,
+      "focused_sha256": "ef62794b600778cc09abb1ba7d612ba5c481e5bbf302700eaee7226851cb3ad7",
+      "id": "V17",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-corpus-candle.png",
+      "previous_sha256": "7ca30c5f6a649b124b13fafa177ace3abb2fb60845909cdb11b3f0832c832509",
+      "rationale": "Link to Tutor added. Cover body visually similar but widespread pixel differences outside toolbar: 1,343,517 changed body pixels in rectangle x=16..1387, y=270..1715; mean absolute RGB channel delta 0.4248, max 29. Rendering cause unconfirmed; do not weaken comparator.; exact focused reproduction within unchanged comparison region",
+      "sha256": "5bdb1c1ecb684ea7d7ad0a9f2cab1aa530971018f46cb051e8f3fc64ec7316ef"
+    },
+    "eink/epub-corpus-geometry-second.png": {
+      "changed_pixels": 18092,
+      "id": "V22",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-corpus-geometry-second.png",
+      "previous_sha256": "d817c7bc8be92ab035d7e45c65a75ad5326b2d48b677a44a92b6951a426c662c",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "9f287312661d8bc2ff6f78a6da543363487b260da564ef5f446c5d1dffd4dc11"
+    },
+    "eink/epub-corpus-geometry.png": {
+      "changed_pixels": 18092,
+      "id": "V21",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-corpus-geometry.png",
+      "previous_sha256": "763d032afe0503bddb45820dcc545ec5de46891ca5bdecd095050be90edd4a01",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "3cbbd61259f9d20f442ad1a77a30528667ab01789fb9a062ac9f43baa5eab65f"
+    },
+    "eink/epub-corpus-science-second.png": {
+      "changed_pixels": 18092,
+      "id": "V20",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-corpus-science-second.png",
+      "previous_sha256": "5b962e0d3cc2d645e9f37c72abc15152e0fe5506a67bece028c0ce7089631dfd",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "dc1ea514c4cebd4a082e30a7a3525854e59576bc864b8bf233777504bfe7ffe3"
+    },
+    "eink/epub-corpus-science.png": {
+      "changed_pixels": 18092,
+      "id": "V19",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-corpus-science.png",
+      "previous_sha256": "8346fe07ec75f1aac05f92b50d0f98444ce280c63075a3d2a73a1218bba68a8c",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "095e255fb30ceddabb9484173276a6bb4ba3a10604eb6ee633f00103a9d18190"
+    },
+    "eink/epub-display.png": {
+      "changed_pixels": 18092,
+      "id": "V27",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-display.png",
+      "previous_sha256": "a8fa33be6ff8c817a083740f9df937657854b9579b3e258f50190febdc376467",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "98f575982205eaa656a2cfc0e3a0fc6a74874244fee70e3fd3cf73296f213931"
+    },
+    "eink/epub-reader.png": {
+      "changed_pixels": 18092,
+      "id": "V23",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-reader.png",
+      "previous_sha256": "74b3f4343351ce377d360afb37cfd9370993ab8232f07911a6a4bcba5fe3a010",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "628f981d2feb96427ef96c6e9242e35e0111c99c8c972b0b78f2e19f4fbc64ce"
+    },
+    "eink/epub-resume.png": {
+      "changed_pixels": 18092,
+      "id": "V28",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-resume.png",
+      "previous_sha256": "1a40cde8655f97aeb82d663ce402d82bb462d707f595f7ff056b2d6958321c2d",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "e68d4d08b6fe500f976aaafe1a5f0f6709d3870d82d38a6bf6457867f429e296"
+    },
+    "eink/epub-search.png": {
+      "changed_pixels": 18092,
+      "id": "V26",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/epub-search.png",
+      "previous_sha256": "a3ada2a6c69235f95b57ef5a9d9906a557dafc09214585e1f3b7705a620ce092",
+      "rationale": "Adds Link to Tutor to wide EPUB action strip; all changed pixels confined to that button region. Existing document/panel/chapter controls unchanged within existing masks.",
+      "sha256": "d53657186bd440a7ff6626c37d7ee09e0d46299846e87a94d9a40a950e91dc03"
+    },
+    "eink/reader-dark.png": {
+      "changed_pixels": 18122,
+      "id": "V16",
+      "max_channel_delta": 233,
+      "previous_path": "docs/design/native-s04/eink/reader-dark.png",
+      "previous_sha256": "fdc089eff730d2ea913d7a935b2781d8ff45bdd173aa38f89bbaa364dfdcf3e9",
+      "rationale": "Adds Link to Tutor to wide reader toolbar; all changed pixels confined to that button region. Existing page, zoom and reader controls unchanged within existing masks.",
+      "sha256": "a44b253c25eb6d536669e46845b02fe5777706afabcbc1a7109f954550d3f82d"
+    },
+    "eink/reader-eink.png": {
+      "changed_pixels": 17584,
+      "id": "V12",
+      "max_channel_delta": 255,
+      "previous_path": "docs/design/native-s04/eink/reader-eink.png",
+      "previous_sha256": "27d0870fff09cec4f05c58de832b93bb7ad58ddd6789861e5002edd49c8a2da1",
+      "rationale": "Adds Link to Tutor to wide reader toolbar; all changed pixels confined to that button region. Existing page, zoom and reader controls unchanged within existing masks.",
+      "sha256": "5d6e6ef351d2b7f625f9c8230d3200fb8a2a666a353b00e105bfa52967ff60ef"
+    },
+    "eink/reader-jump.png": {
+      "changed_pixels": 904809,
+      "focused_sha256": "53016e1aa636c30be0d5b15d78f4f67557a2aeb7ccaf741453a0dc94c897a02b",
+      "id": "V14",
+      "max_channel_delta": 255,
+      "previous_path": "docs/design/native-s04/eink/reader-jump.png",
+      "previous_sha256": "d2323d9fadc67ed29782c1e08eb14dd76f5a126db9d8a66c5866cba7405f95a1",
+      "rationale": "Adds intended Link to Tutor; IME visible and modal shifted upward versus reference with no keyboard. Invalid page 13 and disabled Go remain visible. Hold to isolate capture state from toolbar change.; exact focused reproduction within unchanged comparison region",
+      "sha256": "b59337edda139b5fb17166f0e5c6e8807cd375aac63cab4758927d3ac3924b97"
+    },
+    "eink/reader-light.png": {
+      "changed_pixels": 18122,
+      "id": "V15",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/reader-light.png",
+      "previous_sha256": "c349754786904d6a94b30e46c40f466b6004a31b0077bcf7b03201c9926582c1",
+      "rationale": "Adds Link to Tutor to wide reader toolbar; all changed pixels confined to that button region. Existing page, zoom and reader controls unchanged within existing masks.",
+      "sha256": "7042bb56d5116349f4f5d03f47a06e122142faab16f21e2e69d03620247fd22d"
+    },
+    "eink/reader-zoom.png": {
+      "changed_pixels": 17584,
+      "id": "V13",
+      "max_channel_delta": 255,
+      "previous_path": "docs/design/native-s04/eink/reader-zoom.png",
+      "previous_sha256": "7101bb4a315701728581cd6d79d59934c4100f87ba0c2f9edd91bb4aab5d7c77",
+      "rationale": "Adds Link to Tutor to wide reader toolbar; all changed pixels confined to that button region. Existing page, zoom and reader controls unchanged within existing masks.",
+      "sha256": "acb5f6915879afbe7c19e6d0dbacbe6d859e000e2a6bacab688f383b79c61f76"
+    },
+    "eink/today-dark.png": {
+      "changed_pixels": 26199,
+      "id": "V08",
+      "max_channel_delta": 233,
+      "previous_path": "docs/design/native-s04/eink/today-dark.png",
+      "previous_sha256": "cff08c1f35b188d4c897f0cbcfcb9517a1af174154f1e7651ab6a3e0647c5945",
+      "rationale": "Wide Today adds Open private Tutor and updates text to Study plans are not active yet. Existing goal and study tools preserved; diff confined to study-tools area.",
+      "sha256": "4d079e4458f9323ecf6e520ed22cfbc223fd7136fd8c9ea1fe2394555ced08f2"
+    },
+    "eink/today-eink.png": {
+      "changed_pixels": 26193,
+      "id": "V10",
+      "max_channel_delta": 255,
+      "previous_path": "docs/design/native-s04/eink/today-eink.png",
+      "previous_sha256": "6f26abf80f544b8b2b4a080ed883cdd38a648c1951917d66509977ed8746cfb0",
+      "rationale": "Wide Today adds Open private Tutor and updates text to Study plans are not active yet. Existing goal and study tools preserved; diff confined to study-tools area.",
+      "sha256": "b64d860551ed6986aa99036c30b36cbdd9d48a023a17bf53b95d09515aa1275b"
+    },
+    "eink/today-light.png": {
+      "changed_pixels": 26199,
+      "id": "V06",
+      "max_channel_delta": 250,
+      "previous_path": "docs/design/native-s04/eink/today-light.png",
+      "previous_sha256": "ef8515fe0229645948bd9b140f668696c15be670af3ac26ccab28c459d69f54f",
+      "rationale": "Wide Today adds Open private Tutor and updates text to Study plans are not active yet. Existing goal and study tools preserved; diff confined to study-tools area.",
+      "sha256": "36fb58a9efb5332e86c3e977532d3cfcdc886101fda11a2c5bc20722e51ff156"
+    },
+    "eink/tutor-dark.png": {
+      "changed_pixels": 84942,
+      "id": "V09",
+      "max_channel_delta": 233,
+      "previous_path": "docs/design/native-ux02-r3/eink/tutor-dark.png",
+      "previous_sha256": "9af263b6510b6ef8453801f2844de5e6d271b39bea92cf5563070b8dd3a43d18",
+      "rationale": "Planned-feature placeholder replaced by neutral Private offline Tutor admission card. Changes localized to card region; shell outside unchanged. Matches D01 neutral admission; not proof of protected workflow.",
+      "sha256": "dc15eb7e801e0d61f407fccdb394aa8e82981defb83fb8630246840b4f97ae9c"
+    },
+    "eink/tutor-eink.png": {
+      "changed_pixels": 43747,
+      "id": "V11",
+      "max_channel_delta": 255,
+      "previous_path": "docs/design/native-ux02-r3/eink/tutor-eink.png",
+      "previous_sha256": "d8dec18f6d6791bab81b4f7fcee93836970a67af48d7824649bcaa697ec7ffcc",
+      "rationale": "Planned-feature placeholder replaced by neutral Private offline Tutor admission card. Changes localized to card region; shell outside unchanged. Matches D01 neutral admission; not proof of protected workflow.",
+      "sha256": "ad0f808eb73fae4a8b4f3533bf8441f657bc9e270c2ed54f8ab55cee1c8f79f2"
+    },
+    "eink/tutor-light.png": {
+      "changed_pixels": 84915,
+      "id": "V07",
+      "max_channel_delta": 255,
+      "previous_path": "docs/design/native-ux02-r3/eink/tutor-light.png",
+      "previous_sha256": "812a2a5d75a2267ddc1257e253c365c11e189fc098ac2378e3d1981759cc89c0",
+      "rationale": "Planned-feature placeholder replaced by neutral Private offline Tutor admission card. Changes localized to card region; shell outside unchanged. Matches D01 neutral admission; not proof of protected workflow.",
+      "sha256": "5c3d938751835555f33cc3c102039a8abd1c88a6a0321400614b4a629c6ce0ef"
+    },
+    "phone/reader-jump.png": {
+      "changed_pixels": 1393535,
+      "focused_sha256": "2784761cd480ce130c89594563b30c1c06b00b70a4caa074456e9d46e92ef789",
+      "id": "V05",
+      "max_channel_delta": 255,
+      "previous_path": "docs/design/native-ux02-r3/phone/reader-jump.png",
+      "previous_sha256": "ce0d0441f090afd38257384a0acd8117066026db1a0aa827846a2ddf69279995",
+      "rationale": "Numeric IME visible and modal shifted upward; reference has no IME. Invalid page 13 remains visible, Go disabled. Hold for deterministic equivalent keyboard state, not evidence of broken page validation.; exact focused reproduction within unchanged comparison region",
+      "sha256": "5b101d059fcc822edaf532c0233afbad81b9543ca7657049ddde133713296f94"
+    },
+    "phone/tutor-dark.png": {
+      "changed_pixels": 134671,
+      "id": "V02",
+      "max_channel_delta": 233,
+      "previous_path": "docs/design/native-ux02-r3/phone/tutor-dark.png",
+      "previous_sha256": "93c91f564ec0d08398a8b2154d72659769d59930321d235c9fcf6cbc5478fe7c",
+      "rationale": "Planned-feature placeholder replaced by neutral Private offline Tutor admission card. Changes localized to card region; shell outside unchanged. Matches D01 neutral admission; not proof of protected workflow.",
+      "sha256": "60b5117a1bbc2fb6cbe40c489a6cb942fb7e75271f2e9ef6f53727adcad1e916"
+    },
+    "phone/tutor-eink.png": {
+      "changed_pixels": 80339,
+      "id": "V04",
+      "max_channel_delta": 255,
+      "previous_path": "docs/design/native-ux02-r3/phone/tutor-eink.png",
+      "previous_sha256": "e7475b4bd6025a1caa3f6d5b73c250686c3fb535730d6b98c77448c346cac6c7",
+      "rationale": "Planned-feature placeholder replaced by neutral Private offline Tutor admission card. Changes localized to card region; shell outside unchanged. Matches D01 neutral admission; not proof of protected workflow.",
+      "sha256": "8afc7f8135801cff767453a93e6ee9c50656c955c45095a2e3afdc0f69f7cc05"
+    },
+    "phone/tutor-light.png": {
+      "changed_pixels": 133873,
+      "id": "V01",
+      "max_channel_delta": 255,
+      "previous_path": "docs/design/native-ux02-r3/phone/tutor-light.png",
+      "previous_sha256": "4a440efb70769ab47ff919111da95c41b850e057ba50730816f15f46ff2e0011",
+      "rationale": "Planned-feature placeholder replaced by neutral Private offline Tutor admission card. Changes localized to card region; shell outside unchanged. Matches D01 neutral admission; not proof of protected workflow.",
+      "sha256": "5a0d8b1d461e2632daf22201d86610a0281a5838d452ae4f3b96b645d5f6edd2"
+    }
+  },
+  "owner_decision": "I approve V01,V02,V04,V06,V07,V08,V09,V10,V11,V12,V13,V15,V16,V18,V19,V20,V21,V22,V23,V24,V25,V26,V27,V28 as exact visual overlay candidates. Retain V03,V05,V14,V17 as unresolved; preserve historical references. I accept S01\u2013S04 as supplemental review evidence only. No quality, security or manual acceptance waiver.",
+  "previous_s04_manifest_sha256": "3773d715dad2c0ed46890bcea97994b8a54c5a0119b331561021a7945892a933",
+  "previous_s05_manifest_sha256": "2245b38e140bcae1e57d892284a051e59e95c220a931a4770a93184e00df7c6b",
+  "qualification": "85/86 archived exact expected; V03 separate focused historical match; no full live regression, security, manual or merge waiver",
+  "retained": [
+    {
+      "bbox_xyxy": [
+        87,
+        1172,
+        993,
+        1314
+      ],
+      "candidate_sha256": "f62dcbb1f0cc97db5c38edf84eb9f0bed0d4f9ac3b8adff25c48be2e6ecef9d4",
+      "changed_percent": 0.2802,
+      "changed_pixels": 6848,
+      "compared_pixels": 2444040,
+      "difference_sha256": "eddc83ac0a007952c66e56be627a11e87a7c8ad556eea48a2d38e77c4f9d1ad6",
+      "focused_sha256": "0a71fc26d3d9a171c1baadc243dd45a4e081fb546467a33af3878e25e2912e58",
+      "group": "Today",
+      "id": "V03",
+      "max_channel_delta": 255,
+      "owner_decision": "RETAIN_HISTORICAL",
+      "owner_note": "Focused exact match; archived original remains different",
+      "profile": "phone",
+      "rationale": "Goal editor shows focused border and caret, whereas approved reference shows unfocused field. Same saved text. Historical S01 R8.1 documented focus/caret repeatability issue; hold until deterministic intended focus state is confirmed.",
+      "recommendation": "HOLD",
+      "reference": "docs/design/native-s04/phone/today-eink.png",
+      "reference_sha256": "abd759b7e120b6d3b390f148096185d1b01c326e71f581def56fdb2b371ffb52",
+      "screen": "today-eink.png"
+    }
+  ],
+  "source_archives": {
+    "s05-a-adaptive-remediation-r5-20261214-005223-964815Z.zip": "835bfc1ed343b5e466e95089d7a148ad3617bc3da639bc0a924cb927925796cd",
+    "s05-a-native-r3-20261213-230422-418349Z.zip": "832302c0b4a054a1216bf5ea8512eaf3ac6cb713e2e0244b74404507745f5998",
+    "s05-a-visual-protected-r2-run-all-20261214-000407-477461Z.zip": "122f466b696452595a32a9bd243074fa91983d53b0a9e03a6445e2190bd155d4",
+    "s05-a-visual-reconciliation-r1-capture-held-20261214-013718-859869Z.zip": "ba634528b534a9485aed180ae4ddc2d6762a17d8b29979e362b9891ae472ad86",
+    "s05-a-visual-reconciliation-r1-reconcile-20261214-013639-646824Z.zip": "0657c8d06cc57f3881c768bca2d820537e56d32dd1456defcd2354f8ac7c8f4e",
+    "s05-a-visual-reconciliation-r2.1-continue-eink-20261214-023503-432996Z.zip": "e0a8724dfdb7609c870c6ecb25a55237646c0d0d03c085485504a9a139430a6f"
+  },
+  "supplementals": [
+    {
+      "candidate_sha256": "d6b36cf58208b79223fb3913b16b0e68917f56ac5ef8896a7a9ce2e8dd51da97",
+      "id": "S01",
+      "owner_decision": "ACCEPT_SUPPLEMENTAL_ONLY",
+      "owner_note": "Not a golden override.",
+      "profile": "phone",
+      "rationale": "Synthetic metadata editor: saved title/author, recovery guidance and Close visible. Supplemental only; not a strict golden comparison. No clipping apparent in this archived portrait frame.",
+      "recommendation": "REVIEW_ONLY",
+      "screen": "s026-metadata.png"
+    },
+    {
+      "candidate_sha256": "cc7920ea46fe17cd45b32498968710b8a44f9cf33aef08f00aa73be7c3fc63b2",
+      "id": "S02",
+      "owner_decision": "ACCEPT_SUPPLEMENTAL_ONLY",
+      "owner_note": "Not a golden override.",
+      "profile": "phone",
+      "rationale": "Synthetic workspace editor: name, document membership, update status and Close visible. Supplemental only; not a strict golden comparison. No clipping apparent in this archived portrait frame.",
+      "recommendation": "REVIEW_ONLY",
+      "screen": "s026-workspace.png"
+    },
+    {
+      "candidate_sha256": "fc1891c3bc4f0eb0c64d05be5b0fb5aef5b264997160a1be7ac64677018382c7",
+      "id": "S03",
+      "owner_decision": "ACCEPT_SUPPLEMENTAL_ONLY",
+      "owner_note": "Not a golden override.",
+      "profile": "eink",
+      "rationale": "Synthetic metadata editor: saved title/author, recovery guidance and Close visible. Supplemental only; not a strict golden comparison. No clipping apparent in this archived portrait frame.",
+      "recommendation": "REVIEW_ONLY",
+      "screen": "s026-metadata.png"
+    },
+    {
+      "candidate_sha256": "13ce13ae6322cc44775accc3e4ccf1cb9bb2d81325ba44e7b3d31187317f5bad",
+      "id": "S04",
+      "owner_decision": "ACCEPT_SUPPLEMENTAL_ONLY",
+      "owner_note": "Not a golden override.",
+      "profile": "eink",
+      "rationale": "Synthetic workspace editor: name, document membership, update status and Close visible. Supplemental only; not a strict golden comparison. No clipping apparent in this archived portrait frame.",
+      "recommendation": "REVIEW_ONLY",
+      "screen": "s026-workspace.png"
+    }
+  ]
+}

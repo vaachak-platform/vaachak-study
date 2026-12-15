@@ -5,7 +5,7 @@ import org.vaachak.study.core.ReaderSourceAnchor
 
 /** A practice snapshot belongs to one live lease and cannot be fabricated by the UI module. */
 class PracticeRound internal constructor(internal val token: VaultSessionToken, val id: UUID,
-                                         entries: List<LearningEntry>) {
+                                         entries: List<LearningEntry>, internal val independent: Boolean = false) {
     val questions = entries.toList()
 }
 
@@ -75,7 +75,7 @@ class LearningSession internal constructor(repository: LearningRepository, linke
         val items = snapshot().questions.filter { topic == null || (it.content as QuestionDraft).topic == topic }
             .take(count)
         require(items.isNotEmpty()) { "No eligible questions" }
-        return PracticeRound(token, UUID.randomUUID(), items)
+        return PracticeRound(token, UUID.randomUUID(), items, true)
     }
 
     suspend fun retry(attempt: UUID): PracticeRound {
@@ -89,7 +89,7 @@ class LearningSession internal constructor(repository: LearningRepository, linke
 
     suspend fun finish(round: PracticeRound, answers: List<Set<Int>>): LearningSnapshot {
         require(round.token === token) { "Practice lease expired" }
-        return repository.mutate(token) { finish(round.id, round.questions, answers, clock()) }
+        return repository.mutate(token) { finish(round.id, round.questions, answers, clock(), round.independent) }
     }
 
     suspend fun practiceSource(round: PracticeRound, position: Int): NotesSource {

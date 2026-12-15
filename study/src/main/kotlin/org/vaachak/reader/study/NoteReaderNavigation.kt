@@ -35,6 +35,7 @@ internal fun ReaderNoteAction(tag: String, enabled: Boolean, anchor: suspend () 
 internal enum class ReaderAnchorText(val label: String, val failure: String) {
     NOTE("Add note", "Reader position unavailable. No note was created."),
     CARD("Add card", "Reader position unavailable. No learning record was created."),
+    TUTOR("Link to Tutor", "Reader position unavailable. No Tutor record was created."),
 }
 
 /** Shared acquisition UI; each call retains independent state and its own destination callback. */

@@ -2,12 +2,15 @@ package org.vaachak.reader.study
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.lifecycle.ViewModelProvider
+import org.vaachak.study.core.ReaderSourceAnchor
 import androidx.compose.ui.test.performScrollToKey
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,7 +21,7 @@ import org.vaachak.study.core.StudyDatabase
 
 @RunWith(AndroidJUnit4::class)
 class StudyLinkedNotesTest {
-    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>(effectContext = StandardTestDispatcher())
 
     @Test fun pdfNoteReturnsToDisplayedPage() = withNotesProfile(rule) {
         val ui = NotesExercise(rule)
@@ -136,9 +139,7 @@ class StudyLinkedNotesTest {
     }
 
     private fun createInkLinked(ui: NotesExercise, type: String, title: String) {
-        ui.awaitTag("notes-enter")
-        ui.click("notes-enter")
-        ui.click(type)
+        openInkContext(ui, type)
         ui.type("notes-title", title)
         ui.click("notes-new-notebook")
         ui.type("notes-notebook-title", "Synthetic notebook")
@@ -147,6 +148,29 @@ class StudyLinkedNotesTest {
         ui.click("ink-details")
         ui.click("ink-finger")
         ui.assertProtected()
+    }
+
+    private fun openInkContext(ui: NotesExercise, type: String) {
+        try {
+            ui.awaitTag("linked-note-context")
+            ui.awaitTag("notes-enter")
+            // Reader dialog disposal can precede the activity regaining window focus.
+            rule.waitUntil(NOTES_UI_TIMEOUT) { rule.runOnIdle { rule.activity.hasWindowFocus() } }
+            ui.click("notes-enter")
+            ui.click(type)
+        } catch (failure: androidx.compose.ui.test.ComposeTimeoutException) {
+            throw IllegalStateException(inkAdmissionState(), failure)
+        }
+    }
+
+    /** State flags only: never include notes, source identifiers, locators or error contents. */
+    private fun inkAdmissionState(): String = rule.runOnIdle {
+        val activity = rule.activity
+        val model = ViewModelProvider(activity)[StudyViewModel::class.java].notesUi
+        val editor = model.editor
+        "Linked ink admission: focused=${activity.hasWindowFocus()}, opened=${model.opened}, " +
+            "busy=${model.busy}, editor=${editor != null}, pdf=${editor?.anchor is ReaderSourceAnchor.Pdf}, " +
+            "messagePresent=${model.message != null}"
     }
 
     private fun createLinked(ui: NotesExercise) {

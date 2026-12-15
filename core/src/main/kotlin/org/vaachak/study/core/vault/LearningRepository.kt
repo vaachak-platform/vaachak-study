@@ -26,6 +26,15 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
             result
         }
 
+    suspend fun <T> tutor(token: VaultSessionToken, action: TutorLedger.() -> T): T = transaction(token) {
+        val original = load(token.profile)
+        require(LearningSnapshot(original).activeExam() == null) { "Examination in progress" }
+        val ledger = TutorLedger(original)
+        val result = ledger.action()
+        store(token.profile, original, ledger.snapshot.entries)
+        result
+    }
+
     suspend fun exam(token: VaultSessionToken, action: ExamLedger.() -> ExamWorkspace): ExamWorkspace =
         transaction(token) {
             val original = load(token.profile)
@@ -52,7 +61,7 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
         val plain = VaultCipher.decrypt(key, identity(profile, id, row.revision), row.envelope)
         try {
             val content = LearningWire.decode(plain)
-            sourceOf(content)?.let { require(it.edition.profileId == profile.toString()) }
+            validateLearningProfile(content, profile)
             return LearningEntry(id, row.revision, content)
         } finally { plain.fill(0) }
     }
@@ -60,6 +69,7 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
     private fun validateCollection(entries: List<LearningEntry>) {
         val snapshot = LearningSnapshot(entries)
         validateExams(snapshot)
+        validateTutor(snapshot)
         val decks = snapshot.decks.map { it.id }.toSet()
         require(snapshot.cards.all { (it.content as LearningCard).deck in decks })
         snapshot.attempts.values.forEach { group ->
@@ -88,8 +98,10 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
 
     private fun write(profile: UUID, key: SecretKey, entry: LearningEntry, old: LearningEntry?) {
         val source = sourceOf(entry.content)
-        val newSourceRecord = old == null && entry.content !is PracticeItem && entry.content !is ExamItem
-        if (newSourceRecord && source != null) {
+        val newSourceRecord = old == null && entry.content !is PracticeItem && entry.content !is ExamItem &&
+            entry.content !is TutorDiagnosticItem
+        val changedTutorSource = entry.content is TutorTopic && source != old?.let { sourceOf(it.content) }
+        if ((newSourceRecord || changedTutorSource) && source != null) {
             require(source.edition.profileId == profile.toString())
             if (rows.sourceHash(profile.toString(), source.edition.documentId) != source.edition.sha256) {
                 throw VaultReferenceUnavailable()
@@ -104,11 +116,21 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
         } finally { plain.fill(0) }
     }
 
-    private fun checkCount(count: Int) { if (count != 1) throw VaultConflict() }
-    private fun identity(profile: UUID, id: UUID, revision: Long) =
-        VaultIdentity(profile, id, VaultKind.LEARNING, EPOCH, revision)
+}
 
-    private companion object { const val EPOCH = 1 }
+private const val EPOCH = 1
+
+private fun checkCount(count: Int) { if (count != 1) throw VaultConflict() }
+private fun identity(profile: UUID, id: UUID, revision: Long) =
+    VaultIdentity(profile, id, VaultKind.LEARNING, EPOCH, revision)
+
+private fun validateLearningProfile(content: LearningContent, profile: UUID) {
+    requireSourceProfile(content, profile)
+    if (content is TutorLessonRun) content.questions.values.forEach { requireSourceProfile(it.content, profile) }
+}
+
+private fun requireSourceProfile(content: LearningContent, profile: UUID) {
+    sourceOf(content)?.let { require(it.edition.profileId == profile.toString()) }
 }
 
 internal fun sourceOf(content: LearningContent): ReaderSourceAnchor? = when (content) {
@@ -116,5 +138,7 @@ internal fun sourceOf(content: LearningContent): ReaderSourceAnchor? = when (con
     is QuestionDraft -> content.source
     is PracticeItem -> content.question.source
     is ExamItem -> content.question.source
+    is TutorTopic -> content.source
+    is TutorDiagnosticItem -> content.draft.source
     else -> null
 }

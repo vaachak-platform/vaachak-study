@@ -15,8 +15,13 @@ internal object LearningWire {
     private const val REVIEW = 4
     private const val PRACTICE = 5
 
-    fun encode(content: LearningContent): ByteArray {
-        if (content is ExamHeader || content is ExamItem) return ExamWire.encode(content)
+    fun encode(content: LearningContent): ByteArray = when (content) {
+        is ExamHeader, is ExamItem -> ExamWire.encode(content)
+        is TutorRecord -> TutorWire.encode(content)
+        else -> encodeLearning(content)
+    }
+
+    private fun encodeLearning(content: LearningContent): ByteArray {
         val buffer = ByteBuffer.allocate(LearningLimits.MAX_RECORD_BYTES)
         try {
             buffer.putInt(VERSION)
@@ -27,7 +32,7 @@ internal object LearningWire {
                 is QuestionDraft -> { buffer.putInt(QUESTION); writer.question(content) }
                 is LearningReview -> { buffer.putInt(REVIEW); writer.review(content) }
                 is PracticeItem -> { buffer.putInt(PRACTICE); writer.practice(content) }
-                is ExamHeader, is ExamItem -> error("Examination dispatch failed")
+                is ExamHeader, is ExamItem, is TutorRecord -> error("Payload dispatch failed")
             }
             return buffer.array().copyOf(buffer.position())
         } finally { buffer.array().fill(0) }
@@ -45,6 +50,7 @@ internal object LearningWire {
             REVIEW -> reader.review()
             PRACTICE -> reader.practice()
             ExamWire.HEADER, ExamWire.ITEM -> ExamWire.decode(type, buffer)
+            TutorWire.TYPE -> TutorWire.decode(buffer)
             else -> throw IllegalArgumentException("Unknown learning record")
         }
         require(!buffer.hasRemaining()) { "Trailing learning payload" }
@@ -52,17 +58,17 @@ internal object LearningWire {
     }
 }
 
-private class LearningWriter(private val buffer: ByteBuffer) {
+internal class LearningWriter(private val buffer: ByteBuffer) {
     fun text(value: String) {
         val encoded = Charsets.UTF_8.newEncoder().encode(CharBuffer.wrap(value))
         try { buffer.putInt(encoded.remaining()); buffer.put(encoded) }
         finally { if (encoded.hasArray()) encoded.array().fill(0) }
     }
-    private fun uuid(id: UUID) { buffer.putLong(id.mostSignificantBits); buffer.putLong(id.leastSignificantBits) }
+    fun uuid(id: UUID) { buffer.putLong(id.mostSignificantBits); buffer.putLong(id.leastSignificantBits) }
     private fun schedule(value: CardSchedule) {
         buffer.putLong(value.dueAt); buffer.putInt(value.days); buffer.putLong(value.reviewedAt ?: -1)
     }
-    private fun source(value: ReaderSourceAnchor?) {
+    fun source(value: ReaderSourceAnchor?) {
         buffer.putInt(if (value == null) 0 else 1)
         if (value != null) {
             text(value.edition.profileId); text(value.edition.documentId); text(value.edition.sha256)
@@ -90,7 +96,7 @@ private class LearningWriter(private val buffer: ByteBuffer) {
     }
 }
 
-private class LearningReader(private val buffer: ByteBuffer) {
+internal class LearningReader(private val buffer: ByteBuffer) {
     fun text(): String {
         val size = buffer.int
         require(size in 0..buffer.remaining())
@@ -99,7 +105,7 @@ private class LearningReader(private val buffer: ByteBuffer) {
         buffer.position(buffer.position() + size)
         return value
     }
-    private fun uuid() = UUID(buffer.long, buffer.long).also { require(it != UUID(0, 0)) }
+    fun uuid() = UUID(buffer.long, buffer.long).also { require(it != UUID(0, 0)) }
     private fun schedule(): CardSchedule {
         val due = buffer.long
         val days = buffer.int
@@ -107,7 +113,7 @@ private class LearningReader(private val buffer: ByteBuffer) {
         require(at >= -1)
         return CardSchedule(due, days, at.takeIf { it >= 0 })
     }
-    private fun source(): ReaderSourceAnchor? = when (buffer.int) {
+    fun source(): ReaderSourceAnchor? = when (buffer.int) {
         0 -> null
         1 -> VaultNoteAnchors.decode(ReaderEdition(text(), text(), text()), text())
         else -> throw IllegalArgumentException("Invalid source marker")

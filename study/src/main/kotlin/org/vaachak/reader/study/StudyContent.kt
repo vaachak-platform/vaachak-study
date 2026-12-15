@@ -46,13 +46,13 @@ internal fun StudyContent(
                 }
                 destination == Destination.NOTES -> key(active.id) { NotesPanel(active.id, model.notesUi) }
                 destination == Destination.PRACTICE -> key(active.id) { LearningPanel(active.id, model.learningUi) }
+                destination == Destination.TUTOR -> key(active.id) {
+                    TutorPanel(active.id, model.learningUi, model.library)
+                }
                 else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ScreenTitle(destination)
-                    if (destination == Destination.TODAY) key(active.id) {
-                        TodayDashboard(active, busy, wide, model)
-                    }
-                    else PlannedContent(destination)
+                    key(active.id) { TodayDashboard(active, busy, wide, model) }
                 }
             }
         }
@@ -72,21 +72,6 @@ internal fun GoalCard(active: Profile, busy: Boolean, onSave: (String, String) -
     OutlinedCard(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("today-goal-card")) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             GoalEditor(active, busy, onSave)
-        }
-    }
-}
-
-@Composable
-private fun PlannedContent(destination: Destination) {
-    val (title, explanation) = when (destination) {
-        Destination.TUTOR -> "No lessons yet" to "Offline curriculum and guided lessons are planned for S05."
-        else -> error("Unsupported destination")
-    }
-    OutlinedCard(Modifier.fillMaxWidth().testTag("empty-${destination.name.lowercase()}")) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(explanation)
-            Text("Not available in the S01 foundation build.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }

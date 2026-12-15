@@ -30,6 +30,9 @@ internal fun EpubActionStrip(model: EpubReaderController, choose: (EpubPanel) ->
         ReaderCardAction("epub-create-card", model.ready && !model.busy) {
             model.session.source.anchor(checkNotNull(model.bookmarkTarget))
         }
+        ReaderTutorAction("epub-link-tutor", model.ready && !model.busy) {
+            model.session.source.anchor(checkNotNull(model.bookmarkTarget))
+        }
     }
 }
 

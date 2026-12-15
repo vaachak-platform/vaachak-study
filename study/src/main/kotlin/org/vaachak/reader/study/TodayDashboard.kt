@@ -41,7 +41,8 @@ internal fun TodayDashboard(profile: Profile, busy: Boolean, wide: Boolean, mode
     NoteButton("Open Library", "today-library") { select(Destination.LIBRARY) }
     NoteButton("Open private notes", "today-notes") { select(Destination.NOTES) }
     NoteButton("Review cards or resume examination", "today-learning") { select(Destination.PRACTICE) }
-    Text("Open private learning to see due reviews or resume a saved exam. Study plans arrive in S05.")
+    NoteButton("Open private study plan", "today-tutor") { select(Destination.TUTOR) }
+    Text("Private study plans and due reviews are available after protected admission.")
 }
 
 private sealed interface TodayRecords {
