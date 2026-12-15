@@ -35,6 +35,19 @@ internal class LearningRepository(db: StudyDatabase, session: VaultSession, io: 
         result
     }
 
+    /** Recheck authenticated Library rows in the same Room transaction as plan admission. */
+    suspend fun <T> tutorWithPlanSources(token: VaultSessionToken, blocked: Set<UUID>,
+        action: TutorLedger.(Set<UUID>) -> T): T = tutor(token) {
+        val references = planSourceEntries(snapshot).mapNotNull { entry ->
+            sourceOf(entry.content)?.edition?.let { entry.id to it }
+        }
+        val available = references.map { it.second }.distinct().associateWith { edition ->
+            rows.sourceHash(edition.profileId, edition.documentId) == edition.sha256
+        }
+        val changed = references.filterNot { available.getValue(it.second) }.map { it.first }
+        action(this, blocked + changed)
+    }
+
     suspend fun exam(token: VaultSessionToken, action: ExamLedger.() -> ExamWorkspace): ExamWorkspace =
         transaction(token) {
             val original = load(token.profile)

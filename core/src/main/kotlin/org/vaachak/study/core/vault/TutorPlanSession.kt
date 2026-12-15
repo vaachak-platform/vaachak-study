@@ -14,10 +14,7 @@ suspend fun LearningSession.resetTutorUnderstanding(topic: TutorRef) =
 private suspend fun LearningSession.unavailablePlanSources(data: LearningSnapshot): Set<UUID> {
     val blocked = mutableSetOf<UUID>()
     val cache = mutableMapOf<org.vaachak.study.core.ReaderSourceAnchor, Boolean>()
-    val entries = data.entries.filter {
-        it.content is TutorTopic || it.content is LearningCard || it.content is QuestionDraft
-    }
-    for (entry in entries) {
+    for (entry in planSourceEntries(data)) {
         val anchor = sourceOf(entry.content) ?: continue
         val available = cache[anchor] ?: (resolve(anchor) is NotesSource.Available).also { cache[anchor] = it }
         if (!available) blocked += entry.id
@@ -50,7 +47,9 @@ suspend fun LearningSession.acceptTutorPlan(preview: TutorPlanPreview, tasks: Li
     TutorRef {
     val data = planData()
     val blocked = unavailablePlanSources(data)
-    return repository.tutor(token) { acceptPlan(preview, tasks, clock(), blocked, replace) }
+    return repository.tutorWithPlanSources(token, blocked) { unavailable ->
+        acceptPlan(preview, tasks, clock(), unavailable, replace)
+    }
 }
 
 suspend fun LearningSession.updateTutorPlanTask(ref: TutorRef, index: Int, status: TutorTaskStatus,
@@ -62,9 +61,9 @@ suspend fun LearningSession.launchTutorPlanTask(ref: TutorRef, index: Int): Tuto
     val data = planData()
     val blocked = unavailablePlanSources(data)
     val digest = tutorInputDigest(data)
-    return repository.tutor(token) {
+    return repository.tutorWithPlanSources(token, blocked) { unavailable ->
         require(digest == tutorInputDigest(snapshot)) { "Plan inputs changed; refresh" }
-        val task = planTask(ref, index, clock(), blocked)
+        val task = planTask(ref, index, clock(), unavailable)
         val entries = task.targets.map { target -> snapshot.entries.single(target::matches) }
         when (task.kind) {
             TutorTaskKind.REVIEW -> TutorPlanLaunch.Review(entries)
