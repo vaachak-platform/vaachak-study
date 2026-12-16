@@ -30,3 +30,7 @@ See [S02.4 EPUB acceptance](S02_EPUB_ACCEPTANCE.md). The exact candidate passed 
 ## S04 / S05 evidence references
 
 [PR #35](https://github.com/vaachak-platform/vaachak-study/pull/35) records the merged S04 implementation and its host/native/upgrade evidence. A05 remains scoped to the actual executed scenarios and owner dispositions, not the entire planned contract. [S05 final qualification](S05_FINAL_QUALIFICATION.md) records the S05 evidence carry-forward, official Sonar results and residual security decisions; the R1 coverage addition changed only JVM tests. Earlier snapshots are retained as historical evidence. A07 signed release, physical devices and remaining integrated obligations are separate.
+
+## S06 final — A07 bounded acceptance
+
+Exact signed v1.0.0 APK phone and E Ink API35 runtime accepted, 16/16 groups each, 18/18 protected samples, original strict 15/36 visual matches and 21 owner-accepted differences. See [final evidence](../RELEASE_V1.0.0.md). This supersedes A07 Not run for executed scope only; physical hardware, complete accessibility and unsupported legacy development upgrade are not certified. Earlier A01–A06 evidence and explicit deferrals remain scoped.

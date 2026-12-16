@@ -17,3 +17,7 @@ Private Tutor and Planner extend the S04 encrypted learning session. Tutor entry
 The owner accepted the source-reviewed MobSF dispositions for #99–105. Inherited #2 (tapjacking) remains an accepted residual security-hardening item; private-window mitigations are present, but app-wide/older-version coverage was not established by the static review. No open CodeQL alert was returned for the qualified PR merge ref, and Sonar reported zero security hotspots. The earlier R4 protected-redaction incident is a separate historical matter; see its actual closure/disposition in the [S05 final qualification record](docs/testing/S05_FINAL_QUALIFICATION.md). Do not infer its resolution from green static-analysis checks.
 
 Local source files remain app-private; existing encrypted-record protections do not establish whole-file encryption, secure erasure or protection against a compromised OS/authorized app process. See the [secure baseline](docs/security/S03_1_SECURE_BASELINE.md).
+
+## v1.0.0 signed release scope
+
+See [final release qualification](docs/RELEASE_V1.0.0.md). Signed API35 phone/E Ink: 18/18 central protected screenshot samples with secure flags before/after; no new crash/ANR observations. Historical R4 cause unresolved; API30 denial is not pixel-redaction proof. Eight reviewed MobSF alerts remain open (#2, #99–105); zero open CodeQL in F05.1 review. Retain mitigations and limitations; no scanner suppression. No networking in v1.0.0. Physical hardware and manual accessibility deferred; no absolute security guarantee.

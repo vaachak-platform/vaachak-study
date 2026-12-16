@@ -42,3 +42,7 @@ Minutes are estimates, not a stopwatch or a guarantee of readiness. A new day/zo
 ## Limits and privacy
 
 The workflow uses the existing private learning admission and local encrypted learning records. Device/OS, overlay and release limitations remain; no signed-release certification is implied. Connected AI, automatic curriculum generation, cloud sync and new portable Tutor export are not presented as delivered S05 features. See [requirements](TUTOR_REQUIREMENTS.md), [qualification](../testing/S05_FINAL_QUALIFICATION.md) and [security policy](../../SECURITY.md).
+
+## v1.0.0 release note
+
+The existing offline Tutor ships in the qualified v1.0.0 candidate. Signed API35 acceptance includes private admission and empty-plan preview rejection/discard; nonempty planner execution retains its scoped engineering evidence. See [general guide](USER_GUIDE.md) and [release qualification](../RELEASE_V1.0.0.md). No connected AI, physical-device or universal accessibility claim.

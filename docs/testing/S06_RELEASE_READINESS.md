@@ -54,3 +54,7 @@ R6 host and hosted CI, exact CI-green E Ink native regression, applicable phone/
 ## R6.1 — host static-analysis remediation (2026-12-15)
 
 The first R6 host gate stopped at Detekt: TutorPlanSession.kt exceeded the permitted file function count and TutorPlanSourceNativeTest.kt contained a 121-character line. Extract the unchanged package-internal planSourceEntries helper to TutorPlanSources.kt and wrap the test constructor call. No changes to the helper predicate, protected transaction checks, native test inventory/assertions, schema, thresholds or existing evidence. R5's five passing methods remain evidence of the earlier APKs only. Host verification, compilation, hosted CI and final exact-candidate native qualification remain required.
+
+## Final closeout — superseding pending checkpoints above
+
+See [v1.0.0 release record](../RELEASE_V1.0.0.md): PR #44 and #45 merged and CI qualified, exact signed artifact accepted on both API35 AVDs; V01/V02 approved without altering strict reports. F05.1 current scanner inventory unchanged; L8 empty-output investigation complete and Emoji2 marker corrected. Retain bounded residual risks and original evidence. Documentation-only closeout; no further emulator, build or signing run. Owner confirmation of redistribution conditions and publication remains required.
