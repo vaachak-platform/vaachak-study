@@ -50,3 +50,7 @@ Evidence and explicit residual scope: [S02.6 acceptance](../testing/S02_LIBRARY_
 | Full release / hardware / installed-app compatibility | Separate qualification; see [S05 final record](../testing/S05_FINAL_QUALIFICATION.md) and S06 roadmap |
 
 See the [Tutor guide](S05_TUTOR_USER_GUIDE.md). Existing requirements and explicitly deferred work remain in scope unless separately approved.
+
+## v1.0.0 accepted release scope
+
+See [release record](../RELEASE_V1.0.0.md) and [S06 decisions](../testing/S06_RELEASE_READINESS.md). Signed phone/E Ink runtime owner-accepted; physical and manual accessibility deferred. S06-R3 dispositions move exact EPUB ranges, raster PDF selection, embedded outlines, continuous/crop, advanced metadata and extra assessment formats to S09; portable private learning/Tutor export and CSV/Anki to S08. No blanket P0 completion inferred. S07 AI remains planned.

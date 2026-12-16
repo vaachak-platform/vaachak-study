@@ -68,3 +68,7 @@ PR #32 merged at `e575e6d7d5f3acf007a5db4c2af25cff7e98f6f4`; exact approved tree
 ### Next milestone — S06
 
 Reconcile the outstanding A01–A06 obligations and agreed deferrals; qualify integrated security, accessibility, migrations, physical phone/E Ink/stylus behavior, release signing and the exact production artifact. Owner decisions may adjust scheduling but do not turn untested scenarios into passes. S07 connected AI remains a separately approved design and implementation.
+
+## S06 final closeout — v1.0.0
+
+PR #44 implementation and PR #45 attribution merged; exact signed API35 phone and E Ink runtime qualification accepted, V01/V02 visual dispositions approved. See [release qualification](docs/RELEASE_V1.0.0.md). Physical devices and manual accessibility deferred, not certified. Publication owner-gated; next implementation milestone S07 connected AI Tutor. Historical milestones above are retained as planning/evidence history.
