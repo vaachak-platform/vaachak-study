@@ -3,9 +3,9 @@ agp = "8.13.2"
 kotlin = "2.3.10"
 ksp = "2.3.6"
 hilt = "2.57.2"
-room = "2.8.4"
+room = "2.8.5"
 datastore = "1.2.0"
-composeBom = "2026.02.01"
+composeBom = "2026.12.00"
 activity = "1.12.4"
 lifecycle = "2.10.0"
 coroutines = "1.10.2"
@@ -19,7 +19,7 @@ readium = "3.1.2"
 jsoup = "1.24.1"
 desugar = "2.1.5"
 [libraries]
-androidx-core = { module = "androidx.core:core", version = "1.16.0" }
+androidx-core = { module = "androidx.core:core", version = "1.20.0" }
 readium-shared = { module = "org.readium.kotlin-toolkit:readium-shared", version.ref = "readium" }
 readium-streamer = { module = "org.readium.kotlin-toolkit:readium-streamer", version.ref = "readium" }
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
